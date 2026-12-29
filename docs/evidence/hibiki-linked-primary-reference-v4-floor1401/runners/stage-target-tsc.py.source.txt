@@ -1,0 +1,128 @@
+"""Private complete reference V3 UI; ordinary App/Panel/planSvg source untouched."""
+from pathlib import Path as P
+import argparse,hashlib,json,os,re,subprocess,shutil,stat
+ROOT=P('/tmp/a3-worker-raster-imagebitmap-1316-b');A=P('/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/candidate-private');B=P('/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/candidate-private');PREFIX=P('/workspace/scratch/ccdb7c42ce26/hibiki-linked-primary-reference-v4-floor1401-work/evidence')
+ROOTBASE=[1317,'08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5']
+BASE=[1391, 'dc18b6e6880d15a18fd115efc069cbb80a7de69bb0cbfde296dfdecd749aaae0']
+CANDIDATE=[1401, '74cf0130de97fae65eb986910804152c12dc57da21ffc2f34560eddc33d2eb8f']
+DELTA={'src/lib/hibikiRow7InternalReferenceV2.test.ts': {'old': None, 'new': {'bytes': 3544, 'sha256': '516e2c05f1bcbf99a2b36f00f997ed2eeeb2cdcbad263d946c9802e759063769', 'git': '0b47de74f8192a11c9c4dbc309193c73064e5de8', 'mode': '100644'}}, 'src/lib/hibikiRow7InternalReferenceV2.ts': {'old': None, 'new': {'bytes': 8395, 'sha256': '01a26e3ad2e3141984d00c14180b2c528087372ddefd97f3ea88927570bc66bc', 'git': '9a4d60cf85f322c698926ccfcc0608851e7bda54', 'mode': '100644'}}, 'src/lib/hibikiLinkedPrimaryReferenceV4.ts': {'old': None, 'new': {'bytes': 8678, 'sha256': '1322cbb435366080b57f7a0e6e070a8a5a6c22496a8ee7e537bc9d3d638ae16c', 'git': '681eacefbeb066d14392ed5fc6badd19169b3312', 'mode': '100644'}}, 'src/lib/hibikiLinkedPrimaryReferenceSessionV4.ts': {'old': None, 'new': {'bytes': 7052, 'sha256': '81f8ea5eaa70d8fb180db484b63ee2d244e5726d9f2df0b9f17abe41a6e6bef1', 'git': '58dda587c23d8b193edbe3f83765cb85a30161b5', 'mode': '100644'}}, 'src/components/useHibikiLinkedPrimaryReferenceAppActionV4.tsx': {'old': None, 'new': {'bytes': 4369, 'sha256': '28c40e15f658fa63ba7d22341019b4ea68bd34452859bc313257de1e31f02719', 'git': '326b35e242a0afa018d5f8421fedc7a277fb7d5c', 'mode': '100644'}}, 'src/lib/hibikiLinkedPrimaryPrivateAppTransformV4.ts': {'old': None, 'new': {'bytes': 3215, 'sha256': 'c29039fbc1a4b3fb16f323e38f9f3f8a828f692ba20868591380f47995ba2e1e', 'git': '40adeed2bf39753c893ff6b247ee3f0129e54aa3', 'mode': '100644'}}, 'src/lib/hibikiLinkedPrimaryReferenceV4.test.ts': {'old': None, 'new': {'bytes': 2375, 'sha256': '993510b7a34f25dd19639f65912c8a9933bb88feedbf327c894882b618e4c541', 'git': '336fa826216a9c175e5325c99a91480aedcc7e99', 'mode': '100644'}}, 'src/lib/hibikiLinkedPrimaryReferenceSessionV4.test.ts': {'old': None, 'new': {'bytes': 4017, 'sha256': 'c78c5027fcbbcebc85473387c2861d14eac870b3880022b723d0c2c4aad11dca', 'git': '2adf44d22a17ab66d1826da22051451163898ed9', 'mode': '100644'}}, 'src/components/useHibikiLinkedPrimaryReferenceAppActionV4.test.tsx': {'old': None, 'new': {'bytes': 1660, 'sha256': '92073e0d9113f267e79377c13b4e17065f8dad3db9876dd208e7485b449e05bf', 'git': '5686148eacde4aa876cc088ff15d39a3c26dd29a', 'mode': '100644'}}, 'src/lib/hibikiLinkedPrimaryPrivateTransformsV4.test.ts': {'old': None, 'new': {'bytes': 3044, 'sha256': 'fb89697333f8226dc210d25048745c57beb8a9d513e225a011a11563058b0449', 'git': '4eeb7a74a71f8a418e5d8b422dca2be0d9761f1a', 'mode': '100644'}}}
+CONFIG={'old': {'bytes': 7879, 'sha256': '3ec591097f03fb8d341d8154d3393cc42dae1697c28cc986e5e2c506b74227f8', 'git': '8f11a3ee4a455972f9370e9e518dfd877eb42661', 'mode': '100644'}, 'new': {'bytes': 9029, 'sha256': 'd6fc18733077305dd4ebf771246f65417c209853e2c3800eaf6ca9044f9f72c9', 'git': '219551c10b7d6653c8bdd31815e1c273a253b099', 'mode': '100644'}}
+FLAGS=['VITE_FLOOR_POINT_PLACEMENT_PILOT','VITE_FICTIONAL_PROJECT_CATALOG_CANDIDATE','VITE_WALKTHROUGH_PACKAGE_V4_PRIVATE','VITE_OPENING_LOCATION_PAIRED_DRAWING_V2_PRIVATE','VITE_GENERIC_OPENING_DETAIL_REFERENCE_V1_PRIVATE','VITE_ATELIER_DRAWING_REFERENCE_CHAIN_V1_PRIVATE','VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V1_PRIVATE','VITE_CONTINUATION_SCHEDULE_REFERENCE_PACKAGE_V2_PRIVATE','VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V3_PRIVATE','VITE_FOS_DOUBLE_PRIVATE_REFERENCE_V1','VITE_ARCHIVE_GENERATED_REFERENCE_PANEL_V1','VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE','VITE_FLOOR_POINT_EXTENDED_PRESETS_V2']
+TARGET=['src/lib/continuationDrawingSetPreflightV1.test.ts', 'src/lib/continuationDrawingSetScheduleSvgV1.test.ts', 'src/lib/continuationScheduleReferenceZipV1.test.ts', 'src/lib/continuationScheduleTableReferenceV2.test.ts', 'src/lib/continuationScheduleReferenceZipV2.test.ts', 'src/lib/hibikiContinuationReferenceSessionV2.test.ts', 'src/lib/hibikiContinuationReferencePrivateBuildTransformV2.test.ts', 'src/components/useHibikiContinuationDrawingReferenceAppActionV2.test.tsx', 'src/lib/hibikiLinkedPrimaryReferenceV3.test.ts', 'src/lib/hibikiLinkedPrimaryReferenceSessionV3.test.ts', 'src/lib/hibikiLinkedPrimaryPrivateTransformsV3.test.ts', 'src/components/useHibikiLinkedPrimaryReferenceAppActionV3.test.tsx', 'src/lib/hibikiLinkedPrimaryPrivateTransformsV4.test.ts', 'src/components/useHibikiLinkedPrimaryReferenceAppActionV4.test.tsx', 'src/lib/hibikiLinkedPrimaryReferenceSessionV4.test.ts', 'src/lib/hibikiLinkedPrimaryReferenceV4.test.ts', 'src/lib/hibikiRow7InternalReferenceV2.test.ts']
+H=lambda b:hashlib.sha256(b).hexdigest()
+def sha(p):
+ h=hashlib.sha256()
+ with p.open('rb')as f:
+  while z:=f.read(1048576):h.update(z)
+ return h.hexdigest()
+def exact(a,b):
+ if a.stat().st_size!=b.stat().st_size:return False
+ with a.open('rb')as f,b.open('rb')as g:
+  while True:
+   x,y=f.read(1048576),g.read(1048576)
+   if x!=y:return False
+   if not x:return True
+def inv(r,sub=''):
+ d={}
+ for f in (r/sub).rglob('*'):
+  assert not f.is_symlink()
+  if f.is_file():d[f.relative_to(r).as_posix()]=[f.stat().st_size,sha(f)]
+ return d
+def fp(d):return H(''.join(f'{k}\0{n}\0{h}\n'for k,(n,h)in sorted(d.items())).encode())
+def assets(r):
+ d={}
+ for f in (r/'assets').rglob('*'):
+  k=f.relative_to(r).as_posix()
+  if f.is_symlink():
+   assert f.is_file();d[k]=['link',os.readlink(f),f.stat().st_size,sha(f)]
+  elif f.is_file():d[k]=['file',f.stat().st_size,sha(f)]
+  else:assert f.is_dir();d[k]=['dir']
+ return d
+def checkblob(p,v):
+ if v is None:assert not os.path.lexists(p);return
+ assert p.is_file()and not p.is_symlink()and stat.S_IMODE(p.stat().st_mode)==0o644
+ b=p.read_bytes();assert len(b)==v['bytes'] and H(b)==v['sha256'] and hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest()==v['git']
+def basegate():
+ p=P('/tmp/a3-raster-imagebitmap-1317-root-adoption-proof.json');assert sha(p)=='ed0ba44837e213b91522ccfaf50fea090542ae24071f3028306752b9073e3a2e';assert json.loads(p.read_bytes())['source']==ROOTBASE
+ root=inv(ROOT,'src');assert [len(root),fp(root)]==ROOTBASE
+ srcproof=P('/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work')
+ for n in ('stage','target','target-v2','app-tsc','node-tsc','transformed-app-tsc'):
+  j=json.loads((srcproof/(n+'.json')).read_bytes());assert j['source']==BASE and j['sourceExact']
+  if n!='stage':assert j['actualExit']==0
+ for n in ('off','floor','atelier','hibiki','hibiki-v3','fos','archive','catalog','opening','generic-opening','hibiki-v1','walkthrough','extended-v2'):
+  j=json.loads((srcproof/('build-'+n+'.json')).read_bytes());assert j['source']==BASE and j['actualExit']==0 and j['sourceExact']
+ for n in ('archive','atelier','catalog','fos','generic-opening','hibiki-v1','hibiki-v3','hibiki','modifier-alone','opening','walkthrough'):
+  r=json.loads((srcproof/('conflict-'+n+'.json')).read_bytes());assert r['source']==BASE and r['actualExit']!=0 and r['expectedRejection']
+ raw=json.loads((srcproof/'raw-independent.json').read_bytes());assert raw['source']==BASE and raw['terminal']=='FLOOR_POINT_EXTENDED_PRIVATE_ROUTE_1391_RAW18_ABA_DIRECT_EXACT_ADOPTED1388' and raw['raw18PerArm'] and raw['actualFiles54']
+ row=json.loads(P('/tmp/hibiki-row7-internal-reference-v2-archive1390-independent-actual/independent-raster.json').read_bytes());assert row['terminal']=='HIBIKI_ROW7_INTERNAL_REFERENCE_V2_ACTUAL_LOCAL_SCOPE_ONLY' and row['candidatePrimarySHA256']=='0aa105ca44df405358f8ae1cad49d06c0f9fe1eb98e3b1ac2a69841b8b76ac0d' and row['actualGlyphMarginSvg']>=3.5 and row['outsideChangedPixels']==0 and row['facadeRestoredUnoccludedPixelsExact']
+ j=json.loads(P('/tmp/hibiki-linked-primary-v3-1352-archive/independent.json').read_bytes());assert j['terminal']=='HIBIKI_LINKED_PRIMARY_REFERENCE_V3_1352_INDEPENDENT_ACTUAL_COMPLETE_REFERENCE_PAGES_SCOPE_ONLY' and j['archiveSHA256']=='c02bc90df4eb4a6f2927a5a25fdb46c1026706e6ffdfc9ba3a68146cd786227f'
+ checkblob(A/'vite.config.ts',CONFIG['old'])
+ a=inv(A,'src');assert [len(a),fp(a)]==BASE
+
+ scripts=inv(A,'scripts');assert len(scripts)==66 and fp(scripts)=='d88254f59773fd1f2df403b0d1cb86d86003aded2f1edd61e21b9e1a80a853d4' and not any(k.endswith('.actual.test.ts')for k in scripts)
+ for k,v in DELTA.items():checkblob(A/k,v['old'])
+ return a
+def srcgate():
+ a=basegate();b=inv(B,'src');assert [len(b),fp(b)]==CANDIDATE and not any(k.endswith('.actual.test.ts') for k in b)
+ assert {k for k in set(a)|set(b)if a.get(k)!=b.get(k)}=={k for k in DELTA if k.startswith('src/')}
+ for k,v in DELTA.items():checkblob(B/k,v['new'])
+ for k in a:assert not os.path.samefile(A/k,B/k)
+ a,b=inv(A,'scripts'),inv(B,'scripts');assert a==b and len(a)==66 and fp(a)=='d88254f59773fd1f2df403b0d1cb86d86003aded2f1edd61e21b9e1a80a853d4' and not any(k.endswith('.actual.test.ts')for k in a)
+ a,b=assets(A),assets(B);assert a==b and len([v for v in a.values()if v[0]!='dir'])==301
+ for k in ['package.json','package-lock.json','tsconfig.json','tsconfig.app.json','tsconfig.node.json','index.html','README.md']:assert sha(A/k)==sha(B/k)
+ for k in ['public','node_modules','docs','evidence','artifacts']:assert (A/k).is_symlink()and (B/k).is_symlink()and os.readlink(A/k)==os.readlink(B/k)
+ checkblob(B/'vite.config.ts',CONFIG['new']);checkblob(A/'vite.config.ts',CONFIG['old'])
+ assert sha(B/'src/App.tsx')=='cd8da255c69ba9b52154ab36572d6972724e5e61ba2eac42a0bface2bcc37601' and sha(B/'src/components/ExportPanel.tsx')=='19de773c9aad4946147498a586233bb33485f872dcd792f3942c41748af7aecd'
+def fresh(p):assert not os.path.lexists(p),str(p)
+def rec(n):return P(str(PREFIX)+'-'+n+'.json')
+def log(n):return P(str(PREFIX)+'-'+n+'.log')
+def write(p,v):
+ with p.open('x')as f:json.dump(v,f,ensure_ascii=False,indent=2);f.write('\n')
+def cpu():return re.search(r'^Cpus_allowed_list:\s*(\d+)',P('/proc/self/status').read_text(),re.M).group(1)
+def mem():
+ m=int(re.search(r'^MemAvailable:\s+(\d+) kB$',P('/proc/meminfo').read_text(),re.M).group(1));print('MEM_GATE_AVAILABLE_KIB',m,flush=True);assert m>=4194304,'HOLD_BEFORE_EXECUTION';return m
+def env(flag=None):
+ e=dict(os.environ)
+ for k in FLAGS:e.pop(k,None)
+ e.pop('NODE_OPTIONS',None)
+ if flag:e[flag]='1'
+ return e
+def stage(payload):
+ basegate();fresh(B);fresh(rec('stage'))
+ PLOAD=P(payload);assert PLOAD.is_dir()
+ for k,v in DELTA.items():checkblob(PLOAD/P(k).name,v['new'])
+ checkblob(PLOAD/'vite.config.ts',CONFIG['new'])
+ mem();assert shutil.disk_usage(B.parent.parent).free>=120*1024*1024;B.parent.mkdir(exist_ok=False)
+ shutil.copytree(A,B,symlinks=True)
+ for k,v in DELTA.items():shutil.copy2(PLOAD/P(k).name,B/k)
+ shutil.copy2(PLOAD/'vite.config.ts',B/'vite.config.ts')
+ srcgate()
+ write(rec('stage'),{'terminal':'HIBIKI_COMPLETE_UI_V4_1401_STAGE_EXACT_ONLY','base':BASE,'source':CANDIDATE,'delta':DELTA,'configDelta':CONFIG,'scriptsInventory':[66,'d88254f59773fd1f2df403b0d1cb86d86003aded2f1edd61e21b9e1a80a853d4'],'ordinaryAppPanelUnchanged':True,'sourceExact':True,'adoption':False})
+def stagegate():
+ srcgate();r=json.loads(rec('stage').read_bytes());assert r['terminal']=='HIBIKI_COMPLETE_UI_V4_1401_STAGE_EXACT_ONLY' and r['source']==CANDIDATE and r['sourceExact']
+def prior(n):
+ r=json.loads(rec(n).read_bytes());assert r['terminal']==n.upper()+'_PASS_ONLY' and r['source']==CANDIDATE and r['sourceExact']and r['actualExit']==0 and r['logSHA']==sha(log(n))
+ return r
+def counts(raw,expected):
+ return all(re.search(rf'{k}\s+{v} passed \({v}\)',raw)for k,v in zip(['Test Files','Tests'],expected))
+def run(n):
+ stagegate();want=None
+ if n=='target':cmd=['./node_modules/.bin/vitest','run','--maxWorkers=1','--exclude','evidence/**',*TARGET];want=[17,48]
+ elif n in ('app-tsc','node-tsc'):
+  prior('target');cmd=['./node_modules/.bin/tsc','--noEmit','-p','tsconfig.app.json'if n=='app-tsc'else'tsconfig.node.json']
+ else:raise ValueError(n)
+ fresh(log(n));fresh(rec(n));cmd=['taskset','-c',cpu(),*cmd];m=mem()
+ with log(n).open('xb')as f:r=subprocess.run(cmd,cwd=B,env=env(),stdout=f,stderr=subprocess.STDOUT)
+ ok=r.returncode==0;extra={}
+ try:stagegate();extra['sourceExact']=True
+ except Exception as e:ok=False;extra.update(sourceExact=False,sourceError=str(e))
+ raw=log(n).read_text()
+ if want:good=counts(raw,want);ok=ok and good;extra.update(expectedCounts=want,exactCounts=good)
+ write(rec(n),{'terminal':n.upper()+'_PASS_ONLY'if ok else'HOLD','source':CANDIDATE,'actualExit':r.returncode,'argv':cmd,'logSHA':sha(log(n)),'MemAvailableKiB':m,**extra,'browserActual':False,'publicActivation':False,'adoption':False})
+ if not ok:raise SystemExit(r.returncode or 2)
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('mode',choices=['base','stage','verify','target','app-tsc','node-tsc']);p.add_argument('--payload');a=p.parse_args()
+ if a.mode=='base':basegate();print('HIBIKI_COMPLETE_UI_V4_1401_EXACT_ADOPTED_FLOOR_1391_BASE')
+ elif a.mode=='stage':assert a.payload;stage(a.payload)
+ elif a.mode=='verify':stagegate();print('HIBIKI_COMPLETE_UI_V4_1401_EXACT_STAGE')
+ else:run(a.mode)

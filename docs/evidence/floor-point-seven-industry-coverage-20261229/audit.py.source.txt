@@ -1,0 +1,107 @@
+from pathlib import Path as P
+import json,re,collections,hashlib,math
+A=P('/workspace/scratch/ccdb7c42ce26/archive-generated-reference-panel-v1-hardened-work/candidate-private');S=A/'assets/samples/fictional-projects'
+paths={'East':S/'east-court.floorplan.json','YORU':S/'yoru-b1.floorplan.json','MUGI':S/'mugi-xfx-off.floorplan.json','HIBIKI':S/'hibiki-original.floorplan.json','ATELIER':S/'atelier-facility.floorplan.json','LOCAL MART':P('/tmp/floorpoint-coverage-localmart-native.json'),'SHIORI':P('/tmp/floorpoint-coverage-shiori-native.json')}
+H=lambda b:hashlib.sha256(b).hexdigest()
+text=(A/'src/data/fixtureAssets.ts').read_text()
+profiles={k:(shape,mode)for k,shape,mode in re.findall(r"'([^']+)'\s*:\s*\{\s*shapeKey\s*:\s*'([^']+)'\s*,\s*placementMode\s*:\s*'([^']+)'",text)}
+presets={}
+list_text=text.split('export interface AssetRenderProfile',1)[0];marks=list(re.finditer(r"\bid:\s*'([^']+)'",list_text))
+for i,m in enumerate(marks):
+ k=m.group(1);t=list_text[m.end():marks[i+1].start()if i+1<len(marks)else len(list_text)]
+ ds=[re.search(r'\b'+dim+r'\s*:\s*(\d+(?:\.\d+)?)',t) for dim in ('widthMm','depthMm','heightMm')]
+ kind=re.search(r"\bkind:\s*'([^']+)'",t)
+ if all(ds)and kind:
+  note=re.search(r"sourceNote:\s*'([^']*)'",t)
+  presets[k]={'dimsMm':[float(x.group(1))for x in ds],'kind':kind.group(1),'note':note.group(1)if note else None,'label':(re.search(r"label:\s*'([^']*)'",t).group(1)if re.search(r"label:\s*'([^']*)'",t)else None)}
+reg=(A/'src/lib/verifiedImportRegistry.ts').read_text();constants={}
+for m in re.finditer(r"const\s+(\w+)\s*=\s*\{\s*presetId\s*:\s*'([^']+)'\s*,\s*revision\s*:\s*'([^']+)'\s*,\s*dimensionsMm\s*:\s*Object\.freeze\(\{\s*width\s*:\s*(\d+(?:\.\d+)?)\s*,\s*depth\s*:\s*(\d+(?:\.\d+)?)\s*,\s*height\s*:\s*(\d+(?:\.\d+)?)\s*\}\)\s*,\s*placementMode\s*:\s*'([^']+)'([^\n]*)",reg):
+ var,id,rev,w,d,h,mode,tail=m.groups();scope=re.search(r"dimensionScope:\s*'([^']+)'",tail);constants[var]=(id,rev,[float(w),float(d),float(h)],mode,scope.group(1)if scope else None)
+native={}
+for m in re.finditer(r"Object\.freeze\(\{\s*\.\.\.common,\s*\.\.\.(\w+),\s*(?:revision:\s*'([^']+)',\s*)?lod:\s*'near'\s*as const,\s*byteLength:\s*(\d+),\s*sha256:\s*'([0-9a-f]{64})'",reg):
+ var,rev,n,h=m.groups()
+ if var not in constants:continue
+ id,rv,dims,mode,scope=constants[var];native[(id,rev or rv)]={'dimsMm':dims,'mode':mode,'bytes':int(n),'sha256':h,'dimensionScope':scope}
+builtin=(A/'src/lib/builtinAssets.ts').read_text()
+imports={var:file for var,file in re.findall(r"import\s+(\w+)\s+from\s+'\.\./assets/builtin/([^']+)\?inline';",builtin)}
+preferred={}
+for m in re.finditer(r"record\('([^']+)'\s*,\s*'near'\s*,\s*'[^']*'\s*,\s*(\w+)\s*(?:,\s*'([^']+)')?\)",builtin):
+ id,var,rev=m.groups()
+ if id in preferred:continue
+ file=imports[var];match=re.search(r'-v(\d+\.\d+\.\d+)-near\.glb$',file);assert match,(id,file)
+ actualRev=match.group(1);assert rev is None or rev==actualRev
+ r=native.get((id,actualRev));assert r is not None,(id,actualRev)
+ preferred[id]={'revision':actualRev,'file':file,**r}
+eligible={'tanico-tre-wt150nb','hoshizaki-hr120bt-handle683','storeexpress-61-535-29-1-black-board-double','tanico-tre-wt90nb','storeexpress-61-26-5-1-white-board-single','maruzen-bs1096-bg950','storeexpress-61-830-18-1-white-smalltop-open-h1100','rakudana-fos-900-470-1500-single-2shelf','aichi-display-nkb120-back-open-box-shelf-reference'}
+top=['ikea-sandsberg-chair-80605430-black','panasonic-sar350tvc-open-three-shelf-glass-sides','ikea-sandsberg-09420394-black']
+def mode(f):
+ id=f.get('assetPresetId');return f.get('placementMode')or profiles.get(id,(None,None))[1]or ('ceiling'if f.get('kind')=='aircon'else'floor')
+def mm(f):return [float(f['width'])*1000,float(f['depth'])*1000,float(f['height'])*1000]
+def same(a,b):return len(a)==len(b)and all(abs(x-y)<1e-6 for x,y in zip(a,b))
+def bounds(f):
+ x,y,w,d=(float(f[k])*1000 for k in ('x','y','width','depth'));r=float(f.get('rotation',0))%360
+ if abs(r/90-round(r/90))>1e-8:return None
+ cx=x+w/2;cy=y+d/2
+ if round(r/90)%2:w,d=d,w
+ return (cx-w/2,cy-d/2,cx+w/2,cy+d/2)
+def clearance(a,b):
+ ax,ay,bx,by=a;px,py,qx,qy=b;overlap=max(0,min(bx,qx)-max(ax,px))*max(0,min(by,qy)-max(ay,py));gap=math.hypot(max(0,px-bx,ax-qx),max(0,py-by,ay-qy));return overlap,gap
+summary={};roster=collections.defaultdict(collections.Counter);allMode=collections.Counter();allIDs=collections.Counter();checked=set();issues=[];linkcounts=collections.Counter();clear={}
+for name,p in paths.items():
+ raw=p.read_bytes();d=json.loads(raw);c=collections.Counter();fs=[f for f in d['fixtures']if f.get('phase')!='demolish'];types={v['id']:v for v in d['fixtureTypes']};assets={v['id']:v for v in d['assets']};assert len(types)==len(d['fixtureTypes'])and len(assets)==len(d['assets'])
+ for f in fs:
+  id=f.get('assetPresetId');m=mode(f);allIDs[id]+=1;allMode[m]+=1;c[m]+=1
+  if m=='floor':roster[id][name]+=1
+  if id not in presets:issues.append((name,f['id'],'preset-missing',id));continue
+  if not same(mm(f),presets[id]['dimsMm']):issues.append((name,f['id'],'placed-vs-preset-dim',id,mm(f),presets[id]['dimsMm']))
+  n=preferred.get(id)
+  if not n:issues.append((name,f['id'],'no-preferred-native',id));continue
+  if not same(n['dimsMm'],presets[id]['dimsMm'])or n['mode']!=m:issues.append((name,f['id'],'native-vs-preset-dim-mode',id));continue
+  if id not in checked:
+   fp=A/'src/assets/builtin'/n['file'];b=fp.read_bytes();assert [len(b),H(b)]==[n['bytes'],n['sha256']],id;checked.add(id)
+  t=types.get(f.get('fixtureTypeId'));a=assets.get(t.get('assetModelId'))if t else None
+  currentToken=f"builtin-{id}-{n['revision']}-near-{n['sha256'][:12]}"
+  if a and a['id']==currentToken and a.get('storageKey')==currentToken.replace('builtin-','builtin:',1)and a.get('byteLength')==n['bytes']:linkcounts['currentPreferredExact']+=1;c['linkCurrent']+=1
+  else:
+   hist=[r for (k,v),r in native.items()if k==id and a and a['id']==f"builtin-{k}-{v}-near-{r['sha256'][:12]}"and a.get('storageKey')==a['id'].replace('builtin-','builtin:',1)and a.get('byteLength')==r['bytes']]
+   if hist:linkcounts['historicalRegisteredNear']+=1;c['linkHistorical']+=1
+   else:linkcounts['unlinkedOrUnconfirmed']+=1;c['linkUnconfirmed']+=1;issues.append((name,f['id'],'link-unconfirmed',id))
+  if m=='floor'and id in eligible:c['eligible']+=1
+  if id in top and m=='floor':
+   rec=clear.setdefault(id,{'rows':[],'overlapOtherBodyPairs':0,'touchOtherBodyPairs':0,'minGapMm':None,'unsupportedRotationRows':0})
+   aBox=bounds(f);pairs=[]
+   if aBox is None:rec['unsupportedRotationRows']+=1
+   else:
+    for g in fs:
+     if g['id']==f['id']or g.get('levelId')!=f.get('levelId')or mode(g)!='floor':continue
+     bBox=bounds(g)
+     if bBox is None:continue
+     ov,gap=clearance(aBox,bBox)
+     if ov>1e-5:rec['overlapOtherBodyPairs']+=1
+     elif gap<1e-6:rec['touchOtherBodyPairs']+=1
+     if rec['minGapMm']is None or gap<rec['minGapMm']:rec['minGapMm']=gap
+     pairs.append((gap,ov,g.get('assetPresetId'),g['id']))
+   pairs.sort(key=lambda x:(x[0],-x[1],x[3]));rec['rows'].append({'sample':name,'fixtureId':f['id'],'nearestFloor':list(pairs[0])if pairs else None,'authoredTypeFrontMm':None if not t else t.get('frontClearance',0)*1000,'authoredTypeSideMm':None if not t else t.get('sideClearance',0)*1000,'rotation':f.get('rotation')})
+ summary[name]={'sourceName':d['project']['name'],'sourceFile':p.name,'sha256':H(raw),'bytes':len(raw),'totalRecords':len(d['fixtures']),'activeRecords':len(fs),'counts':dict(c),'planningReferencePresent':bool(d['project'].get('planningReference'))}
+floorCount=sum(allMode[m]for m in ['floor']);floorUnique=len(roster);covered=sum(sum(roster[k].values())for k in eligible if k in roster)
+floorRegistered=[k for k,n in preferred.items()if n['mode']=='floor'and k in presets and same(n['dimsMm'],presets[k]['dimsMm'])and (profiles.get(k,(None,None))[1]or ('ceiling'if presets[k]['kind']=='aircon'else'floor'))=='floor']
+unplaced=sorted(set(floorRegistered)-set(roster));isolated=[k for k in unplaced if any(x in ((presets[k]['label']or'')+' '+(presets[k]['note']or''))for x in ['隔離試験','未採用試験','未採用・視覚HOLD'])]
+outside=[{'preset':k,'placed':sum(v.values()),'samples':dict(v),'registered':preferred.get(k),'profile':profiles.get(k),'presetSourceNote':presets.get(k,{}).get('note')}for k,v in sorted(roster.items(),key=lambda q:-sum(q[1].values()))if k not in eligible]
+sourceDiff={}
+for label,base,cur in [('East','cafe-original.floorplan.json','east-court.floorplan.json'),('MUGI','mugi-original.floorplan.json','mugi-xfx-off.floorplan.json'),('LOCAL MART','localmart-original.floorplan.json',None)]:
+ a=json.loads((S/base).read_bytes());b=json.loads((S/cur if cur else paths[label]).read_bytes());old={x['id']:x for x in a['fixtures']};new={x['id']:x for x in b['fixtures']};added=[{'id':x,'preset':new[x].get('assetPresetId'),'mode':mode(new[x])}for x in sorted(new.keys()-old.keys())];removed=[{'id':x,'preset':old[x].get('assetPresetId'),'mode':mode(old[x])}for x in sorted(old.keys()-new.keys())];sourceDiff[label]={'originalCount':len(old),'currentCount':len(new),'newIds':added,'removedIds':removed,'sameIdCount':len(old.keys()&new.keys()),'sameIdPresetChanges':sum(old[k].get('assetPresetId')!=new[k].get('assetPresetId')for k in old.keys()&new.keys())}
+r={'scope':'read-only source inventory, exact pinned native JSON; not actual parser/placement/browser/physical fit execution','source1388':H((A/'src/lib/verifiedImportRegistry.ts').read_bytes()),'seven':summary,'totalRecords':sum(x['totalRecords']for x in summary.values()),'activeModes':dict(allMode),'floorRecords':floorCount,'floorUniquePresets':floorUnique,'uniquePresetRecords':len(allIDs),'registeredPresetDefinitions':len(presets),'currentPreferredBuiltinRecords':len(preferred),'currentFloorRegisteredExactMetadataCount':len(floorRegistered),'floorRegisteredNotPlacedInSevenCount':len(unplaced),'unplacedFloorMetadataOnlyIDs':unplaced,'unplacedExplicitIsolatedTrialIDs':isolated,'unplacedCountsScope':'metadata/source only, no automatic normal placement or new requirement' ,'verifiedRawCurrentSourceSKUCount':len(checked),'existingAssetLinks':dict(linkcounts),'issues':issues,'current9Eligible':sorted(eligible),'eligiblePlacedFloorRecords':covered,'eligibleUniqueActuallyPlaced':len(set(eligible)&set(roster)),'outsideFloorRecords':outside,'topThree':{k:{'placed':sum(roster[k].values()),'samples':dict(roster[k]),'pin':preferred[k],'profile':profiles.get(k),'sourceNote':presets[k]['note'],'planClosedEnvelopeSeparationOnly':clear[k]}for k in top},'knownSourceVariantDeltas':sourceDiff,'previous166':'Prior denominator source pins not established in this audit; known originals of same seven sum148 and exact selected variants sum176, not proof of a +10 addition from prior166.'}
+# Explicit source pins independently read back from the retained Git tree/archive.
+r.pop('source1388');r['sourceInventory1388']='ed961c09aa4a28a64a8ae6ab4f494c74df1d43ffa58414d4e7508e86d28341bf';r['sourceDefinitionSHA']={k:H((A/k).read_bytes())for k in ['src/data/fixtureAssets.ts','src/lib/builtinAssets.ts','src/lib/verifiedImportRegistry.ts','src/lib/fixturePlacement.ts']}
+pins={'East':('repo:assets/samples/fictional-projects/east-court.floorplan.json','3f96da480f7845b4ccd401604dddbf480bbf7ee2'),'YORU':('repo:assets/samples/fictional-projects/yoru-b1.floorplan.json','311e9557544acbb8a3d4a173b89bbc5abd245544'),'MUGI':('repo:assets/samples/fictional-projects/mugi-xfx-off.floorplan.json','8794e4bfd7d1e49bae83b127488f37985ea8b5d7'),'HIBIKI':('repo:assets/samples/fictional-projects/hibiki-original.floorplan.json','17b61029a56ad74f28dd3b4ba02adfa8dd1997da'),'ATELIER':('repo:assets/samples/fictional-projects/atelier-facility.floorplan.json','7bb3719140880fe0f99b0ddc0133794e8e639757'),'LOCAL MART':('archive:localmart-xfx12-industry-1255.floorplan.json, manifest a3de272f160f4373f479e123198c68e78fab5f3e; exact ZIP member from blob 841c4a44960fef427edd75470cd1e699ee0d3adb',None),'SHIORI':('archive:shiori-margin.project.json','a89333cd486f48a6bf101757b1e8bd591fbcb6b8')}
+for k,(src,git) in pins.items():
+ raw=paths[k].read_bytes()
+ if git:assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==git
+ else:assert H(raw)=='29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7'
+ r['seven'][k]['repositorySource']=src;r['seven'][k]['sourceGit']=git;r['seven'][k]['gitReadbackOrTreeIdentityExact']=True
+r['YORUSourceRosterEquality']='B1, original and evidence ramen all exact same fixture IDs,preset IDs,W/D/H; counts unaffected by source variant selection.';r['previous166']='Prior 166 source input roster not recovered. Verified known same-seven originals total148; East +4 (3 ceiling,1 floor), MUGI +12 ceiling, LOCAL MART +12 ceiling, no removals or same-ID preset changes. Exact chosen variants sum176. These known deltas explain +28 from originals, not proven +10 from unexplained prior166. Do not mix denominators.';r['distinctStatus']='All176 current preferred registry links exact ID/storage/length, 52 unique source GLB raw SHA/length exact, no source preset or native metadata missing among these placed records. This is not actual visibility, fit, requirements fulfilled or quality.';r['potential12EligibleCoverage']={'eligiblePlacedRecords':67,'floorDenominator':147,'percent':67/147*100,'newRecords38':True,'newModelCount':0,'runtimePlacementAdmission':False}
+P('/tmp/floorpoint-coverage-nine-audit.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\n')
+print('TOTAL',r['totalRecords'],r['activeModes'],'eligible',covered,'floor unique',floorUnique,'preset defs',len(presets),'preferred',len(preferred),'floor reg',len(floorRegistered),'unplaced floor',r['floorRegisteredNotPlacedInSevenCount'],'links',linkcounts,'issues',issues)
+for k,t in r['topThree'].items():
+ c=t['planClosedEnvelopeSeparationOnly'];print(k,t['placed'],t['pin'], 'profile',t['profile'],'gap',c['minGapMm'],'overlap',c['overlapOtherBodyPairs'],'touch',c['touchOtherBodyPairs'],'rot unknown',c['unsupportedRotationRows'],'nearest',[(q['sample'],q['nearestFloor'][:3]if q['nearestFloor']else None)for q in c['rows'][:4]],'front',sorted(set(q['authoredTypeFrontMm']for q in c['rows'])),'side',sorted(set(q['authoredTypeSideMm']for q in c['rows'])))
+print('variant differences',[(k,v['originalCount'],v['currentCount'],collections.Counter(x['mode']for x in v['newIds']),len(v['removedIds']))for k,v in sourceDiff.items()])

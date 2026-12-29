@@ -1,0 +1,51 @@
+"""Independent separate high-resolution crop, C2 source physical UV repeat only; fixed192."""
+from pathlib import Path as P
+import hashlib,json,numpy as np,importlib.util
+from PIL import Image
+H=lambda b:hashlib.sha256(b).hexdigest()
+root=P('/tmp/atelier-c2-frame3-rear-wall-scale-crop-v1-actual');hist=P('/tmp/atelier-short-pilot-v2-actual');prior=P('/tmp/atelier-c2-frame3-linear192-v1-actual')
+out=root/'independent.json';assert not out.exists()
+def exact(p,sha):b=p.read_bytes();assert H(b)==sha;return b
+r=json.loads((root/'receipt.json').read_bytes());p=P('/tmp/atelier-c2-frame3-rear-wall-scale-crop-v1-exr.py');assert H(p.read_bytes())=='de6b0cb03bdfe002f3a90e597a1a92f5d8ae7441705a8378c6f062dc086fad43';sp=importlib.util.spec_from_file_location('exr',p);ex=importlib.util.module_from_spec(sp);sp.loader.exec_module(ex)
+priorJudge=json.loads(exact(prior/'independent.json','8d3e01fe83828b3fc7191462dcbd8690be2fa35d3380262bc9d88bca90bb8f26'));assert priorJudge['terminal']=='C2_FRAME3_LINEAR192_LOCAL_CONVERGENCE_PASS_ONLY' and all(priorJudge['gates'].values()) and priorJudge['priorSamplingHoldRetained']
+assert r['terminal']=='CAPTURED_C2_REAR_WALL_SCALE_CROP_ABA_PENDING_INDEPENDENT' and r['sourceTriangleCount']==68276 and r['frameIndex']==3 and r['resolution']==[1280,720] and r['cropXYXY']==[560,225,680,315] and r['cropOutputResolution']==[120,90] and r['cropOnlySeparateFromFull320'] and r['seed']==17 and r['sampleSequence']==[192,192,192] and r['noDenoise'] and r['noAdaptive'] and not r['nativeMutation'] and not r['videoAdmission']
+assert [x['arm']for x in r['frames']]==['A0','B','A1'] and [x['samples']for x in r['frames']]==[192,192,192]
+assert len({x['stateDigest']for x in r['frames']})==1 and len({x['full320StateDigest']for x in r['frames']})==1 and len({x['ownerDigest']for x in r['frames']})==1
+assert [x['materialMapActive']for x in r['frames']]==[False,True,False] and all(x['nonTargetSourceExact']and x['materialInverseExact']for x in r['frames']);a0,b0,a1=r['frames'];assert a0['materialGraphDigest']==a1['materialGraphDigest']!=b0['materialGraphDigest']
+g=r['rearWallMapping'];assert g['owner']=='wall-atelier-facility-rear-reference' and g['material']=='壁・白塗装.013' and g['rawNode']==51 and g['rawMesh']==41 and g['rawMaterial']==33 and g['metadataTileM']==[.45,.45] and g['nativeWidthHeightM']==[8.4,2.8] and g['baselineRepeats']==[6,4] and g['actualBroadFacePixelCount']==5372 and g['changedInputCount']==6 and g['noNewImages']and g['inverseExact']
+assert np.allclose(g['candidateRepeats'],[8.4/.45,2.8/.45],rtol=0,atol=2e-6)
+a,b=g['beforeGraph'],g['afterGraph'];diff={(k,i)for k in a['nodes']for i in a['nodes'][k]['inputs']if a['nodes'][k]['inputs'][i]!=b['nodes'][k]['inputs'][i]};expected={(x['mapping'],i)for x in g['mapImages']for i in a['nodes'][x['mapping']]['inputs']if i.endswith(':Scale')or i.endswith(':Location')};assert diff==expected and len(diff)==6 and a['links']==b['links'] and all({k:v for k,v in a['nodes'][n].items()if k!='inputs'}=={k:v for k,v in b['nodes'][n].items()if k!='inputs'}for n in a['nodes'])
+for x in (a0,b0,a1):assert x['materialGraphDigest']==H(json.dumps(b if x['materialMapActive']else a,ensure_ascii=False,sort_keys=True).encode())
+for q in g['mapImages']:
+ m0=q['mapping'];i=a['nodes'][m0]['inputs'];j=b['nodes'][m0]['inputs'];sc=next(x for x in i if x.endswith(':Scale'));loc=next(x for x in i if x.endswith(':Location'));assert i[sc]==[6,4,1] and i[loc]==[0,-3,0] and np.allclose(j[sc],[8.4/.45,2.8/.45,1],rtol=0,atol=2e-6)and np.allclose(j[loc],[0,1-2.8/.45,0],rtol=0,atol=2e-6)
+masksha='bafb9fa852c5343b0de12f18da8ce9d6b758d4ba541ac8569abc2d3729a74bfe';assert r['maskSHA']==masksha
+assert exact(root/'pilot-owners.npz',masksha)==exact(hist/'pilot-owners.npz',masksha)
+staticsha='90fe2af8698ae154225d13807390ab8a1577718508e5753495560059b2e74f06'
+assert exact(root/'static-proof.json',staticsha)==exact(hist/'static-proof.json',staticsha)
+z=np.load(root/'pilot-owners.npz',allow_pickle=False);m=z['owner'][3];roles=z['roles'];assert m.shape==(180,320)and H(m.tobytes())==r['frames'][0]['ownerDigest']
+crop=np.load(root/'crop-owner-mask.npy',allow_pickle=False);assert H((root/'crop-owner-mask.npy').read_bytes())==r['cropOwnerSHA'] and H(crop.tobytes())==r['cropOwnerDigest'] and crop.shape==(90,120) and r['cropOwnerPixels']==crop.size==10800 and r['cropOwnerCode']==roles.tolist().index('wall-atelier-facility-rear-reference')+1 and np.all(crop==r['cropOwnerCode']) and r['cropBoundsNormalized']==[.4375,.53125,.5625,.6875]
+def decode(p):
+ with Image.open(p)as im:assert im.mode=='RGB'and im.size==(120,90);return np.array(im)
+assert r['historical192PNG']=='b3080fa15f529bc328843a8364b75d81bb0e52f758c84f399dbc58df9fb10aa1' and r['priorSamplingHold']=='HOLD_C2_FRAME3_SAMPLING96_LOCAL_NOISE_MEMORY' and r['combinedLinearFloatEXR']
+# Historical full320 is only a source anchor, not a crop-pixel parity baseline.
+exact(prior/'B192.png',r['historical192PNG']);exact(prior/'B192.exr',r['historical192EXR'])
+imgs={};raw={};linear={}
+for x in r['frames']:
+ assert x['sourceImagesExact'] and x['sourceFingerprintUnchanged'] and x['file']==x['arm']+'.png';p=root/x['file'];b0=exact(p,x['sha256']);assert len(b0)==x['bytes'];imgs[x['arm']]=decode(p);assert x['exrSameRenderResult'] and x['exrFile']==x['arm']+'.exr';b0=exact(root/x['exrFile'],x['exrSHA']);assert len(b0)==x['exrBytes'];v,meta=ex.decode(b0);assert v.dtype==np.float32 and v.shape==(90,120,3) and np.isfinite(v).all();linear[x['arm']]=v;raw[x['arm']]={'pngSHA':x['sha256'],'rgbDecodedSHA':H(imgs[x['arm']].tobytes()),'exrSHA':x['exrSHA'],'floatDecodedSHA':H(v.tobytes()),'exr':meta,'linearRange':[float(v.min()),float(v.max())]}
+assert raw['A0']['exr']==raw['B']['exr']==raw['A1']['exr']
+gates={'cropA0A1DecodedExact':np.array_equal(imgs['A0'],imgs['A1']),'cropA0A1LinearBitExact':linear['A0'].tobytes()==linear['A1'].tobytes(),'allCombinedLinearNonnegative':all(np.min(v)>=0 for v in linear.values())}
+L={k:v.astype(np.float64)@np.array([.2126,.7152,.0722])for k,v in imgs.items()};F={k:v.astype(np.float64)@np.array([.2126,.7152,.0722])for k,v in linear.items()}
+def hp(a):return float(np.median(np.abs(a[1:-1,1:-1]-(a[:-2,1:-1]+a[2:,1:-1]+a[1:-1,:-2]+a[1:-1,2:])/4)))
+a,b=hp(L['A0']),hp(L['B']);assert a>0
+meanDN=float(L['B'].mean()-L['A0'].mean());lm=abs(F['B'].mean()-F['A0'].mean())/max(abs(F['A0'].mean()),1e-30);lmed=abs(np.median(F['B'])-np.median(F['A0']))/max(abs(np.median(F['A0'])),1e-30)
+gates.update(cropMeanDNWithin5=abs(meanDN)<=5,cropLinearMeanRelative5pct=lm<=.05,cropLinearMedianRelative10pct=lmed<=.1,cropHighPassNonDegrade10pct=b<=a*1.1)
+d=np.abs(linear['B'].astype(float)-linear['A0'].astype(float));dn=np.abs(L['B']-L['A0']);changed=int(np.sum(np.max(d,axis=2)>0));gates['targetLinearAnyChange']=changed>0
+effect={'cropPixels':10800,'linearChangedPixels':changed,'meanDeltaDN':meanDN,'linearMeanRelativeAbsDrift':float(lm),'linearMedianRelativeAbsDrift':float(lmed),'A0HighPassMedianDN':a,'BHighPassMedianDN':b,'targetMedianAbsDN':float(np.median(dn)),'targetP95AbsDN':float(np.percentile(dn,95)),'targetMeanAbsLinear':float(d.mean())}
+a,b,c=r['frames'];trace={}
+for x in (a,b,c):
+ t=x['memoryTrace'];assert len(t)>=3 and x['memAvailableBeforeKiB']==t[0][0] and x['rssBeforeKiB']==t[0][1] and x['memAvailableMinKiB']==min(q[0]for q in t)and x['rssPeakKiB']==max(q[1]for q in t)
+ trace[x['arm']]={k:x[k]for k in ('memAvailableBeforeKiB','memAvailableMinKiB','rssBeforeKiB','rssPeakKiB','processHighWaterKiB','seconds')};trace[x['arm']]['samples']=len(t)
+gates['preArmAvailable4GiB']=all(x['memAvailableBeforeKiB']>=4194304 for x in(a,b,c));gates['minDuringArm3GiB']=all(x['memAvailableMinKiB']>=3145728 for x in(a,b,c));gates['BPeakRssWithin15pctOr128MiBOfA0']=b['rssPeakKiB']<=max(a['rssPeakKiB']*1.15,a['rssPeakKiB']+131072);gates['A1PostBStartRssWithinBound']=c['rssBeforeKiB']<=max(a['rssPeakKiB']*1.15,a['rssPeakKiB']+131072);gates['BTimeWithin4x192']=b['seconds']<=4*max(a['seconds'],c['seconds'])
+gates={k:bool(v)for k,v in gates.items()};ok=all(gates.values());record={'terminal':'C2_REAR_WALL_PHYSICAL_REPEAT_HIRES_CROP_SOURCE_SCALE_PASS_ONLY'if ok else'HOLD_C2_REAR_WALL_PHYSICAL_REPEAT_HIRES_CROP','raw':raw,'gates':gates,'targetEffect':effect,'sourceMappingProof':g,'full320HistoricalParityClaim':False,'nonTargetImageControlClaim':False,'edgeImageControlClaim':False,'memoryAndTime':trace,'sourceExact':True,'wholeVisualAdmission':False,'videoAdmission':False,'nativeMutation':False,'noDenoisingOrFiltering':True,'cropOnly':True,'fullCameraResolution':[1280,720],'cropXYXY':[560,225,680,315],'priorSamplingHoldRetained':True,'scope':'Separate C2 high-resolution crop of broad rear wall face; no zoom, no full320 output parity/whole-frame/non-target control claim. No edge-face/global export fix, no forced texture amplification, no guaranteed perceptual improvement, no AAA/video/physical admission.'}
+with out.open('x')as f:json.dump(record,f,ensure_ascii=False,indent=2);f.write('\n')
+print(record['terminal']);raise SystemExit(0 if ok else 2)

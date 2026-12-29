@@ -1,0 +1,475 @@
+{
+  "terminal": "HIBIKI_LINKED_PRIMARY_REFERENCE_V4_FLOOR1401_PRIVATE_SOURCE_ONLY_PREREG",
+  "baseCommit": "a36dc165395fdc35ca6f178a84dd44df1875879f",
+  "baseTree": "f6f08f394750dab26eeedb677d06806228896d3f",
+  "base": [
+    1391,
+    "dc18b6e6880d15a18fd115efc069cbb80a7de69bb0cbfde296dfdecd749aaae0"
+  ],
+  "candidate": [
+    1401,
+    "74cf0130de97fae65eb986910804152c12dc57da21ffc2f34560eddc33d2eb8f"
+  ],
+  "transformed": [
+    1401,
+    "0db0ccb1fcb7ee7c2213aad3c9efcefe8996503af568f1e741eaf96dafd9cbca"
+  ],
+  "sourcePins": {
+    "base": [
+      1391,
+      "dc18b6e6880d15a18fd115efc069cbb80a7de69bb0cbfde296dfdecd749aaae0"
+    ],
+    "candidate": [
+      1401,
+      "74cf0130de97fae65eb986910804152c12dc57da21ffc2f34560eddc33d2eb8f"
+    ],
+    "delta": {
+      "vite.config.ts": {
+        "old": {
+          "bytes": 7879,
+          "sha256": "3ec591097f03fb8d341d8154d3393cc42dae1697c28cc986e5e2c506b74227f8",
+          "git": "8f11a3ee4a455972f9370e9e518dfd877eb42661",
+          "mode": "100644"
+        },
+        "new": {
+          "bytes": 9029,
+          "sha256": "d6fc18733077305dd4ebf771246f65417c209853e2c3800eaf6ca9044f9f72c9",
+          "git": "219551c10b7d6653c8bdd31815e1c273a253b099",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiRow7InternalReferenceV2.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 3544,
+          "sha256": "516e2c05f1bcbf99a2b36f00f997ed2eeeb2cdcbad263d946c9802e759063769",
+          "git": "0b47de74f8192a11c9c4dbc309193c73064e5de8",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiRow7InternalReferenceV2.ts": {
+        "old": null,
+        "new": {
+          "bytes": 8395,
+          "sha256": "01a26e3ad2e3141984d00c14180b2c528087372ddefd97f3ea88927570bc66bc",
+          "git": "9a4d60cf85f322c698926ccfcc0608851e7bda54",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiLinkedPrimaryReferenceV4.ts": {
+        "old": null,
+        "new": {
+          "bytes": 8678,
+          "sha256": "1322cbb435366080b57f7a0e6e070a8a5a6c22496a8ee7e537bc9d3d638ae16c",
+          "git": "681eacefbeb066d14392ed5fc6badd19169b3312",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiLinkedPrimaryReferenceSessionV4.ts": {
+        "old": null,
+        "new": {
+          "bytes": 7052,
+          "sha256": "81f8ea5eaa70d8fb180db484b63ee2d244e5726d9f2df0b9f17abe41a6e6bef1",
+          "git": "58dda587c23d8b193edbe3f83765cb85a30161b5",
+          "mode": "100644"
+        }
+      },
+      "src/components/useHibikiLinkedPrimaryReferenceAppActionV4.tsx": {
+        "old": null,
+        "new": {
+          "bytes": 4369,
+          "sha256": "28c40e15f658fa63ba7d22341019b4ea68bd34452859bc313257de1e31f02719",
+          "git": "326b35e242a0afa018d5f8421fedc7a277fb7d5c",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiLinkedPrimaryPrivateAppTransformV4.ts": {
+        "old": null,
+        "new": {
+          "bytes": 3215,
+          "sha256": "c29039fbc1a4b3fb16f323e38f9f3f8a828f692ba20868591380f47995ba2e1e",
+          "git": "40adeed2bf39753c893ff6b247ee3f0129e54aa3",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiLinkedPrimaryReferenceV4.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 2375,
+          "sha256": "993510b7a34f25dd19639f65912c8a9933bb88feedbf327c894882b618e4c541",
+          "git": "336fa826216a9c175e5325c99a91480aedcc7e99",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiLinkedPrimaryReferenceSessionV4.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 4017,
+          "sha256": "c78c5027fcbbcebc85473387c2861d14eac870b3880022b723d0c2c4aad11dca",
+          "git": "2adf44d22a17ab66d1826da22051451163898ed9",
+          "mode": "100644"
+        }
+      },
+      "src/components/useHibikiLinkedPrimaryReferenceAppActionV4.test.tsx": {
+        "old": null,
+        "new": {
+          "bytes": 1660,
+          "sha256": "92073e0d9113f267e79377c13b4e17065f8dad3db9876dd208e7485b449e05bf",
+          "git": "5686148eacde4aa876cc088ff15d39a3c26dd29a",
+          "mode": "100644"
+        }
+      },
+      "src/lib/hibikiLinkedPrimaryPrivateTransformsV4.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 3044,
+          "sha256": "fb89697333f8226dc210d25048745c57beb8a9d513e225a011a11563058b0449",
+          "git": "4eeb7a74a71f8a418e5d8b422dca2be0d9761f1a",
+          "mode": "100644"
+        }
+      }
+    },
+    "transformed": [
+      1401,
+      "0db0ccb1fcb7ee7c2213aad3c9efcefe8996503af568f1e741eaf96dafd9cbca"
+    ],
+    "transformedFiles": {
+      "src/App.tsx": {
+        "bytes": 272084,
+        "sha256": "9f5e28e3b4a55e24da66cb6c2d9b26229c3d9e8da2f7b3ea0074bbf675614c61",
+        "git": "4b438f692aa7a8bc07a1ac2a4eff87f962b88916",
+        "mode": "100644"
+      },
+      "src/components/ExportPanel.tsx": {
+        "bytes": 40882,
+        "sha256": "a357c9f7bb68cdc96da5671868aa66acb561194b47173cdc96b869664fc9c4aa",
+        "git": "9a4dbe21fbed6d3a55e87b4bb769ca636b55da6e",
+        "mode": "100644"
+      },
+      "src/lib/planSvg.ts": {
+        "bytes": 299588,
+        "sha256": "513b4af51b009b83143ec65782195353ce0587093d73cf5fcee6980dc63fba4a",
+        "git": "dfbc70f10b4b6703bc0b6ad657c4ea5838235522",
+        "mode": "100644"
+      }
+    },
+    "baseCommit": "a36dc165395fdc35ca6f178a84dd44df1875879f"
+  },
+  "files": {
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-runners/build-gates.py": {
+      "bytes": 5549,
+      "sha256": "ce057263a312bf4ac1c54f7e1ae5dcb88f4e0d824a305d6e781e6050fb3302b7",
+      "git": "6ab6f274a3d2f660251db754e7f71232d92933ab"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-runners/independent-raw.py": {
+      "bytes": 4095,
+      "sha256": "ab9b5830729b7e28ff4abcad2b3e897e3c128fece494562331122825f19ff7fd",
+      "git": "c03c5d296be09c21e7f802eecfc915264eaeada5"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-runners/raw-gate.py": {
+      "bytes": 1567,
+      "sha256": "04a34388ae3188f5a80378623f6154e9bba8abb69218ec1b10c710553f90a0b7",
+      "git": "282cddb506e2cea7bddcd523fe2636ae2f811f7b"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-runners/raw-worker-B.test.ts": {
+      "bytes": 10881,
+      "sha256": "ec00970c0db2d7e1bdb1f7e86b2cebd8eba15eeee62fdff6eb986f2c9e5ae6dd",
+      "git": "1f4e34e00d9fdc8d5b8f68c75b69aa14252eb2e3"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-runners/raw-worker-common.test.ts": {
+      "bytes": 8395,
+      "sha256": "e3c99c566f9d671c86a5137912fac4ddbe449db5aa0197250396f8f91d5594da",
+      "git": "0e9a70dc0d1c27242695bac9c093c75e233d2ba9"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-runners/source-pins.json": {
+      "bytes": 4573,
+      "sha256": "62e1bcb2d507048b96f5e42a155701208232289d7102921bc15ee355250e8d6b",
+      "git": "b1b40b79b9dbc0bf1ff7c5d563e7239cee523eef"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-runners/stage-target-tsc.py": {
+      "bytes": 13548,
+      "sha256": "3997c125aab5f151cb4593d13dfd0a981dd80cbf68edd29b2497e1d8a00fd92f",
+      "git": "4ef192d65c75e3408fb64da05acaa30489920b69"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-runners/transformed-typecheck.py": {
+      "bytes": 2748,
+      "sha256": "25347dc36b6db63d04c4166740368a72e5177776446a6f4c2da91e2f193a0ac2",
+      "git": "3565ab0147587d56a8c85ce7ec9abe5f5e6c0938"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-payload/hibikiLinkedPrimaryPrivateAppTransformV4.ts": {
+      "bytes": 3215,
+      "sha256": "c29039fbc1a4b3fb16f323e38f9f3f8a828f692ba20868591380f47995ba2e1e",
+      "git": "40adeed2bf39753c893ff6b247ee3f0129e54aa3"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-payload/hibikiLinkedPrimaryPrivateTransformsV4.test.ts": {
+      "bytes": 3044,
+      "sha256": "fb89697333f8226dc210d25048745c57beb8a9d513e225a011a11563058b0449",
+      "git": "4eeb7a74a71f8a418e5d8b422dca2be0d9761f1a"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-payload/hibikiLinkedPrimaryReferenceSessionV4.test.ts": {
+      "bytes": 4017,
+      "sha256": "c78c5027fcbbcebc85473387c2861d14eac870b3880022b723d0c2c4aad11dca",
+      "git": "2adf44d22a17ab66d1826da22051451163898ed9"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-payload/hibikiLinkedPrimaryReferenceSessionV4.ts": {
+      "bytes": 7052,
+      "sha256": "81f8ea5eaa70d8fb180db484b63ee2d244e5726d9f2df0b9f17abe41a6e6bef1",
+      "git": "58dda587c23d8b193edbe3f83765cb85a30161b5"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-payload/hibikiLinkedPrimaryReferenceV4.test.ts": {
+      "bytes": 2375,
+      "sha256": "993510b7a34f25dd19639f65912c8a9933bb88feedbf327c894882b618e4c541",
+      "git": "336fa826216a9c175e5325c99a91480aedcc7e99"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-payload/hibikiLinkedPrimaryReferenceV4.ts": {
+      "bytes": 8678,
+      "sha256": "1322cbb435366080b57f7a0e6e070a8a5a6c22496a8ee7e537bc9d3d638ae16c",
+      "git": "681eacefbeb066d14392ed5fc6badd19169b3312"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-payload/hibikiRow7InternalReferenceV2.test.ts": {
+      "bytes": 3544,
+      "sha256": "516e2c05f1bcbf99a2b36f00f997ed2eeeb2cdcbad263d946c9802e759063769",
+      "git": "0b47de74f8192a11c9c4dbc309193c73064e5de8"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-payload/hibikiRow7InternalReferenceV2.ts": {
+      "bytes": 8395,
+      "sha256": "01a26e3ad2e3141984d00c14180b2c528087372ddefd97f3ea88927570bc66bc",
+      "git": "9a4d60cf85f322c698926ccfcc0608851e7bda54"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-payload/useHibikiLinkedPrimaryReferenceAppActionV4.test.tsx": {
+      "bytes": 1660,
+      "sha256": "92073e0d9113f267e79377c13b4e17065f8dad3db9876dd208e7485b449e05bf",
+      "git": "5686148eacde4aa876cc088ff15d39a3c26dd29a"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-payload/useHibikiLinkedPrimaryReferenceAppActionV4.tsx": {
+      "bytes": 4369,
+      "sha256": "28c40e15f658fa63ba7d22341019b4ea68bd34452859bc313257de1e31f02719",
+      "git": "326b35e242a0afa018d5f8421fedc7a277fb7d5c"
+    },
+    "/tmp/hibiki-linked-primary-reference-v4-floor1401-payload/vite.config.ts": {
+      "bytes": 9029,
+      "sha256": "d6fc18733077305dd4ebf771246f65417c209853e2c3800eaf6ca9044f9f72c9",
+      "git": "219551c10b7d6653c8bdd31815e1c273a253b099"
+    }
+  },
+  "baseActualProofFiles": {
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-opening.json": {
+      "bytes": 3394,
+      "sha256": "0cf9d90a69c4c3975eea585b2720a55983463ec912cfcbf69e363cff50730296",
+      "git": "80244bc53134cce54abff56bc91953e336d03fd0"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-extended-v2.json": {
+      "bytes": 3533,
+      "sha256": "2cd7b7b394324fe6ac0d3aaaa044cfdbca15fa95464985baa945d9c0bfe08e7d",
+      "git": "e243a955b295b28d47052f172bacef4d0538b960"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/conflict-opening.json": {
+      "bytes": 483,
+      "sha256": "b56d50fa505169ed3570a781b5bc54ef631abe5a435b685ef320624cebaa8bb9",
+      "git": "8e212f115565784b5a92d5a9edcd750630682144"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/conflict-hibiki-v3.json": {
+      "bytes": 505,
+      "sha256": "1314be9fc27491a66f54b69f18da9864681d208b95437746d9fac38a9e157cfd",
+      "git": "2c2a94f0cfa8dbf426da26fc805f40e895e0d675"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/conflict-hibiki.json": {
+      "bytes": 504,
+      "sha256": "248002151c4c1a938715b64f639b50d744b9735930205260e43f55c1f7fa3ece",
+      "git": "8823df3e73e5910abda921fcbabb2cad601f62ee"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-hibiki-v1.json": {
+      "bytes": 3396,
+      "sha256": "f636fc4e0cd1748176428a3ec9ffd54cd280a70d20a56cd139950ce4e7fb7a43",
+      "git": "9bb9c029ff23292e2d982deb84e827c60dcaec66"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/conflict-generic-opening.json": {
+      "bytes": 505,
+      "sha256": "f2b76162ab6c40e811a7258743e253ea44cb19bd69290b3fc66937c3dacebeb1",
+      "git": "799b53c6fbb212a75f2c32019a25f48e7423e77a"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/conflict-hibiki-v1.json": {
+      "bytes": 499,
+      "sha256": "9048ab2a274132bfcb63d438462ac87dda180ab475ff5273fee68a8f1f9bedd7",
+      "git": "398c860c0aaa4b148b54755313b4204a36fff13c"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-fos.json": {
+      "bytes": 3390,
+      "sha256": "2b233a03b386de34fdbea4a4547dadee06b6139c29c32c2cb338834b1357d5f9",
+      "git": "c8cca18fd61e648772f40b3858e33dfb8f7c88c6"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/node-tsc.json": {
+      "bytes": 338,
+      "sha256": "cd7c18f3fe99745f81eaf49ad45a8862475a466d711e8d7e52b8f6b0d7d00774",
+      "git": "b0eb004f6220fa8eeb4df010b85c143b4ce7e8e3"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/conflict-archive.json": {
+      "bytes": 496,
+      "sha256": "d52fc8fc0b1389023e4c56d3fd007459659c2ae566ba6130dc2d1ac0288181da",
+      "git": "a5bd2f29663fb702619b74dc83f60a43c6f68e79"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-hibiki-v3.json": {
+      "bytes": 3396,
+      "sha256": "e40074bf34be2504e0f442961693b5a7c07dd755950114ba5c749a6ebcc4a653",
+      "git": "754a7aa9802cf6cb3ff4c53dfa72a58b2406abb1"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-atelier.json": {
+      "bytes": 3394,
+      "sha256": "3ec85a68e74eb29b59c637c3867f29f8085de134d21adee3ac2b108c2bc99de7",
+      "git": "e139053e4b2b13b302babb14dd054e7ee0ea2520"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-off.json": {
+      "bytes": 3390,
+      "sha256": "b2d131b8da32dbc11797198453f914dab23a243bfce49aba5219e50b63ca91b7",
+      "git": "0c23d23cdbc81b173182f813662d40e936cf4ce6"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/target.json": {
+      "bytes": 400,
+      "sha256": "08daef182d0e24f454600c16fbd0be85c1915db04cb6ef9e4956c0ad1f729736",
+      "git": "e115351a65efbad91edae507f53e76f8931eac9c"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-hibiki.json": {
+      "bytes": 3393,
+      "sha256": "ae89b89b25a4b7d9bcd8f538fe2f26dd0e912c631c5b01112832cb3437a8998e",
+      "git": "1081534a570cf422359195c4da3fea5e21e132c1"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/conflict-atelier.json": {
+      "bytes": 497,
+      "sha256": "01d1c0e1ff7296ef8f240110c7f9ab72816284772838f1f9512491a558d98c8d",
+      "git": "1c77411a5637c6f40e4ac895f47870951772a52d"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/conflict-catalog.json": {
+      "bytes": 497,
+      "sha256": "0f3ab7e650cda6d1ad36eef809e7dff0e37eb5da4ebe3cf03aabe30a719a6ab0",
+      "git": "57cadc06f3c8c8f9387eda73cdafc9c40da48014"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/conflict-modifier-alone.json": {
+      "bytes": 486,
+      "sha256": "e298884cf68748e4820aecf361a48e8c1726102911a5de28e281dd729b696150",
+      "git": "bb0115f2f813f5bb9ddc3e220c640ff049eb24b0"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-archive.json": {
+      "bytes": 4092,
+      "sha256": "b61574ebe4ad7b07901c02c450a0485deddc110e76d4893e5df28580be352be1",
+      "git": "13ae7bccd7710b3473267162c49d0ddd6ea7ed42"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/conflict-fos.json": {
+      "bytes": 478,
+      "sha256": "7be21b06ccdb8258c83c39fc9bf38812b167e0bc4983c87c9b44e21f9f5cf2d7",
+      "git": "87c8d3148a7b9796acad900e3e6c47dce8d8a771"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-catalog.json": {
+      "bytes": 3394,
+      "sha256": "e1d84d62f548193ae482dfe8006d0744446550925979fefb6be52dd309afc009",
+      "git": "54271af1e701257d86b994ab5255b2336653932a"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/target-v2.json": {
+      "bytes": 403,
+      "sha256": "0541a72c187aa6d1c47e06ef5dd6e54176c4a7908ceff306e3a872491bfb88e5",
+      "git": "2337f00301d46ded8841d6854569791553649f61"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-floor.json": {
+      "bytes": 3392,
+      "sha256": "a357b84549db3b5351eff2e2bd91232d3e8d9c717b5bab4ecc76526a2470b624",
+      "git": "028fd9eabb826194569a5e318db838a889566524"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/transformed-app-tsc.json": {
+      "bytes": 865,
+      "sha256": "11c87588f7079f1554a582ae3f5dd9134ec8942539e651b3142b68153d2fb291",
+      "git": "f372cfc39248b824170544fe736e4a99bf17e833"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/raw-independent.json": {
+      "bytes": 317,
+      "sha256": "dcc67e42ae6b2adb3b4599686ed05d63bd21c2ae426ac50c4053d46a38e9f0a9",
+      "git": "f20d6fe3c73b1aca9d35291190325de1e65a37d0"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-generic-opening.json": {
+      "bytes": 3402,
+      "sha256": "e9f2c2e081a2b48e4e658cf0e6ed406773f42008b7fae30adc89589cad04c17f",
+      "git": "e7be79035f3eeadb19786ef79966b506095b6ed1"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/stage.json": {
+      "bytes": 1874,
+      "sha256": "aa6e01d499864ef45f0d0e406d9aeb1d0ebd6692b23a05df61ba1abef28ebb4e",
+      "git": "fd5e553a0adaeebaae197be6a2102bb53ec095c0"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/build-walkthrough.json": {
+      "bytes": 3398,
+      "sha256": "5cc7f8ad54fb5456a48215d4df0088945b117f9883fc093578fbff19c776e435",
+      "git": "34a55c4f63e72a9dedf1ebe611f96504fb82bb61"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/conflict-walkthrough.json": {
+      "bytes": 501,
+      "sha256": "171b0c3ce3879489f0916bf04bba2d91284910bd28001b917e1715c20ed7b45e",
+      "git": "899b2a835846246a3fca86e4fcf91755f7cde440"
+    },
+    "/workspace/scratch/ccdb7c42ce26/floor-point-extended-presets-v2-work/app-tsc.json": {
+      "bytes": 337,
+      "sha256": "801b4917c865196e95d00697361ce0d6b9769a5378f76f96fbb4581762b98d42",
+      "git": "dfdbae60188f4ef1ba2b426c8e73cd36d03959c7"
+    }
+  },
+  "priorFrozen1398PreregGit": "84c29f74aeec862a1189c889712377d1e795e1c0",
+  "row7ActualLocalScope1390ManifestGit": "38390e5620ceee6d4f704af36689224940514bc6",
+  "historicalV3ActualScopeManifestGit": "84a3bc88d60ec3c6d15a01ad8b506b5a0fc1fd4c",
+  "prediction": {
+    "terminal": "V4_INDEPENDENT_PREDICTION_ONLY_NOT_RUNTIME_ACTUAL",
+    "priorV3ReconstructionByteExact": true,
+    "archiveBytes": 238196,
+    "archiveSHA256": "2010d485702431db18f1bedbd1bd6eff8dc7d4a1ed61e73a676cab279efe30f3",
+    "memberProofs": [
+      {
+        "path": "README.txt",
+        "bytes": 604,
+        "sha256": "5ffc29dc3a9bd72000830274e7e73095712a6f63a429911dcc2b9203bd920820",
+        "crc32": "d87b5d80"
+      },
+      {
+        "path": "manifest.json",
+        "bytes": 53124,
+        "sha256": "b7abca775702fb80b1f031f22309bdb3f2ba3c36bdf2fce46cbac1eee25d633d",
+        "crc32": "22caf189"
+      },
+      {
+        "path": "sheets/FP-01.svg",
+        "bytes": 136508,
+        "sha256": "0aa105ca44df405358f8ae1cad49d06c0f9fe1eb98e3b1ac2a69841b8b76ac0d",
+        "crc32": "4e5f5b86"
+      },
+      {
+        "path": "sheets/FP-01-Z01.svg",
+        "bytes": 19475,
+        "sha256": "aca0260bed132c5a6fe2f69225d48d21e11d954ad2720f3db13c39c3cc8cbd1b",
+        "crc32": "cf6c3d11"
+      },
+      {
+        "path": "sheets/FP-01-O01.svg",
+        "bytes": 27925,
+        "sha256": "e1792003961a17f2ff1d3ed233d840325ccb3b5bc3cba8d413180bc08ac0b27f",
+        "crc32": "f9de06e5"
+      }
+    ],
+    "sourcePrimarySHA256": "0aa105ca44df405358f8ae1cad49d06c0f9fe1eb98e3b1ac2a69841b8b76ac0d",
+    "actualV4Runtime": false
+  },
+  "gates": [
+    "exact base1391 source and scripts66 (W5 scripts73 separate future requalification), 10 additions + Vite config companion",
+    "target17/48; ordinary app/node TSC; physical exact V4 inverse through unchanged V3 to ordinary App/Panel/planSvg",
+    "13 historical valid builds direct exact: archive10 and other 12 modes8, extended floor mode requires V1 floor flag + modifier",
+    "V4 nonindex7 exact with V2 and V4 only; 12 V4 conflicts incl valid paired floor modifier; inherited standalone modifier rejection and V4+standalone modifier rejection",
+    "raw17+V2 ZIP A0/B/A1 direct exact adopted1391; B actual historical V3 exact and V4 exact independent prediction",
+    "independent V4 primary matches actual1390 source-scoped map; old V3 continuation pages, all16 rows, source/scale/ordinary guard unchanged"
+  ],
+  "privateFlag": "VITE_HIBIKI_LINKED_PRIMARY_REFERENCE_PACKAGE_V4_PRIVATE",
+  "pairedFloorFlags": [
+    "VITE_FLOOR_POINT_PLACEMENT_PILOT",
+    "VITE_FLOOR_POINT_EXTENDED_PRESETS_V2"
+  ],
+  "ordinarySourceUntouched": true,
+  "runtimeActual": false,
+  "browserActual": false,
+  "realDownload": false,
+  "sourceAdopted": false,
+  "publicDeployment": false,
+  "jisCertification": false
+}

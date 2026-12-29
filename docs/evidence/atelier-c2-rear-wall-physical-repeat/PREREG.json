@@ -1,0 +1,169 @@
+{
+  "terminal": "C2_REAR_WALL_PHYSICAL_REPEAT_SOURCE_PREREG_ONLY",
+  "priorSamplingHold": "9c7a9c3b1dbe204974ea4fdd913242b6aab06908",
+  "prior192LocalConvergence": "da5d6813cfce0d35cba4776e433ef9fe8139c5dc",
+  "sourceEvidence": {
+    "nativeSHA": "241bb112e42ccf440687757b1dafd6045be5e379084f38249e341ad8c1df4465",
+    "rawGLBSHA": "0da8929e82eaef8971205caad746eea4c17113836ab229694f3e69e6c78c85b0",
+    "adopted1317ThreePreviewGit": "bd82fb70cd4e53fa4b2fba2b4badd007f8a81635",
+    "adopted1317ThreePreviewSHA": "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154",
+    "sourceLines": [
+      1220,
+      1229,
+      17424
+    ],
+    "sourceObservation": "wall/ceiling eggshell material applies fixed repeats6×4 while source physical helper uses dimensions / tile; raw GLB independently confirms normalized face UVs and same KHR transforms, material33 unique to node51/mesh41",
+    "wallOwner": "wall-atelier-facility-rear-reference",
+    "rawNode": 51,
+    "rawMesh": 41,
+    "rawMaterial": 33,
+    "nativeWidthHeightM": [
+      8.4,
+      2.8
+    ],
+    "nativeFinish": "壁・白塗装",
+    "sourceMetadataTileM": [
+      0.45,
+      0.45
+    ],
+    "actualRawRepeat": [
+      6,
+      4
+    ],
+    "actualRawTileM": [
+      1.4,
+      0.7
+    ],
+    "candidateRepeat": [
+      18.666666666666668,
+      6.222222222222221
+    ],
+    "candidateMappingLocation": [
+      0,
+      -5.222222222222221,
+      0
+    ],
+    "sourceNormalStrength": 0.055,
+    "sourcePackedImages": {
+      "Image_4": "cb73be3b61b3aad73460c449dfbde381cdbe73f9807a1ed1b3fee1339f789d39",
+      "Image_30": "38da9f8665699ac81cc59918205402d8855a4615bbb853e69f251bdcb680ca04",
+      "Image_31": "9229a49825cfb44217e91a9e557c5dfcd1aa4d8692daa230f447eeff579e3384"
+    },
+    "actualHistoricalImportedMaterial": "壁・白塗装.013",
+    "blenderImporterConversionSHA": "32495c6fa5f5a32c3c9f63c8fc3124cb6909fae417ef654ade872da5fb6b446f",
+    "blenderImporterTextureSHA": "793910607f00db6ff939dc018133c16426276e104bf92727383ad219c3ad413b"
+  },
+  "scope": {
+    "oneVariable": "same physical repeat scale on existing three albedo/roughness/normal UV Mapping nodes + necessary V-flip offset; no new images/material/geometry/lights/pose/exposure",
+    "broadFaceOnly": "Actual all5372 target C2 source-owner rays must hit interior broad face y5.34; all other geometry and source materials/packed images exact. End/side faces, ceilings and native export mapping not corrected by this scoped CG lane.",
+    "fixed192": true,
+    "seed17": true,
+    "cpuThreads": 1,
+    "noDenoising": true,
+    "noAdaptive": true,
+    "priorQualityClaimsUnchanged": true
+  },
+  "full320": {
+    "resolution": [
+      320,
+      180
+    ],
+    "historical192PNGDecodedExact": true,
+    "historical192EXRFloatExact": true,
+    "A0A1GraphRestoreExact": true,
+    "fullTargetOwner5372": true,
+    "controls": [
+      "ceiling",
+      "floor"
+    ],
+    "fixedRearWallROI": [
+      135,
+      47,
+      170,
+      80
+    ],
+    "edgeControls": [
+      "rearWallFloor",
+      "stockDoorLeft"
+    ],
+    "meanDNLimit": 5,
+    "linearMeanRelativeLimit": 0.05,
+    "linearMedianRelativeLimit": 0.1,
+    "highpassNonDegradeLimit": 1.1,
+    "edgeContrastRatio": [
+      0.8,
+      1.25
+    ],
+    "maxShiftAndWidthGrowthPx": 1,
+    "targetRawChangedPixelsPositive": true,
+    "perceptualImprovementNotAssumed": true,
+    "runners": {
+      "render": {
+        "oid": "2e3b98cac2f07ba690936f1df44896862f855318",
+        "exact": true
+      },
+      "independent": {
+        "oid": "16e5e30f7f8161d8099d71f7d27130ba7ce301d5",
+        "exact": true
+      }
+    },
+    "existingEXRParserGit": "d5280404a83540c9aa30ee4c0e4ff902375ad4d0"
+  },
+  "cropSeparate": {
+    "fullCameraResolution": [
+      1280,
+      720
+    ],
+    "cropXYXY": [
+      560,
+      225,
+      680,
+      315
+    ],
+    "cropOutput": [
+      120,
+      90
+    ],
+    "exactNormalizedBounds": [
+      0.4375,
+      0.53125,
+      0.5625,
+      0.6875
+    ],
+    "actualBroadFaceRays": 10800,
+    "noZoom": true,
+    "sameCameraFrustum": true,
+    "sourceFull320RestoredEachArm": true,
+    "A0A1CropPNGAndEXRExact": true,
+    "full320HistoricalParityNotClaimed": true,
+    "edgeAndNonTargetImageControlsNotClaimed": true,
+    "meanDNLimit": 5,
+    "linearMeanRelativeLimit": 0.05,
+    "linearMedianRelativeLimit": 0.1,
+    "highpassNonDegradeLimit": 1.1,
+    "targetRawChangedPixelsPositive": true,
+    "runners": {
+      "render": {
+        "oid": "acf339a8af1b8376eedd168548b5804a9f4c3544",
+        "exact": true
+      },
+      "parser": {
+        "oid": "f93eda8f17f89409b42d69f58572873ad8b86148",
+        "exact": true
+      },
+      "independent": {
+        "oid": "fe59c01a70f2c9cc52dd236670b57fdac0ec672a",
+        "exact": true
+      }
+    }
+  },
+  "memory": {
+    "preImportKiB": 4500000,
+    "preArmKiB": 4194304,
+    "minDuringKiB": 3145728,
+    "diskMinMiB": 50,
+    "peakRssRelativeOrAbsoluteBound": "max(A0 peak×1.15,A0 peak+131072KiB)",
+    "BTimeRatioMax4": true
+  },
+  "proof": "Read-only native+raw GLB source evidence and Blender importer source conversion; both nested runtime AST source-only compile PASS. Prior actual 192 full source from unchanged graph is baseline; new material mapping actual graph/owner/render and crop pending. No source/public change, no AAA/video or manufacturer finish claim."
+}
