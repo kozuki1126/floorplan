@@ -1,0 +1,550 @@
+{
+  "schema": "east34-heldout-oidn45-actual-raw-archive-v1",
+  "terminal": "ACTUAL_BOTH_HELDOUT_FRAMES_LOCAL_METRICS_PASS_WHOLE_QUALITY_HOLD",
+  "scope": "Actual separate OIDN2.5.1 CPU LDR + fixed uniform45% on genuine V5 exterior2 and entrance8. Both local numerical PASS, whole visual still HOLD; not rerender, temporal/video/AAA, HDR/scene-linear or physical access. A0/A1 exact source alias.",
+  "sourcePreregGit": "eb4558871df3f927e3b1a91cb17473a600324c46",
+  "sourceRunnerGit": "56960a17c17dd83d7fab43d8f24703c97b546f62",
+  "priorInterior45PassReceiptSHA": "853ad0e271bf1ebb1d00ea781dde8217a29d35650bdbf737ebc78c2ffb3ac156",
+  "priorInteriorFullHoldReceiptSHA": "1c23c0086b45dda9dac3b97b1283f255a4e2395e90645c522747e9d73beaeab4",
+  "historicalV3MaskSHA256": "91c16797a7ad92c3cc91a14a8caa3b36031b25af47aeabc0eb1944a951b9d5bb",
+  "priorV5CaptureManifestGit": "f4f86c2f010a73a4ec72a3c95341ec12ed2d1bd3",
+  "actual": {
+    "frame2": {
+      "receiptSHA256": "9b184060b2cc1bc47bdecb8d2967c3250fe4e8795afeb4411cea1bd693f67604",
+      "gateCount": 50,
+      "allPass": true,
+      "baselinePNG_SHA256": "1cc45ad6c9b07ea8d21465226107fddda49f0daa1e796fb2573d4ca398587027",
+      "outputPNG_SHA256": "9800a5af1caa9a3cb4d0573901c464f1d9bc3a794611f1542bc3c33e494d3825",
+      "aliasOriginalPngCapture": "render-2/anchor-02.png part00+01, prior V5 capture manifest",
+      "a1PfmAlias": "frame2/A0.pfm"
+    },
+    "frame8": {
+      "receiptSHA256": "2e2a157d85de4d7e634139161225ac04c350f4879de0236a71347751559fabe9",
+      "gateCount": 44,
+      "allPass": true,
+      "baselinePNG_SHA256": "c16985f57ef408424672ed31886c8f876509e016facc68110e8cd85ac5c733df",
+      "outputPNG_SHA256": "ad4378bf16a03768692f36dc357e192e33bc3cf3efefaab21779881c4cb73deb",
+      "aliasOriginalPngCapture": "render-8-retry-v2/anchor-08.png part00+01, prior V5 capture manifest",
+      "a1PfmAlias": "frame8/A0.pfm"
+    },
+    "bothRootLogsAlias": "shared/root-terminal.log exact both"
+  },
+  "independentAudit": [
+    {
+      "name": "oidn45-exterior-entrance-independent-audit.py",
+      "oid": "2806a49c9e6b1d7bd92bafd2f919fc56bc0e14ba",
+      "sha256": "69c5eedc760b2859dc282711e82bfb7f9a1b04cc11d9f608cbc76113c6a8b738"
+    },
+    {
+      "name": "oidn45-exterior-entrance-independent-audit.json",
+      "oid": "148a8bb4ac7eb48ee12517df52210ccd27932fb3",
+      "sha256": "d5f728b5a5aaa482ef78e5cde7be7db6bfdad6c77a6e927118a514b4d9f0c303"
+    }
+  ],
+  "independentMetrics": {
+    "terminal": "PASS_BOTH_HELDOUT_FRAMES_INDEPENDENT_LOCAL_METRICS_ONLY",
+    "scope": "Only actual LDR display-domain numerical comparisons, first-hit source ROI masks historical, high-pass residual includes texture/shading/noise, no HDR/radiometry/visual/temporal/video/AAA claim. Exact actual external output used, no new render/filter. Whole visual HOLD separate.",
+    "rows": [
+      {
+        "frame": 2,
+        "terminal": "EAST34_OIDN45_EXTERIOR_ENTRANCE_GENERALIZATION_LOCAL_METRICS_PASS_PENDING_MANUAL_REVIEW",
+        "gates": 50,
+        "receiptSHA": "9b184060b2cc1bc47bdecb8d2967c3250fe4e8795afeb4411cea1bd693f67604",
+        "a0PngSHA": "1cc45ad6c9b07ea8d21465226107fddda49f0daa1e796fb2573d4ca398587027",
+        "B45PngSHA": "9800a5af1caa9a3cb4d0573901c464f1d9bc3a794611f1542bc3c33e494d3825",
+        "B45PfmSHA": "2cf15d9fca00ec50297a7e6243e27736e448178fe5b30d9e6d7e2a79aa88b4fe",
+        "BFullPfmSHA": "e18de4b2e649644a8365e1384d4ecf192b9a5e7736f31c54feef9e6f6a7d5cb2",
+        "A0PfmSHA": "532455cdb9505a2e52d6f07cb2df0e8dbaa826d932b00d6b58060add2a293b40",
+        "actualFloatExact": true,
+        "actualNearestQuantizationExact": true,
+        "originalAliasesExact": true,
+        "gatesIndependentNumericalRecount": true,
+        "rois": {
+          "skyNeutral": {
+            "targetHPGate": false,
+            "hpReductionPct": 0,
+            "meanDeltaDN": 0,
+            "medianDeltaDN": 0,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          },
+          "sidewalkNeutral": {
+            "targetHPGate": false,
+            "hpReductionPct": 44.261771518474326,
+            "meanDeltaDN": 0.04361088888887821,
+            "medianDeltaDN": 0.7171999999999628,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          },
+          "leftGlazing": {
+            "targetHPGate": true,
+            "hpReductionPct": 44.702923842033556,
+            "meanDeltaDN": 1.772999777777784,
+            "medianDeltaDN": 1.9654000000000025,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          },
+          "rightOpeningGlazingView": {
+            "targetHPGate": true,
+            "hpReductionPct": 44.55670820234943,
+            "meanDeltaDN": 1.9031626666666455,
+            "medianDeltaDN": 2.1496000000000492,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          },
+          "closedDoorLeaf0": {
+            "targetHPGate": true,
+            "hpReductionPct": 44.84175398370881,
+            "meanDeltaDN": 0.2523898000000031,
+            "medianDeltaDN": 0.3188999999999851,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          },
+          "closedDoorLeaf1": {
+            "targetHPGate": true,
+            "hpReductionPct": 44.49225875264171,
+            "meanDeltaDN": 0.1723824000000036,
+            "medianDeltaDN": -0.14040000000002806,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          },
+          "signBand": {
+            "targetHPGate": false,
+            "hpReductionPct": 17.587634115114327,
+            "meanDeltaDN": 0.04357000000001676,
+            "medianDeltaDN": -0.07220000000000937,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          },
+          "glyphProtection": {
+            "pixels": 1964,
+            "meanDeltaDN": 0.7865263747454136,
+            "medianDeltaDN": 0.1963000000000008,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          }
+        },
+        "edges": {
+          "closedLeaf0Jamb": {
+            "contrastRetentionPct": 99.28915058486814,
+            "shiftPx": 0.04740789699939929,
+            "widthGrowthPx": 0.058101455327497
+          },
+          "glazingFrameHorizontal": {
+            "contrastRetentionPct": 101.53003993285058,
+            "shiftPx": 0.011541412452781175,
+            "widthGrowthPx": 0.23465670164270414
+          },
+          "signBandGlyphVertical": {
+            "contrastRetentionPct": 100.4531395730188,
+            "shiftPx": 0.018054942222766046,
+            "widthGrowthPx": 0.13890019102711681
+          }
+        },
+        "globalClipCounts": [
+          0,
+          0
+        ],
+        "globalMeanRGBDeltaDN": [
+          0.4830859375,
+          0.3009027777777778,
+          0.2642230902777778
+        ],
+        "filterWallSeconds": 1.4991644460023963,
+        "blendWallSeconds": 0.08066602799954126,
+        "minimumHostAvailableKiB": 4538408
+      },
+      {
+        "frame": 8,
+        "terminal": "EAST34_OIDN45_EXTERIOR_ENTRANCE_GENERALIZATION_LOCAL_METRICS_PASS_PENDING_MANUAL_REVIEW",
+        "gates": 44,
+        "receiptSHA": "2e2a157d85de4d7e634139161225ac04c350f4879de0236a71347751559fabe9",
+        "a0PngSHA": "c16985f57ef408424672ed31886c8f876509e016facc68110e8cd85ac5c733df",
+        "B45PngSHA": "ad4378bf16a03768692f36dc357e192e33bc3cf3efefaab21779881c4cb73deb",
+        "B45PfmSHA": "6045ba93ddc32a9084b1f31894791939a4b38c5852cc3d28b0c911fd32b79270",
+        "BFullPfmSHA": "09630689de2ed4055a656673cd9422bbd6b8b4667de6fb0ee8ef4d3bea10d356",
+        "A0PfmSHA": "2ab0804fef071dff53dc6604e6b1f5976a56b90e0f1874e694cf43087f20785d",
+        "actualFloatExact": true,
+        "actualNearestQuantizationExact": true,
+        "originalAliasesExact": true,
+        "gatesIndependentNumericalRecount": true,
+        "rois": {
+          "approachNeutral": {
+            "targetHPGate": false,
+            "hpReductionPct": 41.04703270164502,
+            "meanDeltaDN": 0.1255065000000286,
+            "medianDeltaDN": 0.17650000000003274,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          },
+          "plinthNeutralFinish": {
+            "targetHPGate": false,
+            "hpReductionPct": 39.85763506924462,
+            "meanDeltaDN": 0.13583666666667682,
+            "medianDeltaDN": 0.40030000000000143,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          },
+          "leftGlazing": {
+            "targetHPGate": true,
+            "hpReductionPct": 44.75447034128144,
+            "meanDeltaDN": 1.0819708749999677,
+            "medianDeltaDN": -1.2940000000000111,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          },
+          "rightGlazing": {
+            "targetHPGate": true,
+            "hpReductionPct": 44.582635464067735,
+            "meanDeltaDN": 1.549229749999995,
+            "medianDeltaDN": 1.0493000000000166,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          },
+          "closedDoorLeaf0": {
+            "targetHPGate": true,
+            "hpReductionPct": 45.00834277257133,
+            "meanDeltaDN": 0.17071408333336535,
+            "medianDeltaDN": 0.28940000000000055,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          },
+          "closedDoorLeaf1": {
+            "targetHPGate": true,
+            "hpReductionPct": 44.56888947208233,
+            "meanDeltaDN": 0.1673226666666494,
+            "medianDeltaDN": 0.06819999999999027,
+            "clipCountA0B45": [
+              0,
+              0
+            ]
+          }
+        },
+        "edges": {
+          "closedLeaf0Jamb": {
+            "contrastRetentionPct": 99.75933536329984,
+            "shiftPx": 0.013738530516997915,
+            "widthGrowthPx": 0.020418931830623155
+          },
+          "closedLeaf1Jamb": {
+            "contrastRetentionPct": 98.29433502694509,
+            "shiftPx": 0.041885660110438816,
+            "widthGrowthPx": 0.14841037454467143
+          },
+          "glazingFrameVertical": {
+            "contrastRetentionPct": 103.30600863870572,
+            "shiftPx": 0.06290316475895708,
+            "widthGrowthPx": 0.11346654934631029
+          }
+        },
+        "globalClipCounts": [
+          0,
+          0
+        ],
+        "globalMeanRGBDeltaDN": [
+          0.8142664930555555,
+          0.6031032986111111,
+          0.6184201388888889
+        ],
+        "filterWallSeconds": 1.5196086170035414,
+        "blendWallSeconds": 0.18800983399705729,
+        "minimumHostAvailableKiB": 4541808
+      }
+    ]
+  },
+  "archive": {
+    "terminal": "PASS_LOSSLESS_LOCAL_ARCHIVE_STREAM_READBACK",
+    "archive": "east34-heldout-oidn45-raw.tar.zst",
+    "archiveBytes": 12041352,
+    "archiveSHA256": "aef8359a49fd45cdc2b259df946464abfc7f8a225829ddc414021bd15150abd9",
+    "members": {
+      "frame2/A0.pfm": {
+        "bytes": 2764816,
+        "sha256": "532455cdb9505a2e52d6f07cb2df0e8dbaa826d932b00d6b58060add2a293b40"
+      },
+      "frame2/B-full.pfm": {
+        "bytes": 2764816,
+        "sha256": "e18de4b2e649644a8365e1384d4ecf192b9a5e7736f31c54feef9e6f6a7d5cb2"
+      },
+      "frame2/B45.pfm": {
+        "bytes": 2764816,
+        "sha256": "2cf15d9fca00ec50297a7e6243e27736e448178fe5b30d9e6d7e2a79aa88b4fe"
+      },
+      "frame2/B45.png": {
+        "bytes": 321821,
+        "sha256": "9800a5af1caa9a3cb4d0573901c464f1d9bc3a794611f1542bc3c33e494d3825"
+      },
+      "frame2/oidn.log": {
+        "bytes": 574,
+        "sha256": "d3d389a71417830de11b00edbf68859d1774e2fb159e79746a1f537f080eb1d3"
+      },
+      "frame2/receipt.json": {
+        "bytes": 15781,
+        "sha256": "9b184060b2cc1bc47bdecb8d2967c3250fe4e8795afeb4411cea1bd693f67604"
+      },
+      "frame8/A0.pfm": {
+        "bytes": 2764816,
+        "sha256": "2ab0804fef071dff53dc6604e6b1f5976a56b90e0f1874e694cf43087f20785d"
+      },
+      "frame8/B-full.pfm": {
+        "bytes": 2764816,
+        "sha256": "09630689de2ed4055a656673cd9422bbd6b8b4667de6fb0ee8ef4d3bea10d356"
+      },
+      "frame8/B45.pfm": {
+        "bytes": 2764816,
+        "sha256": "6045ba93ddc32a9084b1f31894791939a4b38c5852cc3d28b0c911fd32b79270"
+      },
+      "frame8/B45.png": {
+        "bytes": 427844,
+        "sha256": "ad4378bf16a03768692f36dc357e192e33bc3cf3efefaab21779881c4cb73deb"
+      },
+      "frame8/oidn.log": {
+        "bytes": 575,
+        "sha256": "74b16d0eb6af95d36854615a100b113d645993dffed35f248d60af84cd644a7f"
+      },
+      "frame8/receipt.json": {
+        "bytes": 14316,
+        "sha256": "2e2a157d85de4d7e634139161225ac04c350f4879de0236a71347751559fabe9"
+      },
+      "shared/root-terminal.log": {
+        "bytes": 88,
+        "sha256": "20221694885a6cd5fa3a65849343ceb68be3b7576d091d97bedecea8aceb8e2c"
+      }
+    },
+    "sourceAliasNote": "A1.pfm exact A0.pfm; A0.png and A1.png exact historical original capture PNG; root terminal log exact both; no duplicated raw copies. All original source PNGs available in prior capture archive separately.",
+    "scope": "Actual external OIDN full/45 float+PNG, source PFM, receipts and logs. No new filter/render or video/quality claim.",
+    "rawParts": [
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-00.base64",
+        "oid": "dac9413ed831c83de57b5e743a186fb5e4f3d60e",
+        "rawBytes": 360000,
+        "rawSHA256": "60da3373cd0ffeb6b60ceb93581392b156faea314acd0b4e7ef88ddd7ecc5c90"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-01.base64",
+        "oid": "5234d86b7882c6b5afe2fb237ba9a519e531f9f2",
+        "rawBytes": 360000,
+        "rawSHA256": "ce5d3996c60388e1941d099891803a25251755e232ff0750860c2db262a6816a"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-02.base64",
+        "oid": "ab6289b4a0492ced3ee82bca6963663cae90c65e",
+        "rawBytes": 360000,
+        "rawSHA256": "99cdf760bd58b6b40cc6cb1e58975ad832601264e53239ca82e13cd857092530"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-03.base64",
+        "oid": "c4229f42967512b4c26cf93ad781e603fb50637a",
+        "rawBytes": 360000,
+        "rawSHA256": "f8b992a5d1e0cf6d84886a9caad2a64752d2e17e4872c1904cd41c416a6c2fca"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-04.base64",
+        "oid": "f022904e5a6f9996612b9e6dcd5efbf0b4943e29",
+        "rawBytes": 360000,
+        "rawSHA256": "7bfdb028c96987bbc34759540bbeb854ad7a300e259c1e8a9f0276b0e73d9b5b"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-05.base64",
+        "oid": "2a4e18f4e36d1672d09b3a7edbb4057fff36c34a",
+        "rawBytes": 360000,
+        "rawSHA256": "19f02b090d463f857c1bf07c168a75b65ad8d1cbafbe8d44064802eafeb00032"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-06.base64",
+        "oid": "1303558dcc7e69e3f9966e36b147d559c865bc70",
+        "rawBytes": 360000,
+        "rawSHA256": "269e5aa4f9858f7591f00e4f7c16b30b2433012276555bb56a1b380fe9fb480f"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-07.base64",
+        "oid": "e12082762629023386bef4b20bc47a04e175e443",
+        "rawBytes": 360000,
+        "rawSHA256": "0189772b5b694aa7c0b265007e3394b2d00928007f3d2f04edb088cf303032cf"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-08.base64",
+        "oid": "7acadf650bead61117b149e37f38acf81638aec4",
+        "rawBytes": 360000,
+        "rawSHA256": "2b3237a34179aefabfd34bb285f026967a95f54251e4a83bec2fb80c3c9dbe6e"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-09.base64",
+        "oid": "4475f3a96758d2a3488436dc5e6efbbb7d802f14",
+        "rawBytes": 360000,
+        "rawSHA256": "324c3f9406c7d43346f85a7565abdb5bf82ea96fe7799a95b31c6e45b16ebd64"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-10.base64",
+        "oid": "c0e0e9ee563c8b16e5605393264d5a1f7084cf82",
+        "rawBytes": 360000,
+        "rawSHA256": "682becfadf0d0a4d6a691da9a3e2c16a258eb89e3b985f2525c27acf75eed088"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-11.base64",
+        "oid": "439f3ef105433764b44ecef1148efe187008ad2c",
+        "rawBytes": 360000,
+        "rawSHA256": "dbb90c252e9cbf422a9c06ab41dadf003cb2f86f070fd92cd41968c5a9d4929b"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-12.base64",
+        "oid": "47720afa64e650f4bb9b349b7e9f0e1d2b50ef59",
+        "rawBytes": 360000,
+        "rawSHA256": "545073a190786b8ee8ade45018f84f474e3a80f0931dd0c7b54ecbb850f62609"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-13.base64",
+        "oid": "dd77a94b9e894fe6a59a518d21e180e850e3b49f",
+        "rawBytes": 360000,
+        "rawSHA256": "85f6e708aaa155311d63130055aa6ef9a7b1a129a2481fa721f87461719c0cb7"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-14.base64",
+        "oid": "b6c7b2202e74d7dd982dcaa7c25d43d0028cd455",
+        "rawBytes": 360000,
+        "rawSHA256": "84c30ace6ec3f302245c8d6fa5cd978075b701127368d3f0dd8f5feda79305ea"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-15.base64",
+        "oid": "9f208fe71aa6c3430ad48e34c65caab760c517e1",
+        "rawBytes": 360000,
+        "rawSHA256": "1cd8b00a633ebb29d67524a6adc221328b4c9d61518dd898e635be8e9128fcb5"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-16.base64",
+        "oid": "c6bb611c3156682efd6aede56cbe22195391367a",
+        "rawBytes": 360000,
+        "rawSHA256": "44f6c0541ef77e4e941e3914110c58332358c5af6231d87eded14f87f057cb2b"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-17.base64",
+        "oid": "abf7dbf5d1a717d8d9a360cad062efd66b858bc4",
+        "rawBytes": 360000,
+        "rawSHA256": "6161df7199aea1c5a5c4a4180a6716b73fe30de7296f66e34c7cad5dcd63a1d4"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-18.base64",
+        "oid": "7452d395ac142d381102349718499de007c7cb18",
+        "rawBytes": 360000,
+        "rawSHA256": "3d1a2c0e498ae3005882d9dfbb865d15ff7b374c0f5b5c7a3a938b686801f1a2"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-19.base64",
+        "oid": "874957602e9952aa1eacbe7c358f4a9a859c47d0",
+        "rawBytes": 360000,
+        "rawSHA256": "168a9814e4500e8ba8ecea2ee3659ae7c975876f98b3f077e23be1b4a5422d04"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-20.base64",
+        "oid": "5e7af07bdc4a1dd55f3bcf1a2b8f2a66be6f0488",
+        "rawBytes": 360000,
+        "rawSHA256": "ca054a27906d3da6bd3c3be823e7243c8f66dbbd23c069f63f0113da54b59391"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-21.base64",
+        "oid": "512d719f070fe4ee92540042b76a887a9cd1a861",
+        "rawBytes": 360000,
+        "rawSHA256": "250e4b9c3cbb47563096daa5aa9b5c60ded5aebfa39cd7dba33513bd8f6fbc75"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-22.base64",
+        "oid": "32a7fcf4538a0710d6896fe623490db659fdfd44",
+        "rawBytes": 360000,
+        "rawSHA256": "bd564b2f487c99555f5bb8d8052152cb58170a4a51ec79171d6f020cfd513a96"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-23.base64",
+        "oid": "9777aa4e4d68dde07d2609a5de24a24f44e5e203",
+        "rawBytes": 360000,
+        "rawSHA256": "973846c4f7bd963767f1d92e8e3cec71890830fad4e99e678b989e1ba807fbc4"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-24.base64",
+        "oid": "9d74ea7330abde1d683e2e219641b7c781cd5e69",
+        "rawBytes": 360000,
+        "rawSHA256": "a469b56a2ad12e4b2e1e22993c3b98f293d2e7bed17833e2bb96f1453ea26b8f"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-25.base64",
+        "oid": "450050a6180799412b16cc3f73075231a01e0d2b",
+        "rawBytes": 360000,
+        "rawSHA256": "0f07a6dd92a0995e88ac80c5fb556c409122327513ceb1d54d6a334b35b07607"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-26.base64",
+        "oid": "cd678fde2a98c4f4ea02b2acc59960579ab86d5c",
+        "rawBytes": 360000,
+        "rawSHA256": "690b484b6d9c500ac9b336c6b29e4eb625e1445a57e7b5645304f3f96d36a8e8"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-27.base64",
+        "oid": "016248c3b445b82ef19e8cc5276fe432320763ed",
+        "rawBytes": 360000,
+        "rawSHA256": "fd1f65ea82109ad0e1666e49ed33c602e8d9e2cb6c5c7c3c8f7dd473f5469532"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-28.base64",
+        "oid": "5904ba7a86fc0c0db3942485be52bdc120ee3f56",
+        "rawBytes": 360000,
+        "rawSHA256": "a7586f821da3abdb4bbbf18764f0144b849c01537a9ff2ea4f7c5d5087df7864"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-29.base64",
+        "oid": "9bbffe3ce3ce9658a81a29fea506dfae0ad58bc1",
+        "rawBytes": 360000,
+        "rawSHA256": "be6b521dcc7b0f8322e90ef5ccf938e18564c46b6359c34334c3e5b4f7b83215"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-30.base64",
+        "oid": "2e4823a19714a91f063a44a83a8abcf11d38b5bb",
+        "rawBytes": 360000,
+        "rawSHA256": "f1197ff78ec4b6522b78eaaba63ed7d28c308c7d23deb7f3ad81740d8a8307a6"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-31.base64",
+        "oid": "c7d5446ed16c238ed39e0a35ab87ad09a5505e7f",
+        "rawBytes": 360000,
+        "rawSHA256": "2e81c5ad5c9443f7e1854bb09dd18ec2ddb52277e4507ee5f9638934e945d881"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-32.base64",
+        "oid": "a2691f25002dfb8c1bcf2ab9a7f524066035d6d0",
+        "rawBytes": 360000,
+        "rawSHA256": "d72b610ec29df649c15af2564c0d124a86d5fc1e1fb3c3d772c375e0504251c0"
+      },
+      {
+        "name": "east34-heldout-oidn45-raw.tar.zst.part-33.base64",
+        "oid": "5a37eb1c9709b389fcacf066f290064b69b8d795",
+        "rawBytes": 161352,
+        "rawSHA256": "32e37931d5168325fa1070873a5b4ff6d9bbafcc7fa0d015ae2024216d432b92"
+      }
+    ],
+    "restore": "Decode ordered base64 text blobs independently, concatenate into archive, verify each raw part length/SHA and full exact12,041,352B SHA; zstd decompress tar stream verify all13 members by raw lengths/SHA. Both A0/A1 PNG exact previous captured original per frame; A1 PFM exact A0 member; shared log duplicate exact. No need regenerate actual B-full/B45/output PNG."
+  }
+}
