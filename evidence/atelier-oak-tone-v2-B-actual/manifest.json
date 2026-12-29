@@ -1,0 +1,102 @@
+{
+  "terminal": "OAK_TONE_V2_B_ACTUAL_CAPTURE_ORIGINALS_ONLY",
+  "archiveSHA256": "8fae15481d5cecc4569a661a88f9ce53a1c513a7505996832d9a8ec6478bfc78",
+  "archiveBytes": 531069,
+  "files": [
+    {
+      "path": "atelier-oak-board-tone-actual-v2/B/B.png",
+      "bytes": 512638,
+      "sha256": "c50a6bac4a50966b8d416e6c182e5f87909451d72c39562f2dd8ea36ffb0ac0c"
+    },
+    {
+      "path": "atelier-oak-board-tone-actual-v2/B/owner-mask.npz",
+      "bytes": 7654,
+      "sha256": "eb480dca8b23b38371fbb0812b0321dc39f1bd7dd325dde277e6611f9c266d38"
+    },
+    {
+      "path": "atelier-oak-board-tone-actual-v2/B/receipt.json",
+      "bytes": 91887,
+      "sha256": "c76bd152d06facb96639b76a6474642e746ac881f4eee8b0eaa0219705c04d52"
+    },
+    {
+      "path": "atelier-oak-board-tone-actual-v2/B-perf.json",
+      "bytes": 254,
+      "sha256": "27308881beb2850b734b32099d16fddcfb467558ab7610ee7ffbd6e745ae12ee"
+    },
+    {
+      "path": "atelier-oak-board-tone-actual-v2/B-render.log",
+      "bytes": 30157,
+      "sha256": "0542e9ed3507692ecba0104124d7bd360c2f789056e6a06df6fd724e6df37ac6"
+    }
+  ],
+  "parts": [
+    {
+      "local": "/tmp/atelier-oak-tone-v2-B-part000.bin",
+      "bytes": 100000,
+      "sha256": "1d05c9624618f9fcc4fd39397dcf4088a6deadae93103bed973c44926c35a3ef",
+      "gitBlob": "1a352f92cf3485fe7db853bf524bcf870732ac1b"
+    },
+    {
+      "local": "/tmp/atelier-oak-tone-v2-B-part001.bin",
+      "bytes": 100000,
+      "sha256": "c0cfe4305ae0095574cc7d5e2bbe9eb1718a8104eaa0c70b73633e44044e8daa",
+      "gitBlob": "b92740fc8ae60ab7db946fda47b9834f0e2db6c7"
+    },
+    {
+      "local": "/tmp/atelier-oak-tone-v2-B-part002.bin",
+      "bytes": 100000,
+      "sha256": "f691e7e105b9f141b364be266a6075763d45e1c87eeeba40668448d852deb9c5",
+      "gitBlob": "843cb831becdbeb9cca22514b8ba44285d3aaa7e"
+    },
+    {
+      "local": "/tmp/atelier-oak-tone-v2-B-part003.bin",
+      "bytes": 100000,
+      "sha256": "5c1ed0d2edc444d8afdfac75d9634e732d04e7bc849b762dda6779cb412446cb",
+      "gitBlob": "112128dba05557e7462a5b5b5e581d8f6edbd935"
+    },
+    {
+      "local": "/tmp/atelier-oak-tone-v2-B-part004.bin",
+      "bytes": 100000,
+      "sha256": "7ce6ee880452e1d5b23166fe2f513af6359321d417efbc9951a73a5ac3bc3f0b",
+      "gitBlob": "06497a1867d9b442acc1bde940364da63dcff3e6"
+    },
+    {
+      "local": "/tmp/atelier-oak-tone-v2-B-part005.bin",
+      "bytes": 31069,
+      "sha256": "4eb851cbda23496a3c33e1859a7283bd4b486dfe1eafea93981f1c6bc9039e95",
+      "gitBlob": "2cc0c56e52fa25d6bab3f8802b1c683fb99b40f6"
+    }
+  ],
+  "sourceManifestGit": "d2823b053616bdb301de22ecbc317f32daa95b7d",
+  "priorOakA0HoldManifestGit": "4194df90181c4269a3e22a61bf1d750212a03be8",
+  "priorSamplingHOLD": true,
+  "historicalParity": false,
+  "wholeVisualAdmission": false,
+  "map": [
+    {
+      "path": "evidence/atelier-oak-tone-v2-B-actual/part000.bin",
+      "sha": "1a352f92cf3485fe7db853bf524bcf870732ac1b"
+    },
+    {
+      "path": "evidence/atelier-oak-tone-v2-B-actual/part001.bin",
+      "sha": "b92740fc8ae60ab7db946fda47b9834f0e2db6c7"
+    },
+    {
+      "path": "evidence/atelier-oak-tone-v2-B-actual/part002.bin",
+      "sha": "843cb831becdbeb9cca22514b8ba44285d3aaa7e"
+    },
+    {
+      "path": "evidence/atelier-oak-tone-v2-B-actual/part003.bin",
+      "sha": "112128dba05557e7462a5b5b5e581d8f6edbd935"
+    },
+    {
+      "path": "evidence/atelier-oak-tone-v2-B-actual/part004.bin",
+      "sha": "06497a1867d9b442acc1bde940364da63dcff3e6"
+    },
+    {
+      "path": "evidence/atelier-oak-tone-v2-B-actual/part005.bin",
+      "sha": "2cc0c56e52fa25d6bab3f8802b1c683fb99b40f6"
+    }
+  ],
+  "verification": "exact original local tar readback; binary Git OIDs exact, parent attached path readback"
+}
