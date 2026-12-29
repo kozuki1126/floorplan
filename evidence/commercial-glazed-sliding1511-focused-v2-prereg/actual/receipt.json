@@ -1,0 +1,63 @@
+{
+  "terminal": "HOLD_FOCUSED_PHYSICAL_THREEPREVIEW_ONLY",
+  "actualExit": 0,
+  "argv": [
+    "/usr/bin/bwrap",
+    "--die-with-parent",
+    "--ro-bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--proc",
+    "/proc",
+    "--bind",
+    "/tmp/commercial-glazed-sliding1511-focused-v2-actual",
+    "/tmp/commercial-glazed-sliding1511-focused-v2-actual",
+    "--chdir",
+    "/tmp/commercial-glazed-sliding1511-focused-v2-actual",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+    "/tmp/commercial-glazed-sliding-presentation1511-work/physical/node_modules/vitest/vitest.mjs",
+    "run",
+    "--root",
+    "/tmp/commercial-glazed-sliding1511-focused-v2-actual",
+    "--config",
+    "/tmp/commercial-glazed-sliding1511-focused-v2-actual/focused.config.mjs",
+    "--configLoader",
+    "runner",
+    "--no-cache",
+    "--maxWorkers=1",
+    "focused.test.ts"
+  ],
+  "before": {
+    "source": [
+      1511,
+      "9c8a74da9d7a22951562c6196b9c2eb18b659961199ec71f44dba3d6275551ef"
+    ],
+    "memKiB": 4591720,
+    "workspaceObservedFreeBytes": 349990912,
+    "tmpFreeBytes": 1474985984
+  },
+  "after": {
+    "source": [
+      1511,
+      "9c8a74da9d7a22951562c6196b9c2eb18b659961199ec71f44dba3d6275551ef"
+    ],
+    "memKiB": 4546024,
+    "workspaceObservedFreeBytes": 349990912,
+    "tmpFreeBytes": 1473507328
+  },
+  "logSHA256": "728404832d92811e8f022c057bc494e915cd0c0236e511f145c2aa464fcb7781",
+  "geometrySHA256": "d20282ec3e08c69529980a20c33fdddcdfd2ffb11bda9d5cf45bb9ca296b3b9e",
+  "planSHA256": "e30d6e00fef1f66ac7afd6e39b7759d9dab037db6c8caf8c8093a2a31f703c09",
+  "workspaceReadOnlyMount": true,
+  "fullOriginal400MiBGateUnchanged": true,
+  "fullWorkerActual": false,
+  "ordinaryRawActual": false,
+  "collisionSimulationActual": false,
+  "browserActual": false,
+  "glbActual": false,
+  "blenderActual": false,
+  "noAdoption": true
+}
