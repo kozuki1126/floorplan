@@ -1,0 +1,115 @@
+{
+  "terminal": "DORMANT_FLOORPOINT_GHOST_PRESENTATION_REBASE_ON_ADOPTED_1316_SOURCE_ONLY",
+  "base": {
+    "commit": "e28ddbc0e9da879f2ad949da225b880ad34903b7",
+    "source": [
+      1316,
+      "4f8331a920dc5c855205d83cfa3af6dcf758c9c68b0a95c1563385a5559de8ce"
+    ],
+    "adoptionProof": {
+      "path": "/tmp/asset-validation-imagebitmap-1316-root-adoption-proof.json",
+      "sha256": "e4abf4e995aa3e655d9daf9eb29694cbf76bb61ee455d43e752c635ee59949fb",
+      "git": "aec9a4d36197e2e0533321cb83ea2822bd3a6199"
+    },
+    "readyProofGit": "4eebb566979e335f77ace6b0c07a560b3a45de2b",
+    "full": [
+      501,
+      5046
+    ],
+    "raw4ArchiveGit": "4b57cc8f84e96f8c1212210efaa6ddc9aac4e830",
+    "offIndexSHA": "90e5228633db29cdd7c4d511f12fbce87e0764e9d1e951f1676363d3b3178f85",
+    "offReceiptSHA": "78f42fb7916f70335fcc7981a8dc13164cbb980c75c79312943a269721581461",
+    "adoptedDelta": {
+      "src/lib/assetValidationImageBitmapLifecycle.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 6539,
+          "sha256": "e41fa3e3b2651e7c63c7be525f957f01b67e1081b3897a798f6720fb757ba200",
+          "git": "0b4da233ee420b274345bc084b07a5a7281bbb3f",
+          "mode": "100644"
+        }
+      },
+      "src/lib/assetValidation.ts": {
+        "old": {
+          "bytes": 12481,
+          "sha256": "f6c6e96268ec90b047b465cdf05c8818496a0ae72367cf20ca5cd14889770206",
+          "git": "efbbdd704adb683422c751649bd622998447ff7b",
+          "mode": "100644"
+        },
+        "new": {
+          "bytes": 13595,
+          "sha256": "1bdbf911e81410a4444194cc1b6532bee1e46c873dba956f1970b17cef947ca3",
+          "git": "d14dd28630c095ecfdc8053c7275186a65c7e30c",
+          "mode": "100644"
+        }
+      }
+    },
+    "flagsDefaultOFF": true
+  },
+  "candidate": [
+    1316,
+    "84bbdb28b8418374f4d6e0e988cc6123f2b726136a326213e8574fc7b32fbefb"
+  ],
+  "sourceDelta": {
+    "src/components/FloorPointPlacementPilotControls.tsx": {
+      "old": {
+        "bytes": 6633,
+        "sha256": "181e889fd0444933aa2dacb53f7aa153e29b244f7b006d9282fbd233b6906d7a",
+        "git": "6294c99d0d3b2a78c98862c79adc70db9752d8ed",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 7514,
+        "sha256": "fa2b579b60b9fe1fba1d7dc666a77214a3b5e3ce829904b74ece8ef3a1d5a028",
+        "git": "842146aee4d3b03f9080936400912d9deaf10cec",
+        "mode": "100644"
+      }
+    },
+    "src/AppFloorPointPilot.test.tsx": {
+      "old": {
+        "bytes": 8468,
+        "sha256": "073c074605aa964e4763908df8b531c36e3a5829c6fcbb1f22fb9c5757e75d32",
+        "git": "b479fd9a96cfabd071233fc9218a82c5291f308d",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 10742,
+        "sha256": "c92041d75ac5ebc87d4010db9445b15d120d2f048ad02562f5736f8bce8fd79e",
+        "git": "6c98b1364395bb333879bc3c4233c56d4f3cb20b",
+        "mode": "100644"
+      }
+    }
+  },
+  "priorCandidateGit": "0a66c4dcf8d3e7a64ee4090111dcdd0cd3cc198c",
+  "exactSourceOverlapNone": true,
+  "criticalSourceUnchanged": true,
+  "sourceChanges": "Two existing dormant files ONLY, no generic UI or main Inspector merge; preserve asset validation exact both new paths, App/Editor/Intent bytes unchanged.",
+  "target": {
+    "paths": [
+      "src/lib/floorPointPlacementIntentV1.test.ts",
+      "src/AppFloorPointPilot.test.tsx",
+      "src/lib/fixtureAutoPlacement.test.ts",
+      "src/components/FixturePlacementModeControls.test.tsx",
+      "src/components/InspectorBasicPlacementOrder.test.tsx",
+      "src/App.test.ts",
+      "src/lib/walkthroughPrivateFlagV4.test.ts",
+      "src/components/ExportPanelWalkthroughPackageV4.test.ts",
+      "src/lib/openingPairPrivateBuildTransformV1.test.ts",
+      "src/lib/openingPairPrivateZipV2.test.tsx",
+      "src/lib/assetStoreReadLifecycle.test.ts",
+      "src/lib/assetValidationImageBitmapLifecycle.test.ts"
+    ],
+    "expected": [
+      12,
+      153
+    ],
+    "fullExpected": [
+      501,
+      5047
+    ]
+  },
+  "actualGate": "Default OFF8 exact to new1316, floor-only A0/A1 8 byte exact vs fresh current baseline, B nonindex7 exact and new presentation marker; existing dirty marker and quarterturn guards unchanged, current raw4 all8 direct exact, supported real browser separate HOLD.",
+  "actualTests": false,
+  "actualBrowser": false,
+  "adoption": false
+}

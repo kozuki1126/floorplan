@@ -1,0 +1,213 @@
+{
+  "terminal": "GENERIC_OPENING_APP_PROJECTION_ACTUAL_PASS_TWO_CASES_AND_PRIVATE_TWO_PIN_CANDIDATE_SOURCE_ONLY",
+  "priorPrereg": "87cfcf18af1494ee81b627784948edc0d66a84d3",
+  "priorZeroAdmissionScaffold": "93efa55aaaa926be10d366aba7485f236970bd28",
+  "actual": {
+    "source": [
+      1317,
+      "6ebd063197bf6faedeb4486d15b3860bcbf26472dad92441e0d9bdb2b6955d86"
+    ],
+    "rootReturncode": 0,
+    "testCount": [
+      1,
+      1
+    ],
+    "durationSeconds": 17.85,
+    "receiptSHA": "0918af55363710ae8ec691c789595cbd12f34e6da90def091959ac9ab32b1c47",
+    "originals": [
+      {
+        "path": "/tmp/generic-opening-app-projection-1317-v1-actual/atelier/current-canonical.json",
+        "bytes": 36719,
+        "sha256": "92f9c1162c611776cc6a64feaf3f7a8246b1c86649a95198bca4cf83c372ee27",
+        "git": "5e482add0989960b82fc6a08adb33f742573e1a0"
+      },
+      {
+        "path": "/tmp/generic-opening-app-projection-1317-v1-actual/atelier/current-reference-manifest.json",
+        "bytes": 18311,
+        "sha256": "6851dcac3eaef54d182eb42208f23bff1d52a5f4b24303726fc48dbc0b559367",
+        "git": "8210ac5dd5041081ef1dfbfd71a009b3297acce7"
+      },
+      {
+        "path": "/tmp/generic-opening-app-projection-1317-v1-actual/atelier/current-reference.svg",
+        "bytes": 27164,
+        "sha256": "46ff91dbcfb04527021a733c8fd635915d8c68218875ac1ce154408d91db697d",
+        "git": "c12da4ff210d0aa225ac18cefe4c0fc83cc1ac08"
+      },
+      {
+        "path": "/tmp/generic-opening-app-projection-1317-v1-actual/mugi/current-canonical.json",
+        "bytes": 52251,
+        "sha256": "0a0c610ae83bf96e0a0ccd52072d72d8913d7b938948251133348b82dbc549b2",
+        "git": "9f8514b617c7b98e554a5e508dfbe56c686edacd"
+      },
+      {
+        "path": "/tmp/generic-opening-app-projection-1317-v1-actual/mugi/current-reference-manifest.json",
+        "bytes": 29682,
+        "sha256": "e1f266cada1fd75d9eba2a47c2749fbcc1a5856be299e176784587bd57fc0b30",
+        "git": "f53eabd859f9b6f5b015703176c9c24fb91f575d"
+      },
+      {
+        "path": "/tmp/generic-opening-app-projection-1317-v1-actual/mugi/current-reference.svg",
+        "bytes": 44322,
+        "sha256": "da86af2400f7daac0078f76dc2e8eef886d5bd051c24294fb1962d524e688418",
+        "git": "bba893c67db1108431c1e1ed1d4ceb0856c2de03"
+      },
+      {
+        "path": "/tmp/generic-opening-app-projection-1317-v1-actual/receipt.json",
+        "bytes": 2390,
+        "sha256": "0918af55363710ae8ec691c789595cbd12f34e6da90def091959ac9ab32b1c47",
+        "git": "7feb80782a344ec3b868fb229e513eb80176f6dc"
+      },
+      {
+        "path": "/tmp/generic-opening-app-projection-1317-v1-root.log",
+        "bytes": 239,
+        "sha256": "7956ce5c5a7cbf96f287f42c9953f7c3f76872ff8d064fe5ee9aebf8fdd0a36c",
+        "git": "b6a97108f7641ea1c222835b45afbe1404378643"
+      }
+    ],
+    "independentReadback": [
+      {
+        "case": "atelier",
+        "canonicalOnlyUpdatedAt": true,
+        "nativeShapeExactActual": true,
+        "outsideSvgByteExact": true,
+        "metadataOnlyRevisionAndSHA": true,
+        "manifestOnlyRevisionSourceSHAAndSvgSHA": true,
+        "actualRevisionInClockRange": true,
+        "currentCanonicalSHA": "92f9c1162c611776cc6a64feaf3f7a8246b1c86649a95198bca4cf83c372ee27",
+        "currentSVG_SHA": "46ff91dbcfb04527021a733c8fd635915d8c68218875ac1ce154408d91db697d"
+      },
+      {
+        "case": "mugi",
+        "canonicalOnlyUpdatedAt": true,
+        "nativeShapeExactActual": true,
+        "outsideSvgByteExact": true,
+        "metadataOnlyRevisionAndSHA": true,
+        "manifestOnlyRevisionSourceSHAAndSvgSHA": true,
+        "actualRevisionInClockRange": true,
+        "currentCanonicalSHA": "0a0c610ae83bf96e0a0ccd52072d72d8913d7b938948251133348b82dbc549b2",
+        "currentSVG_SHA": "da86af2400f7daac0078f76dc2e8eef886d5bd051c24294fb1962d524e688418"
+      }
+    ],
+    "scope": "actual current App projection source-math and raw standalone SVG only; no browser/native production or current visual/raster claim"
+  },
+  "candidate": [
+    1322,
+    "30d524134d5ccab65fd0ffc94286c776ba2bbd8a556980522062b581047b225c"
+  ],
+  "sourceDelta": {
+    "src/lib/genericOpeningDetailPrivateActionV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 6762,
+        "sha256": "2c56a0909354fff38570f3eb2da25f89744ffef681daccebc2c039bbf9f42c72",
+        "git": "12721fc9a6398094c14f5131c4c7f9e026b5e6b3",
+        "mode": "100644"
+      }
+    },
+    "src/components/GenericOpeningDetailPrivateDownload.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4290,
+        "sha256": "ed817bf4bbd30435119043b17cc4346f299f15c955e30ea8614656a7a2ec1672",
+        "git": "7346849a10a178db88844a8072f774fee7fddcff",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateBuildTransformV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 5181,
+        "sha256": "c88e1f497cdf1c6e484b9c4534ece8b530752bf10ae591f133a49b337a517fa5",
+        "git": "dbaaa7c40b06597b568ac83957c29c80459f707d",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateBuildTransformV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 2751,
+        "sha256": "e01e1226ebf5b5f7f94a6008b3e69e9676e462c66b6d574f58282e7c69533a26",
+        "git": "22ac6b363e8d18aced85cd83a673ca06b0ec35ac",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateActionV1.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4659,
+        "sha256": "18b39e223e8007fceeda663ec914e08fe623997846215ae6409f790d54eacef3",
+        "git": "e90a572f2835575a1d77af40b8fb6603d86fc64e",
+        "mode": "100644"
+      }
+    },
+    "vite.config.ts": {
+      "old": {
+        "bytes": 2296,
+        "sha256": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+        "git": "b670aee987cbf29e90bbad1c366224c227c2870a",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 3095,
+        "sha256": "a999c76eb196daab61bc7a7d2a6a0466c48fc5c6f17de4c17bfb61a1b8650d8e",
+        "git": "024ce322c152db6fc0480fab1f11c433de06035b",
+        "mode": "100644"
+      }
+    }
+  },
+  "narrowAdmissionChange": {
+    "onlyPath": "src/lib/genericOpeningDetailPrivateActionV1.ts",
+    "oldZeroPinsGit": "7410d3bd3597b7b8a24622bfb138b08eccb04cfc",
+    "newTwoPinsGit": "12721fc9a6398094c14f5131c4c7f9e026b5e6b3",
+    "pins": [
+      {
+        "projectId": "fiction-atelier-facility-reference-v1",
+        "levelId": "level_ground",
+        "rowCount": 4,
+        "nativeRevision": "2026-12-27T09:40:00.000Z",
+        "nativeCanonicalSHA": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+        "projectionShapeSHA": "7f6fd73492be034aa0bf522ff23374cb2470c212cad71c6b0997313b4266b277",
+        "outsideMetadataSHA": "24acf2f8342422115863884549797da4170fb45626def39c52ce817c82f0d99a",
+        "nativeMetadataSHA": "479aebf3f4f4e661d8da95eb080b401ce6ef6ae41e7e4beb2080098e07226de1",
+        "svgBytes": 27164
+      },
+      {
+        "projectId": "fictional-bakery-mugi-20261227",
+        "levelId": "level_ground",
+        "rowCount": 6,
+        "nativeRevision": "2026-12-27T09:00:00.000Z",
+        "nativeCanonicalSHA": "015ca5c9c0a66392d9f4975bf34781d82a980b41515d1bd6880ddd4d2d62be5e",
+        "projectionShapeSHA": "b2914589a8a8743b6a6c4f288da7b105404652fd98dcd709a831012b22d1815a",
+        "outsideMetadataSHA": "75b3d06a866a8f89fe8320c8526c9410be9aacf8ebb4833bbcb69713b0be897e",
+        "nativeMetadataSHA": "3e7d9af510815235354302ae0c0ab3001d4bdcc18a4637aced3d27a5634093a1",
+        "svgBytes": 44322
+      }
+    ]
+  },
+  "targetPlan": {
+    "paths": [
+      "src/lib/genericOpeningDetailReferenceV1.test.ts",
+      "src/lib/openingGeometry2D.test.ts",
+      "src/lib/openingLocationPairedDrawingSetV2.test.ts",
+      "src/lib/openingPairPrivateBuildTransformV1.test.ts",
+      "src/lib/openingPairPrivateZipV2.test.tsx",
+      "src/lib/genericOpeningDetailPrivateBuildTransformV1.test.ts",
+      "src/lib/genericOpeningDetailPrivateActionV1.test.tsx"
+    ],
+    "expected": [
+      7,
+      40
+    ],
+    "fullExpected": [
+      503,
+      5051
+    ],
+    "countsProspective": true,
+    "actualNativeAction": "Fresh actual App projection both source cases; call action with production candidate pin table, actual current full source, owner lease. One output blob exact to independent raw builder SAME actual current doc and outside metadata exact old; old historical timestamp not reused; negative stale, change, wrong source and owner/epoch/cancel no output. Preserve V3 actual predecessor output separately.",
+    "build": "Default OFF all8 exact to adopted1315. Generic ON nonindex7 exact + marker; prior paired ON8 exact unchanged; conflicts with other flags before output; transformed exact App/ExportPanel private type check, app/node TSC, native raw4 exact; supported actual browser separate."
+  },
+  "runtimeAdmission": false,
+  "browserActual": false,
+  "publicActivation": false,
+  "adoption": false
+}

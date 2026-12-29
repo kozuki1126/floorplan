@@ -1,0 +1,1424 @@
+{
+  "profile": "generic-opening-detail-reference-v1",
+  "source": {
+    "projectId": "fictional-bakery-mugi-20261227",
+    "levelId": "level_ground",
+    "revision": "2026-12-29T00:52:47.358Z",
+    "documentSHA256": "0a0c610ae83bf96e0a0ccd52072d72d8913d7b938948251133348b82dbc549b2"
+  },
+  "rowLayout": {
+    "revision": "header-separated-v2",
+    "rowTop": 145,
+    "pitch": 104,
+    "height": 100,
+    "bodyStep": 16,
+    "firstBodyBaseline": 46
+  },
+  "scaleDenominator": 100,
+  "svgUnitsPerMetre": 33.333333333333336,
+  "origin": [
+    274,
+    256.66666666666663
+  ],
+  "rows": [
+    {
+      "mark": "D01",
+      "openingId": "opening-fictional-bakery-mugi-20261227-entry",
+      "hostWallId": "wall-fictional-bakery-mugi-20261227-front",
+      "name": "主出入口",
+      "wallName": "前面ファサード壁",
+      "hostStart": [
+        0,
+        12.8
+      ],
+      "hostEnd": [
+        9.6,
+        12.8
+      ],
+      "kind": "door",
+      "sourceOperation": "sliding",
+      "sourceLeafCount": 2,
+      "sourceOpensToward": null,
+      "sourceHanding": "left",
+      "symbolLeafCount": 2,
+      "symbolOpensToward": "positive-normal",
+      "symbolVariant": "sliding",
+      "widthMm": "2200",
+      "heightMm": "2300",
+      "offsetMm": "4850",
+      "sillMm": "0",
+      "anchor": [
+        435.66666666666663,
+        683.3333333333334
+      ],
+      "gap": [
+        [
+          399,
+          683.3333333333334
+        ],
+        [
+          472.3333333333333,
+          683.3333333333334
+        ]
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "tangent": [
+        1,
+        0
+      ],
+      "lines": [
+        "主出入口",
+        "扉・引戸 2枚 開口 2200×2300",
+        "壁始点→中心 4850　下端SL 0",
+        "壁：前面ファサード壁",
+        "始点 0, 12800"
+      ]
+    },
+    {
+      "mark": "W01",
+      "openingId": "opening-fictional-bakery-mugi-20261227-show-left",
+      "hostWallId": "wall-fictional-bakery-mugi-20261227-front",
+      "name": "左ショーウィンドウ",
+      "wallName": "前面ファサード壁",
+      "hostStart": [
+        0,
+        12.8
+      ],
+      "hostEnd": [
+        9.6,
+        12.8
+      ],
+      "kind": "window",
+      "sourceOperation": "fixed",
+      "sourceLeafCount": 1,
+      "sourceOpensToward": null,
+      "sourceHanding": "left",
+      "symbolLeafCount": 0,
+      "symbolOpensToward": "positive-normal",
+      "symbolVariant": "window",
+      "widthMm": "2500",
+      "heightMm": "2000",
+      "offsetMm": "1700",
+      "sillMm": "450",
+      "anchor": [
+        330.6666666666667,
+        683.3333333333334
+      ],
+      "gap": [
+        [
+          289,
+          683.3333333333334
+        ],
+        [
+          372.33333333333337,
+          683.3333333333334
+        ]
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "tangent": [
+        1,
+        0
+      ],
+      "lines": [
+        "左ショーウィンドウ",
+        "窓・固定  開口 2500×2000",
+        "壁始点→中心 1700　下端SL 450",
+        "壁：前面ファサード壁",
+        "始点 0, 12800"
+      ]
+    },
+    {
+      "mark": "W02",
+      "openingId": "opening-fictional-bakery-mugi-20261227-show-right",
+      "hostWallId": "wall-fictional-bakery-mugi-20261227-front",
+      "name": "右ショーウィンドウ",
+      "wallName": "前面ファサード壁",
+      "hostStart": [
+        0,
+        12.8
+      ],
+      "hostEnd": [
+        9.6,
+        12.8
+      ],
+      "kind": "window",
+      "sourceOperation": "fixed",
+      "sourceLeafCount": 1,
+      "sourceOpensToward": null,
+      "sourceHanding": "left",
+      "symbolLeafCount": 0,
+      "symbolOpensToward": "positive-normal",
+      "symbolVariant": "window",
+      "widthMm": "2500",
+      "heightMm": "2000",
+      "offsetMm": "7900",
+      "sillMm": "450",
+      "anchor": [
+        537.3333333333334,
+        683.3333333333334
+      ],
+      "gap": [
+        [
+          495.6666666666667,
+          683.3333333333334
+        ],
+        [
+          579,
+          683.3333333333334
+        ]
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "tangent": [
+        1,
+        0
+      ],
+      "lines": [
+        "右ショーウィンドウ",
+        "窓・固定  開口 2500×2000",
+        "壁始点→中心 7900　下端SL 450",
+        "壁：前面ファサード壁",
+        "始点 0, 12800"
+      ]
+    },
+    {
+      "mark": "D02",
+      "openingId": "opening-fictional-bakery-mugi-20261227-staff-door",
+      "hostWallId": "wall-fictional-bakery-mugi-20261227-left",
+      "name": "側面搬入口（参考）",
+      "wallName": "左外壁",
+      "hostStart": [
+        0,
+        0
+      ],
+      "hostEnd": [
+        0,
+        12.8
+      ],
+      "kind": "door",
+      "sourceOperation": "sliding",
+      "sourceLeafCount": 2,
+      "sourceOpensToward": null,
+      "sourceHanding": "left",
+      "symbolLeafCount": 2,
+      "symbolOpensToward": "positive-normal",
+      "symbolVariant": "sliding",
+      "widthMm": "1200",
+      "heightMm": "2200",
+      "offsetMm": "2400",
+      "sillMm": "0",
+      "anchor": [
+        274,
+        336.66666666666663
+      ],
+      "gap": [
+        [
+          274,
+          316.66666666666663
+        ],
+        [
+          274,
+          356.66666666666663
+        ]
+      ],
+      "normal": [
+        -1,
+        0
+      ],
+      "tangent": [
+        0,
+        1
+      ],
+      "lines": [
+        "側面搬入口（参考）",
+        "扉・引戸 2枚 開口 1200×2200",
+        "壁始点→中心 2400　下端SL 0",
+        "壁：左外壁",
+        "始点 0, 0"
+      ]
+    },
+    {
+      "mark": "W03",
+      "openingId": "opening-fictional-bakery-mugi-20261227-production-view",
+      "hostWallId": "wall-fictional-bakery-mugi-20261227-partition",
+      "name": "製造見学窓",
+      "wallName": "製造・販売間仕切",
+      "hostStart": [
+        0,
+        5.3
+      ],
+      "hostEnd": [
+        9.6,
+        5.3
+      ],
+      "kind": "window",
+      "sourceOperation": "fixed",
+      "sourceLeafCount": 1,
+      "sourceOpensToward": null,
+      "sourceHanding": "left",
+      "symbolLeafCount": 0,
+      "symbolOpensToward": "positive-normal",
+      "symbolVariant": "window",
+      "widthMm": "3000",
+      "heightMm": "1400",
+      "offsetMm": "2600",
+      "sillMm": "950",
+      "anchor": [
+        360.6666666666667,
+        433.3333333333333
+      ],
+      "gap": [
+        [
+          310.6666666666667,
+          433.3333333333333
+        ],
+        [
+          410.66666666666663,
+          433.3333333333333
+        ]
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "tangent": [
+        1,
+        0
+      ],
+      "lines": [
+        "製造見学窓",
+        "窓・固定  開口 3000×1400",
+        "壁始点→中心 2600　下端SL 950",
+        "壁：製造・販売間仕切",
+        "始点 0, 5300"
+      ]
+    },
+    {
+      "mark": "P01",
+      "openingId": "opening-fictional-bakery-mugi-20261227-replenish",
+      "hostWallId": "wall-fictional-bakery-mugi-20261227-partition",
+      "name": "製造補充開口",
+      "wallName": "製造・販売間仕切",
+      "hostStart": [
+        0,
+        5.3
+      ],
+      "hostEnd": [
+        9.6,
+        5.3
+      ],
+      "kind": "passage",
+      "sourceOperation": "none",
+      "sourceLeafCount": 1,
+      "sourceOpensToward": null,
+      "sourceHanding": "left",
+      "symbolLeafCount": 0,
+      "symbolOpensToward": "positive-normal",
+      "symbolVariant": "passage",
+      "widthMm": "1400",
+      "heightMm": "2200",
+      "offsetMm": "7950",
+      "sillMm": "0",
+      "anchor": [
+        539,
+        433.3333333333333
+      ],
+      "gap": [
+        [
+          515.6666666666667,
+          433.3333333333333
+        ],
+        [
+          562.3333333333334,
+          433.3333333333333
+        ]
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "tangent": [
+        1,
+        0
+      ],
+      "lines": [
+        "製造補充開口",
+        "通路・開口  開口 1400×2200",
+        "壁始点→中心 7950　下端SL 0",
+        "壁：製造・販売間仕切",
+        "始点 0, 5300"
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "mark": "D01",
+      "anchor": [
+        435.66666666666663,
+        683.3333333333334
+      ],
+      "end": [
+        435.66666666666663,
+        706.8333333333334
+      ],
+      "card": [
+        411.66666666666663,
+        706.8333333333334,
+        459.66666666666663,
+        731.8333333333334
+      ],
+      "leaderLength": 23.5,
+      "otherClearance": 35.54166666666663,
+      "targetAfter6Clearance": 3.4916666666666742,
+      "cardClearance": 21.616666666666674,
+      "candidateIndex": 0
+    },
+    {
+      "mark": "W01",
+      "anchor": [
+        330.6666666666667,
+        683.3333333333334
+      ],
+      "end": [
+        330.6666666666667,
+        706.8333333333334
+      ],
+      "card": [
+        306.6666666666667,
+        706.8333333333334,
+        354.6666666666667,
+        731.8333333333334
+      ],
+      "leaderLength": 23.5,
+      "otherClearance": 40.541666666666686,
+      "targetAfter6Clearance": 4.041666666666629,
+      "cardClearance": 22.16666666666663,
+      "candidateIndex": 0
+    },
+    {
+      "mark": "W02",
+      "anchor": [
+        537.3333333333334,
+        683.3333333333334
+      ],
+      "end": [
+        537.3333333333334,
+        706.8333333333334
+      ],
+      "card": [
+        513.3333333333334,
+        706.8333333333334,
+        561.3333333333334,
+        731.8333333333334
+      ],
+      "leaderLength": 23.5,
+      "otherClearance": 40.54166666666663,
+      "targetAfter6Clearance": 4.041666666666629,
+      "cardClearance": 22.16666666666663,
+      "candidateIndex": 0
+    },
+    {
+      "mark": "D02",
+      "anchor": [
+        274,
+        336.66666666666663
+      ],
+      "end": [
+        262,
+        336.66666666666663
+      ],
+      "card": [
+        214,
+        324.16666666666663,
+        262,
+        349.16666666666663
+      ],
+      "leaderLength": 12,
+      "otherClearance": 18.875,
+      "targetAfter6Clearance": 3.4916666666666742,
+      "cardClearance": 10.116666666666674,
+      "candidateIndex": 0
+    },
+    {
+      "mark": "W03",
+      "anchor": [
+        360.6666666666667,
+        433.3333333333333
+      ],
+      "end": [
+        360.6666666666667,
+        456.8333333333333
+      ],
+      "card": [
+        336.6666666666667,
+        456.8333333333333,
+        384.6666666666667,
+        481.8333333333333
+      ],
+      "leaderLength": 23.5,
+      "otherClearance": 48.87499999999994,
+      "targetAfter6Clearance": 4.041666666666686,
+      "cardClearance": 22.166666666666686,
+      "candidateIndex": 0
+    },
+    {
+      "mark": "P01",
+      "anchor": [
+        539,
+        433.3333333333333
+      ],
+      "end": [
+        539,
+        456.8333333333333
+      ],
+      "card": [
+        515,
+        456.8333333333333,
+        563,
+        481.8333333333333
+      ],
+      "leaderLength": 23.5,
+      "otherClearance": 22.208333333333258,
+      "targetAfter6Clearance": 21.9679343336803,
+      "cardClearance": 20.31666666666672,
+      "candidateIndex": 0
+    }
+  ],
+  "geometry": [
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-entry",
+      "role": "opening-jamb-start",
+      "points": [
+        [
+          398.6,
+          680.2666666666667
+        ],
+        [
+          398.6,
+          686.4000000000001
+        ],
+        [
+          399.4,
+          686.4000000000001
+        ],
+        [
+          399.4,
+          680.2666666666667
+        ],
+        [
+          398.6,
+          680.2666666666667
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-entry",
+      "role": "opening-jamb-end",
+      "points": [
+        [
+          471.93333333333334,
+          680.2666666666667
+        ],
+        [
+          471.93333333333334,
+          686.4000000000001
+        ],
+        [
+          472.73333333333335,
+          686.4000000000001
+        ],
+        [
+          472.73333333333335,
+          680.2666666666667
+        ],
+        [
+          471.93333333333334,
+          680.2666666666667
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-entry",
+      "role": "sliding-track-positive",
+      "points": [
+        [
+          399,
+          684.1666666666667
+        ],
+        [
+          472.3333333333333,
+          684.1666666666667
+        ]
+      ],
+      "closed": false,
+      "stroke": 0.75
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-entry",
+      "role": "sliding-track-negative",
+      "points": [
+        [
+          399,
+          682.5
+        ],
+        [
+          472.3333333333333,
+          682.5
+        ]
+      ],
+      "closed": false,
+      "stroke": 0.75
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-entry",
+      "role": "sliding-panel-left",
+      "points": [
+        [
+          399,
+          684.7666666666667
+        ],
+        [
+          437,
+          684.7666666666667
+        ],
+        [
+          437,
+          683.5666666666666
+        ],
+        [
+          399,
+          683.5666666666666
+        ],
+        [
+          399,
+          684.7666666666667
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-entry",
+      "role": "sliding-panel-right",
+      "points": [
+        [
+          434.33333333333337,
+          683.1
+        ],
+        [
+          472.3333333333333,
+          683.1
+        ],
+        [
+          472.3333333333333,
+          681.9
+        ],
+        [
+          434.33333333333337,
+          681.9
+        ],
+        [
+          434.33333333333337,
+          683.1
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-show-left",
+      "role": "opening-jamb-start",
+      "points": [
+        [
+          288.6,
+          680.2666666666667
+        ],
+        [
+          288.6,
+          686.4000000000001
+        ],
+        [
+          289.4,
+          686.4000000000001
+        ],
+        [
+          289.4,
+          680.2666666666667
+        ],
+        [
+          288.6,
+          680.2666666666667
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-show-left",
+      "role": "opening-jamb-end",
+      "points": [
+        [
+          371.93333333333334,
+          680.2666666666667
+        ],
+        [
+          371.93333333333334,
+          686.4000000000001
+        ],
+        [
+          372.73333333333335,
+          686.4000000000001
+        ],
+        [
+          372.73333333333335,
+          680.2666666666667
+        ],
+        [
+          371.93333333333334,
+          680.2666666666667
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-show-left",
+      "role": "window-glazing-negative",
+      "points": [
+        [
+          289,
+          682.5
+        ],
+        [
+          372.33333333333337,
+          682.5
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-show-left",
+      "role": "window-glazing-center",
+      "points": [
+        [
+          289,
+          683.3333333333334
+        ],
+        [
+          372.33333333333337,
+          683.3333333333334
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-show-left",
+      "role": "window-glazing-positive",
+      "points": [
+        [
+          289,
+          684.1666666666667
+        ],
+        [
+          372.33333333333337,
+          684.1666666666667
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-show-right",
+      "role": "opening-jamb-start",
+      "points": [
+        [
+          495.2666666666667,
+          680.2666666666667
+        ],
+        [
+          495.2666666666667,
+          686.4000000000001
+        ],
+        [
+          496.0666666666667,
+          686.4000000000001
+        ],
+        [
+          496.0666666666667,
+          680.2666666666667
+        ],
+        [
+          495.2666666666667,
+          680.2666666666667
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-show-right",
+      "role": "opening-jamb-end",
+      "points": [
+        [
+          578.6,
+          680.2666666666667
+        ],
+        [
+          578.6,
+          686.4000000000001
+        ],
+        [
+          579.4000000000001,
+          686.4000000000001
+        ],
+        [
+          579.4000000000001,
+          680.2666666666667
+        ],
+        [
+          578.6,
+          680.2666666666667
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-show-right",
+      "role": "window-glazing-negative",
+      "points": [
+        [
+          495.6666666666667,
+          682.5
+        ],
+        [
+          579,
+          682.5
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-show-right",
+      "role": "window-glazing-center",
+      "points": [
+        [
+          495.6666666666667,
+          683.3333333333334
+        ],
+        [
+          579,
+          683.3333333333334
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-show-right",
+      "role": "window-glazing-positive",
+      "points": [
+        [
+          495.6666666666667,
+          684.1666666666667
+        ],
+        [
+          579,
+          684.1666666666667
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-staff-door",
+      "role": "opening-jamb-start",
+      "points": [
+        [
+          277.06666666666666,
+          316.26666666666665
+        ],
+        [
+          270.93333333333334,
+          316.26666666666665
+        ],
+        [
+          270.93333333333334,
+          317.0666666666666
+        ],
+        [
+          277.06666666666666,
+          317.0666666666666
+        ],
+        [
+          277.06666666666666,
+          316.26666666666665
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-staff-door",
+      "role": "opening-jamb-end",
+      "points": [
+        [
+          277.06666666666666,
+          356.26666666666665
+        ],
+        [
+          270.93333333333334,
+          356.26666666666665
+        ],
+        [
+          270.93333333333334,
+          357.0666666666666
+        ],
+        [
+          277.06666666666666,
+          357.0666666666666
+        ],
+        [
+          277.06666666666666,
+          356.26666666666665
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-staff-door",
+      "role": "sliding-track-positive",
+      "points": [
+        [
+          273.1666666666667,
+          316.66666666666663
+        ],
+        [
+          273.1666666666667,
+          356.66666666666663
+        ]
+      ],
+      "closed": false,
+      "stroke": 0.75
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-staff-door",
+      "role": "sliding-track-negative",
+      "points": [
+        [
+          274.8333333333333,
+          316.66666666666663
+        ],
+        [
+          274.8333333333333,
+          356.66666666666663
+        ]
+      ],
+      "closed": false,
+      "stroke": 0.75
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-staff-door",
+      "role": "sliding-panel-left",
+      "points": [
+        [
+          272.56666666666666,
+          316.66666666666663
+        ],
+        [
+          272.56666666666666,
+          338
+        ],
+        [
+          273.76666666666665,
+          338
+        ],
+        [
+          273.76666666666665,
+          316.66666666666663
+        ],
+        [
+          272.56666666666666,
+          316.66666666666663
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-staff-door",
+      "role": "sliding-panel-right",
+      "points": [
+        [
+          274.23333333333335,
+          335.3333333333333
+        ],
+        [
+          274.23333333333335,
+          356.66666666666663
+        ],
+        [
+          275.43333333333334,
+          356.66666666666663
+        ],
+        [
+          275.43333333333334,
+          335.3333333333333
+        ],
+        [
+          274.23333333333335,
+          335.3333333333333
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-production-view",
+      "role": "opening-jamb-start",
+      "points": [
+        [
+          310.26666666666665,
+          430.59999999999997
+        ],
+        [
+          310.26666666666665,
+          436.0666666666666
+        ],
+        [
+          311.06666666666666,
+          436.0666666666666
+        ],
+        [
+          311.06666666666666,
+          430.59999999999997
+        ],
+        [
+          310.26666666666665,
+          430.59999999999997
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-production-view",
+      "role": "opening-jamb-end",
+      "points": [
+        [
+          410.26666666666665,
+          430.59999999999997
+        ],
+        [
+          410.26666666666665,
+          436.0666666666666
+        ],
+        [
+          411.06666666666666,
+          436.0666666666666
+        ],
+        [
+          411.06666666666666,
+          430.59999999999997
+        ],
+        [
+          410.26666666666665,
+          430.59999999999997
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-production-view",
+      "role": "window-glazing-negative",
+      "points": [
+        [
+          310.6666666666667,
+          432.49999999999994
+        ],
+        [
+          410.66666666666663,
+          432.49999999999994
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-production-view",
+      "role": "window-glazing-center",
+      "points": [
+        [
+          310.6666666666667,
+          433.3333333333333
+        ],
+        [
+          410.66666666666663,
+          433.3333333333333
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-production-view",
+      "role": "window-glazing-positive",
+      "points": [
+        [
+          310.6666666666667,
+          434.16666666666663
+        ],
+        [
+          410.66666666666663,
+          434.16666666666663
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-replenish",
+      "role": "opening-jamb-start",
+      "points": [
+        [
+          515.2666666666667,
+          430.59999999999997
+        ],
+        [
+          515.2666666666667,
+          436.0666666666666
+        ],
+        [
+          516.0666666666666,
+          436.0666666666666
+        ],
+        [
+          516.0666666666666,
+          430.59999999999997
+        ],
+        [
+          515.2666666666667,
+          430.59999999999997
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-fictional-bakery-mugi-20261227-replenish",
+      "role": "opening-jamb-end",
+      "points": [
+        [
+          561.9333333333334,
+          430.59999999999997
+        ],
+        [
+          561.9333333333334,
+          436.0666666666666
+        ],
+        [
+          562.7333333333333,
+          436.0666666666666
+        ],
+        [
+          562.7333333333333,
+          430.59999999999997
+        ],
+        [
+          561.9333333333334,
+          430.59999999999997
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "wall-fictional-bakery-mugi-20261227-rear",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          274,
+          253.99999999999997
+        ],
+        [
+          594,
+          253.99999999999997
+        ],
+        [
+          594,
+          259.3333333333333
+        ],
+        [
+          274,
+          259.3333333333333
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-fictional-bakery-mugi-20261227-left",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          276.6666666666667,
+          256.66666666666663
+        ],
+        [
+          276.6666666666667,
+          316.66666666666663
+        ],
+        [
+          271.3333333333333,
+          316.66666666666663
+        ],
+        [
+          271.3333333333333,
+          256.66666666666663
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-fictional-bakery-mugi-20261227-left",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          276.6666666666667,
+          356.66666666666663
+        ],
+        [
+          276.6666666666667,
+          683.3333333333334
+        ],
+        [
+          271.3333333333333,
+          683.3333333333334
+        ],
+        [
+          271.3333333333333,
+          356.66666666666663
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-fictional-bakery-mugi-20261227-right",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          596.6666666666667,
+          256.66666666666663
+        ],
+        [
+          596.6666666666667,
+          683.3333333333334
+        ],
+        [
+          591.3333333333333,
+          683.3333333333334
+        ],
+        [
+          591.3333333333333,
+          256.66666666666663
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-fictional-bakery-mugi-20261227-front",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          274,
+          680.6666666666667
+        ],
+        [
+          289,
+          680.6666666666667
+        ],
+        [
+          289,
+          686
+        ],
+        [
+          274,
+          686
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-fictional-bakery-mugi-20261227-front",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          372.33333333333337,
+          680.6666666666667
+        ],
+        [
+          399,
+          680.6666666666667
+        ],
+        [
+          399,
+          686
+        ],
+        [
+          372.33333333333337,
+          686
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-fictional-bakery-mugi-20261227-front",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          472.3333333333333,
+          680.6666666666667
+        ],
+        [
+          495.6666666666667,
+          680.6666666666667
+        ],
+        [
+          495.6666666666667,
+          686
+        ],
+        [
+          472.3333333333333,
+          686
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-fictional-bakery-mugi-20261227-front",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          579,
+          680.6666666666667
+        ],
+        [
+          594,
+          680.6666666666667
+        ],
+        [
+          594,
+          686
+        ],
+        [
+          579,
+          686
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-fictional-bakery-mugi-20261227-partition",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          274,
+          431
+        ],
+        [
+          310.6666666666667,
+          431
+        ],
+        [
+          310.6666666666667,
+          435.66666666666663
+        ],
+        [
+          274,
+          435.66666666666663
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-fictional-bakery-mugi-20261227-partition",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          410.66666666666663,
+          431
+        ],
+        [
+          515.6666666666667,
+          431
+        ],
+        [
+          515.6666666666667,
+          435.66666666666663
+        ],
+        [
+          410.66666666666663,
+          435.66666666666663
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-fictional-bakery-mugi-20261227-partition",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          562.3333333333334,
+          431
+        ],
+        [
+          594,
+          431
+        ],
+        [
+          594,
+          435.66666666666663
+        ],
+        [
+          562.3333333333334,
+          435.66666666666663
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    }
+  ],
+  "referenceSheetComplete": true,
+  "primaryPlanRendered": false,
+  "drawingSetComplete": false,
+  "physicalAdmission": false,
+  "jisCertification": false,
+  "svgSHA256": "da86af2400f7daac0078f76dc2e8eef886d5bd051c24294fb1962d524e688418",
+  "bytes": 44322
+}

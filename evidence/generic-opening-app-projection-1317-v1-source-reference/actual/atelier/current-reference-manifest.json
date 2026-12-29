@@ -1,0 +1,968 @@
+{
+  "profile": "generic-opening-detail-reference-v1",
+  "source": {
+    "projectId": "fiction-atelier-facility-reference-v1",
+    "levelId": "level_ground",
+    "revision": "2026-12-29T00:52:46.876Z",
+    "documentSHA256": "92f9c1162c611776cc6a64feaf3f7a8246b1c86649a95198bca4cf83c372ee27"
+  },
+  "rowLayout": {
+    "revision": "header-separated-v2",
+    "rowTop": 145,
+    "pitch": 140,
+    "height": 124,
+    "bodyStep": 18,
+    "firstBodyBaseline": 46
+  },
+  "scaleDenominator": 100,
+  "svgUnitsPerMetre": 33.333333333333336,
+  "origin": [
+    294,
+    290
+  ],
+  "rows": [
+    {
+      "mark": "D01",
+      "openingId": "opening-atelier-stock",
+      "hostWallId": "wall-atelier-stock-front",
+      "name": "スタッフ在庫口",
+      "wallName": "在庫間仕切り（設計）",
+      "hostStart": [
+        0,
+        2.5
+      ],
+      "hostEnd": [
+        2.8,
+        2.5
+      ],
+      "kind": "door",
+      "sourceOperation": "sliding",
+      "sourceLeafCount": 1,
+      "sourceOpensToward": null,
+      "sourceHanding": "left",
+      "symbolLeafCount": 1,
+      "symbolOpensToward": "positive-normal",
+      "symbolVariant": "sliding",
+      "widthMm": "1100",
+      "heightMm": "2100",
+      "offsetMm": "1650",
+      "sillMm": "0",
+      "anchor": [
+        349,
+        373.33333333333337
+      ],
+      "gap": [
+        [
+          330.6666666666667,
+          373.33333333333337
+        ],
+        [
+          367.33333333333337,
+          373.33333333333337
+        ]
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "tangent": [
+        1,
+        0
+      ],
+      "lines": [
+        "スタッフ在庫口",
+        "扉・引戸 1枚 開口 1100×2100",
+        "壁始点→中心 1650　下端SL 0",
+        "壁：在庫間仕切り（設計）",
+        "始点 0, 2500"
+      ]
+    },
+    {
+      "mark": "P01",
+      "openingId": "opening-atelier-entry",
+      "hostWallId": "wall-atelier-front",
+      "name": "計画正面入口",
+      "wallName": "計画テナント正面・躯体所有未確認",
+      "hostStart": [
+        0,
+        10.8
+      ],
+      "hostEnd": [
+        8.4,
+        10.8
+      ],
+      "kind": "passage",
+      "sourceOperation": "none",
+      "sourceLeafCount": 1,
+      "sourceOpensToward": null,
+      "sourceHanding": "left",
+      "symbolLeafCount": 0,
+      "symbolOpensToward": "positive-normal",
+      "symbolVariant": "passage",
+      "widthMm": "2400",
+      "heightMm": "2250",
+      "offsetMm": "4200",
+      "sillMm": "0",
+      "anchor": [
+        434,
+        650
+      ],
+      "gap": [
+        [
+          394,
+          650
+        ],
+        [
+          474,
+          650
+        ]
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "tangent": [
+        1,
+        0
+      ],
+      "lines": [
+        "計画正面入口",
+        "通路・開口  開口 2400×2250",
+        "壁始点→中心 4200　下端SL 0",
+        "壁：計画テナント正面・躯体所有未確認",
+        "始点 0, 10800"
+      ]
+    },
+    {
+      "mark": "W01",
+      "openingId": "opening-atelier-left-glass",
+      "hostWallId": "wall-atelier-front",
+      "name": "左ショーウインドウ",
+      "wallName": "計画テナント正面・躯体所有未確認",
+      "hostStart": [
+        0,
+        10.8
+      ],
+      "hostEnd": [
+        8.4,
+        10.8
+      ],
+      "kind": "window",
+      "sourceOperation": "fixed",
+      "sourceLeafCount": 1,
+      "sourceOpensToward": null,
+      "sourceHanding": "left",
+      "symbolLeafCount": 0,
+      "symbolOpensToward": "positive-normal",
+      "symbolVariant": "window",
+      "widthMm": "2400",
+      "heightMm": "2050",
+      "offsetMm": "1500",
+      "sillMm": "200",
+      "anchor": [
+        344,
+        650
+      ],
+      "gap": [
+        [
+          304,
+          650
+        ],
+        [
+          384,
+          650
+        ]
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "tangent": [
+        1,
+        0
+      ],
+      "lines": [
+        "左ショーウインドウ",
+        "窓・固定  開口 2400×2050",
+        "壁始点→中心 1500　下端SL 200",
+        "壁：計画テナント正面・躯体所有未確認",
+        "始点 0, 10800"
+      ]
+    },
+    {
+      "mark": "W02",
+      "openingId": "opening-atelier-right-glass",
+      "hostWallId": "wall-atelier-front",
+      "name": "右ショーウインドウ",
+      "wallName": "計画テナント正面・躯体所有未確認",
+      "hostStart": [
+        0,
+        10.8
+      ],
+      "hostEnd": [
+        8.4,
+        10.8
+      ],
+      "kind": "window",
+      "sourceOperation": "fixed",
+      "sourceLeafCount": 1,
+      "sourceOpensToward": null,
+      "sourceHanding": "left",
+      "symbolLeafCount": 0,
+      "symbolOpensToward": "positive-normal",
+      "symbolVariant": "window",
+      "widthMm": "2400",
+      "heightMm": "2050",
+      "offsetMm": "6900",
+      "sillMm": "200",
+      "anchor": [
+        524,
+        650
+      ],
+      "gap": [
+        [
+          484,
+          650
+        ],
+        [
+          564,
+          650
+        ]
+      ],
+      "normal": [
+        0,
+        1
+      ],
+      "tangent": [
+        1,
+        0
+      ],
+      "lines": [
+        "右ショーウインドウ",
+        "窓・固定  開口 2400×2050",
+        "壁始点→中心 6900　下端SL 200",
+        "壁：計画テナント正面・躯体所有未確認",
+        "始点 0, 10800"
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "mark": "D01",
+      "anchor": [
+        349,
+        373.33333333333337
+      ],
+      "end": [
+        349,
+        396.83333333333337
+      ],
+      "card": [
+        325,
+        396.83333333333337,
+        373,
+        421.83333333333337
+      ],
+      "leaderLength": 23.5,
+      "otherClearance": 17.208333333333314,
+      "targetAfter6Clearance": 3.491666666666731,
+      "cardClearance": 20.650000000000034,
+      "candidateIndex": 0
+    },
+    {
+      "mark": "P01",
+      "anchor": [
+        434,
+        650
+      ],
+      "end": [
+        434,
+        673.5
+      ],
+      "card": [
+        410,
+        673.5,
+        458,
+        698.5
+      ],
+      "leaderLength": 23.5,
+      "otherClearance": 38.875,
+      "targetAfter6Clearance": 38.60765791912275,
+      "cardClearance": 25.611423232612342,
+      "candidateIndex": 0
+    },
+    {
+      "mark": "W01",
+      "anchor": [
+        344,
+        650
+      ],
+      "end": [
+        344,
+        673.5
+      ],
+      "card": [
+        320,
+        673.5,
+        368,
+        698.5
+      ],
+      "leaderLength": 23.5,
+      "otherClearance": 38.875,
+      "targetAfter6Clearance": 4.041666666666629,
+      "cardClearance": 22.16666666666663,
+      "candidateIndex": 0
+    },
+    {
+      "mark": "W02",
+      "anchor": [
+        524,
+        650
+      ],
+      "end": [
+        524,
+        673.5
+      ],
+      "card": [
+        500,
+        673.5,
+        548,
+        698.5
+      ],
+      "leaderLength": 23.5,
+      "otherClearance": 38.875,
+      "targetAfter6Clearance": 4.041666666666629,
+      "cardClearance": 22.16666666666663,
+      "candidateIndex": 0
+    }
+  ],
+  "geometry": [
+    {
+      "owner": "opening-atelier-stock",
+      "role": "opening-jamb-start",
+      "points": [
+        [
+          330.26666666666665,
+          370.93333333333334
+        ],
+        [
+          330.26666666666665,
+          375.73333333333335
+        ],
+        [
+          331.06666666666666,
+          375.73333333333335
+        ],
+        [
+          331.06666666666666,
+          370.93333333333334
+        ],
+        [
+          330.26666666666665,
+          370.93333333333334
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-atelier-stock",
+      "role": "opening-jamb-end",
+      "points": [
+        [
+          366.93333333333334,
+          370.93333333333334
+        ],
+        [
+          366.93333333333334,
+          375.73333333333335
+        ],
+        [
+          367.73333333333335,
+          375.73333333333335
+        ],
+        [
+          367.73333333333335,
+          370.93333333333334
+        ],
+        [
+          366.93333333333334,
+          370.93333333333334
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-atelier-stock",
+      "role": "sliding-track-positive",
+      "points": [
+        [
+          330.6666666666667,
+          374.1666666666667
+        ],
+        [
+          367.33333333333337,
+          374.1666666666667
+        ]
+      ],
+      "closed": false,
+      "stroke": 0.75
+    },
+    {
+      "owner": "opening-atelier-stock",
+      "role": "sliding-track-negative",
+      "points": [
+        [
+          330.6666666666667,
+          372.5
+        ],
+        [
+          367.33333333333337,
+          372.5
+        ]
+      ],
+      "closed": false,
+      "stroke": 0.75
+    },
+    {
+      "owner": "opening-atelier-stock",
+      "role": "sliding-panel-primary",
+      "points": [
+        [
+          330.6666666666667,
+          374.76666666666665
+        ],
+        [
+          367.33333333333337,
+          374.76666666666665
+        ],
+        [
+          367.33333333333337,
+          373.56666666666666
+        ],
+        [
+          330.6666666666667,
+          373.56666666666666
+        ],
+        [
+          330.6666666666667,
+          374.76666666666665
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-atelier-entry",
+      "role": "opening-jamb-start",
+      "points": [
+        [
+          393.6,
+          647.6000000000001
+        ],
+        [
+          393.6,
+          652.4000000000001
+        ],
+        [
+          394.4,
+          652.4000000000001
+        ],
+        [
+          394.4,
+          647.6000000000001
+        ],
+        [
+          393.6,
+          647.6000000000001
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-atelier-entry",
+      "role": "opening-jamb-end",
+      "points": [
+        [
+          473.6,
+          647.6000000000001
+        ],
+        [
+          473.6,
+          652.4000000000001
+        ],
+        [
+          474.4,
+          652.4000000000001
+        ],
+        [
+          474.4,
+          647.6000000000001
+        ],
+        [
+          473.6,
+          647.6000000000001
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-atelier-left-glass",
+      "role": "opening-jamb-start",
+      "points": [
+        [
+          303.6,
+          647.6000000000001
+        ],
+        [
+          303.6,
+          652.4000000000001
+        ],
+        [
+          304.4,
+          652.4000000000001
+        ],
+        [
+          304.4,
+          647.6000000000001
+        ],
+        [
+          303.6,
+          647.6000000000001
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-atelier-left-glass",
+      "role": "opening-jamb-end",
+      "points": [
+        [
+          383.6,
+          647.6000000000001
+        ],
+        [
+          383.6,
+          652.4000000000001
+        ],
+        [
+          384.4,
+          652.4000000000001
+        ],
+        [
+          384.4,
+          647.6000000000001
+        ],
+        [
+          383.6,
+          647.6000000000001
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-atelier-left-glass",
+      "role": "window-glazing-negative",
+      "points": [
+        [
+          304,
+          649.1666666666667
+        ],
+        [
+          384,
+          649.1666666666667
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-atelier-left-glass",
+      "role": "window-glazing-center",
+      "points": [
+        [
+          304,
+          650
+        ],
+        [
+          384,
+          650
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-atelier-left-glass",
+      "role": "window-glazing-positive",
+      "points": [
+        [
+          304,
+          650.8333333333334
+        ],
+        [
+          384,
+          650.8333333333334
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-atelier-right-glass",
+      "role": "opening-jamb-start",
+      "points": [
+        [
+          483.6,
+          647.6000000000001
+        ],
+        [
+          483.6,
+          652.4000000000001
+        ],
+        [
+          484.4,
+          652.4000000000001
+        ],
+        [
+          484.4,
+          647.6000000000001
+        ],
+        [
+          483.6,
+          647.6000000000001
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-atelier-right-glass",
+      "role": "opening-jamb-end",
+      "points": [
+        [
+          563.5999999999999,
+          647.6000000000001
+        ],
+        [
+          563.5999999999999,
+          652.4000000000001
+        ],
+        [
+          564.4000000000001,
+          652.4000000000001
+        ],
+        [
+          564.4000000000001,
+          647.6000000000001
+        ],
+        [
+          563.5999999999999,
+          647.6000000000001
+        ]
+      ],
+      "closed": true,
+      "stroke": 0.9
+    },
+    {
+      "owner": "opening-atelier-right-glass",
+      "role": "window-glazing-negative",
+      "points": [
+        [
+          484,
+          649.1666666666667
+        ],
+        [
+          564,
+          649.1666666666667
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-atelier-right-glass",
+      "role": "window-glazing-center",
+      "points": [
+        [
+          484,
+          650
+        ],
+        [
+          564,
+          650
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "opening-atelier-right-glass",
+      "role": "window-glazing-positive",
+      "points": [
+        [
+          484,
+          650.8333333333334
+        ],
+        [
+          564,
+          650.8333333333334
+        ]
+      ],
+      "closed": false,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-atelier-stock-front",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          294,
+          371.33333333333337
+        ],
+        [
+          330.6666666666667,
+          371.33333333333337
+        ],
+        [
+          330.6666666666667,
+          375.33333333333337
+        ],
+        [
+          294,
+          375.33333333333337
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-atelier-stock-front",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          367.33333333333337,
+          371.33333333333337
+        ],
+        [
+          387.3333333333333,
+          371.33333333333337
+        ],
+        [
+          387.3333333333333,
+          375.33333333333337
+        ],
+        [
+          367.33333333333337,
+          375.33333333333337
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-atelier-stock-side",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          389.33333333333337,
+          290
+        ],
+        [
+          389.33333333333337,
+          373.33333333333337
+        ],
+        [
+          385.3333333333333,
+          373.33333333333337
+        ],
+        [
+          385.3333333333333,
+          290
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-atelier-front",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          294,
+          648
+        ],
+        [
+          304,
+          648
+        ],
+        [
+          304,
+          652
+        ],
+        [
+          294,
+          652
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-atelier-front",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          384,
+          648
+        ],
+        [
+          394,
+          648
+        ],
+        [
+          394,
+          652
+        ],
+        [
+          384,
+          652
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-atelier-front",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          474,
+          648
+        ],
+        [
+          484,
+          648
+        ],
+        [
+          484,
+          652
+        ],
+        [
+          474,
+          652
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-atelier-front",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          564,
+          648
+        ],
+        [
+          574,
+          648
+        ],
+        [
+          574,
+          652
+        ],
+        [
+          564,
+          652
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-atelier-facility-rear-reference",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          294,
+          288
+        ],
+        [
+          574,
+          288
+        ],
+        [
+          574,
+          292
+        ],
+        [
+          294,
+          292
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-atelier-facility-east-reference",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          576,
+          290
+        ],
+        [
+          576,
+          650
+        ],
+        [
+          572,
+          650
+        ],
+        [
+          572,
+          290
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    },
+    {
+      "owner": "wall-atelier-facility-west-reference",
+      "role": "nominal-wall-solid",
+      "points": [
+        [
+          292,
+          650
+        ],
+        [
+          292,
+          290
+        ],
+        [
+          296,
+          290
+        ],
+        [
+          296,
+          650
+        ]
+      ],
+      "closed": true,
+      "stroke": 1
+    }
+  ],
+  "referenceSheetComplete": true,
+  "primaryPlanRendered": false,
+  "drawingSetComplete": false,
+  "physicalAdmission": false,
+  "jisCertification": false,
+  "svgSHA256": "46ff91dbcfb04527021a733c8fd635915d8c68218875ac1ce154408d91db697d",
+  "bytes": 27164
+}

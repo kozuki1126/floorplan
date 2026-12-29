@@ -1,0 +1,161 @@
+{
+  "terminal": "GENERIC_OPENING_PRIVATE_UI_TWO_PIN_REBASE_ON_ADOPTED_1316_SOURCE_ONLY",
+  "base": {
+    "commit": "e28ddbc0e9da879f2ad949da225b880ad34903b7",
+    "source": [
+      1316,
+      "4f8331a920dc5c855205d83cfa3af6dcf758c9c68b0a95c1563385a5559de8ce"
+    ],
+    "adoptionProof": {
+      "path": "/tmp/asset-validation-imagebitmap-1316-root-adoption-proof.json",
+      "sha256": "e4abf4e995aa3e655d9daf9eb29694cbf76bb61ee455d43e752c635ee59949fb",
+      "git": "aec9a4d36197e2e0533321cb83ea2822bd3a6199"
+    },
+    "readyProofGit": "4eebb566979e335f77ace6b0c07a560b3a45de2b",
+    "full": [
+      501,
+      5046
+    ],
+    "raw4ArchiveGit": "4b57cc8f84e96f8c1212210efaa6ddc9aac4e830",
+    "offIndexSHA": "90e5228633db29cdd7c4d511f12fbce87e0764e9d1e951f1676363d3b3178f85",
+    "offReceiptSHA": "78f42fb7916f70335fcc7981a8dc13164cbb980c75c79312943a269721581461",
+    "adoptedDelta": {
+      "src/lib/assetValidationImageBitmapLifecycle.test.ts": {
+        "old": null,
+        "new": {
+          "bytes": 6539,
+          "sha256": "e41fa3e3b2651e7c63c7be525f957f01b67e1081b3897a798f6720fb757ba200",
+          "git": "0b4da233ee420b274345bc084b07a5a7281bbb3f",
+          "mode": "100644"
+        }
+      },
+      "src/lib/assetValidation.ts": {
+        "old": {
+          "bytes": 12481,
+          "sha256": "f6c6e96268ec90b047b465cdf05c8818496a0ae72367cf20ca5cd14889770206",
+          "git": "efbbdd704adb683422c751649bd622998447ff7b",
+          "mode": "100644"
+        },
+        "new": {
+          "bytes": 13595,
+          "sha256": "1bdbf911e81410a4444194cc1b6532bee1e46c873dba956f1970b17cef947ca3",
+          "git": "d14dd28630c095ecfdc8053c7275186a65c7e30c",
+          "mode": "100644"
+        }
+      }
+    },
+    "flagsDefaultOFF": true
+  },
+  "candidate": [
+    1323,
+    "3bc37733a87432cec9f5e2d698638742029d18bb9a57938492c234b051138e31"
+  ],
+  "sourceDelta": {
+    "src/lib/genericOpeningDetailPrivateActionV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 6762,
+        "sha256": "2c56a0909354fff38570f3eb2da25f89744ffef681daccebc2c039bbf9f42c72",
+        "git": "12721fc9a6398094c14f5131c4c7f9e026b5e6b3",
+        "mode": "100644"
+      }
+    },
+    "src/components/GenericOpeningDetailPrivateDownload.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4290,
+        "sha256": "ed817bf4bbd30435119043b17cc4346f299f15c955e30ea8614656a7a2ec1672",
+        "git": "7346849a10a178db88844a8072f774fee7fddcff",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateBuildTransformV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 5181,
+        "sha256": "c88e1f497cdf1c6e484b9c4534ece8b530752bf10ae591f133a49b337a517fa5",
+        "git": "dbaaa7c40b06597b568ac83957c29c80459f707d",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateBuildTransformV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 2751,
+        "sha256": "e01e1226ebf5b5f7f94a6008b3e69e9676e462c66b6d574f58282e7c69533a26",
+        "git": "22ac6b363e8d18aced85cd83a673ca06b0ec35ac",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailPrivateActionV1.test.tsx": {
+      "old": null,
+      "new": {
+        "bytes": 4659,
+        "sha256": "18b39e223e8007fceeda663ec914e08fe623997846215ae6409f790d54eacef3",
+        "git": "e90a572f2835575a1d77af40b8fb6603d86fc64e",
+        "mode": "100644"
+      }
+    },
+    "vite.config.ts": {
+      "old": {
+        "bytes": 2296,
+        "sha256": "57f67251a0bba70e11c72aeb8eef7a4d31059155478185754b6b1614f87f1354",
+        "git": "b670aee987cbf29e90bbad1c366224c227c2870a",
+        "mode": "100644"
+      },
+      "new": {
+        "bytes": 3095,
+        "sha256": "a999c76eb196daab61bc7a7d2a6a0466c48fc5c6f17de4c17bfb61a1b8650d8e",
+        "git": "024ce322c152db6fc0480fab1f11c433de06035b",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailReferenceV1.test.ts": {
+      "old": null,
+      "new": {
+        "bytes": 5367,
+        "sha256": "e108619256372e528014013855edff2dcb858d592443a7a502183df2e565ff67",
+        "git": "cbcbe2ccddaa481a1f36277ea56a1c8002281278",
+        "mode": "100644"
+      }
+    },
+    "src/lib/genericOpeningDetailReferenceV1.ts": {
+      "old": null,
+      "new": {
+        "bytes": 16822,
+        "sha256": "ccad900223ab25fcab182a06081f670e7a6b4f8f3a7bf471f1908b211012d0d4",
+        "git": "5e68d586adba623721435f4bbacc76153955ad16",
+        "mode": "100644"
+      }
+    }
+  },
+  "priorParentCandidateGit": "b61d83791d356ef32934c887fa366068079c0c37",
+  "priorProjectionAndRasterActualStillSeparate": true,
+  "exactSourceOverlapNone": true,
+  "criticalSourceUnchanged": true,
+  "sourceChanges": "7 added src, 1 config; no App/ExportPanel physical edits. Preserve validation ImageBitmap source and test exact. No silent ghost or Inspector merge.",
+  "target": {
+    "paths": [
+      "src/lib/genericOpeningDetailReferenceV1.test.ts",
+      "src/lib/openingGeometry2D.test.ts",
+      "src/lib/openingLocationPairedDrawingSetV2.test.ts",
+      "src/lib/openingPairPrivateBuildTransformV1.test.ts",
+      "src/lib/openingPairPrivateZipV2.test.tsx",
+      "src/lib/genericOpeningDetailPrivateBuildTransformV1.test.ts",
+      "src/lib/genericOpeningDetailPrivateActionV1.test.tsx",
+      "src/lib/assetValidationImageBitmapLifecycle.test.ts"
+    ],
+    "expected": [
+      8,
+      47
+    ],
+    "fullExpected": [
+      504,
+      5058
+    ]
+  },
+  "actualGate": "Fresh current source action producer two exact admitted projections, current revision SHA only in output, exact same doc independent builder; source/TSC and generic-only ON, prior paired-only parity, OFF8 exact new adopted1316, conflict; native raw4 requalification (new contract source1323+config) old actual1316 raw+worker8 exact, supported browser triad separate HOLD no public activation.",
+  "actualTests": false,
+  "actualBrowser": false,
+  "adoption": false
+}
