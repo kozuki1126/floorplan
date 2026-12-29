@@ -1,0 +1,59 @@
+{
+  "schema": "B2_WEST_WALL_BASEBOARD_PALETTE_V2_EXECUTABLE_PREREG",
+  "terminal": "SOURCE_ONLY_NO_ACTUAL_EXECUTION",
+  "priorPalettePlanGit": "0bdff018bef040b47ac6cfd8e1db5e3349430cad",
+  "priorV1ActualManifestGit": "08dd215f50bc08491945f4a983a38693e9890711",
+  "priorV1RemoteProofGit": "d0b9f472a9aa3b1f4c2876c92d00390cf4b20d18",
+  "files": [
+    {
+      "path": "evidence/atelier-b2-west-wall-baseboard-v2-palette/run-b2-west-wall-baseboard-palette-v2.py",
+      "restore": "/tmp/run-b2-west-wall-baseboard-palette-v2.py",
+      "bytes": 23377,
+      "sha256": "67fbfbb19752616b395947957334932b3c203cbe051e67ad4de8a1734d96694a",
+      "git": "81315ac80d9c8c6e2cb32adcfc8396a6402267d5"
+    },
+    {
+      "path": "evidence/atelier-b2-west-wall-baseboard-v2-palette/audit-b2-west-wall-baseboard-palette-v2.py",
+      "restore": "/tmp/audit-b2-west-wall-baseboard-palette-v2.py",
+      "bytes": 14170,
+      "sha256": "9f05e37e41f80396eed108621b9c27a772e95e2760de94e0a04311365cd9a171",
+      "git": "decff3568bdf36f079e10bc798892115e5b965f5"
+    },
+    {
+      "path": "evidence/atelier-b2-west-wall-baseboard-v2-palette/run-palette-v2-process-guard.sh",
+      "restore": "/tmp/run-palette-v2-process-guard.sh",
+      "git": "e84a8c4235244caf7764b900989176475a971b48",
+      "bytes": 2388,
+      "sha256": "cd7834f8da3a431d2e311027b79bce7a7ff0a53f85f8f25eb0e790fcd939261f"
+    }
+  ],
+  "rootOnly": true,
+  "rootCommand": "bash /tmp/run-palette-v2-process-guard.sh > /tmp/b2-west-wall-baseboard-palette-v2-root.log 2>&1",
+  "freshOutput": "/tmp/atelier-b2-west-wall-baseboard-palette-v2-actual",
+  "sourceProof": {
+    "runnerOuterAndInjectedThreeLevelAST": "PASS",
+    "independentAST": "PASS",
+    "processGuardBashN": "PASS",
+    "exactExistingGLBLinearPaletteFormula": "[0.06364963029280368,0.06449232896450734,0.06275275726686373]",
+    "freshArmsExplicit": "B2,A1 only (A0 not captured, no false new A0 file)",
+    "oldV1NativeSourceGeometryAndOtherMaterialExact": "unchanged signed16tri baseboard geometry, actual V1 prior ownerNPZ bytes and all actual V1 physical preflight field equality required before any new render"
+  },
+  "gates": {
+    "unchangedThresholds": "Prior executable V1 geometry/control/edge/memory/time/RSS limits exactly; no retune. Candidate color only the planned source-derived matte charcoal. No geometry, other materials, cameras, lights, source fixture placement or cost changes.",
+    "priorV1HOLDReplay": "V1 B exact actual measured contrast re-derived from pinned V1 original B PNG and exact same owner edge supports; same fraction0.4540059347181009 and median3.5026DN. Report distinct new B2 contrast condition still >=60% eligible columns >=4DN.",
+    "reuse": "Historical A0 and old A1 raw pinned, decoded PNG and FLOAT exact old baseline, fresh A1 matches both exactly before any independent local metric analysis. Current source/crop digest and exact owner mask required; any mismatch HOLD, no inherited quality. Historical V1 B used for comparison only and raw provenance explicit.",
+    "memory": {
+      "externalAndInnerPreimportKiB": 4500000,
+      "perArmPreKiB": 4194304,
+      "minActualKiB": 3145728,
+      "tempFreeMiB": 50,
+      "CPUThreads": 1,
+      "noConcurrentHeavy": true
+    },
+    "process": "Blender --python-exit-code 23; require exact fresh B2/A1 actual terminal and both PNG/EXR artifact hash/length before audit. Verify no A0 file created. Prior V1 raw and holds untouched. Recommend launch with ≥4.7m headroom if available."
+  },
+  "expectedCapture": "CAPTURED_B2_WEST_WALL_BASEBOARD_PALETTE_V2_TWO_FRESH_PENDING_INDEPENDENT",
+  "expectedIndependentPASS": "B2_WEST_WALL_BASEBOARD_PALETTE_V2_LOCAL_METRICS_PASS_PENDING_MANUAL_VISUAL_REVIEW",
+  "expectedIndependentHOLD": "HOLD_B2_WEST_WALL_BASEBOARD_PALETTE_V2_LOCAL",
+  "scope": "No whole visual/AAA/construction/price/video/source adoption claim. Two new renders vs three only conditional on fresh A1 exact inverse; no speed adoption claim. Nothing actual executed."
+}
