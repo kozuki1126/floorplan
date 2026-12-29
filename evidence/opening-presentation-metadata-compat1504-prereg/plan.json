@@ -1,0 +1,56 @@
+{
+  "terminal": "SOURCE_ONLY_METADATA_COMPATIBILITY_PLAN_NO_ACTUAL",
+  "baseSource": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "candidateSource": [
+    1506,
+    "9c6d4096fd11b1d16d09c693189006847e16b8b0c881a223a92501adfb0bc901"
+  ],
+  "delta": {
+    "src/types.ts": {
+      "oldSHA256": "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60",
+      "newSHA256": "ec92e4896f73a9d0a2b3fa382dec021719d122e076f076abd664a6572b74e617",
+      "bytes": 28673
+    },
+    "src/lib/openingPresentationMetadataCompatibilityV1.test.ts": {
+      "oldSHA256": null,
+      "newSHA256": "697e3884c255fc9086b3be0d0d0c0ab0838e996b04b9840766aa1c2714b8fcf2",
+      "bytes": 4986
+    },
+    "src/lib/levelLocks.ts": {
+      "oldSHA256": "0dfe4679f4c733767d24f1967bd8492a45d6e8aacc14b401d727bf1dcfe22106",
+      "newSHA256": "7fce58d6bc7af2aa760e6e79fe793cd412ab6180923a547f27be988c8ea777ae",
+      "bytes": 14489
+    },
+    "src/lib/openingPresentationStyleV1.ts": {
+      "oldSHA256": null,
+      "newSHA256": "3dbd380d1083fcf6f7b73108e7846da96e77960eb13c82d83ae56ffe7a4821da",
+      "bytes": 1776
+    },
+    "src/lib/storage.ts": {
+      "oldSHA256": "8309b764476f6fa84c4b67c09d9d7e78d522e1a8960d750a69b63fd0df4d6d62",
+      "newSHA256": "96a95d1d7f7874e83ea01257f1f1a51fd6d7e96ef63157a7ac3bb89581b26d2c",
+      "bytes": 60818
+    }
+  },
+  "privateVisualRemainsOff": true,
+  "privateViteUnchanged": true,
+  "appAndAppFloorPointSourceUnchanged": true,
+  "historyNormalizationBeforeExistingLocks": true,
+  "oldSourceFilesChanged": [
+    "src/types.ts",
+    "src/lib/storage.ts",
+    "src/lib/levelLocks.ts"
+  ],
+  "newSourceFiles": [
+    "src/lib/openingPresentationStyleV1.ts",
+    "src/lib/openingPresentationMetadataCompatibilityV1.test.ts"
+  ],
+  "futurePrivateRebase": "Remove former types/storage/App transformations from façade private build; exact Inspector & ThreePreview source edits retained, old physical visual geometry proven separately. Update transform manifest/test/Vite path allowlist only after exact fresh base; no default visual activation. Existing exact private App pins remain unchanged by metadata candidate.",
+  "verification": "First target compatibility + levelLocks + storage and application TSC; fresh default legacy raw against adopted base, actual explicit selected round trip; then all old static modes (expected index delta for shared storage, no claim prior index exact), all ordinary raw/GLB and prior private controls. No source adoption until root fresh gates.",
+  "rollback": "Before prior runtime rollback, preserve complete native JSON with optional field; old runtime ignores unknown style and may drop it if resaved, so do not use old runtime for selected document editing absent explicit warning. New default parse/save preserves known style but hides visual until private activation.",
+  "noActual": true,
+  "noAdoption": true
+}
