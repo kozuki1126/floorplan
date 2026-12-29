@@ -1,0 +1,51 @@
+{
+  "status": "PASS_3_SYNTHETIC_POSITIVE_24_NEGATIVE_ONLY",
+  "rows": [
+    {
+      "lod": "near",
+      "syntheticPositive": true,
+      "negativeRejects": [
+        "wrongAsset",
+        "nativeAdmit",
+        "transform",
+        "wrongMaterial",
+        "uri",
+        "wrongRole",
+        "badPosition",
+        "badNormal"
+      ],
+      "geometryRays": 25
+    },
+    {
+      "lod": "mid",
+      "syntheticPositive": true,
+      "negativeRejects": [
+        "wrongAsset",
+        "nativeAdmit",
+        "transform",
+        "wrongMaterial",
+        "uri",
+        "wrongRole",
+        "badPosition",
+        "badNormal"
+      ],
+      "geometryRays": 25
+    },
+    {
+      "lod": "far",
+      "syntheticPositive": true,
+      "negativeRejects": [
+        "wrongAsset",
+        "nativeAdmit",
+        "transform",
+        "wrongMaterial",
+        "uri",
+        "wrongRole",
+        "badPosition",
+        "badNormal"
+      ],
+      "geometryRays": 25
+    }
+  ],
+  "blenderActual": false
+}

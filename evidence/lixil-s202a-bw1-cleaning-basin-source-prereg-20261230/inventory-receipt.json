@@ -1,0 +1,149 @@
+{
+  "status": "PASS_BOUNDED_GAP_DEDUP_SOURCE_ONLY",
+  "branch": "a34d2cc0cbbb189a9579003e48d3f8d18e3be6ac",
+  "backlog67SHA256": "050c29335fcffb2006e4011b91a12771d7fd74f7f70c2612dc3e18ec7adc11b3",
+  "registry157SHA256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+  "backlog67Rows": 67,
+  "registry157Rows": 157,
+  "currentCafeBL005006010014": [
+    {
+      "id": "BL-005",
+      "model": "61-830-18-1",
+      "status": "integrated_development",
+      "action": "reuse if exact need; no duplicate"
+    },
+    {
+      "id": "BL-006",
+      "model": "61-838-6-1",
+      "status": "integrated_development",
+      "action": "reuse if exact need; no duplicate"
+    },
+    {
+      "id": "BL-010",
+      "model": "RTS-90STD",
+      "status": "integrated_development",
+      "action": "reuse if exact need; no duplicate"
+    },
+    {
+      "id": "BL-014",
+      "model": "RT-150MNCJ",
+      "status": "integrated_development",
+      "action": "reuse if exact need; no duplicate"
+    }
+  ],
+  "existingGeneratedUnregistered031032": [
+    "TSR-B090XB",
+    "MP02-2"
+  ],
+  "conditionalBL030": {
+    "backlog_id": "BL-030",
+    "priority": "P1",
+    "family": "スロップシンク・清掃水栓",
+    "need_scenarios": "飲食/小売バックヤード",
+    "sample_quantity_range": "1",
+    "maker": "",
+    "candidate_model": "",
+    "nominal_width_mm": "",
+    "nominal_depth_mm": "",
+    "nominal_height_mm": "",
+    "source_url": "",
+    "source_scope_status": "設備要求のみ;型番/施工寸法未確定",
+    "model_status": "pending_source",
+    "related_existing_preset": "",
+    "next_gate": "メーカー外形図/配管接続/壁床条件を確認;施工認証なし",
+    "catalog_reference_price_ex_tax_yen": "",
+    "catalog_price_observed_jst": "",
+    "catalog_price_scope": "未確認",
+    "candidate_archive": "",
+    "candidate_sha256": "",
+    "integration_status": "not_integrated"
+  },
+  "existingFaucetNotBasin": [
+    [
+      "BL030-SANEI-A10J-L3-13-actual-raw-v1",
+      "9992e265d140334cfc6f1e6b6064f4660e3a5e66"
+    ],
+    [
+      "BL030-SANEI-A10J-L3-13-actual-studio-v1",
+      "e4a44e769ed0ed65d2ca7f6f884b2dcdba4b717f"
+    ],
+    [
+      "BL030-SANEI-A10J-L3-13-prereg",
+      "72eae4fb9cec36ac5cd6fbc4bf64fec739c3a2c6"
+    ],
+    [
+      "BL030-SANEI-A10J-L3-13-studio-prereg",
+      "0aa30bb2556e7c13e7d29cdace4fbde13a84083b"
+    ],
+    [
+      "BL030-SANEI-length-datum-native-comparison-v1",
+      "ef2fb54c2420b64f3f01187574c33c4a8cfec324"
+    ]
+  ],
+  "candidateSKU": "S-202A/BW1",
+  "bounded1680EvidenceNameHits": [],
+  "repositoryDeepArchiveNotExhaustivelyScanned": true,
+  "actualNativeSources": [
+    {
+      "case": "East34",
+      "fixtureCount": 34,
+      "sourceSHA256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+      "cleaningBasinMatchCount": 0,
+      "explicitBL030Planning": false,
+      "actualNeedUnknown": true
+    },
+    {
+      "case": "MUGI30",
+      "fixtureCount": 30,
+      "sourceSHA256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+      "cleaningBasinMatchCount": 0,
+      "explicitBL030Planning": false,
+      "actualNeedUnknown": true
+    },
+    {
+      "case": "yoru-original",
+      "fixtureCount": 24,
+      "sourceSHA256": "c40c6c344e23c54cff0207fbbe0b6d6fed4999a246d0d909848c86a699f62ad8",
+      "cleaningBasinMatchCount": 0,
+      "explicitBL030Planning": false,
+      "actualNeedUnknown": true
+    },
+    {
+      "case": "hibiki-original",
+      "fixtureCount": 28,
+      "sourceSHA256": "1b7fec7027a4beaf35c559b470f0f95e8a6090404cdaffeedb02930ed58a7ddd",
+      "cleaningBasinMatchCount": 0,
+      "explicitBL030Planning": false,
+      "actualNeedUnknown": true
+    },
+    {
+      "case": "localmart-original",
+      "fixtureCount": 21,
+      "sourceSHA256": "c386f9cf7ae453360be704bf6ed663dd489e4d9380c2030c9fa6ed41715988c0",
+      "cleaningBasinMatchCount": 0,
+      "explicitBL030Planning": false,
+      "actualNeedUnknown": true
+    },
+    {
+      "case": "atelier-facility",
+      "fixtureCount": 13,
+      "sourceSHA256": "464a7b04ab0bf52c01ceee51754f0df447aa7769435de5c328759fb6e8ab4dc0",
+      "cleaningBasinMatchCount": 0,
+      "explicitBL030Planning": false,
+      "actualNeedUnknown": true
+    },
+    {
+      "case": "cafe-original",
+      "fixtureCount": 30,
+      "sourceSHA256": "e95789f17a4b1c99762decba0dc460683cb89130fa88758569343e4a370fd2b7",
+      "cleaningBasinMatchCount": 0,
+      "explicitBL030Planning": false,
+      "actualNeedUnknown": true
+    }
+  ],
+  "gapMatrixHasNoBL030": true,
+  "specificSampleQuantityOrPlacementNotConfirmed": true,
+  "newModelGeneration": false,
+  "priceAdmission": false,
+  "nativeAdmission": false
+}
