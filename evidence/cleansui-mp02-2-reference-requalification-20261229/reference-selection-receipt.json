@@ -1,0 +1,92 @@
+{
+  "status": "PASS_REFERENCE_SELECTION_ONLY",
+  "tests": 23,
+  "selection": {
+    "nativeAdmission": false,
+    "placement": false,
+    "registration": false,
+    "renderAdmission": false,
+    "budgetContribution": false,
+    "requirementFulfillment": false,
+    "physicalAdmission": false,
+    "serviceClearanceAdmission": false,
+    "ok": true,
+    "sourceVerified": true,
+    "selectionStatus": "isolated-reference-HOLD",
+    "manufacturer": "三菱ケミカル・クリンスイ",
+    "sku": "MP02-2",
+    "function": "activated-carbon-chlorine-reduction",
+    "sourceWdhMm": [
+      160,
+      null,
+      300
+    ],
+    "visualEnvelopeMm": [
+      160,
+      160,
+      300
+    ],
+    "visual": "HOLD",
+    "knownSourceGuard": {
+      "floor": "support-cradle-required",
+      "wall": "L-and-body-cradle; bottom100mm minimum",
+      "horizontal": "L-and-body-cradle; side/rear100mm minimum",
+      "downstreamPipeReferenceMaxMm": 1000,
+      "oneDevicePerFilterPrinciple": true,
+      "sourceRatedFlowLmin": 10,
+      "actualPlumbingAndPressureVerified": false
+    },
+    "nativeComparison": {
+      "sourceStore": "East34",
+      "fixtureCount": 34,
+      "matchingSkuCount": 0,
+      "planningReferencePresent": false,
+      "relevantFixtures": [
+        {
+          "id": "fixture-fictional-cafe-morning-light-prep",
+          "sku": "TRE-WT-180NB",
+          "placement": "floor",
+          "host": null,
+          "rectMm": [
+            300,
+            2400,
+            1800,
+            600
+          ],
+          "heightMm": 850
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-m26",
+          "sku": "M26-DT/2CPT(TS)",
+          "placement": "surface",
+          "host": "fixture-fictional-cafe-morning-light-prep",
+          "rectMm": [
+            400,
+            2400,
+            604,
+            600
+          ],
+          "heightMm": 558
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-mod2",
+          "sku": "MOD-2 (MAGNUM ON DEMAND)",
+          "placement": "surface",
+          "host": "fixture-fictional-cafe-morning-light-prep",
+          "rectMm": [
+            1250,
+            2500,
+            215,
+            405
+          ],
+          "heightMm": 625
+        }
+      ],
+      "hostSupportAndServiceVolume": null,
+      "actualEndpointPositions": null,
+      "physicalFit": null
+    },
+    "label": "浄水器 MP02-2（未登録・参照のみ）",
+    "compactWarning": "奥行未確定 / 給水・支持・交換条件未検証"
+  }
+}
