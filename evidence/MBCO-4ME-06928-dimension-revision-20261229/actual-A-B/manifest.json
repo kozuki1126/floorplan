@@ -1,0 +1,325 @@
+{
+  "terminal": "ACTUAL_MBCO4ME_DRAWING06928_LOCAL_SOURCE_DIMENSION_AND_AB_VISUAL_REFERENCE_PASS_WHOLE_HOLD",
+  "rawRevisionManifestGit": "290f7a935767789aee39e8132ecaf83681dc2a15",
+  "sourceFitGuardManifestGit": "827444cf74a59a51d84ca23038191893779ffec2",
+  "sameCameraA_B": {
+    "terminal": "ACTUAL_MBCO4ME_DRAWING06928_SAME_STUDIO_A_B_VISUAL_REFERENCE_ONLY",
+    "localResult": "source-dimension visual reference improved, source geometric PASS; whole visual HOLD",
+    "setup": "Both original / revised exact Blender inputs with one identical neutral World/camera/light/560x560/24spp/Cycles/CPU1 script, no denoise. First attempt failed before image because both had no World. V2 added World explicitly with identical intended settings; both exit0.",
+    "frontOblique": "Both retain large left door, dark handle, red right fascia. B extends handle and exhaust to clearly visible source-supported projections, shorter side panel. White metallic appearance and grain/opaque glass remain; interior shelf pitch not discernible in this view, based on raw evidence, not visual claim.",
+    "rightProfile": "B clearly shows source reference D645 cabinet +55 rear housing, front 75 handle and upper 120 exhaust versus A's short proxies. Feet positions shift per drawing. Rear housing box and vent bend details inferred, louver cue and metal overbrightness remain. No whole product visual accuracy or operations/installation claim.",
+    "noGlobalMaterialShift": "Old and revised GLB material JSON exact, door/controls/liner unaffected source components exact; this is A/B comparison only, not A0/B/A1 pixel qualification.",
+    "limitations": [
+      "no actual verified real installed envelope or source-calibrated finish",
+      "no door motion, cord, connectors, softener, heat and airflow clearance, function or support",
+      "no native/project/registry/estimate/branch mutation"
+    ]
+  },
+  "oldNearBlendSha256": "14e52d77ecdca9834df959faee7d3b3bfcaaf5256c6bdb323e2e30530cbd5c12",
+  "newNearBlendSha256": "f14f7cd82155498bbc78273c805d5f76ad5ce7b4da5fd1f103ee27a1d3acae3c",
+  "studioScriptSha256": "18cc7e9d29a77015e26f16f1ec7ebd0cc7cd3238b74c7076c78969c4d2c97410",
+  "archiveName": "studio-A-B-original-png.zip",
+  "archiveSha256": "df31732dbec01da2a38fcddc33eb136f7e0dfe2d59a5387211ca4feb80361405",
+  "archiveGitObjectLocal": "81eb4147fab5efcbded24414638124795c1fb243",
+  "archiveBytes": 2041331,
+  "localReconstructExactANDZipCRC": true,
+  "members": [
+    {
+      "path": "studio-A-v2/front-oblique.png",
+      "sha256": "17ed4e103d2031cbad22e83e95863b8ac2c6e7d5930db0b4513a55aeaa1c5ffd",
+      "bytes": 541987,
+      "dimensions": [
+        560,
+        560
+      ]
+    },
+    {
+      "path": "studio-A-v2/right-profile.png",
+      "sha256": "4af9e147b6e9c1abd8ca20eb934ac009637bb8c3d0ea1039d886f062c91944fc",
+      "bytes": 462024,
+      "dimensions": [
+        560,
+        560
+      ]
+    },
+    {
+      "path": "studio-B-v2/front-oblique.png",
+      "sha256": "4ce145db684cf9dec206a2d042fc0d269ed457fbed8f3b5ca4901cdf059ee828",
+      "bytes": 541129,
+      "dimensions": [
+        560,
+        560
+      ]
+    },
+    {
+      "path": "studio-B-v2/right-profile.png",
+      "sha256": "7bcd684c8844f928098946e539db676d4efcdc171742f71f9fcc65462f4cff6b",
+      "bytes": 463459,
+      "dimensions": [
+        560,
+        560
+      ]
+    },
+    {
+      "path": "studio-A-v2.log",
+      "sha256": "0905295a8c8855f40c59cc22eada760cc4e9528b918a9f0e73c7ab9522aa3f17",
+      "bytes": 11393,
+      "dimensions": null
+    },
+    {
+      "path": "studio-B-v2.log",
+      "sha256": "1c556e73b0964f58a6ca0d8b172ef3962c0e49a30a53c329ee8477d15b7d92a8",
+      "bytes": 11395,
+      "dimensions": null
+    },
+    {
+      "path": "studio-A.log",
+      "sha256": "dc827a569d4a2e75a7ab45180403fa0de04a26cbfae7bd562cf3eae12ed85236",
+      "bytes": 539,
+      "dimensions": null
+    },
+    {
+      "path": "studio-B.log",
+      "sha256": "0cbc80099fb78f8da61ceaff0361c7a3acd63dea595714f69dc9898d244bd775",
+      "bytes": 541,
+      "dimensions": null
+    },
+    {
+      "path": "studio-revision.py",
+      "sha256": "f467376b7b6e1de7e1dcbd180f50ff25a797e2ee120379f20a2431fc149ba918",
+      "bytes": 1774,
+      "dimensions": null
+    },
+    {
+      "path": "studio-revision-v2.py",
+      "sha256": "18cc7e9d29a77015e26f16f1ec7ebd0cc7cd3238b74c7076c78969c4d2c97410",
+      "bytes": 1864,
+      "dimensions": null
+    },
+    {
+      "path": "studio-prereg.json",
+      "sha256": "c9b2e8672ec56b212fc95dfcc1a03b5e4284abc5eb1c6967ceb7841d856a5462",
+      "bytes": 720,
+      "dimensions": null
+    },
+    {
+      "path": "studio-prereg-v2.json",
+      "sha256": "3ee081fe8447d13eb83e0c4a5bec47daed3d03ce61ee49dd25faefba21c9b9ce",
+      "bytes": 712,
+      "dimensions": null
+    },
+    {
+      "path": "studio-visual-review.json",
+      "sha256": "1ce4b1ebf1c0bd0bd183bd2d162195a45a8b42282d5cde68d3c00c2f60757ee0",
+      "bytes": 1562,
+      "dimensions": null
+    }
+  ],
+  "noBranchRegistryNativePlacementEstimateOrOperation": true,
+  "githubParts": [
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-aa",
+      "sha": "270270bb0a54b3e2278ae11a97590a3dbd7b7805",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ab",
+      "sha": "563a2c8c81c57d2e2ed6477061999e5fd59afc37",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ac",
+      "sha": "9722e117594452e0d8182c8bc9ea38cd8142fb24",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ad",
+      "sha": "58ece8dbaa4e797650795b565cf11cf06356f01a",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ae",
+      "sha": "bbcc115e6f58a7fe23aac3f928b3ef420588736a",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-af",
+      "sha": "ce46b4033836f4fdf1bd59d172ecaa78d8027927",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ag",
+      "sha": "d9a07375fa181f716b955c7348b45ef26aaa1797",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ah",
+      "sha": "faacdaf4decb0fc70133ed277ea4a3e2c7cc80f6",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ai",
+      "sha": "fa916cc81c117289ef3047a831e3c7d0c0ca532b",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-aj",
+      "sha": "65c5232e27baa485aa733048ea64d62d791a06de",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ak",
+      "sha": "1b16be4c97134d4fc6258ba2dbd288f74d4a027a",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-al",
+      "sha": "ad334e0c63669f4dc6aba6d4939ea30e533e0998",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-am",
+      "sha": "64c9f1b094e595af36022f2fa69f10e7af928375",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-an",
+      "sha": "e3f2449b1cfa028f7d9ddd615d818d89a143d0e2",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ao",
+      "sha": "f150684d8137c83d578d8cd2bf8c543e686685f4",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ap",
+      "sha": "af3d4f8f37074a858f20138d3c8e9f65b995ad24",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-aq",
+      "sha": "d4102cca144e0e68864cd20587dcef315dc58a8b",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ar",
+      "sha": "831341903418cdd29eb401406c3622be5892a904",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-as",
+      "sha": "4710399b1e056aa6277af44b35764c63a45ff45b",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-at",
+      "sha": "9634ed874cff4ee6a7f6b2ba16bcc62795197fae",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-au",
+      "sha": "000e6d2401c9da783b0cee818b9fb83e57856aff",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-av",
+      "sha": "08966b82c8c6f889c6aae8e134bd2335cce6d3ff",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-aw",
+      "sha": "b1ed387fad93b1c38526dc0ea66f41937b9e91e4",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ax",
+      "sha": "490650ae5fef6a65aa658ca430ec099792a44156",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ay",
+      "sha": "fc9ad2574dac782526bd9a0a59a6d1e808b7dae9",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-az",
+      "sha": "1016778c9b33c14b8461d720bcdd1928178d1f26",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-ba",
+      "sha": "78b9a7b60bb038399d6d5afeb7c67fb7ad1b35be",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-bb",
+      "sha": "bbfe92d9559d5d7f993cfb78ad040ba30f74b509",
+      "shaExact": true,
+      "exact": true,
+      "chars": 96000
+    },
+    {
+      "path": "studio-A-B-original-png.zip.b64.part-bc",
+      "sha": "078ea54666060b6820460f75789f53e3657805ab",
+      "shaExact": true,
+      "exact": true,
+      "chars": 33776
+    }
+  ],
+  "reconstruction": "Concatenate aa..az,ba..bc exact UTF8 chunk text; Base64 decode; check ZIP SHA256 and local Git object SHA; unzip. Local split+decode cmp byte exact and CRC + all member exact; 29 chunk Git blob SHA/readback exact."
+}
