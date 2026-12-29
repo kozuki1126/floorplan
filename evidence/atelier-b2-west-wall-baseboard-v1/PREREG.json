@@ -1,0 +1,243 @@
+{
+  "schema": "ATELIER_B2_WEST_WALL_BASEBOARD_CG_ONLY_PREREG_V1",
+  "terminal": "SOURCE_ONLY_PLAN_NOT_RENDERED",
+  "decision": "Distinct scene-quality element after the B2 sampling HOLD and AgX observed-distribution explanation; no claim that the floor noise cause is solved. Actual B96 visible west wall and wood floor meet without material separation or architectural finish. A small physical wall-floor junction finish is a more useful scene-polish next action than another sampling-only sweep.",
+  "scope": {
+    "store": "fictional ATELIER facility interior only",
+    "scene": "B2 current exact frame4",
+    "nativeMutation": false,
+    "designAuthority": false,
+    "priceAuthority": false,
+    "constructionApproval": false,
+    "manufacturerModelIdentity": false,
+    "walkthroughAdmission": false,
+    "wholeCGQualityAdmission": false,
+    "priorB2QualityHOLDUnchanged": true,
+    "public": false
+  },
+  "sources": {
+    "nativePlan": {
+      "path": "/tmp/atelier-facility-xfx6-source-v1/candidate-private-native-v2.floorplan.json",
+      "sha256": "241bb112e42ccf440687757b1dafd6045be5e379084f38249e341ad8c1df4465"
+    },
+    "nativeGLB": {
+      "path": "/tmp/atelier-xfx6-native-1317-v1-b-raw/offline-diagnostic.glb",
+      "sha256": "0da8929e82eaef8971205caad746eea4c17113836ab229694f3e69e6c78c85b0"
+    },
+    "nativeRawReceipt": {
+      "path": "/tmp/atelier-xfx6-native-1317-v1-b-raw/receipt.json",
+      "sha256": "c6c06e90b20531d0079e3011b2168b4f1cf1190ab48de5cdd4f1f913c9d6e58c"
+    },
+    "historicalB2ReceiptSHA": "d80e258081748298571f5adde7dff65b80368e7367927916ef65b8215145f021",
+    "historicalFull96ReceiptSHA": "ae7d0b33bb59dafe29ae587e1276d2b2a7aed81d08df82e2fad99f3db53f64e9",
+    "historicalFull96IndependentSHA": "399eacd0830e44a879141a4d45c0500a0bd872dbdffa0a19cbda3d3a5a00d5f0",
+    "historicalAgXIndependentSHA": "ae965c84c9f4c419af92301af8fd53cff99c298ef84462c33fb7c37c9977e0a0",
+    "B2CanonicalSemanticSHA": "48951e1154206eebe98909d6b9c88cebbd54e6845fe524f685b628a105dc1066",
+    "B2HighOwnerMaskSHA": "59c78a721a8ea956e89046daf3b665f81df0650d821cdeb2ff99cb375cdc905f",
+    "B2HighOwnerDigest": "c916eebe9c3e082d14dbf7235c70b69a3dbb15593dd95cd99d4e252a8848e51e",
+    "B2HighOwnerVisibleCounts": {
+      "westWall": 61437,
+      "floor": 124260,
+      "westWallToFloorVerticalAdjacency": 345
+    },
+    "B2HistoricalActualManifestGit": "c3d2766e7f81a270f62482ec50de98c99f732b92",
+    "AgXActualManifestGit": "2667bfda96a5564e5de3837cd5a4f49c8084929e"
+  },
+  "sourceGeometryReadOnly": {
+    "nativeWallId": "wall-atelier-facility-west-reference",
+    "wallThicknessM": 0.12,
+    "noHostedOpenings": true,
+    "FLm": 4.2,
+    "glbComputedBoundsM": {
+      "westWall": [
+        [
+          -4.26,
+          -5.4600001,
+          4.20000002
+        ],
+        [
+          -4.14,
+          5.3400001,
+          6.99999998
+        ]
+      ],
+      "sourceFloor": [
+        [
+          -4.19999981,
+          -5.4000001,
+          4.04
+        ],
+        [
+          4.19999981,
+          5.4000001,
+          4.2
+        ]
+      ],
+      "stockFrontSalesFaceY": 2.84,
+      "frontInteriorFaceY": -5.34
+    },
+    "nativeWestWallMaterial": "mat_wall_white (壁・白塗装)",
+    "materialIndex": 37,
+    "sourceBaseColorLinear": [
+      0.85499260812105,
+      0.8148465722120952,
+      0.7230551289161951
+    ],
+    "nearestNativeFixture": "fx-atelier-windowdisplay",
+    "nativeNearestXMin": -3.85,
+    "plannedPositiveClearanceM": 0.282,
+    "stockFixtureExcludedByY": true,
+    "sourceAABBOnly": true,
+    "requiresFreshActualMeshBVHProof": true
+  },
+  "candidate": {
+    "owner": "CG_ONLY_ATELIER_WEST_BASEBOARD",
+    "interpretation": "Fictional finish option only, not manufacturer SKU or landlord/tenant ownership determination",
+    "locationM": {
+      "x": [
+        -4.14,
+        -4.132
+      ],
+      "y": [
+        -5.34,
+        2.84
+      ],
+      "z": [
+        4.2,
+        4.26
+      ]
+    },
+    "heightMm": 60,
+    "projectionMm": 8,
+    "topFrontChamferMm": 1,
+    "lengthMm": 8180,
+    "profileXZClosed": [
+      [
+        -4.14,
+        4.2
+      ],
+      [
+        -4.132,
+        4.2
+      ],
+      [
+        -4.132,
+        4.259
+      ],
+      [
+        -4.133,
+        4.26
+      ],
+      [
+        -4.14,
+        4.26
+      ]
+    ],
+    "triangles": 16,
+    "newMaterialCount": 1,
+    "newTextureCount": 0,
+    "material": {
+      "baseColorLinear": [
+        0.85499260812105,
+        0.8148465722120952,
+        0.7230551289161951
+      ],
+      "roughness": 0.55,
+      "metallic": 0,
+      "emission": 0,
+      "description": "painted trim with source wall baseColorFactor copied, separate matte finish, no artificial emissive or added lighting"
+    },
+    "allowOnlyThisAddedMeshAndMaterial": true
+  },
+  "optics": {
+    "historicalPose": {
+      "position": [
+        0.43319615912208503,
+        -1.7165980795610425,
+        5.82
+      ],
+      "aim": [
+        -2.4,
+        0.05,
+        4.55
+      ],
+      "lens": 28
+    },
+    "quaternion": [
+      0.7198495864868164,
+      0.49635571241378784,
+      0.27544599771499634,
+      0.3994709253311157
+    ],
+    "full": [
+      640,
+      360
+    ],
+    "analyticAxisAlignedBoxProjectedPixels": 2604,
+    "analyticBoxBBoxTopLeft": [
+      0,
+      120,
+      432,
+      202
+    ],
+    "analyticBoxCandidateVisibleFloorOrWest": 2100,
+    "analyticVisibleColumns": 349,
+    "approxOnly": "actual owner/BVH gates decide; source garment/rack projections intersect the 2D box but must remain in front",
+    "cropTopLeftHalfOpen": [
+      0,
+      110,
+      440,
+      215
+    ],
+    "cropNativeDimensions": [
+      440,
+      105
+    ],
+    "cropScaleRatioOfFull": 0.20052083333333334,
+    "samplePolicy": "fixed96 all arms; actual 32→96 source still does not pass full quality",
+    "noAdaptive": true,
+    "noDenoise": true,
+    "noArbitraryGlobalExposure": true
+  },
+  "execution": {
+    "state": [
+      "A0 native existing composition",
+      "B exactly one cg-only trim object+material",
+      "A1 exact inverse removal"
+    ],
+    "newOutput": "/tmp/atelier-b2-west-wall-baseboard-v1-actual",
+    "resource": "CPU1, Blender4.3.2, host preflight MemAvailable >=4.5mKiB, per-arm >=4GiB, min actual >=3GiB, tmp free >=50MiB; never concurrent with root heavy tasks",
+    "estimated": "Crop 20.052% of full resolution, expected roughly 1–2 min per fixed96 arm plus scene/static, total estimate 4–8min; not guaranteed. Fresh crop A0 vs A1 exact, historical full96 crop byte parity not assumed.",
+    "capture": "native PNG + same actual Render Result RGB32 EXR per arm; genuine B owner mask. No image edits or resizing."
+  },
+  "gates": {
+    "source": [
+      "exact physical source and historical current semantic/pointer proof",
+      "A0/A1 all source IDs/images/geometry/material/camera/light/world/sample state and owner masks exact",
+      "only one positive volume mesh:16 triangles and one neutral painted material, no existing material mutation",
+      "fresh actual A0 full owner proof exact then B dense owner with trim actual volume; A1 inverse exact"
+    ],
+    "physical": [
+      "fresh BVH or exact triangle world bounds show west wall interior plane and host-contact within 0.02mm, floor top within0.02mm",
+      "no positive volume intersection except 0.02mm float tolerance; strictly no other fixture, opening, route or CG props intersection",
+      "source fixture/CG minimum gap >=0.25m and no route clearance reduction below original predeclared threshold",
+      "trim endpoints bounded by front/stock faces, not opening, source owner remains explicit"
+    ],
+    "visible": [
+      "B actual trim owner area>=1200px and >=250 columns within crop",
+      "all original non-west-wall/floor owners byte-identical in full640 geometric owner mask; existing garments/racks cannot be occluded",
+      "no change of source opening/door geometry and no new unknown owner",
+      "A0/A1 decoded PNG exact; A0/A1 same-session EXR float exact",
+      "local B trim upper edge is measured by actual owner silhouette not image paint; report median absolute perceptual difference and edge contrast with no artificial gain",
+      "local visibility gate: at least 60% of actual trim-column support (>2 pixels) show >=4DN difference between median trim and neighbouring wall band within 1–5px; if visual not convincing report HOLD"
+    ],
+    "controls": [
+      "fixed floor, wall and garment ROI controls predeclared separately from geometry contact mask by eroded actual old owner and >=16px distance to trim projection; exact same coordinates A/B/A",
+      "non-target control linear mean drift<=5% and display mean drift<=3DN, report even if fail",
+      "no clipping increase >0.1 percentage point",
+      "B runtime<=1.2× A mean, peak process RSS<=1.05× A mean; no speed/efficiency claim merely from tiny geometry"
+    ],
+    "intendedOutcome": "Localized physically plausible wall-floor trim visual admission only if all gates and honest manual review. Preserve old whole-scene quality and sampling HOLD. No adoption without separate proof."
+  },
+  "status": "Plan only. No Blender load, no actual new geometry, no render or native edit executed."
+}

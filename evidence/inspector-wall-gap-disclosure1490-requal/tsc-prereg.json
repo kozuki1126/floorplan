@@ -1,0 +1,44 @@
+{
+  "terminal": "SOURCE_ONLY_WALL_GAP1494_FOUR_TSC_ROOT_PREREG",
+  "source": [
+    1494,
+    "6ef0e6286a24d345d95ec52edc8e42db0926a5120f835586e1ff1b16d0819659"
+  ],
+  "priorInitialActual": "1f64903306f83ac1a0c315684e2998f5e6b840bc",
+  "entries": [
+    {
+      "file": "run-tsc.py",
+      "bytes": 6019,
+      "sha256": "b231479dbb11abd710fe376e82b7b42b7b1ee1ea18002020e9595659059cfc02",
+      "git": "ad061d713849877735f289806ddd3e0fa5702e33",
+      "path": "evidence/inspector-wall-gap-disclosure1490-requal/run-tsc.py"
+    },
+    {
+      "file": "tsc-plan.json",
+      "bytes": 15432,
+      "sha256": "777510d33681b7ae9cd0e12cdd5644a9b80c0251319db78be9e11c7a2450cd64",
+      "git": "1d1fd763ddc83d9c19e1c5a25f7d1e074367365c",
+      "path": "evidence/inspector-wall-gap-disclosure1490-requal/tsc-plan.json"
+    },
+    {
+      "file": "prepare-tsc-plan.py",
+      "bytes": 5053,
+      "sha256": "0a14dedaed254438d104568448091c3b16b42b62c6779ac6466da761d1de03da",
+      "git": "ba417bb0e034b1fd585ca645f2ae983cb233a8ca",
+      "path": "evidence/inspector-wall-gap-disclosure1490-requal/prepare-tsc-plan.py"
+    }
+  ],
+  "rootCommand": "python -B /tmp/inspector-wall-gap-disclosure1490-requal/run-tsc.py --root-authorized-wall-gap-tsc",
+  "expectedCompact": [
+    1494,
+    "7856000125071cd8669df316f85e1daaa9f9119dbf493d2f991cfefe9f5dbdd6"
+  ],
+  "expectedCompactExtended": [
+    1494,
+    "f36db261c406a74577d95a3bd6a161fc1b407e5251519968a3521822afe5e5a2"
+  ],
+  "noTscExecuted": true,
+  "noStageExecuted": true,
+  "noBrowser": true,
+  "noAdoption": true
+}
