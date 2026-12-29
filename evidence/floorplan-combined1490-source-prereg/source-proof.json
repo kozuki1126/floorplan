@@ -1,0 +1,330 @@
+{
+  "terminal": "SOURCE_ONLY_COMBINED1490_3_LANES_EXACT",
+  "baseCommit": "0f4076bd9673c22459366ba7c28fa31f3b5e690a",
+  "baseSource": [
+    1490,
+    "ea17acde35c89824d353ea64f852ba20e5059807c33d40ca2f989f2c9678ba0c"
+  ],
+  "candidateSource": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "laneCandidateSource": {
+    "compact": [
+      1494,
+      "6ef0e6286a24d345d95ec52edc8e42db0926a5120f835586e1ff1b16d0819659"
+    ],
+    "tenant": [
+      1495,
+      "c3f15ebc1114034c9e70413594a5402d1b207ddaae2869bc5dc9e674a875aaa7"
+    ],
+    "bl031": [
+      1495,
+      "7d7d4a4e4aa6cd407e755d2009165d21f68ba8fb745bb3278580eb9f50062305"
+    ]
+  },
+  "sourceEntries": {
+    "src/components/InspectorCompactWallGapDisclosureV1.test.tsx": {
+      "lane": "compact",
+      "old": null,
+      "new": {
+        "bytes": 4036,
+        "sha256": "6fe6cb567db1db2ed25e567258d74348cd9ec50ad075f95e1156636811c0eafb",
+        "git": "54f5c6f3bc960a9e9277ca7e25513e56b7f371b7"
+      }
+    },
+    "src/components/InspectorCompactWallGapDisclosureV1.tsx": {
+      "lane": "compact",
+      "old": null,
+      "new": {
+        "bytes": 3139,
+        "sha256": "d98828e736519ccbbb06a80a8be6e5840540955bd313041ad624e54a3d4f121c",
+        "git": "d4ccb3173d60bdd82271790af30375b37cf8396c"
+      }
+    },
+    "src/lib/inspectorCompactWallGapBuildV1.test.tsx": {
+      "lane": "compact",
+      "old": null,
+      "new": {
+        "bytes": 4951,
+        "sha256": "bd0b9166885ebd210cdffca2c8ae347e4116f1c2197dda61fe033083972c1650",
+        "git": "5d64cd4aa8ef8dae05bab08cf77e7b6a973b7eab"
+      }
+    },
+    "src/lib/inspectorCompactWallGapBuildV1.ts": {
+      "lane": "compact",
+      "old": null,
+      "new": {
+        "bytes": 7168,
+        "sha256": "9a0d415a4005db717aba1d00f93eb5a2a0a4a1c38790a0eeb372b13e9e230fb8",
+        "git": "68741136ca82fe1b60b2c3ec112df30e1a92bb89"
+      }
+    },
+    "src/lib/tenantHandoffCoveragePrivateBuildV1.test.ts": {
+      "lane": "tenant",
+      "old": null,
+      "new": {
+        "bytes": 2173,
+        "sha256": "46111ae8237409673058fde0f43e5d2987f0927d7c221ccd83be95786ffc10dc",
+        "git": "ef241848663b5abe638625c1c6a59bbfe7164031"
+      }
+    },
+    "src/lib/tenantHandoffCoveragePrivateBuildV1.ts": {
+      "lane": "tenant",
+      "old": null,
+      "new": {
+        "bytes": 3598,
+        "sha256": "14d6181c00b53d38e308098bcf61abaca828230677e9062adc490d8c2da55fc3",
+        "git": "71fcc35ab2e03359de0bb21a168ccff140f3416e"
+      }
+    },
+    "src/lib/tenantHandoffCoverageV1.ts": {
+      "lane": "tenant",
+      "old": null,
+      "new": {
+        "bytes": 7510,
+        "sha256": "bdf1c3a83ecaf3152717bb07efa8d89b913c39d0c40c2c729ed427938008a77d",
+        "git": "21e71c4f0de5fda69f22017caad347217b10e214"
+      }
+    },
+    "src/components/TenantHandoffCoveragePanelV1.tsx": {
+      "lane": "tenant",
+      "old": null,
+      "new": {
+        "bytes": 4008,
+        "sha256": "63208115b7538045764e1f419b2e13ee462d6a22ef129e925b74eab817815c03",
+        "git": "38bbb7ea2896859326fc3b86a65d613dbb8dfcd1"
+      }
+    },
+    "src/lib/tenantHandoffCoverageV1.test.tsx": {
+      "lane": "tenant",
+      "old": null,
+      "new": {
+        "bytes": 5242,
+        "sha256": "18e43f7a6f83cbaf066284a8b4316e806d079d6907d3ed963f59050a2077ff13",
+        "git": "ef5b71b64d1549b00faa34feb04cfcd962c9df1d"
+      }
+    },
+    "src/lib/archiveBL031PrivateLegacyTransformV1.test.tsx": {
+      "lane": "bl031",
+      "old": null,
+      "new": {
+        "bytes": 7071,
+        "sha256": "16f0d3528f451a19a7ef349254217e3f2673062b5bae41e2bb67e85b52cc35cb",
+        "git": "ed044257268504455600e2fc37971519c79ae4fb"
+      }
+    },
+    "src/lib/archiveBL031PrivateLegacyTransformV1.ts": {
+      "lane": "bl031",
+      "old": null,
+      "new": {
+        "bytes": 1708,
+        "sha256": "faed79ec53e687ade758343785c51cacececb8b4877ae0a8d02628adbe54088c",
+        "git": "873904ad0833c0bdaee73615f17d798a0a5e2d21"
+      }
+    },
+    "src/lib/archiveBL031PlanComparisonV1.ts": {
+      "lane": "bl031",
+      "old": null,
+      "new": {
+        "bytes": 7223,
+        "sha256": "8fe4d2d79a60cb93210f65695990211c2ca4b52e7b7472e1bb058a2c4de2bfd6",
+        "git": "a1bfc3fd681c470c554aa39ad2ada9679f78d1b7"
+      }
+    },
+    "src/lib/archiveBL031PlanComparisonV1.test.tsx": {
+      "lane": "bl031",
+      "old": null,
+      "new": {
+        "bytes": 7537,
+        "sha256": "b75023727afd5082b05ee2d7c3dd7f79a25fba28a43e1e60e30371be14cec1b6",
+        "git": "41696c95809ddca5574dcfa1b9e43e09b18f94a9"
+      }
+    },
+    "src/components/ArchiveBL031PlanComparisonCardV1.tsx": {
+      "lane": "bl031",
+      "old": null,
+      "new": {
+        "bytes": 4647,
+        "sha256": "71d2acc08f63d206e1cd7d70412787c6f77c340e4689bbbbbe9e3015d4db099a",
+        "git": "3c8b270d1e79816a7104e0fcdf087609a7fc584d"
+      }
+    },
+    "vite.config.ts": {
+      "lane": "combined-9-insertions",
+      "old": {
+        "bytes": 18946,
+        "sha256": "21f12af3fe6bf2167722dc82f9b752b0e48088e872e03c052c4d30cb0cecd9eb",
+        "git": "261fe0e35d44ae911cd508f891f18d8a4c368ace"
+      },
+      "new": {
+        "bytes": 20287,
+        "sha256": "1d63d63c7ff1964cd4b970d33388aa794bbd594bd073d95dd1f118ca6530cc07",
+        "git": "9cb656f8779c57198ef1ed1ef859a2503ad383e7"
+      }
+    }
+  },
+  "viteLaneEdits": {
+    "compact": [
+      {
+        "before": "import {resolveFloorPointCompactTouchBuildV1,transformFloorPointCompactEditorV1,transformFloorPointCompactControlsV1} from './src/lib/floorPointCompactTouchPrivateBuildV1';",
+        "after": "import {resolveFloorPointCompactTouchBuildV1,transformFloorPointCompactEditorV1,transformFloorPointCompactControlsV1} from './src/lib/floorPointCompactTouchPrivateBuildV1';\nimport {transformInspectorCompactWallGapV1} from './src/lib/inspectorCompactWallGapBuildV1';"
+      },
+      {
+        "before": " if(path===floorPointKeyboardControlsPath)return {code:transformFloorPointCompactControlsV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};",
+        "after": " if(path===floorPointKeyboardControlsPath)return {code:transformFloorPointCompactControlsV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};\n if(path===floorPointInspectorPath)return {code:transformInspectorCompactWallGapV1(code,createHash('sha256').update(code,'utf8').digest('hex'),floorPointExtended),map:null};"
+      }
+    ],
+    "tenant": [
+      {
+        "before": "import {resolveHibikiHierarchyReferenceBuildV1,transformHibikiHierarchyReferenceAppV1,transformHibikiHierarchyReferencePanelV1} from './src/lib/hibikiHierarchyReferencePrivateBuildV1';",
+        "after": "import {resolveTenantHandoffCoveragePrivateBuildV1,transformTenantHandoffCoveragePrivateAppV1} from './src/lib/tenantHandoffCoveragePrivateBuildV1';\nimport {resolveHibikiHierarchyReferenceBuildV1,transformHibikiHierarchyReferenceAppV1,transformHibikiHierarchyReferencePanelV1} from './src/lib/hibikiHierarchyReferencePrivateBuildV1';"
+      },
+      {
+        "before": "const hibikiHierarchyReferencePrivate=resolveHibikiHierarchyReferenceBuildV1(process.env);",
+        "after": "const tenantHandoffCoveragePrivate=resolveTenantHandoffCoveragePrivateBuildV1(process.env);\nconst hibikiHierarchyReferencePrivate=resolveHibikiHierarchyReferenceBuildV1(process.env);"
+      },
+      {
+        "before": "const openingPairAppPath=fileURLToPath(new URL('./src/App.tsx',import.meta.url)).replace(/\\\\/g,'/');",
+        "after": "const openingPairAppPath=fileURLToPath(new URL('./src/App.tsx',import.meta.url)).replace(/\\\\/g,'/');\nconst tenantHandoffCoveragePlugin:Plugin={name:'floorplan-private-tenant-handoff-coverage-v1',enforce:'pre',transform(code,id){\n  const path=id.replace(/\\\\/g,'/');return path===openingPairAppPath?{code:transformTenantHandoffCoveragePrivateAppV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null}:null;\n}};"
+      },
+      {
+        "before": "  plugins: [...(openingPairPrivate?",
+        "after": "  plugins: [...(tenantHandoffCoveragePrivate?[tenantHandoffCoveragePlugin]:[]),...(openingPairPrivate?"
+      }
+    ],
+    "bl031": [
+      {
+        "before": "import {resolveArchiveGeneratedPrivateBuildV3,transformArchiveGeneratedPrivateAppV3,EQUIPMENT_PRIVATE_TRANSPORTS_V3,equipmentPrivateTransportFileV3} from './src/lib/archiveGeneratedPrivateBuildTransformV3';",
+        "after": "import {resolveArchiveGeneratedPrivateBuildV3,transformArchiveGeneratedPrivateAppV3,EQUIPMENT_PRIVATE_TRANSPORTS_V3,equipmentPrivateTransportFileV3} from './src/lib/archiveGeneratedPrivateBuildTransformV3';\nimport {transformArchiveBL031PrivateLegacyV1} from './src/lib/archiveBL031PrivateLegacyTransformV1';"
+      },
+      {
+        "before": "const archiveGeneratedPrivatePlugin:Plugin={name:'floorplan-private-generated-archive-reference-v1',enforce:'pre',transform(code,id){",
+        "after": "const archiveBL031LegacyPanelPath=fileURLToPath(new URL('./src/components/ArchiveGeneratedReferencePanelV1.tsx',import.meta.url)).replace(/\\\\/g,'/');\nconst archiveGeneratedPrivatePlugin:Plugin={name:'floorplan-private-generated-archive-reference-v1',enforce:'pre',transform(code,id){"
+      },
+      {
+        "before": "  return path===openingPairAppPath?{code:(archiveGeneratedV3Private?transformArchiveGeneratedPrivateAppV3:archiveGeneratedV2Private?transformArchiveGeneratedPrivateAppV2:transformArchiveGeneratedPrivateAppV1)(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null}:null;",
+        "after": "  if(archiveGeneratedV3Private&&path===archiveBL031LegacyPanelPath)return {code:transformArchiveBL031PrivateLegacyV1(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};\n  return path===openingPairAppPath?{code:(archiveGeneratedV3Private?transformArchiveGeneratedPrivateAppV3:archiveGeneratedV2Private?transformArchiveGeneratedPrivateAppV2:transformArchiveGeneratedPrivateAppV1)(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null}:null;"
+      }
+    ]
+  },
+  "viteCommutativeAllSixOrders": true,
+  "vitaInverseExact": true,
+  "h1RoutingExact": [
+    "import {resolveHibikiHierarchyReferenceBuildV1,transformHibikiHierarchyReferenceAppV1,transformHibikiHierarchyReferencePanelV1} from './src/lib/hibikiHierarchyReferencePrivateBuildV1';",
+    "const hibikiHierarchyReferencePrivate=resolveHibikiHierarchyReferenceBuildV1(process.env);",
+    "  if(path===openingPairAppPath)return {code:(hibikiHierarchyReferencePrivate?transformHibikiHierarchyReferenceAppV1:transformHibikiLinkedPrimaryPrivateAppV4)(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};",
+    "  if(path===openingPairPanelPath)return {code:(hibikiHierarchyReferencePrivate?transformHibikiHierarchyReferencePanelV1:transformHibikiLinkedPrimaryPrivatePanelV4)(code,createHash('sha256').update(code,'utf8').digest('hex')),map:null};",
+    "  define: { __FLOORPLAN_PRIVATE_W5_V4__: JSON.stringify(privateW5), ...(atelierReferencePrivate?{__FLOORPLAN_PRIVATE_ATELIER_DRAWING_CHAIN_V1__:JSON.stringify(true)}:{}), ...(yoruHierarchyReferencePrivate?{__FLOORPLAN_PRIVATE_YORU_HIERARCHY_REFERENCE_V1__:JSON.stringify(true)}:{}), ...((hibikiContinuationPrivate||hibikiLinkedPrimaryPrivate||hibikiLinkedPrimaryV4Private)?{__FLOORPLAN_PRIVATE_CONTINUATION_SCHEDULE_ZIP_V2__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryPrivate?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V3__:JSON.stringify(true)}:{}), ...(hibikiLinkedPrimaryV4Private?{__FLOORPLAN_PRIVATE_HIBIKI_LINKED_PRIMARY_V4__:JSON.stringify(true)}:{}), ...(hibikiHierarchyReferencePrivate?{__FLOORPLAN_PRIVATE_HIBIKI_HIERARCHY_V1__:JSON.stringify(true)}:{}), ...(hibikiNativeContinuationPdf?{__FLOORPLAN_PRIVATE_HIBIKI_NATIVE_CONTINUATION_PDF_V1__:JSON.stringify(true)}:{}), ...(hibikiFullNativePdfV2?{__FLOORPLAN_PRIVATE_HIBIKI_FULL_NATIVE_PDF_V2__:JSON.stringify(true)}:{}) },"
+  ],
+  "allInheritedSourceBytesUnchanged": true,
+  "physicalProfiles": {
+    "compact": {
+      "source": [
+        1504,
+        "a73b573652321aa4c86e8acaa04145b009b2ec97fa7b491dc7634d0666e25630"
+      ],
+      "changedFiles": {
+        "src/components/Editor2DFloorPointPilot.tsx": [
+          324213,
+          "84da64a6b63837b15318c27f9ed8ccf16c9adbb5ca3db4fb65d04c817c211098"
+        ],
+        "src/components/FloorPointPlacementPilotControls.tsx": [
+          13130,
+          "0449123d3ebc68605775978a1c43b28199879544f81c04590040c2fc90180458"
+        ],
+        "src/AppFloorPointPilot.tsx": [
+          277778,
+          "1fadf2a9673d18faf32277322136d855caabf58a4906f5dca4a952953a5e72a5"
+        ],
+        "src/components/InspectorFloorPointPilot.tsx": [
+          212170,
+          "d44331c643b52d6a0c4168ed7bd660445f1c1c679713730965be75587b24aac7"
+        ]
+      },
+      "stepsFrom": "exact prior compact1494 physical TSC plan",
+      "priorPhysicalSource": [
+        1494,
+        "7856000125071cd8669df316f85e1daaa9f9119dbf493d2f991cfefe9f5dbdd6"
+      ]
+    },
+    "compact-extended": {
+      "source": [
+        1504,
+        "ecab40b9f7d8e22ff558ca4b4f08b2534275e84501433eb4a79cfdc4ca588d2a"
+      ],
+      "changedFiles": {
+        "src/lib/floorPointPlacementIntentV1.ts": [
+          14909,
+          "6f4b8c55c4fa67365bd54d736e40fd89faa4008797ab055d8f213f579fadfb00"
+        ],
+        "src/components/InspectorFloorPointPilot.tsx": [
+          212379,
+          "ed5e6eac1a6acd66fc0d8e6db69c15c268c7bd054b05783d0932c612f717763e"
+        ],
+        "src/components/Editor2DFloorPointPilot.tsx": [
+          324213,
+          "84da64a6b63837b15318c27f9ed8ccf16c9adbb5ca3db4fb65d04c817c211098"
+        ],
+        "src/components/FloorPointPlacementPilotControls.tsx": [
+          13130,
+          "0449123d3ebc68605775978a1c43b28199879544f81c04590040c2fc90180458"
+        ],
+        "src/AppFloorPointPilot.tsx": [
+          277778,
+          "1fadf2a9673d18faf32277322136d855caabf58a4906f5dca4a952953a5e72a5"
+        ]
+      },
+      "stepsFrom": "exact prior compact1494 physical TSC plan",
+      "priorPhysicalSource": [
+        1494,
+        "f36db261c406a74577d95a3bd6a161fc1b407e5251519968a3521822afe5e5a2"
+      ]
+    },
+    "tenant": {
+      "source": [
+        1504,
+        "b6701a2cfab20f700ab46b2fcbcc278d63d30de7e42a34e9052fc83796468b4e"
+      ],
+      "changedFiles": {
+        "src/App.tsx": [
+          268825,
+          "157b85778cc5f18c8992298cdeca43111e76b3f7523bf7409f924c7dd4c22d6e"
+        ]
+      },
+      "priorPhysicalSource": [
+        1495,
+        "9045aa4ff31dbfd06bf27bb4b6deca65f2259c76afa7a7673486cd6de8cafcdb"
+      ]
+    },
+    "archive-v3": {
+      "source": [
+        1504,
+        "2581ebf02347e6d523d666e0c6f162f1b3f41e1438c42f487095b36cb3ced922"
+      ],
+      "changedFiles": {
+        "src/App.tsx": [
+          270167,
+          "8c2cb1784ffc724a784740647ee18a1026c60902810dee826e340b80ccd6b602"
+        ],
+        "src/components/ArchiveGeneratedReferencePanelV1.tsx": [
+          12169,
+          "65b8fab9ecb20ee29abbdbae2d12c9a50906d00992907f7e07a927a91b5b069b"
+        ]
+      },
+      "priorPhysicalSource": [
+        1495,
+        "4e0dd72200563bfa730992bf1098b6b0dc24cbfb06f58b7736a6123f766d2b9c"
+      ]
+    }
+  },
+  "tenantAndArchiveAppBothTransformSameFileButMutuallyExclusive": true,
+  "tenantNewFlagOnly": true,
+  "noNewCompactOrV3Flag": true,
+  "noStageOrActual": true,
+  "noBrowserOrAdoption": true
+}
