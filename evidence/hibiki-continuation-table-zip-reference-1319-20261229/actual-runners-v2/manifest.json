@@ -1,0 +1,94 @@
+{
+  "terminal": "HIBIKI_ACTUAL_WORKER_V2_SOURCE_ONLY_FIRST_IMPORT_ANALYSIS_HOLD_PRESERVED",
+  "sourceCandidateManifest": "950ec405e0dde791ac113ec3a57253241d28f278",
+  "source": [
+    1319,
+    "dd81411d4f5fb30af80605f0bc359558c5583921328d6c9abf135c324a6f05eb"
+  ],
+  "firstHold": {
+    "terminal": "VITEST_IMPORT_ANALYSIS_NO_TESTS",
+    "reason": "External config did not inherit original Vite GLB asset include; .glb?inline parsed as JS",
+    "logGit": "ae2a99b0609c81cad7f0e203f727a032f2f5d732",
+    "actualTests": 0,
+    "filesNone": true
+  },
+  "v1": [
+    {
+      "path": "evidence/hibiki-continuation-table-zip-reference-1319-20261229/actual-runners/v1/independent-render.py",
+      "size": 4976,
+      "sha256": "ca9f844ae99fd1cb309ed5d2ca6cddc6eed95b0054bcf435c094a2c28fa7e3a6",
+      "git": "b3a6f32d2bd3e8cc327826637dca8d02b68fa204",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/hibiki-continuation-table-zip-reference-1319-20261229/actual-runners/v1/run-actual.py",
+      "size": 1294,
+      "sha256": "fcd79ebf1900f1316f76291114995f4c1966106271b7e8e9b298142f31d404c7",
+      "git": "22e800b21a243036f12d402d25d0c4439d9e06eb",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/hibiki-continuation-table-zip-reference-1319-20261229/actual-runners/v1/vitest.actual.config.mjs",
+      "size": 147,
+      "sha256": "2f782e833a4ec7ef326bc14f8b97866fd4fcfd99ce60091f9af6f4fa76cd9223",
+      "git": "2e5faab13d75b208e14ac8c0045a2ec7e7ecf237",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/hibiki-continuation-table-zip-reference-1319-20261229/actual-runners/v1/actual-worker.test.ts",
+      "size": 4797,
+      "sha256": "b42f20136445b498ed0e1d78a2b565d8edd987ba9ee38476a49eb52c20efaacf",
+      "git": "f4197d5ac06ba79dc3aa45d8b4ad4a8f8b8ea23e",
+      "readbackExact": true
+    }
+  ],
+  "v2": [
+    {
+      "path": "evidence/hibiki-continuation-table-zip-reference-1319-20261229/actual-runners/v2/run-actual.py",
+      "size": 2185,
+      "sha256": "b4ff1b68f6a997a3623ae1081deb0ac16ecb6094b59ef43bca7c61dc6b9f7a27",
+      "git": "aa70337b1793b194c78847f75059bb097348988a",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/hibiki-continuation-table-zip-reference-1319-20261229/actual-runners/v2/independent-render.py",
+      "size": 4976,
+      "sha256": "ca9f844ae99fd1cb309ed5d2ca6cddc6eed95b0054bcf435c094a2c28fa7e3a6",
+      "git": "b3a6f32d2bd3e8cc327826637dca8d02b68fa204",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/hibiki-continuation-table-zip-reference-1319-20261229/actual-runners/v2/actual-worker.test.ts",
+      "size": 4572,
+      "sha256": "22c26955ddecdca7e1e38bfd73af85ca1fa008bd3d0c59674f0bffcf5cd2f9d8",
+      "git": "2fa8c9cf2eb9ee9d4d35d4dd1020321e942eb84a",
+      "readbackExact": true
+    },
+    {
+      "path": "evidence/hibiki-continuation-table-zip-reference-1319-20261229/actual-runners/v1/actual-worker.log",
+      "size": 1593,
+      "sha256": "fee377be07e6b722f06edcfdc753d3a40be7577838e820c5debd298c86085250",
+      "git": "ae2a99b0609c81cad7f0e203f727a032f2f5d732",
+      "readbackExact": true
+    }
+  ],
+  "corrected": {
+    "distinctPhysicalCopyOfExactStage": true,
+    "sourceUnchanged": true,
+    "scripts66Exact": true,
+    "originalViteConfigByteExact": true,
+    "assetAndNodeModulesSymlinksPreserved": true,
+    "workerOutsideSrcAndScripts": true,
+    "originalViteConfigUsed": true,
+    "noThresholdRelaxation": true
+  },
+  "commands": [
+    "python /tmp/hibiki-continuation-zip-1319-actual-runners-v2/run-actual.py",
+    "python /tmp/hibiki-continuation-zip-1319-actual-runners-v2/independent-render.py"
+  ],
+  "actualV2Run": false,
+  "adoption": false,
+  "publicExport": false,
+  "primaryPlanRendered": false,
+  "jisCertification": false
+}
