@@ -1,0 +1,46 @@
+{
+  "terminal": "SOURCE_ONLY_PRELAUNCH_HOLD_RESOURCE_HEADROOM",
+  "noRender": true,
+  "rootOnly": true,
+  "files": [
+    {
+      "path": "PREREG.md",
+      "sha256": "d5ceeee935160bfc0ea6c0d2cbcdec19d94d52735b0d435fcc24c6d841115e54",
+      "gitBlob": "d336dede6b12dbd9afef05495dd98f53678965ed",
+      "readback": true
+    },
+    {
+      "path": "render.py",
+      "sha256": "c86bcc4d80bb0f47eb697fb3a0068a1213b560c418f1547d8a314fda7620cf45",
+      "gitBlob": "aae2626317f71f01b39ff75f4edca7a35c006654",
+      "readback": true
+    },
+    {
+      "path": "run.py",
+      "sha256": "499430220e5e62fbb51592b99da947ed0fbac937682daa25dd0a137cfa9aff51",
+      "gitBlob": "69e27de598b00cd6013f1c74b4354849db3ee37b",
+      "readback": true
+    },
+    {
+      "path": "audit.py",
+      "sha256": "eea53c336cd39eed8abfca9b2f15213d60761d25c7dd3a3aed2c2a29599a0118",
+      "gitBlob": "72d4fd2ceebf5c7c6c1cc9669535d64b4cc005ce",
+      "readback": true
+    },
+    {
+      "path": "stream-exr.py",
+      "sha256": "a8967584b359a903662bb1cf61c41672b4fd0a3c52054f7b0f74c25a2bc6b494",
+      "gitBlob": "915de84c7b673aa556b95227f9c525f5f401f379",
+      "readback": true
+    },
+    {
+      "path": "pins.txt",
+      "sha256": "dfe6060db8b712a427e7252b520929191034c64c80553e3702cba14e57db9688",
+      "gitBlob": "fe1b2596496beece3e61c8f57849e41f337000f9",
+      "readback": true
+    }
+  ],
+  "resourceDiagnostic": "2560x1440 fixed4 A0/2048 B/512 A1/2048, native internal tiles, all full raw decoded RGBA/sample count and PNG RGB exact",
+  "currentSafety": "host approx4.45GiB, tmp947MiB; requires6GiB host and1.5GiB tmp per arm",
+  "restoration": "Restore all files to /tmp/atelier-native-tile-source-v1 and sha256sum -c pins.txt; old source/runtime pins are existing archived artifacts; do not run until root explicit and safety pass."
+}

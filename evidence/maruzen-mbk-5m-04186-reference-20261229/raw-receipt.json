@@ -1,0 +1,3054 @@
+{
+  "terminal": "PASS_MBK5M_04186_RAW_REFERENCE_ONLY_NOT_ADOPTED",
+  "rows": [
+    {
+      "lod": "near",
+      "sha256": "731ced3e29024a9263244714ddbc61fc01271ab7daac75749d4dc47a7ce0658e",
+      "bytes": 89212,
+      "triangles": 1508,
+      "draws": 5,
+      "boundsMm": [
+        [
+          -350.0000005005859,
+          350.0000238418579
+        ],
+        [
+          -400.0000059604645,
+          400.0000059604645
+        ],
+        [
+          0.0,
+          850.0000238418579
+        ]
+      ],
+      "maxErrorMm": 2.384185791015625e-05,
+      "checks": {
+        "sourceEnvelope1um": true,
+        "triangleBudget": true,
+        "nondegenerate": true,
+        "positiveNormals": true,
+        "manifoldWeldPerMaterial": true,
+        "noExactDuplicateFacesWithinOrAcrossMaterials": true,
+        "fourIndependentMaterialRolesPlusBody": true,
+        "sevenPairedContinuousAngleRails": true,
+        "exact85PitchAndInferredHorizontalLipRay": true,
+        "explicitInferred720DepthAndUnscaled45x20RailSection": true,
+        "emptyRackCenterNoRailOrTray": true,
+        "feetFourCentersExact": true,
+        "feet150mmAndBody660mm": true,
+        "topCap40mmAndSourceT1p2": true,
+        "distinct5MvsExactPrior4MRaw": true
+      },
+      "roles": {
+        "SUS430_No4_top_reference": {
+          "triangles": 28,
+          "normalMinCosine": 1,
+          "minCrossLengthM2": 0.0008371341790009978,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                -350.0,
+                350.0
+              ],
+              [
+                -400.0,
+                400.0
+              ],
+              [
+                810.0,
+                850.0
+              ]
+            ]
+          ]
+        },
+        "SUS430_No4_body_reference": {
+          "triangles": 60,
+          "normalMinCosine": 1,
+          "minCrossLengthM2": 5.194933139085478e-05,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                349.0,
+                350.0
+              ],
+              [
+                -388.0,
+                400.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                -348.95,
+                -297.0
+              ],
+              [
+                -388.0,
+                -387.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                -348.95,
+                348.95
+              ],
+              [
+                399.0,
+                400.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                126.0,
+                348.95
+              ],
+              [
+                -388.0,
+                -387.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                -350.0,
+                -349.0
+              ],
+              [
+                -388.0,
+                400.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ]
+          ]
+        },
+        "SUS430_inner_reference": {
+          "triangles": 36,
+          "normalMinCosine": 1,
+          "minCrossLengthM2": 0.0006599915289875469,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                126.0,
+                127.0
+              ],
+              [
+                -387.5,
+                398.5
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                -349.0,
+                349.0
+              ],
+              [
+                -387.5,
+                398.5
+              ],
+              [
+                150.0,
+                151.2
+              ]
+            ],
+            [
+              [
+                -297.0,
+                -296.0
+              ],
+              [
+                -387.5,
+                398.5
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ]
+          ]
+        },
+        "SUS430_rail_1p2mm_reference": {
+          "triangles": 280,
+          "normalMinCosine": 1,
+          "minCrossLengthM2": 2.2559774341956995e-05,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                728.8,
+                748.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                473.8,
+                493.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                388.8,
+                408.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                303.8,
+                323.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                218.8,
+                238.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                643.8,
+                663.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                643.8,
+                663.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                218.8,
+                238.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                388.8,
+                408.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                303.8,
+                323.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                558.8,
+                578.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                728.8,
+                748.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                558.8,
+                578.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                473.8,
+                493.8
+              ]
+            ]
+          ]
+        },
+        "SUS304_adjuster_reference": {
+          "triangles": 1104,
+          "normalMinCosine": 0.9999999626087654,
+          "minCrossLengthM2": 1.76368687222761e-06,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                -336.0,
+                -260.0
+              ],
+              [
+                310.0,
+                386.0
+              ],
+              [
+                24.0,
+                150.0
+              ]
+            ],
+            [
+              [
+                -316.0,
+                -280.0
+              ],
+              [
+                -352.0,
+                -316.0
+              ],
+              [
+                0.0,
+                8.0
+              ]
+            ],
+            [
+              [
+                -308.0,
+                -288.0
+              ],
+              [
+                -344.0,
+                -324.0
+              ],
+              [
+                8.0,
+                24.0
+              ]
+            ],
+            [
+              [
+                280.0,
+                316.0
+              ],
+              [
+                -352.0,
+                -316.0
+              ],
+              [
+                0.0,
+                8.0
+              ]
+            ],
+            [
+              [
+                288.0,
+                308.0
+              ],
+              [
+                338.0,
+                358.0
+              ],
+              [
+                8.0,
+                24.0
+              ]
+            ],
+            [
+              [
+                280.0,
+                316.0
+              ],
+              [
+                330.0,
+                366.0
+              ],
+              [
+                0.0,
+                8.0
+              ]
+            ],
+            [
+              [
+                288.0,
+                308.0
+              ],
+              [
+                -344.0,
+                -324.0
+              ],
+              [
+                8.0,
+                24.0
+              ]
+            ],
+            [
+              [
+                260.0,
+                336.0
+              ],
+              [
+                310.0,
+                386.0
+              ],
+              [
+                24.0,
+                150.0
+              ]
+            ],
+            [
+              [
+                260.0,
+                336.0
+              ],
+              [
+                -372.0,
+                -296.0
+              ],
+              [
+                24.0,
+                150.0
+              ]
+            ],
+            [
+              [
+                -316.0,
+                -280.0
+              ],
+              [
+                330.0,
+                366.0
+              ],
+              [
+                0.0,
+                8.0
+              ]
+            ],
+            [
+              [
+                -308.0,
+                -288.0
+              ],
+              [
+                338.0,
+                358.0
+              ],
+              [
+                8.0,
+                24.0
+              ]
+            ],
+            [
+              [
+                -336.0,
+                -260.0
+              ],
+              [
+                -372.0,
+                -296.0
+              ],
+              [
+                24.0,
+                150.0
+              ]
+            ]
+          ]
+        }
+      },
+      "footCentersMm": [
+        [
+          -298.0,
+          -334.0
+        ],
+        [
+          -298.0,
+          348.0
+        ],
+        [
+          298.0,
+          -334.0
+        ],
+        [
+          298.0,
+          348.0
+        ]
+      ],
+      "railWitness": [
+        {
+          "side": -1,
+          "level": 1,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              218.8,
+              238.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 2,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              303.8,
+              323.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 3,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              388.8,
+              408.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 4,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              473.8,
+              493.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 5,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              558.8,
+              578.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 6,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              643.8,
+              663.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 7,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              728.8,
+              748.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 1,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              218.8,
+              238.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 2,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              303.8,
+              323.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 3,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              388.8,
+              408.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 4,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              473.8,
+              493.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 5,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              558.8,
+              578.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 6,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              643.8,
+              663.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 7,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              728.8,
+              748.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        }
+      ],
+      "topThicknessRayWitness": [
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ]
+      ],
+      "bad": [],
+      "staticTrayHorizontalOverlapReferenceMm": 34,
+      "staticTray600DepthAssumedRail720": true,
+      "distinct4MReferenceSHA": "0cfdb205b35909e1b358dc2742d899ecae876f5f9d580330b152c2569267b3f1"
+    },
+    {
+      "lod": "mid",
+      "sha256": "c4c5fa88eb879469b11e73d472e703146b8271dd036e4c7a1fd6f4babfd55d6d",
+      "bytes": 58104,
+      "triangles": 932,
+      "draws": 5,
+      "boundsMm": [
+        [
+          -350.0000005005859,
+          350.0000238418579
+        ],
+        [
+          -400.0000059604645,
+          400.0000059604645
+        ],
+        [
+          0.0,
+          850.0000238418579
+        ]
+      ],
+      "maxErrorMm": 2.384185791015625e-05,
+      "checks": {
+        "sourceEnvelope1um": true,
+        "triangleBudget": true,
+        "nondegenerate": true,
+        "positiveNormals": true,
+        "manifoldWeldPerMaterial": true,
+        "noExactDuplicateFacesWithinOrAcrossMaterials": true,
+        "fourIndependentMaterialRolesPlusBody": true,
+        "sevenPairedContinuousAngleRails": true,
+        "exact85PitchAndInferredHorizontalLipRay": true,
+        "explicitInferred720DepthAndUnscaled45x20RailSection": true,
+        "emptyRackCenterNoRailOrTray": true,
+        "feetFourCentersExact": true,
+        "feet150mmAndBody660mm": true,
+        "topCap40mmAndSourceT1p2": true,
+        "distinct5MvsExactPrior4MRaw": true
+      },
+      "roles": {
+        "SUS430_No4_top_reference": {
+          "triangles": 28,
+          "normalMinCosine": 1,
+          "minCrossLengthM2": 0.0008371341790009978,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                -350.0,
+                350.0
+              ],
+              [
+                -400.0,
+                400.0
+              ],
+              [
+                810.0,
+                850.0
+              ]
+            ]
+          ]
+        },
+        "SUS430_No4_body_reference": {
+          "triangles": 60,
+          "normalMinCosine": 1,
+          "minCrossLengthM2": 5.194933139085478e-05,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                349.0,
+                350.0
+              ],
+              [
+                -388.0,
+                400.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                -348.95,
+                -297.0
+              ],
+              [
+                -388.0,
+                -387.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                -348.95,
+                348.95
+              ],
+              [
+                399.0,
+                400.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                126.0,
+                348.95
+              ],
+              [
+                -388.0,
+                -387.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                -350.0,
+                -349.0
+              ],
+              [
+                -388.0,
+                400.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ]
+          ]
+        },
+        "SUS430_inner_reference": {
+          "triangles": 36,
+          "normalMinCosine": 1,
+          "minCrossLengthM2": 0.0006599915289875469,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                126.0,
+                127.0
+              ],
+              [
+                -387.5,
+                398.5
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                -349.0,
+                349.0
+              ],
+              [
+                -387.5,
+                398.5
+              ],
+              [
+                150.0,
+                151.2
+              ]
+            ],
+            [
+              [
+                -297.0,
+                -296.0
+              ],
+              [
+                -387.5,
+                398.5
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ]
+          ]
+        },
+        "SUS430_rail_1p2mm_reference": {
+          "triangles": 280,
+          "normalMinCosine": 1,
+          "minCrossLengthM2": 2.2559774341956995e-05,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                728.8,
+                748.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                473.8,
+                493.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                388.8,
+                408.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                303.8,
+                323.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                218.8,
+                238.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                643.8,
+                663.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                643.8,
+                663.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                218.8,
+                238.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                388.8,
+                408.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                303.8,
+                323.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                558.8,
+                578.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                728.8,
+                748.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                558.8,
+                578.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                473.8,
+                493.8
+              ]
+            ]
+          ]
+        },
+        "SUS304_adjuster_reference": {
+          "triangles": 528,
+          "normalMinCosine": 0.9999999816164113,
+          "minCrossLengthM2": 1.3397323229469293e-05,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                288.0,
+                308.0
+              ],
+              [
+                -344.0,
+                -324.0
+              ],
+              [
+                8.0,
+                24.0
+              ]
+            ],
+            [
+              [
+                -336.0,
+                -260.0
+              ],
+              [
+                310.0,
+                386.0
+              ],
+              [
+                24.0,
+                150.0
+              ]
+            ],
+            [
+              [
+                -336.0,
+                -260.0
+              ],
+              [
+                -372.0,
+                -296.0
+              ],
+              [
+                24.0,
+                150.0
+              ]
+            ],
+            [
+              [
+                -316.0,
+                -280.0
+              ],
+              [
+                -352.0,
+                -316.0
+              ],
+              [
+                0.0,
+                8.0
+              ]
+            ],
+            [
+              [
+                288.0,
+                308.0
+              ],
+              [
+                338.0,
+                358.0
+              ],
+              [
+                8.0,
+                24.0
+              ]
+            ],
+            [
+              [
+                280.0,
+                316.0
+              ],
+              [
+                330.0,
+                366.0
+              ],
+              [
+                0.0,
+                8.0
+              ]
+            ],
+            [
+              [
+                260.0,
+                336.0
+              ],
+              [
+                310.0,
+                386.0
+              ],
+              [
+                24.0,
+                150.0
+              ]
+            ],
+            [
+              [
+                -308.0,
+                -288.0
+              ],
+              [
+                338.0,
+                358.0
+              ],
+              [
+                8.0,
+                24.0
+              ]
+            ],
+            [
+              [
+                260.0,
+                336.0
+              ],
+              [
+                -372.0,
+                -296.0
+              ],
+              [
+                24.0,
+                150.0
+              ]
+            ],
+            [
+              [
+                280.0,
+                316.0
+              ],
+              [
+                -352.0,
+                -316.0
+              ],
+              [
+                0.0,
+                8.0
+              ]
+            ],
+            [
+              [
+                -308.0,
+                -288.0
+              ],
+              [
+                -344.0,
+                -324.0
+              ],
+              [
+                8.0,
+                24.0
+              ]
+            ],
+            [
+              [
+                -316.0,
+                -280.0
+              ],
+              [
+                330.0,
+                366.0
+              ],
+              [
+                0.0,
+                8.0
+              ]
+            ]
+          ]
+        }
+      },
+      "footCentersMm": [
+        [
+          -298.0,
+          -334.0
+        ],
+        [
+          -298.0,
+          348.0
+        ],
+        [
+          298.0,
+          -334.0
+        ],
+        [
+          298.0,
+          348.0
+        ]
+      ],
+      "railWitness": [
+        {
+          "side": -1,
+          "level": 1,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              218.8,
+              238.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 2,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              303.8,
+              323.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 3,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              388.8,
+              408.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 4,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              473.8,
+              493.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 5,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              558.8,
+              578.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 6,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              643.8,
+              663.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 7,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              728.8,
+              748.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 1,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              218.8,
+              238.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 2,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              303.8,
+              323.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 3,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              388.8,
+              408.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 4,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              473.8,
+              493.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 5,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              558.8,
+              578.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 6,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              643.8,
+              663.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 7,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              728.8,
+              748.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        }
+      ],
+      "topThicknessRayWitness": [
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ]
+      ],
+      "bad": [],
+      "staticTrayHorizontalOverlapReferenceMm": 34,
+      "staticTray600DepthAssumedRail720": true,
+      "distinct4MReferenceSHA": "e31d43af9f9c6fa7cd044b3f788dc0821a965c378c94e6639ea90797a1d98274"
+    },
+    {
+      "lod": "far",
+      "sha256": "1d3556bc9686e80ae259724e16d40ba6c8ecbb2174bd8f5bbcc6d6a8dcad3b2f",
+      "bytes": 47736,
+      "triangles": 740,
+      "draws": 5,
+      "boundsMm": [
+        [
+          -350.0000005005859,
+          350.0000238418579
+        ],
+        [
+          -400.0000059604645,
+          400.0000059604645
+        ],
+        [
+          0.0,
+          850.0000238418579
+        ]
+      ],
+      "maxErrorMm": 2.384185791015625e-05,
+      "checks": {
+        "sourceEnvelope1um": true,
+        "triangleBudget": true,
+        "nondegenerate": true,
+        "positiveNormals": true,
+        "manifoldWeldPerMaterial": true,
+        "noExactDuplicateFacesWithinOrAcrossMaterials": true,
+        "fourIndependentMaterialRolesPlusBody": true,
+        "sevenPairedContinuousAngleRails": true,
+        "exact85PitchAndInferredHorizontalLipRay": true,
+        "explicitInferred720DepthAndUnscaled45x20RailSection": true,
+        "emptyRackCenterNoRailOrTray": true,
+        "feetFourCentersExact": true,
+        "feet150mmAndBody660mm": true,
+        "topCap40mmAndSourceT1p2": true,
+        "distinct5MvsExactPrior4MRaw": true
+      },
+      "roles": {
+        "SUS430_No4_top_reference": {
+          "triangles": 28,
+          "normalMinCosine": 1,
+          "minCrossLengthM2": 0.0008371341790009978,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                -350.0,
+                350.0
+              ],
+              [
+                -400.0,
+                400.0
+              ],
+              [
+                810.0,
+                850.0
+              ]
+            ]
+          ]
+        },
+        "SUS430_No4_body_reference": {
+          "triangles": 60,
+          "normalMinCosine": 1,
+          "minCrossLengthM2": 5.194933139085478e-05,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                349.0,
+                350.0
+              ],
+              [
+                -388.0,
+                400.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                -348.95,
+                -297.0
+              ],
+              [
+                -388.0,
+                -387.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                -348.95,
+                348.95
+              ],
+              [
+                399.0,
+                400.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                126.0,
+                348.95
+              ],
+              [
+                -388.0,
+                -387.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                -350.0,
+                -349.0
+              ],
+              [
+                -388.0,
+                400.0
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ]
+          ]
+        },
+        "SUS430_inner_reference": {
+          "triangles": 36,
+          "normalMinCosine": 1,
+          "minCrossLengthM2": 0.0006599915289875469,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                126.0,
+                127.0
+              ],
+              [
+                -387.5,
+                398.5
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ],
+            [
+              [
+                -349.0,
+                349.0
+              ],
+              [
+                -387.5,
+                398.5
+              ],
+              [
+                150.0,
+                151.2
+              ]
+            ],
+            [
+              [
+                -297.0,
+                -296.0
+              ],
+              [
+                -387.5,
+                398.5
+              ],
+              [
+                150.0,
+                810.0
+              ]
+            ]
+          ]
+        },
+        "SUS430_rail_1p2mm_reference": {
+          "triangles": 280,
+          "normalMinCosine": 1,
+          "minCrossLengthM2": 2.2559774341956995e-05,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                728.8,
+                748.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                473.8,
+                493.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                388.8,
+                408.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                303.8,
+                323.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                218.8,
+                238.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                643.8,
+                663.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                643.8,
+                663.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                218.8,
+                238.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                388.8,
+                408.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                303.8,
+                323.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                558.8,
+                578.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                728.8,
+                748.8
+              ]
+            ],
+            [
+              [
+                81.0,
+                126.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                558.8,
+                578.8
+              ]
+            ],
+            [
+              [
+                -296.0,
+                -251.0
+              ],
+              [
+                -370.0,
+                350.0
+              ],
+              [
+                473.8,
+                493.8
+              ]
+            ]
+          ]
+        },
+        "SUS304_adjuster_reference": {
+          "triangles": 336,
+          "normalMinCosine": 0.9999999627212522,
+          "minCrossLengthM2": 4.142107841598186e-05,
+          "nonManifoldWeldEdges": 0,
+          "duplicateFaces": 0,
+          "components": [
+            [
+              [
+                288.0,
+                308.0
+              ],
+              [
+                -344.0,
+                -324.0
+              ],
+              [
+                8.0,
+                24.0
+              ]
+            ],
+            [
+              [
+                -336.0,
+                -260.0
+              ],
+              [
+                310.0,
+                386.0
+              ],
+              [
+                24.0,
+                150.0
+              ]
+            ],
+            [
+              [
+                288.0,
+                308.0
+              ],
+              [
+                338.0,
+                358.0
+              ],
+              [
+                8.0,
+                24.0
+              ]
+            ],
+            [
+              [
+                -316.0,
+                -280.0
+              ],
+              [
+                -352.0,
+                -316.0
+              ],
+              [
+                0.0,
+                8.0
+              ]
+            ],
+            [
+              [
+                280.0,
+                316.0
+              ],
+              [
+                330.0,
+                366.0
+              ],
+              [
+                0.0,
+                8.0
+              ]
+            ],
+            [
+              [
+                -308.0,
+                -288.0
+              ],
+              [
+                338.0,
+                358.0
+              ],
+              [
+                8.0,
+                24.0
+              ]
+            ],
+            [
+              [
+                -316.0,
+                -280.0
+              ],
+              [
+                330.0,
+                366.0
+              ],
+              [
+                0.0,
+                8.0
+              ]
+            ],
+            [
+              [
+                -336.0,
+                -260.0
+              ],
+              [
+                -372.0,
+                -296.0
+              ],
+              [
+                24.0,
+                150.0
+              ]
+            ],
+            [
+              [
+                260.0,
+                336.0
+              ],
+              [
+                310.0,
+                386.0
+              ],
+              [
+                24.0,
+                150.0
+              ]
+            ],
+            [
+              [
+                260.0,
+                336.0
+              ],
+              [
+                -372.0,
+                -296.0
+              ],
+              [
+                24.0,
+                150.0
+              ]
+            ],
+            [
+              [
+                -308.0,
+                -288.0
+              ],
+              [
+                -344.0,
+                -324.0
+              ],
+              [
+                8.0,
+                24.0
+              ]
+            ],
+            [
+              [
+                280.0,
+                316.0
+              ],
+              [
+                -352.0,
+                -316.0
+              ],
+              [
+                0.0,
+                8.0
+              ]
+            ]
+          ]
+        }
+      },
+      "footCentersMm": [
+        [
+          -298.0,
+          -334.0
+        ],
+        [
+          -298.0,
+          348.0
+        ],
+        [
+          298.0,
+          -334.0
+        ],
+        [
+          298.0,
+          348.0
+        ]
+      ],
+      "railWitness": [
+        {
+          "side": -1,
+          "level": 1,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              218.8,
+              238.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 2,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              303.8,
+              323.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 3,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              388.8,
+              408.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 4,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              473.8,
+              493.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 5,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              558.8,
+              578.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 6,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              643.8,
+              663.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": -1,
+          "level": 7,
+          "componentBoundsMm": [
+            [
+              -296.0,
+              -251.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              728.8,
+              748.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": -270,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 1,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              218.8,
+              238.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 2,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              303.8,
+              323.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 3,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              388.8,
+              408.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 4,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              473.8,
+              493.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 5,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              558.8,
+              578.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 6,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              643.8,
+              663.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        },
+        {
+          "side": 1,
+          "level": 7,
+          "componentBoundsMm": [
+            [
+              81.0,
+              126.0
+            ],
+            [
+              -370.0,
+              350.0
+            ],
+            [
+              728.8,
+              748.8
+            ]
+          ],
+          "sourcePitchMm": 85,
+          "sourcePitchExact": true,
+          "raySupportProxyGood": true,
+          "rayX": 100,
+          "rayYs": [
+            -330,
+            0,
+            310
+          ]
+        }
+      ],
+      "topThicknessRayWitness": [
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ],
+        [
+          848.8,
+          850.0
+        ]
+      ],
+      "bad": [],
+      "staticTrayHorizontalOverlapReferenceMm": 34,
+      "staticTray600DepthAssumedRail720": true,
+      "distinct4MReferenceSHA": "54d88e20f40b02a1010257decd1fa657cec990f5ecddc4b1e71e95e95dd5e736"
+    }
+  ],
+  "scope": "04186 distinct D800 source envelope/height partitions, W596/D682 foot pitch, T1.2 sheet/rail geometry, seven paired rails 85 pitch, empty rack. Absolute rail FL, foot diameter/orientation, opening/rail length and horizontal overlap inferred. No tray support/load, mounting, heat, assembly, visual or registry admission."
+}

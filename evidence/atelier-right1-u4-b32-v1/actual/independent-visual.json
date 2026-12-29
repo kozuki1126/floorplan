@@ -1,0 +1,76 @@
+{
+  "terminal": "PASS_INDEPENDENT_RIGHT1_B32_CAPTURE_AND_SOURCE_WHOLE_VISUAL_HOLD",
+  "gates": {
+    "terminal": true,
+    "Bhash": true,
+    "historicalA0hash": true,
+    "size": true,
+    "staticExact": true,
+    "maskSHA": true,
+    "oldMask": true,
+    "denseMasks": true,
+    "newOwners": true,
+    "clothExact": true,
+    "oldCloth": true,
+    "support": true,
+    "sameGeometry": true,
+    "priorImageRoster": true,
+    "currentImageRoster": true,
+    "runtimeOnly": true,
+    "noAdmission": true
+  },
+  "frame": {
+    "name": "U4-B",
+    "path": "U4-B.png",
+    "sha256": "fd0874fb7ac053241b74598e00cebeb4814c6ab15c854a32f7e94ae3dee65627",
+    "seconds": 91.33490771099969,
+    "samples": 32
+  },
+  "historicalA0SHA": "dce12df04d6cbcb994cb46f4f6edfc26fb04f361311f7283a36773d2fb8a87c7",
+  "maskSHA": "bd5b960e5ea5c1c61593de7fafce7c701e8674aa4361489d5fa93c150f8674c7",
+  "newClothRoles": {
+    "CG_ONLY_ATELIER_RIGHT1_GARMENT_1_cloth": 345,
+    "CG_ONLY_ATELIER_RIGHT1_GARMENT_2_cloth": 556,
+    "CG_ONLY_ATELIER_RIGHT1_GARMENT_3_cloth": 487,
+    "CG_ONLY_ATELIER_RIGHT1_GARMENT_4_cloth": 512
+  },
+  "newAllOwnerPixels": 1932,
+  "oldClothPixels": 6942,
+  "interceptions": {
+    "Shell_Floor": 73,
+    "fx-atelier-fitting2": 1278,
+    "fx-atelier-mirror": 108,
+    "fx-atelier-right1": 1,
+    "wall-atelier-facility-east-reference": 472
+  },
+  "maxSupportErrorM": 4.76837158203125e-7,
+  "pathSamples": 30,
+  "minBodyNearestM": 0.35000038146972656,
+  "historicalDescriptiveRGB": {
+    "newOwner": {
+      "pixels": 1932,
+      "meanAbsRgbDN": 49.09817115251897,
+      "maxChannelDeltaGe20Fraction": 0.8913043478260869,
+      "exactRGBFraction": 0
+    },
+    "oldCloth": {
+      "pixels": 6942,
+      "meanAbsRgbDN": 0.09248055315471046,
+      "maxChannelDeltaGe20Fraction": 0.0007202535292422932,
+      "exactRGBFraction": 0.9642754249495823
+    },
+    "nonNew": {
+      "pixels": 228468,
+      "meanAbsRgbDN": 0.7020064078995746,
+      "maxChannelDeltaGe20Fraction": 0.010224626643556209,
+      "exactRGBFraction": 0.8592581893306721
+    },
+    "full": {
+      "pixels": 230400,
+      "meanAbsRgbDN": 1.107828414351852,
+      "maxChannelDeltaGe20Fraction": 0.01761284722222222,
+      "exactRGBFraction": 0.8520529513888889
+    }
+  },
+  "visual": "B actual four colored garments appear on far right rack. Balances two sides modestly, but near right rack remains bare/cropped; repeated silhouettes/colors, large blank wall, weak floor finish and heavy grain. Right fitting2 naturally occluded by 1278 pixels and mirror108, not physical conflict. No whole visual admission, no causal claim or video. Next separate right2 dressing or alternative camera first, sampling later."
+}
