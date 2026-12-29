@@ -1,0 +1,33 @@
+{
+  "terminal": "PASS_ONLY",
+  "source": [
+    1432,
+    "8c2f1eaf15480a978caa8a52c90c921da9570d9cb3f73508777895204b034e37"
+  ],
+  "scripts": [
+    76,
+    "600e39c5c1518ff6e9074ce458be8bb94b91c707801cbab1d4e71c212c15bb8c"
+  ],
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vitest",
+    "run",
+    "--maxWorkers=1",
+    "--exclude",
+    "evidence/**",
+    "src/lib/externalBuiltinDeliveryV1.test.ts",
+    "src/lib/externalBuiltinDeliveryTransformedV1.test.ts",
+    "src/lib/builtinAssets.test.ts",
+    "src/lib/catalogSearch.test.ts",
+    "src/lib/fixtureGeometryInspection.test.ts",
+    "src/lib/tenantDepthFixtureAdmission.test.ts",
+    "src/lib/tenantDepthFixtureRosterScene.test.ts",
+    "src/lib/artifactAudit.test.ts"
+  ],
+  "mode": "off",
+  "actualExit": 0,
+  "memoryKiB": 5022064,
+  "logSHA": "0ae823ef0adacaedcf62b580908435dfb404bcb4f5508b63eb08997ea4b774b9"
+}

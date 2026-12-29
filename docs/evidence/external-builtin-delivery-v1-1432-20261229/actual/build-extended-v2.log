@@ -1,0 +1,29 @@
+vite v8.1.4 building client environment for production...
+[2Ktransforming...[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `vite:resolve-builtin:get-environment`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vite:worker (39%)
+  - vite:resolve-builtin:get-environment (22%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `vite:resolve-builtin:get-environment`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ 2760 modules transformed.
+
+(!) outDir /workspace/scratch/ccdb7c42ce26/floorplan-builtin-external-delivery-v1-rebased1427-work/dist-extended-v2 is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-CG3eK_UV.js
+[plugin vite:singlefile] Inlining: style-CHb3thA7.css
+computing gzip size...
+../dist-extended-v2/index.html  37,408.22 kB │ gzip: 8,563.20 kB
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - floorplan-private-floor-point-extended-v2 (76%)
+  - vite:asset (22%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 18.61s

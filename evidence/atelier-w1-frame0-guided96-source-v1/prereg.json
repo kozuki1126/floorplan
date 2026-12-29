@@ -1,0 +1,166 @@
+{
+  "terminal": "W1_GUIDED96_LOCAL_REFERENCE192_SOURCE_PREREG_ONLY",
+  "source": {
+    "W1ActualReferenceArchive": "b273c78ab82d78748a665cc7108b584d425e97bf",
+    "W1ActualReceiptSHA": "d8ee662f155502c4956d4e646d627d00af0868418702e4b6bc1cb53ae6d650ee",
+    "W1ActualIndependentSHA": "2f6cd258bfbf7776a84c6bf2a853ba908d9e42794f68917d4eb12b4f475bf61b",
+    "W1CaptureReceiptSHA": "4a324b8d92280e3262e78fe1ff24f84e6ec209bc94c72547db96b56a46c97d87",
+    "reference96PNG": "81562d5337761e1956e5b684418d471f5ce03087aa3c06484f9710e4c39071f2",
+    "reference96EXR": "7a5b3a7e682f8063fa75f429cec1f5367b596ceeb4388f5364acc2f23af06f52",
+    "reference192PNG": "05926710f5e748d091e9cd2b63cb77fdb092c4af011541bbb76b9e07af328739",
+    "reference192EXR": "80d3fea4808cc1cf26198b7e67bf614f34ef6fd2b2aa529722b297da5d920714",
+    "sourcePermit": "3020cbfb0af0886238cc9609662f36d3289cb73632c98602bdb143fca28d278c",
+    "nativeDenoiserCapabilitySHA": "7027375e4109d22659d141570f7ceb4791841675b128a71e4dade28ae23cd658",
+    "nativeOIDNAvailable": false,
+    "officialOIDNVersion": "2.5.1 CPU RT HDR",
+    "officialRestorationSHA": "78aeb2f248e332ca552e5eacff0f8f79201cf627b1225ac8c10cd0065c81461d",
+    "officialAcquisitionSHA": "e83e280b42e62f5ceb0da9de82aa246c35c7b77f0e7b3dd651edb005d4d92efd",
+    "officialRuntimeManifestEntries": 56,
+    "multilayerParserSHA": "a8967584b359a903662bb1cf61c41672b4fd0a3c52054f7b0f74c25a2bc6b494",
+    "singleLayerParserSHA": "95fac9fbd162e91bea24c21be80241b7d84502afa7fabe91a9b91db9b9e04f4f"
+  },
+  "capture": {
+    "sameW1Frame0": true,
+    "triangles": 71516,
+    "resolution": [
+      320,
+      180
+    ],
+    "samples": 96,
+    "seed": 17,
+    "threads": 1,
+    "noNativeDenoise": true,
+    "noAdaptive": true,
+    "genuinePassOnly": "Cycles Denoising Data toggle, same native Render Result PNG + multilayer FLOAT32 ZIP, restore exact PNG and pass setting. No geometry/light/material/camera/exposure/clamp change.",
+    "guideGates": "Combined float bit-exact to actual96; PNG decoded exact to actual96; strict 11-channel observed schema depth-unused, optional exact Noisy RGBA only; finite beauty≥0, alpha1, albedo[0,1], normal[-1,1], nonzero normals≥99%, signal nonempty; invalid -> HOLD no PFM/filter."
+  },
+  "replay": {
+    "sameGeneratedAgXPath": [
+      "A0 raw96",
+      "Q independent raw96 repeat",
+      "B guided96",
+      "A1 raw96",
+      "ref192"
+    ],
+    "A0QA1DecodedExact": true,
+    "nativeGeneratedDifferenceMaxDN": 2,
+    "nativeHistoricalParityNotRelaxed": true,
+    "ifMismatch": "Record native-vs-generated parity separately; no arbitrary offsets, no color correction, no historical parity claim."
+  },
+  "filter": {
+    "officialCPU1": true,
+    "filter": "RT HDR",
+    "quality": "high",
+    "float": true,
+    "maxmemMiB": 512,
+    "affinity": 0,
+    "cleanAux": false,
+    "guideRepair": false,
+    "resourceBeforeKiB": 4194304,
+    "diskBeforeMiB": 512
+  },
+  "audit": {
+    "threeMainRoi": [
+      [
+        "ceiling",
+        130,
+        5,
+        170,
+        20
+      ],
+      [
+        "rearWall",
+        135,
+        47,
+        170,
+        80
+      ],
+      [
+        "floor",
+        120,
+        122,
+        190,
+        155
+      ]
+    ],
+    "garments": [
+      [
+        "rightCoat",
+        294,
+        103,
+        300,
+        116
+      ],
+      [
+        "rightJacket",
+        280,
+        103,
+        290,
+        113
+      ]
+    ],
+    "target": "same-path 192 and direct linear float reference",
+    "maxMeanMedianDN": 5,
+    "rawMeanRelativeMax": 0.05,
+    "rawMedianRelativeMax": 0.1,
+    "minimumNoiseDropVs96": 0.25,
+    "minimumRMSEImprovementVs96": 0.1,
+    "garmentRMSENotWorse": true,
+    "coarseDetailVarianceRatio": [
+      0.8,
+      1.25
+    ],
+    "coarseBlockRMSENotWorse": true,
+    "edges": [
+      "rear wall floor",
+      "stock door left",
+      "right2 coat right"
+    ],
+    "edgeContrastRatio": [
+      0.8,
+      1.25
+    ],
+    "edgeShiftWidthGrowthMaxPx": 1,
+    "efficiency": {
+      "reference192Seconds": 146.15248172299835,
+      "pipelineFraction": 0.8,
+      "includes": [
+        "96 same-render capture",
+        "OIDN CPU",
+        "B generated display"
+      ],
+      "excludes": "once-only source reconstruction and validation replay; separately report when known",
+      "capturePeakRSSBound": "max(prior96 sampled peak467788×1.15,467788+131072KiB)",
+      "captureMinHostKiB": 3145728,
+      "filterPeakRSSMaxMiB": 512
+    },
+    "priorGuidedBrightnessHOLD": true,
+    "priorInvalidGuideHOLD": true,
+    "priorW1Historical32DiagnosticHOLD": true,
+    "wholeVisualAdmission": false,
+    "videoAdmission": false
+  },
+  "runners": {
+    "audit": {
+      "oid": "0ee7d73c8464724ba9dff304ecd749c8c23d2c93",
+      "exact": true
+    },
+    "display": {
+      "oid": "38d1726e4654ecd236a87c282311b43071e8f3e6",
+      "exact": true
+    },
+    "capture": {
+      "oid": "81def1bde977e5ac6191b36943041399b9e1267c",
+      "exact": true
+    },
+    "extract": {
+      "oid": "4f6a3979d8e7f9fab6ab3594993bffe4f73d57c9",
+      "exact": true
+    },
+    "filter": {
+      "oid": "f9e5bc03f318d2dc23d873ab6bdbfab7bd556145",
+      "exact": true
+    }
+  },
+  "verification": "All five Python source AST PASS; capture generated tail AST PASS. Full nested source-only wrapper compile encountered actual existing memory pre-import HOLD; no bypass performed for runtime. No Blender render, guide, OIDN filter, matched display, or actual verdict by author. Root serial execution only."
+}
