@@ -1,0 +1,20 @@
+{
+  "terminal": "HOLD_FOS6_CARTON_FRESH_REOPEN_A0",
+  "scope": "Fresh immutable same B snapshot, only two carton material slots may change in memory. Exact actual static materializer support/first-hit proof retained; not repeated BVH or source import; no native/physical/stock/price/real product/video/whole quality admission.",
+  "arm": "A0",
+  "frames": [],
+  "nativeMutation": false,
+  "registeredInventoryMutation": false,
+  "stockContribution": 0,
+  "priceContribution": 0,
+  "physicalSupportAdmission": false,
+  "wholeQualityAdmission": false,
+  "resourceAtFreshOpen": {
+    "MemAvailableKiB": 4460428,
+    "processRSSKiB": 371440,
+    "tmpFreeBytes": 1527513088,
+    "stageFreeBytes": 409608192
+  },
+  "error": "AssertionError(('RESOURCE_HOLD', {'MemAvailableKiB': 4460428, 'processRSSKiB': 371440, 'tmpFreeBytes': 1527513088, 'stageFreeBytes': 409608192}))",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/fos6-inner204-material-v1/snapshot-fresh-render-v3.py\", line 14, in <module>\n    scene=bpy.context.scene;ec,hh=c.contract_helpers(scene);r['resourceAtFreshOpen']=ec.resource(ROOT);put();ec.require_resource(ROOT)\n                                                                                                             ~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/tmp/east34-entry-source-v1/v5-scene-contract.py\", line 20, in require_resource\n    r=resource(d);assert r['MemAvailableKiB']>=4500000 and min(r['tmpFreeBytes'],r['stageFreeBytes'])>=300*1024**2,('RESOURCE_HOLD',r);return r\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('RESOURCE_HOLD', {'MemAvailableKiB': 4460428, 'processRSSKiB': 371440, 'tmpFreeBytes': 1527513088, 'stageFreeBytes': 409608192})\n"
+}
