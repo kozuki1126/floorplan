@@ -1,0 +1,163 @@
+{
+  "terminal": "ACTUAL_TINY_NATIVE_SKIA_FONT_FALLBACK_AND_PRIVATE_ACCESSOR_PROOF_ONLY",
+  "node": "24.24.0",
+  "canvas": "0.1.100",
+  "fontSHA": [
+    "b76b0433203017ca80401b2ee0dd69350349871c4b19d504c34dbdd80541690a",
+    "faa5f3656a78b2e2d450d27fe8382c778bc2b6bb5ea29c986664a6a435056ceb"
+  ],
+  "fontFamilyAvailable": true,
+  "cases": [
+    {
+      "phase": "original source CSS stack no Japanese ink",
+      "result": [
+        {
+          "text": "麦ノ庭",
+          "requested": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "applied": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "width": 20.65999984741211,
+          "ink": 0,
+          "rasterSHA": "fcb02c1247622996dd8b3edea4e8de4cd31ec3bb66b3c0ecbb2c6ae376ebe249"
+        },
+        {
+          "text": "BAKERY",
+          "requested": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "applied": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "width": 111.55000305175781,
+          "ink": 1176,
+          "rasterSHA": "c0b3dbfa4d10438966f1185a41296395e86e2529a27c567729f12eef6a6b7a5a"
+        },
+        {
+          "text": "麦ノ庭 BAKERY",
+          "requested": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "applied": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "width": 139.10000610351562,
+          "ink": 1176,
+          "rasterSHA": "0911deac9e5e5462b58724937b872eb9067745249ce0aba65feef97b42383396"
+        },
+        {
+          "text": "建具位置参照図",
+          "requested": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "applied": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "width": 48.220001220703125,
+          "ink": 0,
+          "rasterSHA": "fcb02c1247622996dd8b3edea4e8de4cd31ec3bb66b3c0ecbb2c6ae376ebe249"
+        }
+      ]
+    },
+    {
+      "phase": "private accessor exact suffix substitution real Noto",
+      "result": [
+        {
+          "text": "麦ノ庭",
+          "requested": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "applied": "bold 24px 'Noto Sans CJK JP'",
+          "width": 72,
+          "ink": 853,
+          "rasterSHA": "2fcdacab8210e3d42e8a7166a608136c4b14adc695da612e86e383fb3400a938"
+        },
+        {
+          "text": "BAKERY",
+          "requested": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "applied": "bold 24px 'Noto Sans CJK JP'",
+          "width": 92.94999694824219,
+          "ink": 928,
+          "rasterSHA": "7abf4924dd733194f0213bdf04e3a899bc4f565fdd78dcaf3a20a798964f0e67"
+        },
+        {
+          "text": "麦ノ庭 BAKERY",
+          "requested": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "applied": "bold 24px 'Noto Sans CJK JP'",
+          "width": 170.39999389648438,
+          "ink": 1813,
+          "rasterSHA": "9797983de366f39b8537bfbbecf8c0486894d2290316f427f5f07aacf2330ac9"
+        },
+        {
+          "text": "建具位置参照図",
+          "requested": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "applied": "bold 24px 'Noto Sans CJK JP'",
+          "width": 168,
+          "ink": 2541,
+          "rasterSHA": "23bd99a06058e3240f8a36d3fee879a09be9e89e171674094aa9a0b6c34b63b7"
+        }
+      ]
+    },
+    {
+      "phase": "direct real Noto source environment",
+      "result": [
+        {
+          "text": "麦ノ庭",
+          "requested": "bold 24px 'Noto Sans CJK JP'",
+          "applied": "bold 24px 'Noto Sans CJK JP'",
+          "width": 72,
+          "ink": 853,
+          "rasterSHA": "2fcdacab8210e3d42e8a7166a608136c4b14adc695da612e86e383fb3400a938"
+        },
+        {
+          "text": "BAKERY",
+          "requested": "bold 24px 'Noto Sans CJK JP'",
+          "applied": "bold 24px 'Noto Sans CJK JP'",
+          "width": 92.94999694824219,
+          "ink": 928,
+          "rasterSHA": "7abf4924dd733194f0213bdf04e3a899bc4f565fdd78dcaf3a20a798964f0e67"
+        },
+        {
+          "text": "麦ノ庭 BAKERY",
+          "requested": "bold 24px 'Noto Sans CJK JP'",
+          "applied": "bold 24px 'Noto Sans CJK JP'",
+          "width": 170.39999389648438,
+          "ink": 1813,
+          "rasterSHA": "9797983de366f39b8537bfbbecf8c0486894d2290316f427f5f07aacf2330ac9"
+        },
+        {
+          "text": "建具位置参照図",
+          "requested": "bold 24px 'Noto Sans CJK JP'",
+          "applied": "bold 24px 'Noto Sans CJK JP'",
+          "width": 168,
+          "ink": 2541,
+          "rasterSHA": "23bd99a06058e3240f8a36d3fee879a09be9e89e171674094aa9a0b6c34b63b7"
+        }
+      ]
+    },
+    {
+      "phase": "negative original source unchanged after TTC alias registration",
+      "result": [
+        {
+          "text": "麦ノ庭",
+          "requested": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "applied": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "width": 20.65999984741211,
+          "ink": 0,
+          "rasterSHA": "fcb02c1247622996dd8b3edea4e8de4cd31ec3bb66b3c0ecbb2c6ae376ebe249"
+        },
+        {
+          "text": "BAKERY",
+          "requested": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "applied": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "width": 111.55000305175781,
+          "ink": 1176,
+          "rasterSHA": "c0b3dbfa4d10438966f1185a41296395e86e2529a27c567729f12eef6a6b7a5a"
+        },
+        {
+          "text": "麦ノ庭 BAKERY",
+          "requested": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "applied": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "width": 139.10000610351562,
+          "ink": 1176,
+          "rasterSHA": "0911deac9e5e5462b58724937b872eb9067745249ce0aba65feef97b42383396"
+        },
+        {
+          "text": "建具位置参照図",
+          "requested": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "applied": "bold 24px 'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+          "width": 48.220001220703125,
+          "ink": 0,
+          "rasterSHA": "fcb02c1247622996dd8b3edea4e8de4cd31ec3bb66b3c0ecbb2c6ae376ebe249"
+        }
+      ]
+    }
+  ],
+  "fullPDFRendered": false,
+  "actualBrowser": false,
+  "normalSourceChanged": false
+}

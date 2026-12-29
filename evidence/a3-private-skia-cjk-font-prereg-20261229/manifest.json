@@ -1,0 +1,116 @@
+{
+  "terminal": "CURRENT_PRIVATE_SKIA_CJK_VISUAL_HOLD_CAUSE_ACTUAL_TINY_PROOF__FULL_HARNESS_PREREG_ONLY",
+  "historicalExactSource": [
+    1317,
+    "08bd8f958902991d05aa199acd2b6a159af6041df92fd82e0a895096a7d5c7b5"
+  ],
+  "historicalSourceLocalReadOnlyVerified": true,
+  "priorParityIndependentSHA": "42cf7df8db3fd8c44607bdf2e990bd84936f6e7e9b115d9c7531b1ddddb30fcc",
+  "priorActualWorkerReceiptSHA": "f8803f1371f5971de2a3f22cb01f42b6243c35bca8328332ec488ed4eacd4785",
+  "priorSourceSvgSHA": "3c536890bbe0119392a9e2751ff5190966967b6564a0b0cf46e436f7c6f855a1",
+  "priorPDFSHA": "94df8a7890d4e0fe64ebf06fd8a4efe60716c8b6431d5536835670f305c69c7c",
+  "priorActualPreview": {
+    "path": "/tmp/MUGI-A3-actual-normal-PDF-preview.png",
+    "bytes": 305230,
+    "sha256": "cb647b9c3035f35f8ae906ed36599e59f7597c93abddbd32b17383a1b85a4c50",
+    "parts": [
+      {
+        "offset": 0,
+        "bytes": 180000,
+        "sha256": "ba989b4f1e58e1bdf13c67bebe1ee7d10a61739ad9c2135cf518e931254d8244",
+        "path": "evidence/a3-private-skia-cjk-font-prereg-20261229/original-A3-preview.png.part-000.base64",
+        "git": "45cdf59f1559ce967ddb53233bf4060cd513dc98"
+      },
+      {
+        "offset": 180000,
+        "bytes": 125230,
+        "sha256": "ce7461754997f38fefd2498271895721fc1abd61b680973721c90f65303f5b9a",
+        "path": "evidence/a3-private-skia-cjk-font-prereg-20261229/original-A3-preview.png.part-001.base64",
+        "git": "ee4c5a14d692241f6d22e34357db0f43f48c7900"
+      }
+    ]
+  },
+  "actualTinyProbe": {
+    "scriptGit": "d36ca2c6e434691817b8165ba7971b183cda96d0",
+    "proofGit": "99a798efe1da9abd26b662024248c0bd7c2320b0",
+    "node": "24.24.0",
+    "canvas": "0.1.100",
+    "sourceFontStack": "'Hiragino Sans','Yu Gothic UI',Meiryo,sans-serif",
+    "sourceInk": [
+      0,
+      1176,
+      1176,
+      0
+    ],
+    "privateAccessorInk": [
+      853,
+      928,
+      1813,
+      2541
+    ],
+    "explicitNotoExactSameInkAndRaster": true,
+    "aliasRegistrationStillZeroJapanese": true,
+    "installedCJKExists": true,
+    "sourceSVGContainsJapaneseAndExactPriorReadable": true,
+    "pdfRaster3360x2376_203ppi": true,
+    "diagnosis": "Actual same private Napi Skia fallback resolution fails CJK with requested source default family stack despite installed Japanese font. No evidence browser/public worker fails. Prior CJK native separate historical source cloned parsed tree font-family, own actual test source SHA88fe147d54aa038e49fe46018a29dce6d292b5f7c50d841fcd469aee38d71533."
+  },
+  "files": [
+    {
+      "path": "a3-cjk-harness-v1.worker.ts",
+      "bytes": 9761,
+      "sha256": "5c6fa91a96061b07b1de991c4bb0b296dfaa5a84c03c4635809149c7406e2a4d",
+      "git": "c0b0731518f86db108c5eb6e137835a2366feedf",
+      "exact": true
+    },
+    {
+      "path": "a3-cjk-harness-v1-compare.py",
+      "bytes": 5850,
+      "sha256": "1d55a173edd705cb0daf382184900cbc9a123de0991b95b3a46312c8720a5979",
+      "git": "712ec87cdae40248943e8ec37d844d127aff8c7b",
+      "exact": true
+    },
+    {
+      "path": "a3-cjk-harness-v1-run.py",
+      "bytes": 6291,
+      "sha256": "25cfc18be6f554b9af37947a7a3dc6fee2fc6e2241c9f4a61eb8acbe3c95f312",
+      "git": "dfd7d1732f04d29662488b9807a9349f5732254d",
+      "exact": true
+    }
+  ],
+  "gitPathMap": [
+    {
+      "path": "evidence/a3-private-skia-cjk-font-prereg-20261229/original-A3-preview.png.part-000.base64",
+      "sha": "45cdf59f1559ce967ddb53233bf4060cd513dc98"
+    },
+    {
+      "path": "evidence/a3-private-skia-cjk-font-prereg-20261229/original-A3-preview.png.part-001.base64",
+      "sha": "ee4c5a14d692241f6d22e34357db0f43f48c7900"
+    },
+    {
+      "path": "evidence/a3-private-skia-cjk-font-prereg-20261229/a3-cjk-harness-v1.worker.ts",
+      "sha": "c0b0731518f86db108c5eb6e137835a2366feedf"
+    },
+    {
+      "path": "evidence/a3-private-skia-cjk-font-prereg-20261229/a3-cjk-harness-v1-compare.py",
+      "sha": "712ec87cdae40248943e8ec37d844d127aff8c7b"
+    },
+    {
+      "path": "evidence/a3-private-skia-cjk-font-prereg-20261229/a3-cjk-harness-v1-run.py",
+      "sha": "dfd7d1732f04d29662488b9807a9349f5732254d"
+    },
+    {
+      "path": "evidence/a3-private-skia-cjk-font-prereg-20261229/tiny-native-font-probe.js",
+      "sha": "d36ca2c6e434691817b8165ba7971b183cda96d0"
+    },
+    {
+      "path": "evidence/a3-private-skia-cjk-font-prereg-20261229/tiny-native-font-probe.json",
+      "sha": "99a798efe1da9abd26b662024248c0bd7c2320b0"
+    }
+  ],
+  "rootSequence": "Restore exact three files to /tmp names. python -B /tmp/a3-cjk-harness-v1-run.py pre/stage/a0/b/a1/compare (one at a time, CPU1 and 4GiB). A0/A1 exact old PDF/ordinary source SVG/DXF/input, B exact source stack accessor substitution only in isolated native context, real font file exact, old parity untouched, no source font string changes. Compare actual extracted PDF page image, strict outside actual text envelopes zero, 3 pure JP ROIs old0/new≥80, source/actual stroke/text order+matrix exact. All actual complete pending. No normal/public claim or production modification.",
+  "visualHold": "Old actual PDF missing Japanese labels, source native facade rail genuine overlap and whole hatches too dense independent of font. Do not claim professional quality if CJK local pass.",
+  "noHeavyChildExecution": true,
+  "actualFullPDFVariant": false,
+  "publicActivation": false
+}
