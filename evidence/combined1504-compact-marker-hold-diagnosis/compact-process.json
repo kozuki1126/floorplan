@@ -1,0 +1,39 @@
+{
+  "terminal": "PASS_FRESH_PROCESS_SCOPE_ONLY",
+  "mode": "compact",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "planSHA256": "eb89b8bc4bdbfdd9f3d02b8ad5a9742947d0cb34fc6440f949202224f8f44bd5",
+  "flags": {
+    "VITE_FLOOR_POINT_PLACEMENT_PILOT": "1",
+    "VITE_FLOOR_POINT_KEYBOARD_ANCHOR_V1": "1",
+    "VITE_FLOOR_POINT_IME_BOUNDARY_V1": "1",
+    "VITE_FLOOR_POINT_COMPACT_TOUCH_V1": "1"
+  },
+  "argv": [
+    "taskset",
+    "-c",
+    "0",
+    "./node_modules/.bin/vite",
+    "build",
+    "--outDir",
+    "/tmp/combined1504-static131-safe-actual/generated-only/dist-compact"
+  ],
+  "actualExit": 0,
+  "before": {
+    "memKiB": 4559184,
+    "workspaceFreeBytes": 451514368,
+    "tmpFreeBytes": 1455824896
+  },
+  "after": {
+    "memKiB": 4523924,
+    "workspaceFreeBytes": 450940928,
+    "tmpFreeBytes": 1417338880
+  },
+  "sourceExactAfter": true,
+  "logSHA256": "e01e6ed26d234c4055085092be8186d019bda1ed8fbaaae6e2932d97dd6abe70",
+  "error": null,
+  "expectedNegative": false
+}

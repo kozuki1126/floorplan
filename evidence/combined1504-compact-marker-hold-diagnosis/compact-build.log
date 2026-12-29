@@ -1,0 +1,34 @@
+vite v8.1.4 building client environment for production...
+[2Ktransforming...[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugin `vite:resolve-builtin:get-environment`. See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vite:css (33%)
+  - vite:resolve-builtin:get-environment (30%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - vite:resolve-builtin:get-environment (35%)
+  - vite:css (32%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ 2764 modules transformed.
+
+(!) outDir /tmp/combined1504-static131-safe-actual/generated-only/dist-compact is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+[plugin vite:singlefile] 
+
+[plugin vite:singlefile] Inlining: index-DUKldQ0l.js
+[plugin vite:singlefile] Inlining: style-CHb3thA7.css
+computing gzip size...
+../../combined1504-static131-safe-actual/generated-only/dist-compact/index.html  37,413.94 kB │ gzip: 8,564.99 kB
+
+[33m[PLUGIN_TIMINGS] [0mYour build spent significant time in plugins. Here is a breakdown:
+  - floorplan-private-floor-point-keyboard-anchor-v1 (62%)
+  - floorplan-private-floor-point-compact-touch-v1 (22%)
+  - vite:asset (8%)
+  - floorplan-private-floor-point-ime-boundary-v1 (5%)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+
+✓ built in 15.65s
