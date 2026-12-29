@@ -1,0 +1,80 @@
+{
+  "terminal": "PREREG_SC45_V3_FIXED_STUDIO_WEDGE_LOCAL_VISUAL_GATE",
+  "historicalA0OriginalPNGManifest": "af1b7a07ae57b77ca81b901be85d7a34a3e7df94",
+  "actualV3RawManifest": "50c227a90e32052a5fe01c01b838f9de4b1642aa",
+  "protocol": "Same studio.py from actual V2 (SHA 07797d351c3a0f5cf1f72b77ab2070362edf3bd6510fb8a2804b5075215be9fc), same VM/session paths with unchanged V2 raw Blend SHA checked, 560x560 Cycles 24spp CPU1 no denoise. Historical A0 exact original PNG; fresh B V3, fresh A1 V2. A0 vs A1 decoded RGB must byte-equal full-frame BOTH views; otherwise HOLD; no posthoc threshold/mask change.",
+  "sourcePins": {
+    "frontA0PNG": "9fbfc9c00bd95aa24e3ec07f7d9d1b3b84c95ebdee3a73a307870fbf85c3a38b",
+    "rearA0PNG": "59ffeef1072bc5aeb137f0e84cae9dc8ca0d1e2dce8317247aa460388f38bad2",
+    "A0A1Blend": "345f5ac7359f525c7efa5f32724e1e9ab80ba6ba071e67f5c342ad8ecf808a95",
+    "BBlend": "82ec7300cd74c50467d4adb0d40bdce8bf9f7b27a4e2fb74f5f948b624483218"
+  },
+  "coordinates": "Pixels x0,y0 inclusive; x1,y1 exclusive. Fixed based only on historical A0 visual wedge and controls before any V3 studio rendering.",
+  "boxes": {
+    "front-oblique": {
+      "wedge": [
+        350,
+        112,
+        447,
+        161
+      ],
+      "background": [
+        10,
+        10,
+        80,
+        80
+      ],
+      "lower_base": [
+        155,
+        452,
+        247,
+        465
+      ],
+      "glass_body": [
+        140,
+        250,
+        230,
+        300
+      ]
+    },
+    "rear-oblique": {
+      "wedge": [
+        338,
+        120,
+        433,
+        178
+      ],
+      "background": [
+        10,
+        10,
+        80,
+        80
+      ],
+      "lower_base": [
+        120,
+        477,
+        210,
+        489
+      ],
+      "glass_body": [
+        120,
+        260,
+        190,
+        320
+      ]
+    }
+  },
+  "metrics": {
+    "luminance": "Rec.709 coefficients on decoded display RGB DN (not scene-linear photometry)",
+    "wedgeDarkThresholdDN": 40,
+    "A0DarkCount": {
+      "front-oblique": 767,
+      "rear-oblique": 734
+    },
+    "wedgeDarkReductionMinimumFraction": 0.7,
+    "nonTargetControlMaxAbsMeanDeltaDN": 3.0,
+    "nonTargetControlMaxMedianAbsoluteDeltaDN": 5.0,
+    "A0A1FullDecodedRGBExact": true
+  },
+  "visualGate": "Review front and rear fixed upper side boundaries at actual scale: black triangular wedge must materially disappear without a new conspicuous line, gap, faceting, or upper cap/door discontinuity. Local numeric and visual gate all pass required. Any fail HOLD. Whole product remains separate visual HOLD because original noise, white glass and controls/hinges readability remain. No denoise, material/lighting/camera global changes, renderer, registry, fixture, placement or estimate."
+}
