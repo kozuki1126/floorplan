@@ -1,0 +1,35 @@
+"""Read-only reuse of prior exact private FOS6 evidence. No geometry creation, native edits, or physical admission."""
+import pathlib,json,hashlib
+P=pathlib.Path;H=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();T=P('/tmp')
+pins={'localmart-xfx12-industry-1255.floorplan.json':'29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7','localmart-fos6-variant-v1.floorplan.json':'7933813b078442ffeb6623f5dcc39f2ef2f07116be09251c7de7bebbce005f25','localmart-fos6-variant-v1-source-proof.json':'8dbccc2c6864e6c4eaad27946dc02e35a58804e2bf99120c87b6a06de678a35d','localmart-fos6-raw-v1-independent-audit.json':'e21e030a24b311a6367890044acad1807279e64ed7485c1400257d97fd2d8f6c','localmart-fos6-cad-v1-audit-v2.json':'64f2ae4d1869ea18cc09aaf21a7f9e22dd3754869b86f02d2236949698a37e7f','localmart-fos6-still-v1-audit.json':'bd243e7e8c4bd72a5bab8be84cbb059990bc3395aca7987cb4fd5bac371f8c60','localmart-fos6-merch-inner-v1-independent.json':'189b9bf8dc0b4620071fd41b2d26284764c2fd2d0543b91646198d703461c2bf'}
+for f,h in pins.items():assert H(T/f)==h,f
+def j(f):return json.loads((T/f).read_bytes())
+A=j('localmart-xfx12-industry-1255.floorplan.json');B=j('localmart-fos6-variant-v1.floorplan.json');p=j('localmart-fos6-variant-v1-source-proof.json');r=j('localmart-fos6-raw-v1-independent-audit.json');c=j('localmart-fos6-cad-v1-audit-v2.json');s=j('localmart-fos6-still-v1-audit.json');m=j('localmart-fos6-merch-inner-v1-independent.json')
+assert {k for k in A if A[k]!=B[k]}=={'fixtures','fixtureTypes','assets'}
+a={f['id']:f for f in A['fixtures']};b={f['id']:f for f in B['fixtures']};ids={f'fx-mart-gondola{i}-{k}'for i in (1,2)for k in (1,2,3)}
+assert set(a)==set(b)and len(a)==33 and {x for x in a if a[x]!=b[x]}==ids
+assert A['project']==B['project']and A['project']['budgetYen']==18000000 and A['project']['aisleWidth']==1.3
+assert all(a[x]['assetPresetId']=='storeexpress-61-535-29-1-black-board-double' and b[x]['model']=='9999-8181rk1512'and 'assetPresetId' not in b[x]and 'shapeKey' not in b[x] and a[x]['rotation']==b[x]['rotation']==90 and a[x]['levelId']==b[x]['levelId']=='level_ground'and a[x]['placementMode']==b[x]['placementMode']=='floor' and not a[x].get('supportFixtureId') and not b[x].get('supportFixtureId') and 'unitPrice' not in a[x] and 'unitPrice' not in b[x] for x in ids)
+def dims(f):return [round(f[z]*1000)for z in ('width','depth','height')]
+def box(f):
+ x,y,w,d=[round(f[k]*1000)for k in ('x','y','width','depth')];return [x+(w-d)/2,y+(d-w)/2,x+(w+d)/2,y+(d+w)/2]
+rows=[]
+for x in sorted(ids):
+ a0,b0=a[x],b[x];assert dims(a0)==[1226,876,1200] and dims(b0)==[1200,880,1500]
+ aa,bb=box(a0),box(b0);cent=lambda z:[(z[0]+z[2])/2,(z[1]+z[3])/2];assert cent(aa)==cent(bb)
+ pp=next(v for v in p['axisPlanAndRawAABBs']if v['id']==x);assert aa==pp['oldPlanRectMm']and bb==pp['newPlanRectMm'] and all(z['intersectionM3']==0 for z in pp['all27ForeignRawAABBIntersectionM3'])
+ rows.append({'fixtureId':x,'oldPlanRectMm':aa,'newPlanRectMm':bb,'preservedCenterMm':cent(aa),'nearestOtherFloorGapMm':[pp['nearestOtherFloorOld'][0],pp['nearestOtherFloorNew'][0]],'foreignRawAABBIntersections':0})
+gaps=[]
+for k in (1,2,3):
+ w=f'fx-mart-gondola1-{k}';e=f'fx-mart-gondola2-{k}';gaps.append([box(a[e])[0]-box(a[w])[2],box(b[e])[0]-box(b[w])[2]])
+assert gaps==[[2274,2270]]*3 and p['endGapMm']==[74,100] and p['minOtherFloorGapMm']==[329,327]
+assert r['terminal']=='LOCALMART_FOS6_RAW_A0_B_A1_STRICT_REFERENCE_PASS_ONLY' and r['all27FixtureRawSubtreesExact'] and r['allRemainingRawGraphExact'] and not(r['physicalSupportAdmission']or r['routeAdmission']or r['builtinAdmission'])
+assert r['arms']['A0']['rawSha256']==r['arms']['A1']['rawSha256']=='0d75ab973016cc892fe5bdfe5f55c029b017653ebd27f01dfaf15ef90f56808b'and r['arms']['B']['rawSha256']=='e0e6c771c985589e845892a1890be1322af66cb3f22c5751eedb506c5800232d'
+assert len(r['customSix'])==6 and all(z['triangles']==492 for z in r['customSix']) and r['arms']['B']['triangles']==99710
+assert c['terminal']=='LOCALMART_FOS6_CAD_INDEPENDENT_STRICT_PASS_ONLY'and c['A0A1FiveExact'] and c['nonTargetDXFExact'] and c['zoneCSVExact'] and not c['routeAdmission'] and not c['physicalAdmission']
+assert s['rollbackDecodedExact'] and s['fixedCameraExact'] and s['all15ExplicitLightParametersExact'] and not s['physicalAdmission']
+assert m['sourceNativeUnchanged']and m['all2040SupportActualEachArm']and m['sourceMeshSignatureExactAllArms']and not(m['physicalAdmission']or m['stockAdmission']or m['wholeAppearanceAdmission'])
+R=P('/workspace/scratch/ccdb7c42ce26/floorplan-recovered-repo'); assert all('9999-8181rk1512'not in (R/f).read_text()for f in ('src/data/fixtureAssets.ts','src/lib/builtinAssets.ts','src/lib/verifiedImportRegistry.ts'))
+lib=(R/'src/data/fixtureAssets.ts').read_text();assert 'rakudana-fos-900-470-1500-single-2shelf' in lib and 'FL100/650/1200は独自参考姿勢。空棚静止、載置支持対象外' in lib
+out={'terminal':'PASS_FOS6_EXISTING_PRIVATE_NATIVE_REFERENCE_REUSE_ONLY_RUNTIME_AND_PHYSICAL_HOLD','sourcePins':pins,'oldNativeUnchanged':True,'newNativeCreated':False,'existingVariantAlreadyActual':True,'runtimeRegisteredDouble':False,'registeredSingleAlternative':{'sizeMm':[900,470,1500],'twoUnattachedSinglesEnvelopeMm':[900,940,1500],'nominalCentralBoardGapIfZeroBackGapMm':2210,'physicalBackToBackInteroperationUnknown':True,'supportAdmission':False,'disposition':'HOLD_NOT_PROPOSED_AS_SUBSTITUTE'},'candidateDouble':{'historicalSku':'9999-8181rk1512','currentSkuTextConfirmed':False,'manufacturerPage':'https://rakudana.com/products/h1500-w1230-d830mm','oldMm':[1226,876,1200],'newMm':[1200,880,1500],'deltaMm':[-26,4,300],'wholeSixOnlyNotQuantityRecommendation':6,'upperShelvesPerManufacturerSet':4,'bottomBoardsPerSet':2,'bracketsPerSet':8,'catalogLoadKgPerTierReference':60,'catalogReferencePriceInclTaxYenObserved20261229':26900,'sixReferenceInclTaxYenNotBudget':161400,'deliveryAssemblyTaxBreakoutUnknown':True,'budgetCommitmentYen':0,'actualPhysicalSupportAdmission':False,'staticsOnly':True},'geometryRows':rows,'centralBankBareGapMm':gaps,'conditionalCentralResidualVs1300Mm':[974,970],'interUnitEndGapMm':[74,100],'nearestCartGapMm':[329,327],'topToCeilingMm':[1440,1140],'topToLightReferenceMm':[1390,1090],'actualRouteCertification':False,'sourceCostAndBudgetUnchanged':True,'budgetYen':18000000,'priorRawActual':r['arms'],'priorCadActualTerminal':c['terminal'],'priorStillActualTerminal':s['terminal'],'priorMerchActualTerminal':m['terminal'],'priorMerchActualInnerPropCount':m['arms']['B']['actualInnerPropCount'],'priorMerchSupportWitnessesEachArm':m['arms']['B']['supportWitnesses'],'previousPrivateNativeGit':p['privateNativeGit'],'previousRawArchiveGit':p['rawArchiveGit'],'previousStudioArchiveGit':p['studioArchiveGit'],'previousSourcePlanGit':p['sourcePlanGit'],'rendererAdmission':False,'physicalAdmission':False,'nativeRuntimeAdmission':False,'automaticAdoption':False,'wholeQualityAdmission':False,'scope':'existing reversible private native variant reused as design reference; no new file, installation, stock or budget claim'}
+print(json.dumps(out,ensure_ascii=False,indent=2,sort_keys=True))
