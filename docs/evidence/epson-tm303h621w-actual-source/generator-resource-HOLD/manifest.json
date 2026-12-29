@@ -1,0 +1,112 @@
+{
+  "status": "HOLD_GENERATED_ACTUAL_RAW_NOT_VERIFIED_RESOURCE_GATE",
+  "sourcePreregGit": "67540bc95b2f1e6cf6a2318c8d961f73711e6f6d",
+  "sourceAndArchiveChunks": [
+    {
+      "path": "actual-generator-HOLD.00.b64",
+      "git": "1f062299a1c836cd67b4d98c038e997423393daf",
+      "sha256": "35a13411b5e7589dbc259ae9e2d5517965413d57d4cae2b246ae5f51e69d2a93",
+      "bytes": 96000
+    },
+    {
+      "path": "actual-generator-HOLD.01.b64",
+      "git": "9455de65c8cc076c6ed627f69beda1a8f109c009",
+      "sha256": "4e1b0c8d5f627253a5676dfa9fdc716ae7871dbd25b601159738d50e87d68c6c",
+      "bytes": 72532
+    },
+    {
+      "path": "actual-generator-HOLD-archive-receipt.json",
+      "git": "61944ad746282f460a0356c8e7b3c455a297e528",
+      "sha256": "7d2a063d70597950b70c6ed56131673aebd6f84907e611776046caa687caa037",
+      "bytes": 2855
+    },
+    {
+      "path": "actual-run/run-receipt.json",
+      "git": "4e672a2bdfce08db84d51c46de7298a9e1c5c989",
+      "sha256": "df9f086806690e073b251b27f05a2f82dc317de8b2558ee3a14bda2d6b93ef90",
+      "bytes": 1513
+    },
+    {
+      "path": "run-actual.py",
+      "git": "717f62d0e9d04db5e15a2c4779ac4716dee05e94",
+      "sha256": "3663ec67b15bf1714634934ccd1255b8f53e378c122145303b4d124835c08e75",
+      "bytes": 3417
+    }
+  ],
+  "exactArchive": {
+    "bytes": 126398,
+    "sha256": "c13e62228a39defaa9c73c1cc9e0d975bc7bb385e456bf81af7ef9dc61a697da",
+    "binaryGit": "1889511dd75eaf7e4900ca970d5dad140e825526",
+    "chunks": [
+      {
+        "path": "actual-generator-HOLD.00.b64",
+        "bytes": 96000,
+        "sha256": "35a13411b5e7589dbc259ae9e2d5517965413d57d4cae2b246ae5f51e69d2a93",
+        "git": "1f062299a1c836cd67b4d98c038e997423393daf"
+      },
+      {
+        "path": "actual-generator-HOLD.01.b64",
+        "bytes": 72532,
+        "sha256": "4e1b0c8d5f627253a5676dfa9fdc716ae7871dbd25b601159738d50e87d68c6c",
+        "git": "9455de65c8cc076c6ed627f69beda1a8f109c009"
+      }
+    ],
+    "members": [
+      {
+        "path": "run-actual.py",
+        "bytes": 3417,
+        "sha256": "3663ec67b15bf1714634934ccd1255b8f53e378c122145303b4d124835c08e75"
+      },
+      {
+        "path": "actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-far.glb",
+        "bytes": 25348,
+        "sha256": "04d376c8962302b1eb595e09c2aa9ec9264ecf847c304b2db97dc1b09a0e1f07"
+      },
+      {
+        "path": "actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-far.json",
+        "bytes": 13146,
+        "sha256": "52c440852d282ac7e433ab6e26bf7cc3628e496cfff60f200db1fe645b55e00a"
+      },
+      {
+        "path": "actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-mid.glb",
+        "bytes": 30100,
+        "sha256": "07265636c57477e66bc17c1d1863e9e865d70d3027e0a310288dfdb05e23d63b"
+      },
+      {
+        "path": "actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-mid.json",
+        "bytes": 13147,
+        "sha256": "bebc420b8fdaf77d0ba8715982ce11ce6df43f6d5ca7e65d6a68054c34cf59d7"
+      },
+      {
+        "path": "actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-near.glb",
+        "bytes": 40400,
+        "sha256": "a8cb868fff1fcea76f3f7c0c4c4eb7225a43eebe352fec9737affcc36ffce98b"
+      },
+      {
+        "path": "actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-near.json",
+        "bytes": 13150,
+        "sha256": "0d35d60405051d9f64007e9142ed0cc4501140a8f1e760a1696b561cffca79cc"
+      },
+      {
+        "path": "actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED.blend",
+        "bytes": 578680,
+        "sha256": "4cc3806d079894b3e0b500bcb943e0ae38bcde99c3a1c0aff4fb7b34594f1e65"
+      },
+      {
+        "path": "actual-run/generate.log",
+        "bytes": 2237,
+        "sha256": "415f1475aa95f44e9ab8588f26c4b27e0728a485c44d9f4f48129baf83090957"
+      },
+      {
+        "path": "actual-run/run-receipt.json",
+        "bytes": 1513,
+        "sha256": "df9f086806690e073b251b27f05a2f82dc317de8b2558ee3a14bda2d6b93ef90"
+      }
+    ]
+  },
+  "sourceGenerationPASS": true,
+  "independentRawExecuted": false,
+  "studioExecuted": false,
+  "nativeAdmission": false,
+  "allPhysicalAdmission": false
+}

@@ -1,0 +1,12 @@
+"""Analytical frame source preflight only; no Blender or images."""
+import math,itertools,json
+camera=(.36,-.47,.52);target=(0,0,.065);ortho=.24
+sub=lambda a,b:tuple(x-y for x,y in zip(a,b))
+dot=lambda a,b:sum(x*y for x,y in zip(a,b))
+cross=lambda a,b:(a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0])
+unit=lambda a:tuple(x/math.sqrt(dot(a,a))for x in a)
+f=unit(sub(target,camera));r=unit(cross(f,(0,0,1)));u=cross(r,f)
+p=list(itertools.product((-.0635,.0635),(-.0635,.0635),(0,.130)))
+rows=[[min(.5+dot(sub(x,target),d)/ortho for x in p),max(.5+dot(sub(x,target),d)/ortho for x in p)]for d in (r,u)]
+assert all(a>=.04 and b<=.96 for a,b in rows)
+print(json.dumps({'status':'PASS_ANALYTIC_SOURCE_FRAME_ONLY','sourceNominalBoundsM':[[-.0635,.0635],[-.0635,.0635],[0,.130]],'cameraPositionM':camera,'targetM':target,'orthoScaleM':ortho,'sourceBounds01':rows,'marginThreshold':.04,'resolution':[480,480],'spp':32,'cpuThreads':1,'seed':621,'denoise':False,'worldColor':[.25,.25,.25],'actualNearSHA256':None,'actualRender':False,'physicalAdmission':False},indent=2))

@@ -1,0 +1,25 @@
+import hashlib,pathlib,json,shutil
+P=pathlib.Path
+root=P('/workspace/scratch/ccdb7c42ce26/archive-bagging-private-panel-v2-typed-work/candidate-private')
+stage=P('/tmp/w5-v4-orchestration-1413-requal')
+base=P('/tmp/w5-v4-frame-observation-1375-stage')
+payload=P('/tmp/w5-v4-orchestration-v1/scripts')
+def inventory(root,sub):
+ rows=[]
+ for p in sorted((root/sub).rglob('*')):
+  if p.is_file()and '__pycache__'not in p.parts:
+   assert not p.is_symlink();b=p.read_bytes();rows.append({'path':p.relative_to(root).as_posix(),'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'git':hashlib.sha1(b'blob '+str(len(b)).encode()+bytes([0])+b).hexdigest(),'mode':'100644'})
+ h=hashlib.sha256(''.join(q['path']+'\0'+str(q['bytes'])+'\0'+q['sha256']+'\n'for q in rows).encode()).hexdigest()
+ td=hashlib.sha256(''.join(q['path']+'\0'+q['mode']+'\0'+q['git']+'\n'for q in rows).encode()).hexdigest()
+ return rows,[len(rows),h],td
+src,si,sd=inventory(root,'src');old,bi,bd=inventory(root,'scripts')
+assert si==[1413,'483def018985ccdbbd4b840d1a2732808e2871ea1262d8e2de67cdd89cf7e008'] and bi==[73,'b2712d29b60e791e2367af45be9459010b5531ea9ecec9e2bae5f1bda40663d1']
+assert old==inventory(base,'scripts')[0]
+new,_,_=inventory(payload.parent,'scripts');assert len(new)==3 and not set(q['path']for q in new)&set(q['path']for q in old)
+assert {q['git']for q in new}=={'fbcde3982a819d9fb3f93675b02abb1eca6dbf7d','990e0e3df9bf9b02e939254716a75390e7d53744','e1e7a2549f3ef083a17b41d5b039fed7a9cc9d30'}
+overlay=stage/'overlay';assert not overlay.exists();overlay.mkdir()
+shutil.copytree(root/'scripts',overlay/'scripts',ignore=shutil.ignore_patterns('__pycache__'));shutil.copytree(payload,overlay/'scripts',dirs_exist_ok=True,ignore=shutil.ignore_patterns('__pycache__'))
+candidate,ci,cd=inventory(overlay,'scripts');assert candidate==sorted(old+new,key=lambda q:q['path']);assert len(candidate)==76
+assert inventory(root,'src')[1:]==(si,sd) and inventory(root,'scripts')[0]==old
+proof={'terminal':'SOURCE_ONLY_W5_ORCHESTRATION_1413_SCRIPTS_OVERLAY_NOT_ADOPTED','baseKnownAdoptedSourceCommit':'f87d81efc31fe017d2f37ac1bc02801caa8f4b8d','sourceInventory':si,'sourceTreeDigest':sd,'scriptsBase':bi,'scriptsBaseTreeDigest':bd,'scriptsCandidate':ci,'scriptsCandidateTreeDigest':cd,'baseScripts':old,'newFiles':new,'candidateScripts':candidate,'sourceBeforeAfterExact':True,'existing73Exact':True,'noRefUpdate':True,'noTargetRun':True}
+(stage/'inventory.json').write_text(json.dumps(proof,indent=2)+'\n');print(si,bi,ci,sd,bd,cd)

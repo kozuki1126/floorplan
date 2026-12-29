@@ -1,0 +1,46 @@
+"""Root grant exact 3LOD and single actual studio preflight; fail closed."""
+import subprocess,sys,hashlib,json,time,shutil
+from pathlib import Path
+D=Path(__file__).resolve().parent;O=D/'actual-continuation';G=D/'actual-NEW'
+assert sys.argv[1:]==['--root-granted'] and not O.exists()and G.is_dir()
+O.mkdir()
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+pins={'generate.py':'a16eb68f339bdd1bf8de73327cec986eaed97178e253673ae014e44cd948ce3b','geometry.py':'2085254f4f5a50379e967f8af9181341374ef06abf305636ddf6e7fbfad9739a','verify.py':'be4231f090a03c94db97d6d3aea5b994a9c42267db04d36435cceafbc156a2a9','studio.py':'12c84191c09dba71bc6b84a6b18abafca78fa0eaad412e366a1835303cc72b1b'}
+assert all(sha(D/n)==v for n,v in pins.items())
+hold=json.loads((D/'actual-generator-HOLD-archive-receipt.json').read_text())
+assert hold['rawValidatorExecuted']==False and hold['actualGenerator']==True
+for q in hold['members']:
+ if q['path'].startswith('actual-NEW/'):
+  f=D/q['path'];assert sha(f)==q['sha256'] and f.stat().st_size==q['bytes']
+def mem():return int(next(l.split()[1]for l in Path('/proc/meminfo').read_text().splitlines()if l.startswith('MemAvailable:')))
+def disk():return shutil.disk_usage('/tmp').free//1024
+rows=[]
+def run(name,cmd):
+ m=mem();d=disk();row={'name':name,'initialMemAvailableKiB':m,'tmpFreeKiB':d,'command':cmd};rows.append(row)
+ if m<5000000 or d<81920:row['status']='HOLD_RESOURCE_PRE_GATE';return False
+ t=time.monotonic();minimum=m
+ with (O/(name+'.log')).open('w')as f:
+  p=subprocess.Popen(cmd,stdout=f,stderr=subprocess.STDOUT)
+  while p.poll()is None:minimum=min(minimum,mem());time.sleep(.15)
+ row.update({'exitCode':p.returncode,'elapsedS':time.monotonic()-t,'minMemAvailableKiB':minimum,'finalMemAvailableKiB':mem(),'status':'PASS_PROCESS_ONLY'if p.returncode==0 else'HOLD_PROCESS'})
+ print(name,row['status'],row['initialMemAvailableKiB'],row['elapsedS'],flush=True)
+ return p.returncode==0
+def main():
+ if not run('verify',[sys.executable,str(D/'verify.py'),str(G)]):return False
+ raw=O/'verify.log';q=json.loads(raw.read_text());assert q['status']=='PASS_ALL_3_LOD_RAW_CLOSED_MODEL_ONLY'
+ near=next(x for x in q['rows']if x['lod']=='near');p=G/'epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-near.glb';assert near['sha256']==sha(p)
+ (O/'raw-receipt.json').write_bytes(raw.read_bytes())
+ print('RAW_PASS',near['sha256'],near['triangles'],flush=True)
+ for phase in ['probe','render']:
+  target=O/phase
+  if not run('studio-'+phase,['blender','-b','-t','1','--python-exit-code','1','--python',str(D/'studio.py'),'--',phase,str(p),str(O/'raw-receipt.json'),near['sha256'],str(target)]):return False
+  probe=json.loads((target/'probe.json').read_text());assert probe['status']=='PASS_EXACT_SOURCE_STUDIO_FRAME_ONLY'
+  if phase=='render':
+   old=json.loads((O/'probe'/'probe.json').read_text());old.pop('phase');probe.pop('phase');assert old==probe
+   r=json.loads((target/'render-receipt.json').read_text());assert r['imageSHA256']==sha(target/'actual-studio.png')
+   print('ACTUAL IMAGE',str(target/'actual-studio.png'),r['imageSHA256'],flush=True)
+ return True
+try:ok=main()
+except Exception as e:print('HOLD',type(e).__name__,str(e),flush=True);ok=False
+finally:(O/'run-receipt.json').write_text(json.dumps({'status':'PASS_RAW_AND_STUDIO_REFERENCE_ONLY'if ok else'HOLD','sourcePreregGit':'67540bc95b2f1e6cf6a2318c8d961f73711e6f6d','priorGeneratorResourceHoldGit':'c8ff50efc4b7c1cec912216c45085f37da78b605','regenerated':False,'sourceSHA256':pins,'rows':rows,'hostMemGateKiB':5000000,'tmpFreeGateKiB':81920,'nativeAdmission':False,'physicalAdmission':False,'wholeVisual':'HOLD'},indent=2)+'\n')
+sys.exit(0 if ok else 2)

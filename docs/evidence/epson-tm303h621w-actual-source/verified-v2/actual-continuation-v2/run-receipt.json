@@ -1,0 +1,87 @@
+{
+  "status": "PASS_RAW_AND_STUDIO_REFERENCE_ONLY",
+  "sourcePreregGit": "67540bc95b2f1e6cf6a2318c8d961f73711e6f6d",
+  "priorGeneratorResourceHoldGit": "c8ff50efc4b7c1cec912216c45085f37da78b605",
+  "regenerated": false,
+  "priorRawHOLD": "actual-continuation/verify.log",
+  "sourceSHA256": {
+    "generate.py": "a16eb68f339bdd1bf8de73327cec986eaed97178e253673ae014e44cd948ce3b",
+    "geometry.py": "2085254f4f5a50379e967f8af9181341374ef06abf305636ddf6e7fbfad9739a",
+    "verify_v2.py": "dc2cc24873800c240a7921a323150da565480baf54c5d50e00e3354587685455",
+    "studio.py": "12c84191c09dba71bc6b84a6b18abafca78fa0eaad412e366a1835303cc72b1b"
+  },
+  "rows": [
+    {
+      "name": "verify",
+      "initialMemAvailableKiB": 5084992,
+      "tmpFreeKiB": 1345724,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/tmp/epson-tm303h621w-model/verify_v2.py",
+        "/tmp/epson-tm303h621w-model/actual-NEW"
+      ],
+      "exitCode": 0,
+      "elapsedS": 0.45347471999775735,
+      "minMemAvailableKiB": 5076796,
+      "finalMemAvailableKiB": 5076796,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "name": "studio-probe",
+      "initialMemAvailableKiB": 5076796,
+      "tmpFreeKiB": 1345692,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/epson-tm303h621w-model/studio.py",
+        "--",
+        "probe",
+        "/tmp/epson-tm303h621w-model/actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-near.glb",
+        "/tmp/epson-tm303h621w-model/actual-continuation-v2/raw-receipt.json",
+        "a8cb868fff1fcea76f3f7c0c4c4eb7225a43eebe352fec9737affcc36ffce98b",
+        "/tmp/epson-tm303h621w-model/actual-continuation-v2/probe"
+      ],
+      "exitCode": 0,
+      "elapsedS": 3.918155138999282,
+      "minMemAvailableKiB": 4938164,
+      "finalMemAvailableKiB": 5081224,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "name": "studio-render",
+      "initialMemAvailableKiB": 5080996,
+      "tmpFreeKiB": 1345672,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/epson-tm303h621w-model/studio.py",
+        "--",
+        "render",
+        "/tmp/epson-tm303h621w-model/actual-NEW/epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED-near.glb",
+        "/tmp/epson-tm303h621w-model/actual-continuation-v2/raw-receipt.json",
+        "a8cb868fff1fcea76f3f7c0c4c4eb7225a43eebe352fec9737affcc36ffce98b",
+        "/tmp/epson-tm303h621w-model/actual-continuation-v2/render"
+      ],
+      "exitCode": 0,
+      "elapsedS": 26.666279037002823,
+      "minMemAvailableKiB": 4919532,
+      "finalMemAvailableKiB": 5056660,
+      "status": "PASS_PROCESS_ONLY"
+    }
+  ],
+  "hostMemGateKiB": 5000000,
+  "tmpFreeGateKiB": 81920,
+  "nativeAdmission": false,
+  "physicalAdmission": false,
+  "wholeVisual": "HOLD"
+}

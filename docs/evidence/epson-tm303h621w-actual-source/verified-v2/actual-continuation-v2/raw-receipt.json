@@ -1,0 +1,652 @@
+{
+  "status": "PASS_ALL_3_LOD_RAW_CLOSED_MODEL_ONLY",
+  "rows": [
+    {
+      "status": "PASS_ACTUAL_RAW_CLOSED_EXTERIOR_ONLY",
+      "lod": "near",
+      "bytes": 40400,
+      "sha256": "a8cb868fff1fcea76f3f7c0c4c4eb7225a43eebe352fec9737affcc36ffce98b",
+      "actualBoundsMm": [
+        [
+          -63.50000202655792,
+          63.50000202655792
+        ],
+        [
+          -63.50000202655792,
+          63.50000202655792
+        ],
+        [
+          0.0,
+          129.99999523162842
+        ]
+      ],
+      "triangles": {
+        "controls": 164,
+        "cover": 60,
+        "recess": 96,
+        "rubber": 304,
+        "shell": 112
+      },
+      "draws": 5,
+      "sourceTriangleWindingExactAt0p001Mm": true,
+      "noExternalResources": true,
+      "rays": [
+        {
+          "name": "rubber_contact",
+          "rayAxis": 2,
+          "uvMm": [
+            -42,
+            -43
+          ],
+          "hitMm": 0.0,
+          "role": "rubber"
+        },
+        {
+          "name": "rubber_contact",
+          "rayAxis": 2,
+          "uvMm": [
+            -42,
+            43
+          ],
+          "hitMm": 0.0,
+          "role": "rubber"
+        },
+        {
+          "name": "rubber_contact",
+          "rayAxis": 2,
+          "uvMm": [
+            42,
+            -43
+          ],
+          "hitMm": 0.0,
+          "role": "rubber"
+        },
+        {
+          "name": "rubber_contact",
+          "rayAxis": 2,
+          "uvMm": [
+            42,
+            43
+          ],
+          "hitMm": 0.0,
+          "role": "rubber"
+        },
+        {
+          "name": "support_center_not_foot",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "hitMm": 2.4999999441206455,
+          "role": "shell"
+        },
+        {
+          "name": "closed_lid_top",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "hitMm": 129.99999523162842,
+          "role": "cover"
+        },
+        {
+          "name": "exit_recess",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            -48.55
+          ],
+          "hitMm": 123.35000187158585,
+          "role": "recess"
+        },
+        {
+          "name": "neighbor_lid",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            -46.5
+          ],
+          "hitMm": 129.99999523162845,
+          "role": "cover"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            -39,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            -23,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            -7,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            9,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            25,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            40,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "separate_button",
+          "rayAxis": 2,
+          "uvMm": [
+            53,
+            39
+          ],
+          "hitMm": 129.74999845027924,
+          "role": "controls"
+        },
+        {
+          "name": "separate_button",
+          "rayAxis": 2,
+          "uvMm": [
+            53,
+            51.7
+          ],
+          "hitMm": 129.74999845027924,
+          "role": "controls"
+        },
+        {
+          "name": "rear_symbolic_recess_not_port",
+          "rayAxis": 1,
+          "uvMm": [
+            0,
+            10
+          ],
+          "hitMm": 50.850000232458115,
+          "role": "recess"
+        },
+        {
+          "name": "rear_neighbor_shell",
+          "rayAxis": 1,
+          "uvMm": [
+            35,
+            10
+          ],
+          "hitMm": 63.50000202655792,
+          "role": "shell"
+        }
+      ],
+      "actualFit": null,
+      "visualAdmission": false,
+      "nativeAdmission": false
+    },
+    {
+      "status": "PASS_ACTUAL_RAW_CLOSED_EXTERIOR_ONLY",
+      "lod": "mid",
+      "bytes": 30100,
+      "sha256": "07265636c57477e66bc17c1d1863e9e865d70d3027e0a310288dfdb05e23d63b",
+      "actualBoundsMm": [
+        [
+          -63.50000202655792,
+          63.50000202655792
+        ],
+        [
+          -63.50000202655792,
+          63.50000202655792
+        ],
+        [
+          0.0,
+          129.99999523162842
+        ]
+      ],
+      "triangles": {
+        "controls": 100,
+        "cover": 60,
+        "recess": 96,
+        "rubber": 176,
+        "shell": 80
+      },
+      "draws": 5,
+      "sourceTriangleWindingExactAt0p001Mm": true,
+      "noExternalResources": true,
+      "rays": [
+        {
+          "name": "rubber_contact",
+          "rayAxis": 2,
+          "uvMm": [
+            -42,
+            -43
+          ],
+          "hitMm": 0.0,
+          "role": "rubber"
+        },
+        {
+          "name": "rubber_contact",
+          "rayAxis": 2,
+          "uvMm": [
+            -42,
+            43
+          ],
+          "hitMm": 0.0,
+          "role": "rubber"
+        },
+        {
+          "name": "rubber_contact",
+          "rayAxis": 2,
+          "uvMm": [
+            42,
+            -43
+          ],
+          "hitMm": 0.0,
+          "role": "rubber"
+        },
+        {
+          "name": "rubber_contact",
+          "rayAxis": 2,
+          "uvMm": [
+            42,
+            43
+          ],
+          "hitMm": 0.0,
+          "role": "rubber"
+        },
+        {
+          "name": "support_center_not_foot",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "hitMm": 2.4999999441206455,
+          "role": "shell"
+        },
+        {
+          "name": "closed_lid_top",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "hitMm": 129.99999523162842,
+          "role": "cover"
+        },
+        {
+          "name": "exit_recess",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            -48.55
+          ],
+          "hitMm": 123.35000187158585,
+          "role": "recess"
+        },
+        {
+          "name": "neighbor_lid",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            -46.5
+          ],
+          "hitMm": 129.99999523162845,
+          "role": "cover"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            -39,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            -23,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            -7,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            9,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            25,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            40,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "separate_button",
+          "rayAxis": 2,
+          "uvMm": [
+            53,
+            39
+          ],
+          "hitMm": 129.74999845027924,
+          "role": "controls"
+        },
+        {
+          "name": "separate_button",
+          "rayAxis": 2,
+          "uvMm": [
+            53,
+            51.7
+          ],
+          "hitMm": 129.74999845027924,
+          "role": "controls"
+        },
+        {
+          "name": "rear_symbolic_recess_not_port",
+          "rayAxis": 1,
+          "uvMm": [
+            0,
+            10
+          ],
+          "hitMm": 50.850000232458115,
+          "role": "recess"
+        },
+        {
+          "name": "rear_neighbor_shell",
+          "rayAxis": 1,
+          "uvMm": [
+            35,
+            10
+          ],
+          "hitMm": 63.50000202655792,
+          "role": "shell"
+        }
+      ],
+      "actualFit": null,
+      "visualAdmission": false,
+      "nativeAdmission": false
+    },
+    {
+      "status": "PASS_ACTUAL_RAW_CLOSED_EXTERIOR_ONLY",
+      "lod": "far",
+      "bytes": 25348,
+      "sha256": "04d376c8962302b1eb595e09c2aa9ec9264ecf847c304b2db97dc1b09a0e1f07",
+      "actualBoundsMm": [
+        [
+          -63.50000202655792,
+          63.50000202655792
+        ],
+        [
+          -63.50000202655792,
+          63.50000202655792
+        ],
+        [
+          0.0,
+          129.99999523162842
+        ]
+      ],
+      "triangles": {
+        "controls": 68,
+        "cover": 60,
+        "recess": 96,
+        "rubber": 112,
+        "shell": 64
+      },
+      "draws": 5,
+      "sourceTriangleWindingExactAt0p001Mm": true,
+      "noExternalResources": true,
+      "rays": [
+        {
+          "name": "rubber_contact",
+          "rayAxis": 2,
+          "uvMm": [
+            -42,
+            -43
+          ],
+          "hitMm": 0.0,
+          "role": "rubber"
+        },
+        {
+          "name": "rubber_contact",
+          "rayAxis": 2,
+          "uvMm": [
+            -42,
+            43
+          ],
+          "hitMm": 0.0,
+          "role": "rubber"
+        },
+        {
+          "name": "rubber_contact",
+          "rayAxis": 2,
+          "uvMm": [
+            42,
+            -43
+          ],
+          "hitMm": 0.0,
+          "role": "rubber"
+        },
+        {
+          "name": "rubber_contact",
+          "rayAxis": 2,
+          "uvMm": [
+            42,
+            43
+          ],
+          "hitMm": 0.0,
+          "role": "rubber"
+        },
+        {
+          "name": "support_center_not_foot",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "hitMm": 2.4999999441206455,
+          "role": "shell"
+        },
+        {
+          "name": "closed_lid_top",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            0
+          ],
+          "hitMm": 129.99999523162842,
+          "role": "cover"
+        },
+        {
+          "name": "exit_recess",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            -48.55
+          ],
+          "hitMm": 123.35000187158585,
+          "role": "recess"
+        },
+        {
+          "name": "neighbor_lid",
+          "rayAxis": 2,
+          "uvMm": [
+            0,
+            -46.5
+          ],
+          "hitMm": 129.99999523162845,
+          "role": "cover"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            -39,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            -23,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            -7,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            9,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            25,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "off_LED",
+          "rayAxis": 2,
+          "uvMm": [
+            40,
+            -58.9
+          ],
+          "hitMm": 128.94999980926514,
+          "role": "recess"
+        },
+        {
+          "name": "separate_button",
+          "rayAxis": 2,
+          "uvMm": [
+            53,
+            39
+          ],
+          "hitMm": 129.74999845027924,
+          "role": "controls"
+        },
+        {
+          "name": "separate_button",
+          "rayAxis": 2,
+          "uvMm": [
+            53,
+            51.7
+          ],
+          "hitMm": 129.74999845027924,
+          "role": "controls"
+        },
+        {
+          "name": "rear_symbolic_recess_not_port",
+          "rayAxis": 1,
+          "uvMm": [
+            0,
+            10
+          ],
+          "hitMm": 50.850000232458115,
+          "role": "recess"
+        },
+        {
+          "name": "rear_neighbor_shell",
+          "rayAxis": 1,
+          "uvMm": [
+            35,
+            10
+          ],
+          "hitMm": 63.50000202655792,
+          "role": "shell"
+        }
+      ],
+      "actualFit": null,
+      "visualAdmission": false,
+      "nativeAdmission": false
+    }
+  ],
+  "actualServiceClearance": null,
+  "nativeAdmission": false
+}

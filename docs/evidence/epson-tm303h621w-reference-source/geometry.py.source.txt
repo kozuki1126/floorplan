@@ -1,0 +1,78 @@
+"""Independent parametric exterior of EPSON TM303H621W (fixed upper-discharge).
+Source references exact scaled envelope and roles; all individual part dimensions inferred.
+Coordinates mm, local X width/Y depth (operator front -Y)/Z support-base. No cables/paper/logo.
+"""
+import math
+SKU='TM303H621W';FAMILY='TM-m30III-H';ASSET='epson-tm303h621w-white-upper-discharge-closed-reference-UNADOPTED'
+TARGET=(127,127,130)
+SOURCES={
+ 'product':'https://www.epson.jp/products/receiptprinter/tmm303h/',
+ 'spec':'https://www.epson.jp/products/receiptprinter/tmm303h/spec.htm',
+ 'guide':'https://www2.epson.jp/support/manual/TM-M30III-H_TRG_JA_REVC.PDF',
+ 'p18':'Four rubber feet, upper lid, open lever, feed and power button roles',
+ 'p19':'Six unlit LED indicator roles (power, error, paper, Ethernet, Wi-Fi, Bluetooth)',
+ 'p40':'Upper factory configuration, level support and vibration prevention',
+ 'p121':'Closed upper 127x127x130mm; depicted open cover height237mm separate',
+ 'p122':'Front-discharge pose 127x128x129 and open depth235mm separate, not modeled',
+ 'options':'https://www.epson.jp/products/receiptprinter/tmm303h/supply.htm'}
+MATS={
+ 'shell':((.78,.79,.78),.48,.0),
+ 'cover':((.79,.80,.79),.48,.0),
+ 'recess':((.035,.039,.040),.65,.0),
+ 'controls':((.62,.63,.62),.58,.0),
+ 'rubber':((.035,.036,.035),.78,.0),
+}
+LODS={'near':4,'mid':2,'far':1}
+BASE_GUARD={'sourceExactClosedWDH':TARGET,'depictedOpenCoverHeightMm':237,'actualServiceClearance':None,'actualFit':None,'nativeAdmission':False,'functionality':False,'physicalSupport':False,'knownSourceFeetCount':4,'knownSourceLEDCount':6,'knownSourceTwoButtons':True,'allPartDimensionEstimates':True,'cableNotModeled':True,'portGeometryNotModeled':True,'paperNotModeled':True,'allLedsOff':True,'logoNotModeled':True}
+def bounds(points):
+ return [[min(v[i]for v in points),max(v[i]for v in points)]for i in range(3)]
+class Mesh:
+ def __init__(self):self.vertices=[];self.tris=[];self.parts=[]
+ def prism(self,name,xy,z0,z1,sourceRole=None):
+  assert len(xy)>=4 and z0<z1
+  st=len(self.vertices);n=len(xy);vs=[(x,y,z)for z in (z0,z1)for x,y in xy]
+  fs=[]
+  for i in range(1,n-1):fs.extend([(0,i+1,i),(n,n+i,n+i+1)])
+  for i in range(n):
+   j=(i+1)%n;fs.extend([(i,j,n+j),(i,n+j,n+i)])
+  self.vertices.extend(vs);self.tris.extend(tuple(st+k for k in f)for f in fs)
+  self.parts.append({'name':name,'boundsMm':bounds(vs),'vertexStart':st,'vertexCount':len(vs),'triangles':len(fs),'partDimensionsEstimated':True,'sourceRole':sourceRole})
+ def box(self,name,x0,x1,y0,y1,z0,z1,sourceRole=None):
+  self.prism(name,[(x0,y0),(x1,y0),(x1,y1),(x0,y1)],z0,z1,sourceRole)
+ def rounded(self,name,x0,x1,y0,y1,z0,z1,r,segs,sourceRole=None):
+  assert r>0 and r<min(x1-x0,y1-y0)/2
+  xy=[]
+  for cx,cy,a in [(x1-r,y1-r,0),(x0+r,y1-r,90),(x0+r,y0+r,180),(x1-r,y0+r,270)]:
+   for i in range(segs+1):
+    t=math.radians(a+90*i/segs);xy.append((cx+r*math.cos(t),cy+r*math.sin(t)))
+  self.prism(name,xy,z0,z1,sourceRole)
+def geometry(lod):
+ s=LODS[lod];g={k:Mesh()for k in MATS}
+ sh,co,re,ct,ru=[g[k]for k in MATS]
+ # Main case: exact envelope anchors only, small estimated 1.2mm corner radius.
+ # Lower rear base gap is a symbolic recess/cover break, not actual measured connector.
+ sh.rounded('main_shell',-63.5,63.5,-63.5,63.5,18.90,123.00,1.2,s,'p121 outer nominal only')
+ sh.box('lower_base_front',-63.5,63.5,-63.5,50.35,2.50,18.89,'p121 lower cover')
+ sh.box('lower_base_rear_left',-63.5,-16.05,50.36,63.5,2.50,18.89,'p121 lower cover')
+ sh.box('lower_base_rear_right',16.05,63.5,50.36,63.5,2.50,18.89,'p121 lower cover')
+ re.box('rear_cover_recess_symbolic',-15.9,15.9,50.36,50.85,2.65,18.65,'p18 hidden cover; no port geometry')
+ # 4 source rubber feet; size/pitch estimated, exact support-base datum.
+ # 0.01mm seams avoid artificial overlapping solids and are not physical mounting gaps.
+ for x in (-42,42):
+  for y in (-43,43):
+   ru.rounded('foot_'+str(x)+'_'+str(y),x-9,x+9,y-7,y+7,0,2.49,2.0,s,'p18 count four')
+ # Upper factory cover. Main lid has distinct rear-right button region, only a symbolic housing seam.
+ co.box('lid_main',-63.25,43.40,-47.95,59.00,123.01,130.0,'p18 cover')
+ co.box('lid_right',43.45,63.25,-47.95,33.4,123.01,130.0,'p18 cover')
+ co.box('control_panel_base',43.45,63.25,33.45,59,123.01,129.1,'p18 control panel')
+ co.box('rear_hinge_strip_symbolic',-63.25,63.25,59.05,63.5,123.01,130.0,'p121 hinge outline; no mechanics')
+ # Operator-facing top fascia and release lever, dark recess strip between fascia/lid.
+ co.box('front_fascia',-63.25,43.4,-63.5,-49.15,123.01,128.6,'p18 panel LED')
+ ct.box('open_lever_symbolic',43.45,63.25,-63.5,-49.15,123.01,129.8,'p18 open lever')
+ re.box('paper_exit_recess',-49.0,43.0,-49.10,-48.00,123.01,123.35,'p18/p121 exit location only')
+ # Six OFF LED lenses and two distinct controls; approximate sizes/positions, no icons.
+ for i,x in enumerate((-39,-23,-7,9,25,40)):
+  re.box('led_off_'+str(i),x-1.1,x+1.1,-60.0,-57.8,128.61,128.95,'p19 six indicators')
+ for name,y in [('feed_button_symbolic',39.0),('power_button_symbolic',51.7)]:
+  ct.rounded(name,48.2,59.0,y-3.8,y+3.8,129.11,129.75,.8,s,'p18 two buttons')
+ return g

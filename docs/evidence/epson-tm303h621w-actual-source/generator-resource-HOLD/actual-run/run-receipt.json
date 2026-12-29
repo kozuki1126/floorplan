@@ -1,0 +1,50 @@
+{
+  "status": "HOLD",
+  "sourcePreregGit": "67540bc95b2f1e6cf6a2318c8d961f73711e6f6d",
+  "sourceSHA256": {
+    "generate.py": "a16eb68f339bdd1bf8de73327cec986eaed97178e253673ae014e44cd948ce3b",
+    "geometry.py": "2085254f4f5a50379e967f8af9181341374ef06abf305636ddf6e7fbfad9739a",
+    "verify.py": "be4231f090a03c94db97d6d3aea5b994a9c42267db04d36435cceafbc156a2a9",
+    "studio.py": "12c84191c09dba71bc6b84a6b18abafca78fa0eaad412e366a1835303cc72b1b"
+  },
+  "rows": [
+    {
+      "name": "generate",
+      "initialMemAvailableKiB": 5029488,
+      "tmpFreeKiB": 1300508,
+      "command": [
+        "blender",
+        "-b",
+        "-t",
+        "1",
+        "--python-exit-code",
+        "1",
+        "--python",
+        "/tmp/epson-tm303h621w-model/generate.py",
+        "--",
+        "/tmp/epson-tm303h621w-model/actual-NEW"
+      ],
+      "exitCode": 0,
+      "elapsedS": 4.205659860999731,
+      "minMemAvailableKiB": 4795120,
+      "finalMemAvailableKiB": 4917204,
+      "status": "PASS_PROCESS_ONLY"
+    },
+    {
+      "name": "verify",
+      "initialMemAvailableKiB": 4917204,
+      "tmpFreeKiB": 1299744,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/tmp/epson-tm303h621w-model/verify.py",
+        "/tmp/epson-tm303h621w-model/actual-NEW"
+      ],
+      "status": "HOLD_RESOURCE_PRE_GATE"
+    }
+  ],
+  "hostMemGateKiB": 5000000,
+  "tmpFreeGateKiB": 81920,
+  "nativeAdmission": false,
+  "physicalAdmission": false,
+  "wholeVisual": "HOLD"
+}

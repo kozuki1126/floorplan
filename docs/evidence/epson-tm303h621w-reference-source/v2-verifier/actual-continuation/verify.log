@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/epson-tm303h621w-model/verify.py", line 135, in <module>
+    rows=[parse_actual((root/(ASSET+'-'+l+'.glb')).read_bytes(),l)for l in LODS]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/epson-tm303h621w-model/verify.py", line 90, in parse_actual
+    assert root['name']==ASSET and root['extras']['assetId']==ASSET and root['extras']['model']==SKU and root['extras']['lod']==lod and root['extras']['pose']=='upper-discharge-closed-off-no-paper-no-cable' and root['extras']['sourceCoverOpenHeightMm']==237 and root['extras']['nativeAdmission']==False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,49 @@
+"""Root-only bounded 1413 actual requalification, no renderer/network/ref."""
+import argparse,hashlib,json,os,pathlib,shutil,subprocess,sys
+P=pathlib.Path
+D=P('/tmp/w5-v4-orchestration-1413-requal')
+ROOT=P('/workspace/scratch/ccdb7c42ce26/archive-bagging-private-panel-v2-typed-work/candidate-private')
+O=D/'overlay'
+def h(b):return hashlib.sha256(b).hexdigest()
+def H(p):return h(p.read_bytes())
+def oid(b):return hashlib.sha1(b'blob '+str(len(b)).encode()+bytes([0])+b).hexdigest()
+def inventory(root,sub):
+ rows=[]
+ for p in sorted((root/sub).rglob('*')):
+  if p.is_file()and '__pycache__'not in p.parts:
+   assert not p.is_symlink();b=p.read_bytes();rows.append({'path':p.relative_to(root).as_posix(),'bytes':len(b),'sha256':h(b),'git':oid(b),'mode':'100644'})
+ inv=[len(rows),h(''.join(q['path']+'\0'+str(q['bytes'])+'\0'+q['sha256']+'\n'for q in rows).encode())]
+ td=h(''.join(q['path']+'\0'+q['mode']+'\0'+q['git']+'\n'for q in rows).encode())
+ return rows,inv,td
+def preflight():
+ assert H(D/'inventory.json')=='902e583f0c8381602ac26fdec3aa47b14a38f686bf66ba749e48a2b894bc31d3'
+ assert H(D/'connector-proof.json')=='8180a4eec7bd897884d40b21c5c48c50f776dfa6cc7c015ad63f68f942485b4e'
+ assert H(D/'entry-map.json')=='94e873cb1d7a5ef9eec0988d28b5940a59e76b137ec0614e9cea9fdcf945c1d8'
+ assert H(D/'run-positive-1413.sh')=='646350a1374d9d9f917910adfa0273cf21faf1ef6f5423f7e6355a48e581d981'
+ p=json.loads((D/'inventory.json').read_text());c=json.loads((D/'connector-proof.json').read_text());e=json.loads((D/'entry-map.json').read_text())
+ assert c['terminal']=='PASS_1413_ADOPTED_CONNECTOR_DELTA_READBACK_ONLY' and c['adoptedHead']==e['parent']=='656eff54ac563824f4485e957733ece42bfc8b48' and c['rootReportedHeadTree']==e['baseTree']=='75b1586e708811f33f52abff6514a88dacd93c6c'
+ q=c['compare'];assert q['base']==p['baseKnownAdoptedSourceCommit']=='f87d81efc31fe017d2f37ac1bc02801caa8f4b8d' and q['head']==c['adoptedHead'] and q['status']=='ahead' and q['behind_by']==0 and q['ahead_by']==q['total_commits']==7 and q['merge_base_commit']['sha']==q['base'] and q['too_large']is not True and len(q['files'])==238
+ changed=[f for f in q['files']if any(k.startswith(('src/','scripts/'))or k=='vite.config.ts'for k in(f['filename'],f.get('previous_filename')or''))]
+ assert len(changed)==len(c['readback'])==13 and {f['filename']for f in changed}=={r['path']for r in c['readback']} and all(f['filename'].startswith('src/') and f['status']=='added' or f['filename']=='vite.config.ts' and f['status']=='modified'for f in changed)
+ for r in c['readback']:
+  b=(ROOT/r['path']).read_bytes();assert r['exact']and len(b)==r['bytes']and h(b)==r['sha256']and oid(b)==r['git']==r['connectorBlob']
+ src,si,sd=inventory(ROOT,'src');old,bi,bd=inventory(ROOT,'scripts');new,ni,nd=inventory(O,'scripts')
+ assert si==p['sourceInventory']==e['sourceInventory'] and sd==p['sourceTreeDigest'] and old==p['baseScripts']and bi==p['scriptsBase']==e['scriptsBase']and bd==p['scriptsBaseTreeDigest'] and new==p['candidateScripts']and ni==p['scriptsCandidate']==e['scriptsCandidate']and nd==p['scriptsCandidateTreeDigest']
+ assert sorted(old+p['newFiles'],key=lambda q:q['path'])==new and not {q['path']for q in old}&{q['path']for q in p['newFiles']}
+ assert e['entries']==[{'path':q['path'],'mode':'100644','type':'blob','sha':q['git']}for q in p['newFiles']]
+ return {'source':si,'scriptsBase':bi,'scriptsOverlay':ni,'rootReportedTree':e['baseTree'],'adoptedSourceCommit':e['parent'],'connectorTreeDirectlyReturned':False}
+def main():
+ ap=argparse.ArgumentParser();g=ap.add_mutually_exclusive_group(required=True);g.add_argument('--preflight-only',action='store_true');g.add_argument('--root-authorized-target',action='store_true');a=ap.parse_args();before=preflight()
+ if a.preflight_only:print(json.dumps({'terminal':'PASS_1413_CONNECTOR_EQUIVALENT_PREFLIGHT_ONLY',**before,'noTargetRun':True},indent=2));return 0
+ k=int(next(l.split()[1]for l in P('/proc/meminfo').read_text().splitlines()if l.startswith('MemAvailable:')));assert k>=3*1024**2 and shutil.disk_usage(D).free>=128*1024**2,'resource prelaunch HOLD'
+ out=D/'target-actual';out.mkdir();env={k:v for k,v in os.environ.items()if not k.startswith('FLOORPLAN_')};env.update(PYTHONDONTWRITEBYTECODE='1',PYTHONPATH=str(O/'scripts'))
+ cmds=[('fixture11',[sys.executable,'-B',str(O/'scripts/test_walkthrough_private_v4_work_manifest_v1.py'),'--fixture-dir','/tmp/w5-v4-frame-observation-1369-fixture']),('actual-package-dry-run',['bash',str(D/'run-positive-1413.sh')])]
+ logs=[]
+ for name,cmd in cmds:
+  q=subprocess.run(cmd,capture_output=True,env=env,cwd=O,timeout=120);p=out/(name+'.log');p.write_bytes(q.stdout+q.stderr);logs.append({'name':name,'returncode':q.returncode,'sha256':H(p)});assert q.returncode==0,name+' HOLD'
+ assert 'Ran 11 tests' in (out/'fixture11.log').read_text() and 'OK' in (out/'fixture11.log').read_text()
+ p=D/'positive-actual';prior=P('/tmp/w5-v4-orchestration-v1/positive-actual');assert all((p/f).read_bytes()==(prior/f).read_bytes()for f in('A0.json','A1.json','observed.json','independent.json'))
+ assert before==preflight()
+ r={'terminal':'PASS_W5_DORMANT_ORCHESTRATION_1413_TARGET_ONLY','inventoryBeforeAfter':before,'logs':logs,'positiveActualBytesExactToPrevious':True,'positiveActualSHA':{f:H(p/f)for f in ('A0.json','A1.json','observed.json','independent.json')},'fixtureTestsExecuted':11,'rendererAdmission':False,'videoAdmission':False,'qualityAdmission':False,'ordinaryOutputRebuilt':False,'noAdoption':True}
+ (out/'target-receipt.json').write_text(json.dumps(r,indent=2)+'\n');print(r['terminal']);return 0
+if __name__=='__main__':raise SystemExit(main())
