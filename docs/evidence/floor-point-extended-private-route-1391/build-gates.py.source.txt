@@ -1,0 +1,61 @@
+"""Root-only default+all eleven prior modes byte exact adopted1388.
+Extended floor point uses the existing floor flag plus explicit modifier,
+only existing V1 floor index may differ in the separate extended build.
+"""
+from pathlib import Path as P
+import argparse,importlib.util,json,subprocess,shutil
+D=P('/tmp/floor-point-extended-presets-v2');sp=importlib.util.spec_from_file_location('gate',D/'stage.py');g=importlib.util.module_from_spec(sp);sp.loader.exec_module(g);W=g.WORK
+NORMAL=[k for k in g.FLAGS if k!='extended-v2']
+CONFLICT=['modifier-alone',*[k for k in NORMAL if k not in ('off','floor')]]
+ERRORS={'modifier-alone':'Extended private floor-point presets require V1 floor-point flag.','catalog':'Extended private floor-point presets cannot be combined with another private pilot.','walkthrough':'Private W5 package cannot be combined with floor-point or fictional-catalog pilots.','opening':'Private opening pair cannot be combined with other private UI pilots.','generic-opening':'Extended private floor-point presets cannot be combined with another private pilot.','atelier':'Private ATELIER drawing reference cannot be combined with another private UI pilot.','hibiki-v1':'Extended private floor-point presets cannot be combined with another private pilot.','hibiki':'Private full-width continuation-table ZIP cannot be combined with another private UI pilot.','hibiki-v3':'Private HIBIKI linked primary reference cannot be combined with another private UI pilot.','fos':'Private FOS reference cannot be combined with another private pilot.','archive':'Private generated archive reference cannot be combined with another private pilot.'}
+def inv(r):return {p.relative_to(r).as_posix():[p.stat().st_size,g.sha(p)]for p in r.rglob('*')if p.is_file()}
+def exact(a,b):
+ if a.stat().st_size!=b.stat().st_size:return False
+ with a.open('rb')as f,b.open('rb')as h:
+  while 1:
+   x,y=f.read(1<<20),h.read(1<<20)
+   if x!=y:return False
+   if not x:return True
+def pre():
+ g.gate();[g.prior(n)for n in ('target','target-v2','app-tsc','node-tsc','transformed-app-tsc')]
+def baseline(mode):
+ root=g.OLD/('dist-'+mode);pr=json.loads((g.OLD/('build-'+mode+'.json')).read_bytes());assert pr['source']==g.BASE and pr['actualExit']==0 and all(pr['checks'].values())and pr['artifacts']==inv(root) and len(pr['artifacts'])==(10 if mode=='archive'else 8)
+ return root
+def run(mode):
+ pre();root=baseline('floor'if mode=='extended-v2'else mode);old=inv(root)
+ out=W/('dist-'+mode);log=W/('build-'+mode+'.log');rec=W/('build-'+mode+'.json')
+ for p in (out,log,rec):assert not p.exists()
+ assert shutil.disk_usage(W).free>=200*1024*1024;m=g.mem();cmd=['taskset','-c',g.cpu(),'./node_modules/.bin/vite','build','--outDir',str(out)]
+ env=g.env(g.FLAGS['floor'],g.FLAGS['extended-v2'])if mode=='extended-v2'else g.env(g.FLAGS[mode])
+ with log.open('xb')as f:r=subprocess.run(cmd,cwd=g.B,env=env,stdout=f,stderr=subprocess.STDOUT)
+ pre();art=inv(out)if out.exists()else {};same=set(art)==set(old)and all(exact(root/k,out/k)for k in old);checks={}
+ if r.returncode==0:
+  raw=(out/'index.html').read_bytes();orig=(root/'index.html').read_bytes()
+  marker='図面指定・床置き '.encode();auto='自動配置中 · 図面指定へ'.encode()
+  if mode=='extended-v2':
+   checks={'all7NonIndexDirectExact':set(art)==set(old)and all(exact(root/k,out/k)for k in old if k!='index.html'),'indexChanged':raw!=orig,'explicitAutoLabel':auto in raw,'extendedFloorLabel':marker in raw,'oldFloorMarkerAbsent':marker not in orig,'ordinaryArchivePrivateMarkerAbsent':b'archive-generated-private-reference-panel'not in raw,'ordinaryFosPrivateMapMarkerAbsent':b'fos-private-reference-plan-svg'not in raw}
+  else:checks={'allPriorOutputsDirectByteExact':same,'extendedFloorLabelAbsent':marker not in raw,'extendedAutoLabelAbsent':auto not in raw}
+ ok=r.returncode==0 and bool(checks) and all(checks.values())
+ rec.write_text(json.dumps({'terminal':'FLOOR_POINT_EXTENDED_PRIVATE_ROUTE_1391_'+mode.upper()+'_STATIC_PASS_ONLY'if ok else'HOLD','base':g.BASE,'source':g.CAND,'actualExit':r.returncode,'sourceExact':True,'checks':checks,'artifacts':art,'baselineArtifacts':old,'MemAvailableKiB':m,'logSHA':g.sha(log),'extendedFloorBuild':mode=='extended-v2','actualBrowser':False,'adoption':False},indent=2)+'\n')
+ if not ok:raise SystemExit(r.returncode or 2)
+def conflict(mode):
+ pre();assert mode in CONFLICT
+ log=W/('conflict-'+mode+'.log');rec=W/('conflict-'+mode+'.json');out=W/('conflict-dist-'+mode)
+ assert not log.exists()and not rec.exists()and not out.exists();m=g.mem();cmd=['taskset','-c',g.cpu(),'./node_modules/.bin/vite','build','--outDir',str(out)]
+ flags=(g.FLAGS['extended-v2'],)if mode=='modifier-alone'else(g.FLAGS['extended-v2'],g.FLAGS['floor'],g.FLAGS[mode])
+ with log.open('xb')as f:r=subprocess.run(cmd,cwd=g.B,env=g.env(*flags),stdout=f,stderr=subprocess.STDOUT)
+ pre();ok=r.returncode!=0 and not out.exists()and ERRORS[mode]in log.read_text()
+ rec.write_text(json.dumps({'terminal':'FLOOR_POINT_EXTENDED_PRIVATE_ROUTE_1391_CONFLICT_'+mode.upper()+'_PASS_ONLY'if ok else'HOLD','source':g.CAND,'actualExit':r.returncode,'sourceExact':True,'expectedRejection':ok,'expectedMessage':ERRORS[mode],'logSHA':g.sha(log),'MemAvailableKiB':m,'adoption':False},indent=2)+'\n')
+ if not ok:raise SystemExit(2)
+def verify():
+ pre()
+ for k in g.FLAGS:
+  r=json.loads((W/('build-'+k+'.json')).read_bytes());assert r['source']==g.CAND and r['actualExit']==0 and r['sourceExact']and all(r['checks'].values())and r['artifacts']==inv(W/('dist-'+k))
+ for k in CONFLICT:
+  r=json.loads((W/('conflict-'+k+'.json')).read_bytes());assert r['source']==g.CAND and r['expectedRejection']and r['actualExit']!=0
+ print('FLOOR_POINT_EXTENDED_PRIVATE_ROUTE_1391_ALL_STATIC_AND_CONFLICT_GATES_PASS_ONLY')
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('mode',choices=('build','conflict','verify'));p.add_argument('flag',nargs='?',choices=(*g.FLAGS,'modifier-alone'));q=p.parse_args()
+ if q.mode=='build':run(q.flag)
+ elif q.mode=='conflict':conflict(q.flag)
+ else:verify()

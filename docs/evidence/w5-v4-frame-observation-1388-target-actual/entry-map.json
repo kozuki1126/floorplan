@@ -1,0 +1,87 @@
+{
+  "terminal": "SOURCE_ONLY_W5_SCRIPTS_ADOPTION_ENTRY_MAP_PRIOR_TARGET_PASS_PENDING_ROOT_COORDINATION",
+  "expectedHead": "32624d99fcca9ffad1acda7cfaa099f43d93811d",
+  "expectedHeadTree": "3ae394aa3225d6c6609ed575181127f55f793f0b",
+  "sourceCommit": "fa1046f51c436bca458d1572f80b3872e649346a",
+  "sourceInventory": [
+    1388,
+    "ed961c09aa4a28a64a8ae6ab4f494c74df1d43ffa58414d4e7508e86d28341bf"
+  ],
+  "sourceAndScriptsTreesExactBaseToEvidenceHead": true,
+  "scriptsBefore": [
+    66,
+    "d88254f59773fd1f2df403b0d1cb86d86003aded2f1edd61e21b9e1a80a853d4"
+  ],
+  "scriptsAfter": [
+    73,
+    "b2712d29b60e791e2367af45be9459010b5531ea9ecec9e2bae5f1bda40663d1"
+  ],
+  "entries": [
+    {
+      "path": "scripts/README_walkthrough_private_v4_frame_observation_v1.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ef4f6f7e1ca8d31f8860feb544fe12c46c47fdb",
+      "sha256": "06f3a9691771a79bf58fedbd75be0e87d1f9472d6f83219a6732d8a1afcf2ddc",
+      "old": null
+    },
+    {
+      "path": "scripts/test_walkthrough_private_v4_frame_observation_v1.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26710714dc5446426d27bf3026e41fcba0179700",
+      "sha256": "ce059693e464d56e0f8cdded5f91a2295cfc0e013c7f3c7974ef212e331f4420",
+      "old": null
+    },
+    {
+      "path": "scripts/test_walkthrough_private_v4_raw_exr_diagnostic_v1.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c79e80cf4902608ff3822bcad5b961da86552884",
+      "sha256": "82f1eef94f0a61b08ed83f68e2141db0d1ca8403393f21d36b7417a1539eb095",
+      "old": null
+    },
+    {
+      "path": "scripts/walkthrough_private_v4_frame_observation_fixture_v1.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89a73d7fb22e86627ddaa436709bdd6f4b6155fc",
+      "sha256": "7f5f24911493a7b9783f6874f57c604ae47687ca4aa9788e4c77ea40a8d858d3",
+      "old": null
+    },
+    {
+      "path": "scripts/walkthrough_private_v4_frame_observation_v1.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c53074a652f7f61fa6d95e9c4ccd2778f689efdb",
+      "sha256": "34cb1c934cd3337410130a2140540757093ae2ec8fb58b72d2237fb23f19062e",
+      "old": null
+    },
+    {
+      "path": "scripts/walkthrough_private_v4_raw_exr_diagnostic_v1.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb62d96b2019f6ba188121e82053a24f0a04bd9f",
+      "sha256": "564b8e62c85a8042394d4c39396c2a198b068d8d23fb2c12485c8567ab920499",
+      "old": null
+    },
+    {
+      "path": "scripts/walkthrough_streamed_exr_v1.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5d5eb25a8c68170c666344a4d88b21bac4091f9",
+      "sha256": "c2922b1dbc8ea1fa118312f3221041bf081f7e94d342e7af5cfc63bd3f4de2ec",
+      "old": null
+    }
+  ],
+  "allNewPathsAbsentAtHead": true,
+  "actualTargetReceiptSHA": "8b2f3ab5d54f76ee2cb62a9dce0c0dc41c1579aadbb43f4b9acb0619ec4cb251",
+  "independentTargetReceiptSHA": "e059ccfbac1bb3833295737a82897ace5cd670a873fa9b756268bc76c4b469f0",
+  "noRefUpdate": true,
+  "noSourceMutation": true,
+  "noRuntimeAdmission": true,
+  "noRendererOrVideoAdmission": true,
+  "mustRecheckIfHeadMoves": true,
+  "row7Candidate1390StillUsingScripts66UntilTerminal": true,
+  "integrationConstraint": "Root only after 1390 terminal; if source/head moves, recheck all seven absent, prior scripts66 and new73 expected inventory, dependencies exact. No active script inventory change until coordinated. Add exactly these seven paths, no source or ordinary-output build changes."
+}
