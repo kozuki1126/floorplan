@@ -1,0 +1,45 @@
+--- a/generate_bs2126n.py
++++ b/generate_bs2126n.py
+@@ -3,7 +3,11 @@
+ from pathlib import Path
+ from mathutils import Vector
+ p=argparse.ArgumentParser();p.add_argument('--manifest',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--render',action='store_true')
+-a=p.parse_args(sys.argv[sys.argv.index('--')+1:]if '--'in sys.argv else[]);m=json.loads(a.manifest.read_text());a.out.mkdir(parents=True,exist_ok=True)
++a=p.parse_args(sys.argv[sys.argv.index('--')+1:]if '--'in sys.argv else[]);m=json.loads(a.manifest.read_text())
++assert m['assetId']=='maruzen-bs2-126n' and m['revision']=='0.1.2'
++assert a.out.name=='bs2-126n-v012-datum-candidate' and not a.out.exists() and not a.out.is_symlink()
++assert not a.render, 'render separate A0/B/A1 runner only'
++a.out.mkdir(parents=True,exist_ok=False)
+ w,d,h=(m['dimensionsMm'][k]/1000 for k in ('width','depth','height'));assert(w,d,h)==(1.200,.600,.800)
+ target=[1200,600,800];tol=m['qaTargets']['envelopeToleranceMm']
+ def build(lod):
+@@ -37,11 +41,15 @@
+     def quads(n,a,b):return [(a*n+j,a*n+(j+1)%n,b*n+(j+1)%n,b*n+j)for j in range(n)]
+     n={'near':6,'mid':3,'far':1}[lod];N=4*(n+1)
+     for sx in(-1,1):
+-        cx=sx*.2875;dx=sx*.290;dy=.025
++        cx=sx*.2875;dx=sx*.290
++        # Drawing 07276 / 2018.8: Blender +Y rear, -Y operator front; GLTF +Z front.
++        # Mouth rear rim100, front rim40 => y=-30mm; drain rear245 => y=+55mm.
++        # Low ring and overflow follow bowl translate as visual approximation only.
++        bowl_y=-.030;dy=.055
+         # actual rim opening exact545x460; floor to deepest drain ring at z550 gives250mm.
+         outer=rounded(sx*.300,0,.600,.600,.001,.800,n)
+-        mouth=rounded(cx,0,.545,.460,.005,.800,n)
+-        low=rounded(cx,0,.505,.420,.020,.558,n)
++        mouth=rounded(cx,bowl_y,.545,.460,.005,.800,n)
++        low=rounded(cx,bowl_y,.505,.420,.020,.558,n)
+         a0=math.atan2(low[0][1]-dy,low[0][0]-dx)
+         drain=[(dx+.065*math.cos(a0+j*math.tau/N),dy+.065*math.sin(a0+j*math.tau/N),.550)for j in range(N)]
+         # separate top deck surface, open basins and genuine hole; no painted recess.
+@@ -70,8 +78,8 @@
+         mesh('Lower shelf half with through drain port',vs,fs,steel)
+         if lod!='far':
+             # Small static overflow fittings, not active.
+-            box('Overflow inset outline',(cx,.228,.690),(.047,.004,.022),trim,'overflow',.001)
+-            box('Overflow dark slot',(cx,.2255,.690),(.033,.002,.009),fitting,'overflow cavity',.0003)
++            box('Overflow inset outline',(cx,bowl_y+.228,.690),(.047,.004,.022),trim,'overflow',.001)
++            box('Overflow dark slot',(cx,bowl_y+.2255,.690),(.033,.002,.009),fitting,'overflow cavity',.0003)
+     # Decorative underside front/rear apron and outer side bands; ends above bowl floor.
+     for sy in(-1,1):
+         box('Front/rear stainless fascia',(0,sy*.298,.758), (1.200,.004,.084),steel,'fascia',.001)
