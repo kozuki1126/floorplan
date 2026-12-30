@@ -1,0 +1,664 @@
+{
+  "terminal": "PASS_BSHD064H_LINKS_AND_SOURCE_DRY_DATUM_AUDIT_ONLY",
+  "sourcePins": {
+    "lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+    "data/fixtureAssets.ts": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+    "components/ThreePreview.tsx": "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154",
+    "assets/builtin/maruzen-bshd064h-v0.1.2-near.glb": "f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06",
+    "types.ts": "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60"
+  },
+  "manufacturerSources": {
+    "site": "https://www.maruzen-kitchen.co.jp/product/cleaning-all/automatic-hand-wash/item-bshd_010/",
+    "catalog": "https://www.maruzen-kitchen.co.jp/catalog/pdf/44516.pdf#page=2",
+    "drawing": "https://www.epoch88.com/wp-content/item_spec/BSHD-064H.pdf#page=1",
+    "drawingNo": "09299 / 2020.7",
+    "drainNominalDrawingAndCatalog": "50A",
+    "drainNominalCurrentSiteTable": "25A",
+    "status": "CONFLICT_REQUIRES_MANUFACTURER_CONFIRMATION",
+    "waterNominalSiteCatalog": "15A",
+    "waterDrawingThread": "G1/2",
+    "actualSupplyKind": "unverified",
+    "warmWaterConditionalMaxC": 42,
+    "noNumericFrontClearance": true
+  },
+  "rawSource": {
+    "nearSHA": "f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06",
+    "bytes": 69696,
+    "meshRoles": [
+      {
+        "mesh": "Cube.002",
+        "material": "Control black polymer and recess proxy",
+        "triangles": 48,
+        "min": [
+          -0.2029999941587448,
+          1.0124999284744263,
+          -0.125
+        ],
+        "max": [
+          0.21299999952316284,
+          1.1894999742507935,
+          -0.12049999833106995
+        ]
+      },
+      {
+        "mesh": "Cylinder.004",
+        "material": "Polished stainless fittings proxy",
+        "triangles": 320,
+        "min": [
+          -0.03200000151991844,
+          0.5669999718666077,
+          -0.20200000703334808
+        ],
+        "max": [
+          0.03200000151991844,
+          1.0320000648498535,
+          0.04200000315904617
+        ]
+      },
+      {
+        "mesh": "Independent formed dry wash basin and apron",
+        "material": "Satin stainless steel proxy",
+        "triangles": 824,
+        "min": [
+          -0.30000001192092896,
+          0,
+          -0.22499999403953552
+        ],
+        "max": [
+          0.30000001192092896,
+          1.25,
+          0.22499999403953552
+        ]
+      },
+      {
+        "mesh": "Cube.001",
+        "material": "White dispenser polymer proxy",
+        "triangles": 216,
+        "min": [
+          -0.2280000001192093,
+          0.9999999403953552,
+          -0.203000009059906
+        ],
+        "max": [
+          0.2280000001192093,
+          1.2019999027252197,
+          -0.125
+        ]
+      }
+    ],
+    "rootExtras": {
+      "assetId": "maruzen-bshd064h",
+      "revision": "0.1.2",
+      "lod": "near",
+      "fidelity": "Independent exterior approximation",
+      "manufacturerEndorsement": false,
+      "deckHeightMm": 850,
+      "backGuardHeightMm": 400,
+      "placementMode": "floor"
+    }
+  },
+  "archivedStrict": [
+    {
+      "lod": "near",
+      "sha256": "f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06",
+      "rawTriangles": 1408,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -300.00001192092896,
+        0.0,
+        -224.99999403953552
+      ],
+      "strictMaxMm": [
+        300.00001192092896,
+        1250.0,
+        224.99999403953552
+      ],
+      "actualMinMm": [
+        -300.0,
+        0.0,
+        -225.0
+      ],
+      "actualMaxMm": [
+        300.0,
+        1250.0,
+        225.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "mid",
+      "sha256": "738725843e3c9380c608232c1adf421f14bb330d6ceb93d67b07b8e3838a2c2d",
+      "rawTriangles": 816,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -300.00001192092896,
+        0.0,
+        -224.99999403953552
+      ],
+      "strictMaxMm": [
+        300.00001192092896,
+        1250.0,
+        224.99999403953552
+      ],
+      "actualMinMm": [
+        -300.0,
+        0.0,
+        -225.0
+      ],
+      "actualMaxMm": [
+        300.0,
+        1250.0,
+        225.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "noTexture": true
+      },
+      "pass": true
+    },
+    {
+      "lod": "far",
+      "sha256": "b62dc2a4c36a45b0432631577230298b55f200bd89c7434b8750e8a99f9a3b52",
+      "rawTriangles": 488,
+      "degenerateTriangles": 0,
+      "draws": 4,
+      "strictMinMm": [
+        -300.00001192092896,
+        0.0,
+        -224.99999403953552
+      ],
+      "strictMaxMm": [
+        300.00001192092896,
+        1250.0,
+        224.99999403953552
+      ],
+      "actualMinMm": [
+        -300.0,
+        0.0,
+        -225.0
+      ],
+      "actualMaxMm": [
+        300.0,
+        1250.0,
+        225.0
+      ],
+      "checks": {
+        "identity": true,
+        "strictMatchesActual": true,
+        "actualEnvelope": true,
+        "bottomAnchor": true,
+        "nonDegenerate": true,
+        "drawCap": true,
+        "noTexture": true
+      },
+      "pass": true
+    }
+  ],
+  "datumComparison": {
+    "bodyNominalMm": [
+      600,
+      450,
+      1250
+    ],
+    "deckFL850AndBack400": true,
+    "mouthSourceMm": [
+      520,
+      320,
+      150
+    ],
+    "mouthModelApproxMm": [
+      510,
+      350,
+      160
+    ],
+    "mouthSourceLocalYmm": -25,
+    "mouthModelLocalYmm": -10,
+    "sourceFrontRearLipMm": [
+      40,
+      90
+    ],
+    "modelFrontRearLipMm": [
+      40,
+      60
+    ],
+    "sourceDrainCenterLocalYmm": 20,
+    "modelInertDrainDiskAndStubCenterLocalYmm": -10,
+    "modelShelfHoleCenterLocalYmm": 0,
+    "sourceDrainFittingODmm": 114,
+    "modelDiskODmm": 64,
+    "modelSealedStubODmm": 54,
+    "sourceShelfFLmm": 200,
+    "modelShelfTopFLmm": 265,
+    "sourceWaterInletFLmm": 970,
+    "modelWaterInletGeometryPresent": false,
+    "sourceFaucetOutletApproxDatumFLmm": 985,
+    "modelDownwardTerminalNominalLowerFLmm": "971.5",
+    "faucetDatumCompareCaveat": "side view 850+135 outlet lower datum interpretation; model box nominal not measured connector or actual flow",
+    "sourceBackguardPlanDepthMm": 60,
+    "modelBackguardApproxDepthMm": 22
+  },
+  "rows": [
+    {
+      "sample": "East34",
+      "scope": "original",
+      "nativeSHA": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+      "id": "fixture-fictional-cafe-morning-light-wash",
+      "utilitiesNativeType": [],
+      "fixtureTypeAssetExactlyOriginal": true,
+      "frontLocalMinusY": true,
+      "regions": {
+        "closed": {
+          "boundsMm": [
+            "3400.00",
+            "250.00",
+            "4000.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredFront900": {
+          "boundsMm": [
+            "3400.00",
+            "-650.00",
+            "4000.00",
+            "250.00"
+          ],
+          "outsidePlanMm2": "390000.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredSideLeft100": {
+          "boundsMm": [
+            "3300.00",
+            "250.00",
+            "3400.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredSideRight100": {
+          "boundsMm": [
+            "4000.00",
+            "250.00",
+            "4100.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        }
+      },
+      "realSourceVerticalDrainReferenceXYmm": [
+        "3700.0",
+        "495.00"
+      ],
+      "modelSealedStubApproxVisualCenterXYmm": [
+        "3700.0",
+        "465.00"
+      ],
+      "modelShelfHoleApproxVisualCenterXYmm": [
+        "3700.0",
+        "475.00"
+      ],
+      "manufacturerWaterConnectionRef": {
+        "centerXmm": "3700.0",
+        "FLmm": 970,
+        "Ymm": null,
+        "reason": "actual supply-stub plan offset not unambiguously dimensioned; no fabricated point"
+      },
+      "modelFaucetOutletProxyXYZmm": [
+        "3700.0",
+        "582.00",
+        "971.5"
+      ],
+      "siteSupplyDrainLinkVerified": false,
+      "otherFloorCount": 28,
+      "wallCount": 3
+    },
+    {
+      "sample": "YORU",
+      "scope": "original",
+      "nativeSHA": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "id": "fixture-fictional-ramen-yoru-wash",
+      "utilitiesNativeType": [],
+      "fixtureTypeAssetExactlyOriginal": true,
+      "frontLocalMinusY": true,
+      "regions": {
+        "closed": {
+          "boundsMm": [
+            "6000.00",
+            "250.00",
+            "6600.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredFront900": {
+          "boundsMm": [
+            "6000.00",
+            "-650.00",
+            "6600.00",
+            "250.00"
+          ],
+          "outsidePlanMm2": "390000.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredSideLeft100": {
+          "boundsMm": [
+            "5900.00",
+            "250.00",
+            "6000.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredSideRight100": {
+          "boundsMm": [
+            "6600.00",
+            "250.00",
+            "6700.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        }
+      },
+      "realSourceVerticalDrainReferenceXYmm": [
+        "6300.0",
+        "495.00"
+      ],
+      "modelSealedStubApproxVisualCenterXYmm": [
+        "6300.0",
+        "465.00"
+      ],
+      "modelShelfHoleApproxVisualCenterXYmm": [
+        "6300.0",
+        "475.00"
+      ],
+      "manufacturerWaterConnectionRef": {
+        "centerXmm": "6300.0",
+        "FLmm": 970,
+        "Ymm": null,
+        "reason": "actual supply-stub plan offset not unambiguously dimensioned; no fabricated point"
+      },
+      "modelFaucetOutletProxyXYZmm": [
+        "6300.0",
+        "582.00",
+        "971.5"
+      ],
+      "siteSupplyDrainLinkVerified": false,
+      "otherFloorCount": 23,
+      "wallCount": 1
+    },
+    {
+      "sample": "East34",
+      "scope": "RT120 B separate candidate",
+      "nativeSHA": "337639f9bb03423173e04f0e304136856af0965ac4fc975c4affad610b005009",
+      "id": "fixture-fictional-cafe-morning-light-wash",
+      "utilitiesNativeType": [],
+      "fixtureTypeAssetExactlyOriginal": true,
+      "frontLocalMinusY": true,
+      "regions": {
+        "closed": {
+          "boundsMm": [
+            "3400.00",
+            "250.00",
+            "4000.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredFront900": {
+          "boundsMm": [
+            "3400.00",
+            "-650.00",
+            "4000.00",
+            "250.00"
+          ],
+          "outsidePlanMm2": "390000.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredSideLeft100": {
+          "boundsMm": [
+            "3300.00",
+            "250.00",
+            "3400.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredSideRight100": {
+          "boundsMm": [
+            "4000.00",
+            "250.00",
+            "4100.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        }
+      },
+      "realSourceVerticalDrainReferenceXYmm": [
+        "3700.0",
+        "495.00"
+      ],
+      "modelSealedStubApproxVisualCenterXYmm": [
+        "3700.0",
+        "465.00"
+      ],
+      "modelShelfHoleApproxVisualCenterXYmm": [
+        "3700.0",
+        "475.00"
+      ],
+      "manufacturerWaterConnectionRef": {
+        "centerXmm": "3700.0",
+        "FLmm": 970,
+        "Ymm": null,
+        "reason": "actual supply-stub plan offset not unambiguously dimensioned; no fabricated point"
+      },
+      "modelFaucetOutletProxyXYZmm": [
+        "3700.0",
+        "582.00",
+        "971.5"
+      ],
+      "siteSupplyDrainLinkVerified": false,
+      "otherFloorCount": 28,
+      "wallCount": 3
+    },
+    {
+      "sample": "East34",
+      "scope": "RT120+JWE B2 separate candidate",
+      "nativeSHA": "ccd236bb998c9998500e4eb042a3c08a1dd71d03bc3c26bd1968ba57137b402d",
+      "id": "fixture-fictional-cafe-morning-light-wash",
+      "utilitiesNativeType": [],
+      "fixtureTypeAssetExactlyOriginal": true,
+      "frontLocalMinusY": true,
+      "regions": {
+        "closed": {
+          "boundsMm": [
+            "3400.00",
+            "250.00",
+            "4000.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredFront900": {
+          "boundsMm": [
+            "3400.00",
+            "-650.00",
+            "4000.00",
+            "250.00"
+          ],
+          "outsidePlanMm2": "390000.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredSideLeft100": {
+          "boundsMm": [
+            "3300.00",
+            "250.00",
+            "3400.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredSideRight100": {
+          "boundsMm": [
+            "4000.00",
+            "250.00",
+            "4100.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        }
+      },
+      "realSourceVerticalDrainReferenceXYmm": [
+        "3700.0",
+        "495.00"
+      ],
+      "modelSealedStubApproxVisualCenterXYmm": [
+        "3700.0",
+        "465.00"
+      ],
+      "modelShelfHoleApproxVisualCenterXYmm": [
+        "3700.0",
+        "475.00"
+      ],
+      "manufacturerWaterConnectionRef": {
+        "centerXmm": "3700.0",
+        "FLmm": 970,
+        "Ymm": null,
+        "reason": "actual supply-stub plan offset not unambiguously dimensioned; no fabricated point"
+      },
+      "modelFaucetOutletProxyXYZmm": [
+        "3700.0",
+        "582.00",
+        "971.5"
+      ],
+      "siteSupplyDrainLinkVerified": false,
+      "otherFloorCount": 28,
+      "wallCount": 3
+    },
+    {
+      "sample": "YORU",
+      "scope": "drawing source alias",
+      "nativeSHA": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "id": "fixture-fictional-ramen-yoru-wash",
+      "utilitiesNativeType": [],
+      "fixtureTypeAssetExactlyOriginal": true,
+      "frontLocalMinusY": true,
+      "regions": {
+        "closed": {
+          "boundsMm": [
+            "6000.00",
+            "250.00",
+            "6600.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredFront900": {
+          "boundsMm": [
+            "6000.00",
+            "-650.00",
+            "6600.00",
+            "250.00"
+          ],
+          "outsidePlanMm2": "390000.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredSideLeft100": {
+          "boundsMm": [
+            "5900.00",
+            "250.00",
+            "6000.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        },
+        "authoredSideRight100": {
+          "boundsMm": [
+            "6600.00",
+            "250.00",
+            "6700.00",
+            "700.00"
+          ],
+          "outsidePlanMm2": "0.0000",
+          "wallHits": {},
+          "fixtureHits": {}
+        }
+      },
+      "realSourceVerticalDrainReferenceXYmm": [
+        "6300.0",
+        "495.00"
+      ],
+      "modelSealedStubApproxVisualCenterXYmm": [
+        "6300.0",
+        "465.00"
+      ],
+      "modelShelfHoleApproxVisualCenterXYmm": [
+        "6300.0",
+        "475.00"
+      ],
+      "manufacturerWaterConnectionRef": {
+        "centerXmm": "6300.0",
+        "FLmm": 970,
+        "Ymm": null,
+        "reason": "actual supply-stub plan offset not unambiguously dimensioned; no fabricated point"
+      },
+      "modelFaucetOutletProxyXYZmm": [
+        "6300.0",
+        "582.00",
+        "971.5"
+      ],
+      "siteSupplyDrainLinkVerified": false,
+      "otherFloorCount": 23,
+      "wallCount": 1
+    }
+  ],
+  "scope": "read-only source and prior proof; no model/rotation changes, no new raw array/ray/render, no certified sink/water/drain capacity, no health or operation assertion, no supply type or connection guessed."
+}
