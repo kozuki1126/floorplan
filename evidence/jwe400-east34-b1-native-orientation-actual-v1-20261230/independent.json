@@ -1,0 +1,26 @@
+{
+  "terminal": "PASS_INDEPENDENT_EXISTING_NATIVE_ORIENTATION_B2_ONLY",
+  "18RawFiles": true,
+  "A0B1Exact": true,
+  "A0A1SixOutputsExact": true,
+  "onlyNewDiffPointer": "/fixtures/2/rotation",
+  "twoDiffPointersVsHistorical": [
+    "/fixtures/2/rotation",
+    "/fixtures/28/rotation"
+  ],
+  "glbBinSHA256": "dc049c6c89e8f6193d3fac56db10dfe57defe1b46234b3e92372b0708ffd3e28",
+  "glbChangedExactOwnerMatrixAndRotationAudit": [
+    1,
+    [
+      "extras",
+      "matrix"
+    ]
+  ],
+  "doorDeltaZ_m": [
+    -0.283500000834465,
+    0.283500000834465,
+    -0.283500000834465
+  ],
+  "aggregateStaticIndependentExact": true,
+  "scope": "actual isolated native/exports and static rectangle comparisons only; no full-store GLB/browser/render/operation/route/airflow/installation/physical confirmation"
+}
