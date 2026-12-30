@@ -1,0 +1,145 @@
+{
+  "terminal": "PASS_LOCAL_READONLY_AVAILABLE_DEPENDENCY_HASHES_ONLY",
+  "checked": {
+    "archive": {
+      "SHA256": "4731388b5216fdbea6ecd4a4b6afc2e5ccc48efc6c9e7953c5bd1e3b94ee83d7",
+      "bytes": 10677904
+    },
+    "native": {
+      "SHA256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+      "bytes": 40611
+    },
+    "originalSidecar": {
+      "SHA256": "81a7b8c26ba5b27dfb5e5417809b80ce6e13de28bc2efa7abd05a93a4db2a877",
+      "bytes": 4009
+    },
+    "workerEvidence": {
+      "SHA256": "2fefca6159cd8e8e41d88b6f46ae39a2bf852d06d409c8d1e15cb6f8af23d7c3",
+      "bytes": 4083957
+    },
+    "supervisorEvidence": {
+      "SHA256": "8a929647b9042d90f65e889d784fed783c27df40383d8312553714a6c8c6a5d5",
+      "bytes": 1615
+    },
+    "historicDriver": {
+      "SHA256": "e2fbc73b7e7d3acefe68f446d3a81b6a3bb75afd247c40c964782612f86f40ed",
+      "bytes": 12697
+    },
+    "historicGuard": {
+      "SHA256": "6e5a156e49dd7710be36fdde429ea8f85fa372ff0f1076c129ff56a236400e6d",
+      "bytes": 11776
+    },
+    "loader": {
+      "SHA256": "4d406705130af58990919d55fb27d65017afe76775d9ca159fca6dda58434899",
+      "bytes": 8874
+    },
+    "C": {
+      "SHA256": "db8a6fc00cb923aacdf36ce9e6d1c9dcd98a9ec1d7ecc3207da4a067a975ec15",
+      "bytes": 39562
+    },
+    "R": {
+      "SHA256": "dadcf6c5d98782bf5a0b12c9a187c8cb1f5ced1f03c4337f2de494d161f5138d",
+      "bytes": 28060
+    },
+    "I": {
+      "SHA256": "ca75563800cc65457bbac0f99dc18ba036ba911dc789b3d9d29aadbf1b3f0bfc",
+      "bytes": 2477
+    },
+    "X": {
+      "SHA256": "9ba49201dcce866f9495cc06592e6966e9ebb103c86c2dd4329c60fb03979b77",
+      "bytes": 589
+    },
+    "JOIN": {
+      "SHA256": "865e95747b2a80262590551b995a64cca956bd70b4a278f56a83c8cd3ccaae3a",
+      "bytes": 33671
+    },
+    "expectedRigs": {
+      "SHA256": "19f24eaceeeec5c755078d614742acdf9589eba653f61bfe26145564e6d17c14",
+      "bytes": 19743
+    },
+    "guardCamera": {
+      "SHA256": "38a9fd769ac88912a8d0bc4a860eaf6ac85cf053a8a680f2a0a32d1c8e7aaed8",
+      "bytes": 1229
+    },
+    "lightVariant": {
+      "SHA256": "09f82bff4a63329c1cda99623a352c1c56d13a852610af194cc1d48e4bc7df58",
+      "bytes": 3272
+    },
+    "comparison": {
+      "SHA256": "8b31703165b977106dc14c5087f2f701609be1a96de0412c8ed18c83cd0adce1",
+      "bytes": 10456
+    },
+    "collectDonor": {
+      "SHA256": "0377eef06ae452eb1333d5cc3a7d898e1bc842bb8073ac27e7cec7ca4acbc35a",
+      "bytes": 1271
+    },
+    "auditBaseline": {
+      "SHA256": "fcbbda09e5e549cdb1a620f6ca13936df801046400162563c61f050b344d2b2a",
+      "bytes": 9557
+    },
+    "baselineReceipt": {
+      "SHA256": "4043da70f5e9da60b6d400e293b2b65ab292c3c2975ce506e0afbde682484de9",
+      "bytes": 20091
+    },
+    "donorStatic": {
+      "SHA256": "b427cca1ef2ed3803362b4524fda09fccf578522b7166ce7c4db9c8f698f8c07",
+      "bytes": 16139
+    },
+    "walkthrough_private_v4_job.py": {
+      "SHA256": "bdb744694a53514e7cbe3de93ddf22f88c506a7c917f7e048c8cb64d5f5253fa",
+      "bytes": 16390
+    },
+    "walkthrough_frame_ledger_v1.py": {
+      "SHA256": "32c3fd9daf0eff7a8b98fd445c8e380b083c8ac30766eee0e33a4797561c758a",
+      "bytes": 22591
+    },
+    "walkthrough_camera_math_v1.py": {
+      "SHA256": "276178e44df811f3e8e4c42ccee108d3e960d9ea4c5c728fa5351d6944585386",
+      "bytes": 18168
+    },
+    "walkthrough_package_preflight_v1.py": {
+      "SHA256": "d32afe983880a79313fb9e4c327669595c0dd1528dfbdabd18408453720a2892",
+      "bytes": 25298
+    },
+    "verify_handoff_v4_bytes.py": {
+      "SHA256": "bdf7ab0f1ea2fda6fc23461e63aa33acf8b3d828496ba148da5adfa80dc3fc11",
+      "bytes": 8934
+    }
+  },
+  "missingOrNotVerified": [
+    "aliasB",
+    "blender"
+  ],
+  "aliasBNote": "historical derivative must be restored exact before any authorized execution; never imported by focal worker",
+  "BlenderNote": "no binary launched; actual binary SHA verification required by authorized plan",
+  "sourcePins": {
+    "archive": "4731388b5216fdbea6ecd4a4b6afc2e5ccc48efc6c9e7953c5bd1e3b94ee83d7",
+    "native": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "originalSidecar": "81a7b8c26ba5b27dfb5e5417809b80ce6e13de28bc2efa7abd05a93a4db2a877",
+    "workerEvidence": "2fefca6159cd8e8e41d88b6f46ae39a2bf852d06d409c8d1e15cb6f8af23d7c3",
+    "supervisorEvidence": "8a929647b9042d90f65e889d784fed783c27df40383d8312553714a6c8c6a5d5",
+    "historicDriver": "e2fbc73b7e7d3acefe68f446d3a81b6a3bb75afd247c40c964782612f86f40ed",
+    "historicGuard": "6e5a156e49dd7710be36fdde429ea8f85fa372ff0f1076c129ff56a236400e6d",
+    "loader": "4d406705130af58990919d55fb27d65017afe76775d9ca159fca6dda58434899",
+    "aliasB": "ea741c8af100e2380d3704893445f1f9d9e3173d3e0207f74ecd45ca92b8264e",
+    "C": "db8a6fc00cb923aacdf36ce9e6d1c9dcd98a9ec1d7ecc3207da4a067a975ec15",
+    "R": "dadcf6c5d98782bf5a0b12c9a187c8cb1f5ced1f03c4337f2de494d161f5138d",
+    "I": "ca75563800cc65457bbac0f99dc18ba036ba911dc789b3d9d29aadbf1b3f0bfc",
+    "X": "9ba49201dcce866f9495cc06592e6966e9ebb103c86c2dd4329c60fb03979b77",
+    "JOIN": "865e95747b2a80262590551b995a64cca956bd70b4a278f56a83c8cd3ccaae3a",
+    "expectedRigs": "19f24eaceeeec5c755078d614742acdf9589eba653f61bfe26145564e6d17c14",
+    "guardCamera": "38a9fd769ac88912a8d0bc4a860eaf6ac85cf053a8a680f2a0a32d1c8e7aaed8",
+    "lightVariant": "09f82bff4a63329c1cda99623a352c1c56d13a852610af194cc1d48e4bc7df58",
+    "comparison": "8b31703165b977106dc14c5087f2f701609be1a96de0412c8ed18c83cd0adce1",
+    "collectDonor": "0377eef06ae452eb1333d5cc3a7d898e1bc842bb8073ac27e7cec7ca4acbc35a",
+    "auditBaseline": "fcbbda09e5e549cdb1a620f6ca13936df801046400162563c61f050b344d2b2a",
+    "baselineReceipt": "4043da70f5e9da60b6d400e293b2b65ab292c3c2975ce506e0afbde682484de9",
+    "donorStatic": "b427cca1ef2ed3803362b4524fda09fccf578522b7166ce7c4db9c8f698f8c07",
+    "walkthrough_private_v4_job.py": "bdb744694a53514e7cbe3de93ddf22f88c506a7c917f7e048c8cb64d5f5253fa",
+    "walkthrough_frame_ledger_v1.py": "32c3fd9daf0eff7a8b98fd445c8e380b083c8ac30766eee0e33a4797561c758a",
+    "walkthrough_camera_math_v1.py": "276178e44df811f3e8e4c42ccee108d3e960d9ea4c5c728fa5351d6944585386",
+    "walkthrough_package_preflight_v1.py": "d32afe983880a79313fb9e4c327669595c0dd1528dfbdabd18408453720a2892",
+    "verify_handoff_v4_bytes.py": "bdf7ab0f1ea2fda6fc23461e63aa33acf8b3d828496ba148da5adfa80dc3fc11",
+    "blender": "0dfe9af0f3e67643ecf15327fa5e14e7315f61d1a81afdcafe76a71b1918e2b4"
+  }
+}
