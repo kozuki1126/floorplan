@@ -1,0 +1,109 @@
+{
+  "schema": "floorplan-mugi-slot48-focal-light-v1-source-prereg",
+  "state": "ACTUAL_HISTORICAL_READ_ONLY_BASELINE_PLUS_SOURCE_CANDIDATE_NO_RENDER",
+  "actualBaselineSha256": "4043da70f5e9da60b6d400e293b2b65ab292c3c2975ce506e0afbde682484de9",
+  "pins": {
+    "archive": "4731388b5216fdbea6ecd4a4b6afc2e5ccc48efc6c9e7953c5bd1e3b94ee83d7",
+    "nativeRaw": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "canonicalSource": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7",
+    "capture": "72e86372816e80fda0882cf3e9200c2c60cecce44a695939d7e19109f1b12986",
+    "png": "e0c52265c04f6e263d6e890ec9ca62f83bcfd17c29ac67076f73a1ab0c29d6f7",
+    "ownerCategorySvg": "745d6192d0b8b667836746599354d1611ea30aaf5dd912bf24fd2e91486e01ec",
+    "scene": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09"
+  },
+  "configurationASha256": "ff62cd6487eb915ebf5bcefb5f56452e701908dcfe2284362804048363857e27",
+  "configurationBSha256": "c0be456fe192bb3d49503b2c0a57ff2351baaf8126ac8714cb048ba9e2987310",
+  "historicalRawMaskSha256": "afbdc3422195a8ce2d3bff4a2ebd2a1b311168c51b367ec4e774a129ba18ee59",
+  "expectedRigDeltaCount": 4,
+  "totalLightCount": 15,
+  "proxyEnergyA": 432,
+  "proxyEnergyB": 432,
+  "syntheticLogicTestsPassed": 5,
+  "syntheticLogicTestsScope": "fake objects, no bpy",
+  "newRendererExecuted": false,
+  "newRaysExecuted": false,
+  "newCGFrame": false,
+  "actualDriverIntegrated": false,
+  "authPermitIssued": false,
+  "realLuxClaim": false,
+  "queueMutation": false,
+  "nativeMutation": false,
+  "assetCountMutation": false,
+  "memoryGateKiB": 4500000,
+  "workspaceGateBytes": 419430400,
+  "observedMemAvailableKiB": 4330200,
+  "observedWorkspaceFreeBytes": 349990912,
+  "diagnosticPreview2D": {
+    "pixels": [
+      1400,
+      900
+    ],
+    "bytes": 217905,
+    "sha256": "6b5fa2b3ccd20cf7b5aca4533f31ef3b974f9809a7b2e408bcec9a7e7016f616",
+    "archivedAsReproducibleSvg": true,
+    "actualCG": false,
+    "visualChecked": true
+  },
+  "files": {
+    "PREREG.md": {
+      "bytes": 9149,
+      "sha256": "9a7c1a5529d598c21fff022b881dd48d670fc974660c1149909367dfdf2332de",
+      "git": "fb021ca03a62deab66432b038e3ad4703a0a6bce"
+    },
+    "audit-baseline.py": {
+      "bytes": 9557,
+      "sha256": "fcbbda09e5e549cdb1a620f6ca13936df801046400162563c61f050b344d2b2a",
+      "git": "64f106596c9b6a5325cee578ad179b48fc02da13"
+    },
+    "baseline-actual.json": {
+      "bytes": 20091,
+      "sha256": "4043da70f5e9da60b6d400e293b2b65ab292c3c2975ce506e0afbde682484de9",
+      "git": "300c88970a1ccb3e9efb3fdabf473a7ce234a6a4"
+    },
+    "expected-rigs.json": {
+      "bytes": 19743,
+      "sha256": "19f24eaceeeec5c755078d614742acdf9589eba653f61bfe26145564e6d17c14",
+      "git": "27847025b9b5efba412f59e3ed55a0f724e5c8cd"
+    },
+    "light-only-variant.py": {
+      "bytes": 3272,
+      "sha256": "09f82bff4a63329c1cda99623a352c1c56d13a852610af194cc1d48e4bc7df58",
+      "git": "b0a3355adee6e700e24bcc87d29820085b1c0d6b"
+    },
+    "test-light-variant-synthetic.py": {
+      "bytes": 2323,
+      "sha256": "3040ed151d760ff6ad75cc317bab1ff0b86f4c886ed48af97dc7bdf231e10b44",
+      "git": "dfe57af3ab487d7b96330a6b0e27eea7d9b7ac9c"
+    },
+    "synthetic-logic.log": {
+      "bytes": 510,
+      "sha256": "c01aaf3c2f37afe608493532edc8ec8fb14a41d248c4e20e834ca42bfa1764da",
+      "git": "ef4f1bdfc0a8e19a005ab8827859aeb55357e141"
+    },
+    "guard-camera-prereg.json": {
+      "bytes": 1229,
+      "sha256": "38a9fd769ac88912a8d0bc4a860eaf6ac85cf053a8a680f2a0a32d1c8e7aaed8",
+      "git": "3207fa9540eae7da7597c82a63f6e38442efba01"
+    },
+    "collect-donor-mask.py": {
+      "bytes": 1271,
+      "sha256": "0377eef06ae452eb1333d5cc3a7d898e1bc842bb8073ac27e7cec7ca4acbc35a",
+      "git": "431c923eb00d1fda26f0beaeb43acf69f7a25cc2"
+    },
+    "compare-trial.py": {
+      "bytes": 10456,
+      "sha256": "8b31703165b977106dc14c5087f2f701609be1a96de0412c8ed18c83cd0adce1",
+      "git": "c2f458529eca19f4a3e3572ed8379e9e0ccf1b6e"
+    },
+    "make-diagnostic.py": {
+      "bytes": 5260,
+      "sha256": "6f78d173488ffd9d08391805be8a6f902f75cb5f1cb834b90554504d75200dbb",
+      "git": "9781949f0d2c7c8640dd2e91fd2e32244baba21d"
+    },
+    "diagnostic.svg": {
+      "bytes": 83765,
+      "sha256": "e7a1b7ae5296d271733a84a2d24204acb4b27f3808532e820d979e55c50d5561",
+      "git": "72471a112b9a3cd41fcef924daa54d6e0f95b80d"
+    }
+  }
+}
