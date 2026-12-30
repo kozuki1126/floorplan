@@ -1,0 +1,52 @@
+{
+  "status": "SOURCE_ONLY_PLAN_AND_READONLY_PIN_AUDIT_ACTUAL_TABLES_NOT_EXECUTED",
+  "scope": "private exact B table-only re-qualification; no H1/FP-01, no action wiring, no ordinary export change",
+  "candidatePath": "evidence/mrs060-oriented-sample-candidate-v1-20261230/hibiki-mrs060-orientation-v1.floorplan.json",
+  "candidateGit": "fd7a7678da14db0dd0887f668d4f73879a963c7f",
+  "candidateRawSHA256": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f",
+  "candidateCanonicalSHA256": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f",
+  "authenticRevision": "2026-12-27T09:00:00.000Z",
+  "baselineCanonicalSHA256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+  "boundedNativeDelta": "/fixtures/19/rotation 90 to 270, exact inverse",
+  "sourcePinsGit": {
+    "src/lib/continuationScheduleReferenceZipV2.ts": "7aec7c9e1cc2e896ccaf2b3217bd0cd867e639ce",
+    "src/lib/continuationScheduleTableReferenceV2.ts": "2a69af39b76916aa5d684275c6ab400b2354717b",
+    "src/lib/continuationDrawingSetPreflightV1.ts": "c2f802ff7d49c4957787c7b2027a0f8f7a22d5ad",
+    "src/lib/hibikiHierarchyReferenceSessionV1.ts": "2f4d3bad469184b4d554b70036f39511e6908631",
+    "src/lib/hibikiHierarchyReferenceV1.ts": "9a7a0bd8be475bedfe49c1a001cfad8a9089680b",
+    "src/lib/hibikiContinuationReferenceSessionV2.ts": "15e8c91d50bf4642f440ea6da7646be359d8dd79",
+    "src/lib/hibikiLinkedPrimaryReferenceV4.ts": "681eacefbeb066d14392ed5fc6badd19169b3312",
+    "src/lib/planSvg.ts": "81fe0df2f0667d0be922e0c7feb375858a18dcce",
+    "src/lib/a3RecoveryCanonicalSource.ts": "0d23b5936191044be3b20e0af0105667897a6d35",
+    "src/lib/storage.ts": "001e327352eaea5f70a4947c83482ea4378b45bf"
+  },
+  "oldH1ArchiveSHA256": "a51addebcabdf2d35fc3029cf4c19efaea8938954bba655a6efcf737887b67c5",
+  "oldV4ArchiveSHA256": "2010d485702431db18f1bedbd1bd6eff8dc7d4a1ed61e73a676cab279efe30f3",
+  "expectedActualTests": [
+    "exact input/ordinary HOLD A0 B A1",
+    "old exact V4 + B canonical rejected by existing H1",
+    "twice regenerate generic V2 archive B (no prior receipt)",
+    "16 native rows exactly once, 9 zone + 7 opening, 0 derived",
+    "separate A-01-Z01 and A-01-O01 pages, manifest links and every page new B SHA and authentic revision",
+    "canonical source unchanged, all returned admission flags false",
+    "ordinary native export behavior unchanged"
+  ],
+  "futureRunner": {
+    "constraint": "separate read-only source shallow overlay limited to two new files, no full stage/clone, only fresh /tmp outputs if independently authorised, resource check before runtime; current session read-only and observed MemAvailable below 4,500,000 KiB, actual not attempted",
+    "testRoots": "put the two artifacts next to exact current src/lib in an isolated source overlay only, no app import or production path; use existing Vite assetsInclude declaration and default private feature settings, exact input files restored by SHA",
+    "runtime": {
+      "HIBIKI_B_NATIVE_PATH": "hibiki-mrs060-orientation-v1.floorplan.json",
+      "HIBIKI_A0_NATIVE_PATH": "ordinary-native.json (canonical A0)",
+      "HIBIKI_OLD_H1_PATH": "private-h1-reference.zip",
+      "HIBIKI_OLD_V4_PATH": "fresh-v4-reference.zip"
+    },
+    "acceptance": "test positive either actual PASS with independent raw ZIP/member proofs and raster later, or retain any source/layout HOLD; do not relax constraints or edit old receipts"
+  },
+  "knownDifference": "V2 exact-Hibiki Japanese display-name overrides are old A0 canonical only. B should intentionally use generic original native names until B-specific Japanese requal/raster; no stale override, do not promise visual equivalence.",
+  "noRuntimeWrite": true,
+  "noBranchMutation": true,
+  "noActualPackage": true,
+  "noFullBuild": true,
+  "noBrowser": true,
+  "syntaxOnlyChecked": true
+}
