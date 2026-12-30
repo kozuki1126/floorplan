@@ -1,0 +1,27 @@
+# MUGI production donor guard camera V1, read-only static plausibility
+
+## Source and guard remain unchanged
+
+This is a scoped actual lightweight source-geometry/static calculation, not actual rendering. Candidate guard pose from the previously archived focal-light V1 guard-camera-prereg.json (SHA-256 38a9fd769ac88912a8d0bc4a860eaf6ac85cf053a8a680f2a0a32d1c8e7aaed8 / Git 3207fa95…) remains exactly unchanged: plan eye (4800,3100,1620) mm, aim (4800,600,900) mm, Blender (0,3.3,1.62) → (0,5.8,.9), 13mm, 36×20.25 sensor, near .05m/far1000, 1280×720, future guard 96 spp. Source archive 4731388b… / native raw fbc14560… / normalized source 2bb50568… / actual GLB c8c44ef8… / authored walkthrough dec53941… all exact. Native vs normalized top-level values differ only updatedAt/viewSettings; fixtures, sizes, plan and source data identical. Authored W5 shots entry / sales / checkout-return are distinct sales-side shots; guard is no authored camera or route, no queue slot and no video credit.
+
+Raw source 1211 nodes / 1055 triangle primitive instances / 102162 declared triangles / 30 imported owners; no new modeling or geometry mutation. The audit walks each declared glTF POSITION accessor min/max box through the exact node matrix tree and glTF→Blender axes. No vertex/index decoding, no triangle-BVH, no Blender, no actual primary-ray probe. Metadata bound boxes are conservative spatial references and not actual mesh intersection/physical proof.
+
+## Static camera clearance screening
+
+Camera plan center lies in the original production zone; original document has no authored obstacles or vertical connections, 1 floor level, one ceiling. Native rectangle distance to nearest worktable TRE-WT-150NB (prep-mid) exactly 550 mm; native wall rectangles conservatively inflated by half thickness, all other non-ceiling fixtures included. Raw declared GLB worktop node1093 prim0, Blender x -0.8..0.7, y 2.15..2.75, z .8488.. .85, has horizontal center-to-box distance .550m; raw frame next .5502. Concept horizontal body radius .350m and vertical band FL .02..1.8m: declared-box residual .200m. Floor slab node2 excluded as reference floor; other low geometry outside vertical band not treated as a walking safety claim. Near .05m plane corners projected using exact candidate FOV/forward basis; conservative containing AABB intersects zero raw triangle primitive boxes. This supports static plausibility only. Actual source BVH camera-body clearance >=350 mm remains unverified, physical clearance/route and admissibility HOLD. No lowering/reinterpretation of the prereg gate.
+
+## Donor coverage plausibility
+
+Three donor centers Blender XY (-3.2,4.9)/(0,4.9)/(3.2,4.9), fixed disk radius1.5m. The analytic reference sample grid is 0.15m lattice offsets around each center, clipped to inside authored rectangular envelope with .08m wall inset, sample height floor+20mm (not surfaces or actual hit positions). 316 references each. Frustum projection using prescribed camera basis, exact raster width/height and lens; membership uses near/far and horizontal/vertical FOV. Segment-box test checks each visible projected sample against all 1054 possible raw declared triangle primitive boxes except known reference floor slab; any intersected box before endpoint = *possible blocker*, even transparent or empty hull; no claim of definite occlusion. No pixel-area inference from point counts or bounding boxes.
+
+| Donor | References | Frustum included | No declared box segment overlap | Projected clear-point bbox (px, not area) |
+| --- | ---: | ---: | ---: | --- |
+| 1 | 316 | 116 | 42 | (9.039,545.861) – (263.065,681.729) |
+| 2 | 316 | 206 | 165 | (271.211,472.494) – (1008.789,681.729) |
+| 3 | 316 | 116 | 57 | (994.416,472.494) – (1273.965,681.729) |
+
+Possible blockers: donor1 refrigerator 58, mixer16; donor2 mixer2/proofer33/production partition6; donor3 sink53/ingredient rack6. Counts are point samples, not mask pixels, actual visibility, brightness, optical transmissions or blocked count of actual rays. All three regions have nonzero projected box-clear reference samples in original camera. The original candidate is plausible enough to retain for future independent first-hit feasibility; no need to tune camera or design alternatives based on observed pixels. If exact actual donor masks fail minimum >=1000px each or body/near tests fail, original candidate remains HOLD; stop before B and separately prereg an alternate camera based on raw geometry before any trial output, never retroactively replace this record or lower thresholds. No alternate is generated now.
+
+## Evidence and gates
+
+Actual script completed lightweight static analysis (no Blender) and exact repeat JSON matched. Full receipt compressed to deterministic gzip mtime0 base64 with strict decode round-trip; summary includes all counts/nearest boxes/corners/source pins and the raw full hash. Diagnostic SVG reproduces raw projection points (not CG, not actual ray mask) and native plan; 2D raster 1400×850 visually inspected and exact SVG regeneration; raw raster local proof SHA in manifest, original SVG archive. Actual Blender/renderer/raw triangle BVH/owner mask/illumination all unexecuted; 4.5M KiB /400 MiB unchanged heavy gate HOLD, current ~4.41M /349,990,912B. No source/asset/queue/lighting changes, no user action/permit issued. New B trial still unexecuted. Native physical lighting remains OFF; no real electric load, flux, lux, fit, route, safety or quality promise.
