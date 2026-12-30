@@ -1,0 +1,855 @@
+{
+  "terminal": "PASS_READ_ONLY_YORU_FOUR_SANITARY_ORIENTATION_ARMS_STATIC_ONLY",
+  "sourceSHA": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+  "sourceBytes": 49032,
+  "placementCount": 24,
+  "sourceEvidencePins": {
+    "bs2-source-receipt.json": "ebcd7e12ebd94276944ad84357214c2217e194364032e925dc457f4e24d11a35",
+    "bshd-source-receipt.json": "5bf949ba6f925edc7ed958d6b15e706c1cd789dac6f59d49ac80663e2553b6b0",
+    "bshd-v3-receipt.json": "2b306ba70ba9ec05435eb6756fb2da34c0b8617aabb2e1a8a1880eb731cbbb2d"
+  },
+  "arms": [
+    {
+      "label": "A_original",
+      "shadowOnly": false,
+      "rows": [
+        {
+          "fixtureId": "fixture-fictional-ramen-yoru-sink",
+          "model": "BS2-126N",
+          "heading": 0,
+          "scopeRegions": {
+            "body": [
+              4600,
+              250,
+              1200,
+              600
+            ],
+            "authorFront": [
+              4600,
+              -650,
+              1200,
+              900
+            ],
+            "authorSideWorldLeft": [
+              4500,
+              250,
+              100,
+              600
+            ],
+            "authorSideWorldRight": [
+              5800,
+              250,
+              100,
+              600
+            ]
+          },
+          "outsideFloorMm2": {
+            "body": 0,
+            "authorFront": 780000,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "outsideKitchenMm2": {
+            "body": 0,
+            "authorFront": 780000,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "wallHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "priorHROpenRefHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "otherFloorCount": 23,
+          "wallCount": 1,
+          "utility": {
+            "manufacturerDrawing": "07276 /2018.8",
+            "officialDrainXYmm": [
+              [
+                4910,
+                605
+              ],
+              [
+                5490,
+                605
+              ]
+            ],
+            "proxyCGDrainXYmm": [
+              [
+                4910,
+                575
+              ],
+              [
+                5490,
+                575
+              ]
+            ],
+            "modelMinusOfficialMM": [
+              [
+                0,
+                -30
+              ],
+              [
+                0,
+                -30
+              ]
+            ],
+            "supplyPlanYmm": null,
+            "drainZmm": null,
+            "connectionId": null,
+            "sourceTwoDrain50A": true,
+            "diameterConflict": null
+          }
+        },
+        {
+          "fixtureId": "fixture-fictional-ramen-yoru-wash",
+          "model": "BSHD-064H",
+          "heading": 0,
+          "scopeRegions": {
+            "body": [
+              6000,
+              250,
+              600,
+              450
+            ],
+            "authorFront": [
+              6000,
+              -650,
+              600,
+              900
+            ],
+            "authorSideWorldLeft": [
+              5900,
+              250,
+              100,
+              450
+            ],
+            "authorSideWorldRight": [
+              6600,
+              250,
+              100,
+              450
+            ]
+          },
+          "outsideFloorMm2": {
+            "body": 0,
+            "authorFront": 390000,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "outsideKitchenMm2": {
+            "body": 0,
+            "authorFront": 390000,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "wallHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "priorHROpenRefHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "otherFloorCount": 23,
+          "wallCount": 1,
+          "utility": {
+            "manufacturerDrawing": "09299 /2020.7",
+            "officialDrainXYmm": [
+              [
+                6300,
+                495
+              ]
+            ],
+            "proxyCGDrainXYmm": [
+              [
+                6300,
+                465
+              ]
+            ],
+            "modelMinusOfficialMM": [
+              [
+                0,
+                -30
+              ]
+            ],
+            "shelfHoleCGXYmm": [
+              6300,
+              475
+            ],
+            "supplyPlanYmm": null,
+            "sourceWaterFLmm": 970,
+            "sourceWaterLocalXmm": 300,
+            "drainZmm": null,
+            "connectionId": null,
+            "diameterConflict": [
+              "25A",
+              "50A"
+            ],
+            "selectedDiameter": null
+          }
+        }
+      ],
+      "positiveCross": [
+        {
+          "target": "fixture-fictional-ramen-yoru-sink",
+          "targetRegion": "authorSideWorldLeft",
+          "other": "fixture-fictional-ramen-yoru-prep",
+          "otherRegion": "authorSideWorldRight",
+          "areaMm2": 30000
+        }
+      ],
+      "newCrossVsA": []
+    },
+    {
+      "label": "B_sinkOnly",
+      "shadowOnly": true,
+      "rows": [
+        {
+          "fixtureId": "fixture-fictional-ramen-yoru-sink",
+          "model": "BS2-126N",
+          "heading": 180,
+          "scopeRegions": {
+            "body": [
+              4600,
+              250,
+              1200,
+              600
+            ],
+            "authorFront": [
+              4600,
+              850,
+              1200,
+              900
+            ],
+            "authorSideWorldLeft": [
+              4500,
+              250,
+              100,
+              600
+            ],
+            "authorSideWorldRight": [
+              5800,
+              250,
+              100,
+              600
+            ]
+          },
+          "outsideFloorMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "outsideKitchenMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "wallHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "priorHROpenRefHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "otherFloorCount": 23,
+          "wallCount": 1,
+          "utility": {
+            "manufacturerDrawing": "07276 /2018.8",
+            "officialDrainXYmm": [
+              [
+                5490,
+                495
+              ],
+              [
+                4910,
+                495
+              ]
+            ],
+            "proxyCGDrainXYmm": [
+              [
+                5490,
+                525
+              ],
+              [
+                4910,
+                525
+              ]
+            ],
+            "modelMinusOfficialMM": [
+              [
+                0,
+                30
+              ],
+              [
+                0,
+                30
+              ]
+            ],
+            "supplyPlanYmm": null,
+            "drainZmm": null,
+            "connectionId": null,
+            "sourceTwoDrain50A": true,
+            "diameterConflict": null
+          }
+        },
+        {
+          "fixtureId": "fixture-fictional-ramen-yoru-wash",
+          "model": "BSHD-064H",
+          "heading": 0,
+          "scopeRegions": {
+            "body": [
+              6000,
+              250,
+              600,
+              450
+            ],
+            "authorFront": [
+              6000,
+              -650,
+              600,
+              900
+            ],
+            "authorSideWorldLeft": [
+              5900,
+              250,
+              100,
+              450
+            ],
+            "authorSideWorldRight": [
+              6600,
+              250,
+              100,
+              450
+            ]
+          },
+          "outsideFloorMm2": {
+            "body": 0,
+            "authorFront": 390000,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "outsideKitchenMm2": {
+            "body": 0,
+            "authorFront": 390000,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "wallHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "priorHROpenRefHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "otherFloorCount": 23,
+          "wallCount": 1,
+          "utility": {
+            "manufacturerDrawing": "09299 /2020.7",
+            "officialDrainXYmm": [
+              [
+                6300,
+                495
+              ]
+            ],
+            "proxyCGDrainXYmm": [
+              [
+                6300,
+                465
+              ]
+            ],
+            "modelMinusOfficialMM": [
+              [
+                0,
+                -30
+              ]
+            ],
+            "shelfHoleCGXYmm": [
+              6300,
+              475
+            ],
+            "supplyPlanYmm": null,
+            "sourceWaterFLmm": 970,
+            "sourceWaterLocalXmm": 300,
+            "drainZmm": null,
+            "connectionId": null,
+            "diameterConflict": [
+              "25A",
+              "50A"
+            ],
+            "selectedDiameter": null
+          }
+        }
+      ],
+      "positiveCross": [
+        {
+          "target": "fixture-fictional-ramen-yoru-sink",
+          "targetRegion": "authorSideWorldLeft",
+          "other": "fixture-fictional-ramen-yoru-prep",
+          "otherRegion": "authorSideWorldRight",
+          "areaMm2": 30000
+        }
+      ],
+      "newCrossVsA": []
+    },
+    {
+      "label": "C_handwashOnly",
+      "shadowOnly": true,
+      "rows": [
+        {
+          "fixtureId": "fixture-fictional-ramen-yoru-sink",
+          "model": "BS2-126N",
+          "heading": 0,
+          "scopeRegions": {
+            "body": [
+              4600,
+              250,
+              1200,
+              600
+            ],
+            "authorFront": [
+              4600,
+              -650,
+              1200,
+              900
+            ],
+            "authorSideWorldLeft": [
+              4500,
+              250,
+              100,
+              600
+            ],
+            "authorSideWorldRight": [
+              5800,
+              250,
+              100,
+              600
+            ]
+          },
+          "outsideFloorMm2": {
+            "body": 0,
+            "authorFront": 780000,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "outsideKitchenMm2": {
+            "body": 0,
+            "authorFront": 780000,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "wallHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "priorHROpenRefHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "otherFloorCount": 23,
+          "wallCount": 1,
+          "utility": {
+            "manufacturerDrawing": "07276 /2018.8",
+            "officialDrainXYmm": [
+              [
+                4910,
+                605
+              ],
+              [
+                5490,
+                605
+              ]
+            ],
+            "proxyCGDrainXYmm": [
+              [
+                4910,
+                575
+              ],
+              [
+                5490,
+                575
+              ]
+            ],
+            "modelMinusOfficialMM": [
+              [
+                0,
+                -30
+              ],
+              [
+                0,
+                -30
+              ]
+            ],
+            "supplyPlanYmm": null,
+            "drainZmm": null,
+            "connectionId": null,
+            "sourceTwoDrain50A": true,
+            "diameterConflict": null
+          }
+        },
+        {
+          "fixtureId": "fixture-fictional-ramen-yoru-wash",
+          "model": "BSHD-064H",
+          "heading": 180,
+          "scopeRegions": {
+            "body": [
+              6000,
+              250,
+              600,
+              450
+            ],
+            "authorFront": [
+              6000,
+              700,
+              600,
+              900
+            ],
+            "authorSideWorldLeft": [
+              5900,
+              250,
+              100,
+              450
+            ],
+            "authorSideWorldRight": [
+              6600,
+              250,
+              100,
+              450
+            ]
+          },
+          "outsideFloorMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "outsideKitchenMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "wallHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "priorHROpenRefHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "otherFloorCount": 23,
+          "wallCount": 1,
+          "utility": {
+            "manufacturerDrawing": "09299 /2020.7",
+            "officialDrainXYmm": [
+              [
+                6300,
+                455
+              ]
+            ],
+            "proxyCGDrainXYmm": [
+              [
+                6300,
+                485
+              ]
+            ],
+            "modelMinusOfficialMM": [
+              [
+                0,
+                30
+              ]
+            ],
+            "shelfHoleCGXYmm": [
+              6300,
+              475
+            ],
+            "supplyPlanYmm": null,
+            "sourceWaterFLmm": 970,
+            "sourceWaterLocalXmm": 300,
+            "drainZmm": null,
+            "connectionId": null,
+            "diameterConflict": [
+              "25A",
+              "50A"
+            ],
+            "selectedDiameter": null
+          }
+        }
+      ],
+      "positiveCross": [
+        {
+          "target": "fixture-fictional-ramen-yoru-sink",
+          "targetRegion": "authorSideWorldLeft",
+          "other": "fixture-fictional-ramen-yoru-prep",
+          "otherRegion": "authorSideWorldRight",
+          "areaMm2": 30000
+        }
+      ],
+      "newCrossVsA": []
+    },
+    {
+      "label": "D_bothShadow",
+      "shadowOnly": true,
+      "rows": [
+        {
+          "fixtureId": "fixture-fictional-ramen-yoru-sink",
+          "model": "BS2-126N",
+          "heading": 180,
+          "scopeRegions": {
+            "body": [
+              4600,
+              250,
+              1200,
+              600
+            ],
+            "authorFront": [
+              4600,
+              850,
+              1200,
+              900
+            ],
+            "authorSideWorldLeft": [
+              4500,
+              250,
+              100,
+              600
+            ],
+            "authorSideWorldRight": [
+              5800,
+              250,
+              100,
+              600
+            ]
+          },
+          "outsideFloorMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "outsideKitchenMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "wallHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "priorHROpenRefHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "otherFloorCount": 23,
+          "wallCount": 1,
+          "utility": {
+            "manufacturerDrawing": "07276 /2018.8",
+            "officialDrainXYmm": [
+              [
+                5490,
+                495
+              ],
+              [
+                4910,
+                495
+              ]
+            ],
+            "proxyCGDrainXYmm": [
+              [
+                5490,
+                525
+              ],
+              [
+                4910,
+                525
+              ]
+            ],
+            "modelMinusOfficialMM": [
+              [
+                0,
+                30
+              ],
+              [
+                0,
+                30
+              ]
+            ],
+            "supplyPlanYmm": null,
+            "drainZmm": null,
+            "connectionId": null,
+            "sourceTwoDrain50A": true,
+            "diameterConflict": null
+          }
+        },
+        {
+          "fixtureId": "fixture-fictional-ramen-yoru-wash",
+          "model": "BSHD-064H",
+          "heading": 180,
+          "scopeRegions": {
+            "body": [
+              6000,
+              250,
+              600,
+              450
+            ],
+            "authorFront": [
+              6000,
+              700,
+              600,
+              900
+            ],
+            "authorSideWorldLeft": [
+              5900,
+              250,
+              100,
+              450
+            ],
+            "authorSideWorldRight": [
+              6600,
+              250,
+              100,
+              450
+            ]
+          },
+          "outsideFloorMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "outsideKitchenMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "wallHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "priorHROpenRefHitMm2": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "otherFloorCount": 23,
+          "wallCount": 1,
+          "utility": {
+            "manufacturerDrawing": "09299 /2020.7",
+            "officialDrainXYmm": [
+              [
+                6300,
+                455
+              ]
+            ],
+            "proxyCGDrainXYmm": [
+              [
+                6300,
+                485
+              ]
+            ],
+            "modelMinusOfficialMM": [
+              [
+                0,
+                30
+              ]
+            ],
+            "shelfHoleCGXYmm": [
+              6300,
+              475
+            ],
+            "supplyPlanYmm": null,
+            "sourceWaterFLmm": 970,
+            "sourceWaterLocalXmm": 300,
+            "drainZmm": null,
+            "connectionId": null,
+            "diameterConflict": [
+              "25A",
+              "50A"
+            ],
+            "selectedDiameter": null
+          }
+        }
+      ],
+      "positiveCross": [
+        {
+          "target": "fixture-fictional-ramen-yoru-sink",
+          "targetRegion": "authorSideWorldLeft",
+          "other": "fixture-fictional-ramen-yoru-prep",
+          "otherRegion": "authorSideWorldRight",
+          "areaMm2": 30000
+        }
+      ],
+      "newCrossVsA": []
+    }
+  ],
+  "bodyCollisionPositiveAny": false,
+  "sideHintHoldUnchangedMm2": 30000,
+  "manufacturerFrontMinimumUnknown": true,
+  "actualInstallationOrPipeAdmission": false,
+  "actualRouteAdmission": false,
+  "nativeMutation": false,
+  "actualRotationExecuted": false,
+  "combinedExecutionAuthorized": false,
+  "priority": {
+    "id": "fixture-fictional-ramen-yoru-sink",
+    "reason": "largest isolated authored-front recovery (780000 vs390000 mm2), no newly positive/increased body or authored-band intersection, existing side hint exactly unchanged, already proven East34 native/GLB method; BS2 work sink distinct from handwashing; BSHD conflicting drain diameter and separate utility review retain HOLD",
+    "unresolved": {
+      "existingSinkPrepSideHintOverlapMm2": 30000,
+      "bshdFrontStillOutsideMm2": 390000,
+      "bshdDiameterConflict": [
+        "25A",
+        "50A"
+      ],
+      "bshdSelectedDiameter": null,
+      "actualUtilityConnection": false
+    }
+  },
+  "Y1": {
+    "historicalArchiveSHA": "ed850d152f7e4b017bb089d12098df6d636187b395bf78deb545acf803910d32",
+    "historicalOrdinaryJisSvgSHA": "35ca23fe47cbb01402928b0b9150b859feb77e61ccf14fc142902a63702ee296",
+    "sourceExactOldOnly": true,
+    "candidateRequiresFreshSourceOrNoY1Authority": true,
+    "actualCandidateY1TestRun": false,
+    "oldOrdinaryFitResultNotReconstructed": true
+  }
+}
