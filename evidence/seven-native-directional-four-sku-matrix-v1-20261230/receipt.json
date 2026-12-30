@@ -1,0 +1,791 @@
+{
+  "status": "ACTUAL_READ_ONLY_7_NATIVE_4_SKU_SCOPE_ONLY",
+  "sourceAlignmentSHA": "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154",
+  "sourceRegistrySHA": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+  "sourceSpecs": {
+    "galilei-mrs060fwsr2-15-closed-rear7435-reference": {
+      "model": "MRS-060FWSR2-15",
+      "dims": [
+        602,
+        "743.5",
+        1500
+      ],
+      "rev": "0.1.0",
+      "sha": "c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff",
+      "n": 41032,
+      "source": "https://www.galilei.co.jp/Files/siyozu/MRS-060FWSR2-15.pdf",
+      "openD": 1262,
+      "side": 227,
+      "airFront": null,
+      "kind": "manufacturer_open_exterior_reference"
+    },
+    "hoshizaki-rt120mncgml": {
+      "model": "RT-120MNCG-ML",
+      "dims": [
+        1200,
+        626,
+        800
+      ],
+      "rev": "0.1.2",
+      "sha": "807cd04e8f52a852620196042e3b391fbf087951faaf7ab3d270c92e98778921",
+      "n": 104100,
+      "source": "https://www.hoshizaki.co.jp/dimensions/RT-120MNCG-ML_D22287.PDF#page=1",
+      "openD": 1007,
+      "side": 146,
+      "airFront": null,
+      "kind": "manufacturer_open_exterior_reference"
+    },
+    "hoshizaki-rts90std-front459": {
+      "model": "RTS-90STD",
+      "dims": [
+        900,
+        459,
+        800
+      ],
+      "rev": "0.1.2",
+      "sha": "e1e1e298b2189ca1edc0df56f2ef1a33ba174ea2bd3c51304c6aabeb847bcbfb",
+      "n": 108428,
+      "source": "https://pro-chubo.com/cps/manual/m/55201.pdf#page=33",
+      "openD": null,
+      "side": null,
+      "airFront": 500,
+      "kind": "manufacturer_front_intake_and_outlet_band"
+    },
+    "hoshizaki-jwe400tuc": {
+      "model": "JWE-400TUC",
+      "dims": [
+        600,
+        600,
+        800
+      ],
+      "rev": "0.1.2",
+      "sha": "0a858b39a2e29f69df2eb4868697a1fd8f1f13d2fd0075dcf180779221399cb6",
+      "n": 106360,
+      "source": "https://www.hoshizaki.co.jp/dimensions/JWE-400TUC_D33654.PDF",
+      "openD": 991,
+      "side": 0,
+      "airFront": null,
+      "kind": "manufacturer_open_exterior_reference"
+    }
+  },
+  "rows": [
+    {
+      "matrix": {
+        "industry": "cafe",
+        "sample": "East34",
+        "total": 34,
+        "known_assessed": 2,
+        "unknown_not_assessed_HOLD": 32,
+        "missing_preset_id_HOLD": 0,
+        "original_manufacturer_region_flagged": 2,
+        "candidate_manufacturer_region_flagged": 0,
+        "original_authored_hint_flagged": 2,
+        "candidate_authored_hint_flagged": 0,
+        "MRS-060FWSR2-15": 0,
+        "RT-120MNCG-ML": 1,
+        "RTS-90STD": 0,
+        "JWE-400TUC": 1
+      },
+      "originalSha256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+      "candidateSha256": "ccd236bb998c9998500e4eb042a3c08a1dd71d03bc3c26bd1968ba57137b402d",
+      "noPresetIdFixtureIds": [],
+      "actualKnownCandidateRotationOnly": true,
+      "scope": [
+        {
+          "A": {
+            "id": "fixture-fictional-cafe-morning-light-dish",
+            "model": "JWE-400TUC",
+            "heading": 0,
+            "frontDirection": "north",
+            "otherFloorCount": 28,
+            "wallCount": 3,
+            "regions": {
+              "closed": {
+                "boundsMm": [
+                  2650,
+                  250,
+                  600,
+                  600
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "manufacturer_open_reference": {
+                "boundsMm": [
+                  2650,
+                  -141,
+                  600,
+                  991
+                ],
+                "floorOutsideMm2": 84600,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_front_hint": {
+                "boundsMm": [
+                  2650,
+                  -650,
+                  600,
+                  900
+                ],
+                "floorOutsideMm2": 390000,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_left_hint": {
+                "boundsMm": [
+                  2550,
+                  250,
+                  100,
+                  600
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_right_hint": {
+                "boundsMm": [
+                  3250,
+                  250,
+                  100,
+                  600
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              }
+            }
+          },
+          "B": {
+            "id": "fixture-fictional-cafe-morning-light-dish",
+            "model": "JWE-400TUC",
+            "heading": 180,
+            "frontDirection": "south",
+            "otherFloorCount": 28,
+            "wallCount": 3,
+            "regions": {
+              "closed": {
+                "boundsMm": [
+                  2650,
+                  250,
+                  600,
+                  600
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "manufacturer_open_reference": {
+                "boundsMm": [
+                  2650,
+                  250,
+                  600,
+                  991
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_front_hint": {
+                "boundsMm": [
+                  2650,
+                  850,
+                  600,
+                  900
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_left_hint": {
+                "boundsMm": [
+                  3250,
+                  250,
+                  100,
+                  600
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_right_hint": {
+                "boundsMm": [
+                  2550,
+                  250,
+                  100,
+                  600
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              }
+            }
+          }
+        },
+        {
+          "A": {
+            "id": "fixture-fictional-cafe-morning-light-cold-table-reference",
+            "model": "RT-120MNCG-ML",
+            "heading": 0,
+            "frontDirection": "north",
+            "otherFloorCount": 28,
+            "wallCount": 3,
+            "regions": {
+              "closed": {
+                "boundsMm": [
+                  4750,
+                  250,
+                  1200,
+                  626
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "manufacturer_open_reference": {
+                "boundsMm": [
+                  4604,
+                  -131,
+                  1492,
+                  1007
+                ],
+                "floorOutsideMm2": 195452,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_front_hint": {
+                "boundsMm": [
+                  4750,
+                  -650,
+                  1200,
+                  900
+                ],
+                "floorOutsideMm2": 780000,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_left_hint": {
+                "boundsMm": [
+                  4650,
+                  250,
+                  100,
+                  626
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_right_hint": {
+                "boundsMm": [
+                  5950,
+                  250,
+                  100,
+                  626
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              }
+            }
+          },
+          "B": {
+            "id": "fixture-fictional-cafe-morning-light-cold-table-reference",
+            "model": "RT-120MNCG-ML",
+            "heading": 180,
+            "frontDirection": "south",
+            "otherFloorCount": 28,
+            "wallCount": 3,
+            "regions": {
+              "closed": {
+                "boundsMm": [
+                  4750,
+                  250,
+                  1200,
+                  626
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "manufacturer_open_reference": {
+                "boundsMm": [
+                  4604,
+                  250,
+                  1492,
+                  1007
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_front_hint": {
+                "boundsMm": [
+                  4750,
+                  876,
+                  1200,
+                  900
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_left_hint": {
+                "boundsMm": [
+                  5950,
+                  250,
+                  100,
+                  626
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_right_hint": {
+                "boundsMm": [
+                  4650,
+                  250,
+                  100,
+                  626
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              }
+            }
+          }
+        }
+      ],
+      "unknownScope": "HOLD; no assessed known SKU means not assessed, not clear; other IDs not proven unregistered"
+    },
+    {
+      "matrix": {
+        "industry": "ramen",
+        "sample": "YORU",
+        "total": 24,
+        "known_assessed": 0,
+        "unknown_not_assessed_HOLD": 24,
+        "missing_preset_id_HOLD": 0,
+        "original_manufacturer_region_flagged": null,
+        "candidate_manufacturer_region_flagged": null,
+        "original_authored_hint_flagged": null,
+        "candidate_authored_hint_flagged": null,
+        "MRS-060FWSR2-15": 0,
+        "RT-120MNCG-ML": 0,
+        "RTS-90STD": 0,
+        "JWE-400TUC": 0
+      },
+      "originalSha256": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "candidateSha256": null,
+      "noPresetIdFixtureIds": [],
+      "actualKnownCandidateRotationOnly": null,
+      "scope": [],
+      "unknownScope": "HOLD; no assessed known SKU means not assessed, not clear; other IDs not proven unregistered"
+    },
+    {
+      "matrix": {
+        "industry": "bakery",
+        "sample": "MUGI",
+        "total": 30,
+        "known_assessed": 0,
+        "unknown_not_assessed_HOLD": 30,
+        "missing_preset_id_HOLD": 0,
+        "original_manufacturer_region_flagged": null,
+        "candidate_manufacturer_region_flagged": null,
+        "original_authored_hint_flagged": null,
+        "candidate_authored_hint_flagged": null,
+        "MRS-060FWSR2-15": 0,
+        "RT-120MNCG-ML": 0,
+        "RTS-90STD": 0,
+        "JWE-400TUC": 0
+      },
+      "originalSha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+      "candidateSha256": null,
+      "noPresetIdFixtureIds": [],
+      "actualKnownCandidateRotationOnly": null,
+      "scope": [],
+      "unknownScope": "HOLD; no assessed known SKU means not assessed, not clear; other IDs not proven unregistered"
+    },
+    {
+      "matrix": {
+        "industry": "mini-super",
+        "sample": "HIBIKI",
+        "total": 28,
+        "known_assessed": 1,
+        "unknown_not_assessed_HOLD": 27,
+        "missing_preset_id_HOLD": 0,
+        "original_manufacturer_region_flagged": 1,
+        "candidate_manufacturer_region_flagged": 0,
+        "original_authored_hint_flagged": 1,
+        "candidate_authored_hint_flagged": 0,
+        "MRS-060FWSR2-15": 1,
+        "RT-120MNCG-ML": 0,
+        "RTS-90STD": 0,
+        "JWE-400TUC": 0
+      },
+      "originalSha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "candidateSha256": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f",
+      "noPresetIdFixtureIds": [],
+      "actualKnownCandidateRotationOnly": true,
+      "scope": [
+        {
+          "A": {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+            "model": "MRS-060FWSR2-15",
+            "heading": 90,
+            "frontDirection": "east",
+            "otherFloorCount": 27,
+            "wallCount": 5,
+            "regions": {
+              "closed": {
+                "boundsMm": [
+                  11650,
+                  6300,
+                  743.5,
+                  602
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "manufacturer_open_reference": {
+                "boundsMm": [
+                  11650,
+                  6073,
+                  1262,
+                  1056
+                ],
+                "floorOutsideMm2": 118272,
+                "wallHits": [
+                  {
+                    "id": "wall-fictional-mini-super-hibiki-20261227-right",
+                    "areaMm2": 168960
+                  }
+                ],
+                "otherFloorHits": []
+              },
+              "authored_front_hint": {
+                "boundsMm": [
+                  12393.5,
+                  6300,
+                  900,
+                  602
+                ],
+                "floorOutsideMm2": 297087,
+                "wallHits": [
+                  {
+                    "id": "wall-fictional-mini-super-hibiki-20261227-right",
+                    "areaMm2": 96320
+                  }
+                ],
+                "otherFloorHits": []
+              },
+              "authored_side_left_hint": {
+                "boundsMm": [
+                  11650,
+                  6200,
+                  743.5,
+                  100
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_right_hint": {
+                "boundsMm": [
+                  11650,
+                  6902,
+                  743.5,
+                  100
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              }
+            }
+          },
+          "B": {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+            "model": "MRS-060FWSR2-15",
+            "heading": 270,
+            "frontDirection": "west",
+            "otherFloorCount": 27,
+            "wallCount": 5,
+            "regions": {
+              "closed": {
+                "boundsMm": [
+                  11650,
+                  6300,
+                  743.5,
+                  602
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "manufacturer_open_reference": {
+                "boundsMm": [
+                  11131.5,
+                  6073,
+                  1262,
+                  1056
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_front_hint": {
+                "boundsMm": [
+                  10750,
+                  6300,
+                  900,
+                  602
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_left_hint": {
+                "boundsMm": [
+                  11650,
+                  6902,
+                  743.5,
+                  100
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_right_hint": {
+                "boundsMm": [
+                  11650,
+                  6200,
+                  743.5,
+                  100
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              }
+            }
+          }
+        }
+      ],
+      "unknownScope": "HOLD; no assessed known SKU means not assessed, not clear; other IDs not proven unregistered"
+    },
+    {
+      "matrix": {
+        "industry": "apparel",
+        "sample": "ATELIER",
+        "total": 13,
+        "known_assessed": 0,
+        "unknown_not_assessed_HOLD": 13,
+        "missing_preset_id_HOLD": 0,
+        "original_manufacturer_region_flagged": null,
+        "candidate_manufacturer_region_flagged": null,
+        "original_authored_hint_flagged": null,
+        "candidate_authored_hint_flagged": null,
+        "MRS-060FWSR2-15": 0,
+        "RT-120MNCG-ML": 0,
+        "RTS-90STD": 0,
+        "JWE-400TUC": 0
+      },
+      "originalSha256": "e6ef6fea421e53931b98c337ebdab44b599c2ebeaacd1074ecf62f44a02e6bbc",
+      "candidateSha256": null,
+      "noPresetIdFixtureIds": [],
+      "actualKnownCandidateRotationOnly": null,
+      "scope": [],
+      "unknownScope": "HOLD; no assessed known SKU means not assessed, not clear; other IDs not proven unregistered"
+    },
+    {
+      "matrix": {
+        "industry": "convenience",
+        "sample": "LOCAL",
+        "total": 33,
+        "known_assessed": 1,
+        "unknown_not_assessed_HOLD": 32,
+        "missing_preset_id_HOLD": 0,
+        "original_manufacturer_region_flagged": 0,
+        "candidate_manufacturer_region_flagged": 0,
+        "original_authored_hint_flagged": 1,
+        "candidate_authored_hint_flagged": 0,
+        "MRS-060FWSR2-15": 1,
+        "RT-120MNCG-ML": 0,
+        "RTS-90STD": 0,
+        "JWE-400TUC": 0
+      },
+      "originalSha256": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+      "candidateSha256": "dd0b32982843184192959b3c9f47eb2148e06a387ee54ec5d02bcdc53bedaa6d",
+      "noPresetIdFixtureIds": [],
+      "actualKnownCandidateRotationOnly": true,
+      "scope": [
+        {
+          "A": {
+            "id": "fx-mart-freezer",
+            "model": "MRS-060FWSR2-15",
+            "heading": 90,
+            "frontDirection": "east",
+            "otherFloorCount": 20,
+            "wallCount": 6,
+            "regions": {
+              "closed": {
+                "boundsMm": [
+                  9450,
+                  5800,
+                  743.5,
+                  602
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "manufacturer_open_reference": {
+                "boundsMm": [
+                  9450,
+                  5573,
+                  1262,
+                  1056
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_front_hint": {
+                "boundsMm": [
+                  10193.5,
+                  5800,
+                  900,
+                  602
+                ],
+                "floorOutsideMm2": 176687,
+                "wallHits": [
+                  {
+                    "id": "wall-mart-right",
+                    "areaMm2": 90300
+                  }
+                ],
+                "otherFloorHits": []
+              },
+              "authored_side_left_hint": {
+                "boundsMm": [
+                  9450,
+                  5700,
+                  743.5,
+                  100
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_right_hint": {
+                "boundsMm": [
+                  9450,
+                  6402,
+                  743.5,
+                  100
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              }
+            }
+          },
+          "B": {
+            "id": "fx-mart-freezer",
+            "model": "MRS-060FWSR2-15",
+            "heading": 270,
+            "frontDirection": "west",
+            "otherFloorCount": 20,
+            "wallCount": 6,
+            "regions": {
+              "closed": {
+                "boundsMm": [
+                  9450,
+                  5800,
+                  743.5,
+                  602
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "manufacturer_open_reference": {
+                "boundsMm": [
+                  8931.5,
+                  5573,
+                  1262,
+                  1056
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_front_hint": {
+                "boundsMm": [
+                  8550,
+                  5800,
+                  900,
+                  602
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_left_hint": {
+                "boundsMm": [
+                  9450,
+                  6402,
+                  743.5,
+                  100
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              },
+              "authored_side_right_hint": {
+                "boundsMm": [
+                  9450,
+                  5700,
+                  743.5,
+                  100
+                ],
+                "floorOutsideMm2": 0,
+                "wallHits": [],
+                "otherFloorHits": []
+              }
+            }
+          }
+        }
+      ],
+      "unknownScope": "HOLD; no assessed known SKU means not assessed, not clear; other IDs not proven unregistered"
+    },
+    {
+      "matrix": {
+        "industry": "book-stationery",
+        "sample": "SHIORI",
+        "total": 15,
+        "known_assessed": 0,
+        "unknown_not_assessed_HOLD": 15,
+        "missing_preset_id_HOLD": 0,
+        "original_manufacturer_region_flagged": null,
+        "candidate_manufacturer_region_flagged": null,
+        "original_authored_hint_flagged": null,
+        "candidate_authored_hint_flagged": null,
+        "MRS-060FWSR2-15": 0,
+        "RT-120MNCG-ML": 0,
+        "RTS-90STD": 0,
+        "JWE-400TUC": 0
+      },
+      "originalSha256": "19af52d43eafdd823fb705c86f57bf4bd0a8bde8314811933e0cb625a7f526bc",
+      "candidateSha256": null,
+      "noPresetIdFixtureIds": [],
+      "actualKnownCandidateRotationOnly": null,
+      "scope": [],
+      "unknownScope": "HOLD; no assessed known SKU means not assessed, not clear; other IDs not proven unregistered"
+    }
+  ],
+  "registeredButUnplaced": "RTS-90STD exists as exact verified registry/asset Near but zero placed in seven originals; previous optional East34 provisional [6900,250,900,459] rot180 + manual 500mm front band [6900,709,900,500] not native placement; manufacturer open travel unknown, not zero",
+  "outsideEast34HibikiLocal": "No placement of any of these four exact SKUs in other four samples; no confirmed additional candidate within this scope. Other fixture kinds not assessed or ruled out.",
+  "unknownOrUnregistered": "HOLD. Missing id counted separately; presence does not itself prove registration or manufacturer envelope. No installation, operation, airflow, route, public or actual app claim.",
+  "nativeMutation": false
+}
