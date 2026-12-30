@@ -1,0 +1,1459 @@
+{
+  "status": "PASS_HEADLESS_HIBIKI_BS2_B4_FRONT_ONLY_FIVE_BOUNDARY_HOLDS_JIS_FIT_H1_HOLD_PRESERVED",
+  "name": "hibiki",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "sourceNativeSha256": "505e0d131affad65c38056d081c84d64799442edd479c6aed32bd8d9348544ca",
+  "fixtureId": "fixture-fictional-mini-super-hibiki-20261227-sink",
+  "actualBrowser": false,
+  "actualFullSceneGlb": false,
+  "actualRoute": false,
+  "physical": false,
+  "files": {
+    "hibiki-A0-native.json": {
+      "bytes": 55799,
+      "sha256": "505e0d131affad65c38056d081c84d64799442edd479c6aed32bd8d9348544ca"
+    },
+    "hibiki-B-native.json": {
+      "bytes": 55801,
+      "sha256": "eb8d0bba8fab2c306473ddf923fc269cc9d0254387e2fd24ce0fdf25a4d713be"
+    },
+    "hibiki-A1-native.json": {
+      "bytes": 55799,
+      "sha256": "505e0d131affad65c38056d081c84d64799442edd479c6aed32bd8d9348544ca"
+    },
+    "hibiki-A0-fixture.csv": {
+      "bytes": 15525,
+      "sha256": "cebc3a0cfade1fe1987544a7e4cfaa00d7c930410e3dd12d590cae302e9ac657"
+    },
+    "hibiki-A0-plan.dxf": {
+      "bytes": 82672,
+      "sha256": "6b830ce9f328739ad44abf26dbbbf990df4009b2538d685909f6d8494def3a9a"
+    },
+    "hibiki-B-fixture.csv": {
+      "bytes": 15527,
+      "sha256": "bb23c4846234e962f2227a502931b36c18434fdc0984b7f949231608ffbdeebb"
+    },
+    "hibiki-B-plan.dxf": {
+      "bytes": 82672,
+      "sha256": "3e85f0dab7535dfaf6b2c70ec96f5c8988479a672bfb0813e8855a5debb4a412"
+    },
+    "hibiki-A1-fixture.csv": {
+      "bytes": 15525,
+      "sha256": "cebc3a0cfade1fe1987544a7e4cfaa00d7c930410e3dd12d590cae302e9ac657"
+    },
+    "hibiki-A1-plan.dxf": {
+      "bytes": 82672,
+      "sha256": "6b830ce9f328739ad44abf26dbbbf990df4009b2538d685909f6d8494def3a9a"
+    },
+    "hibiki-A0-isolated.glb": {
+      "bytes": 176944,
+      "sha256": "68f79510163fb576fe609cfdf2e9cb854489582607155e7b6448c2a6b0eb260b"
+    },
+    "hibiki-B-isolated.glb": {
+      "bytes": 176996,
+      "sha256": "b2e182461d802a15119e79626dd775c0d44e93cf060d9ea62d19c07111dbcc8c"
+    },
+    "hibiki-A1-isolated.glb": {
+      "bytes": 176944,
+      "sha256": "68f79510163fb576fe609cfdf2e9cb854489582607155e7b6448c2a6b0eb260b"
+    }
+  },
+  "native": {
+    "sourceByteUnchanged": true,
+    "oneHistory": true,
+    "undoRedoActual": true,
+    "exactOnlyRotationDiff": true,
+    "reopenedByteExact": true,
+    "originalRawSha256": "505e0d131affad65c38056d081c84d64799442edd479c6aed32bd8d9348544ca",
+    "originalCanonicalSha256": "505e0d131affad65c38056d081c84d64799442edd479c6aed32bd8d9348544ca"
+  },
+  "aggregate": {
+    "historicalOriginalSha256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+    "priorB2SHA": "f5274f5a457b04b7b70ccdb167a4721e80625dc292ddc6198e426c721e756be7",
+    "priorB3SHA": "505e0d131affad65c38056d081c84d64799442edd479c6aed32bd8d9348544ca",
+    "oneAdditionalRotationOnly": true,
+    "fiveRotationOnlyVsHistoricalOriginal": true,
+    "hrMrsSarPreservedInAllArms": true
+  },
+  "utilityReference": {
+    "arms": [
+      {
+        "heading": 0,
+        "sourceDrawing": "07276 / 2018.8",
+        "sourceLocalDrainXYmm": [
+          [
+            310,
+            355
+          ],
+          [
+            890,
+            355
+          ]
+        ],
+        "modelLocalFittingXYmm": [
+          [
+            310,
+            325
+          ],
+          [
+            890,
+            325
+          ]
+        ],
+        "sourceWorldXYmm": [
+          [
+            10360,
+            705
+          ],
+          [
+            10940,
+            705
+          ]
+        ],
+        "modelWorldXYmm": [
+          [
+            10360,
+            675
+          ],
+          [
+            10940,
+            675
+          ]
+        ],
+        "modelMinusSourceMm": [
+          [
+            0,
+            -30
+          ],
+          [
+            0,
+            -30
+          ]
+        ],
+        "connection": "unverified",
+        "z": null,
+        "waterSupply": null
+      },
+      {
+        "heading": 180,
+        "sourceDrawing": "07276 / 2018.8",
+        "sourceLocalDrainXYmm": [
+          [
+            310,
+            355
+          ],
+          [
+            890,
+            355
+          ]
+        ],
+        "modelLocalFittingXYmm": [
+          [
+            310,
+            325
+          ],
+          [
+            890,
+            325
+          ]
+        ],
+        "sourceWorldXYmm": [
+          [
+            10940,
+            595
+          ],
+          [
+            10360,
+            595
+          ]
+        ],
+        "modelWorldXYmm": [
+          [
+            10940,
+            625
+          ],
+          [
+            10360,
+            625
+          ]
+        ],
+        "modelMinusSourceMm": [
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "connection": "unverified",
+        "z": null,
+        "waterSupply": null
+      },
+      {
+        "heading": 0,
+        "sourceDrawing": "07276 / 2018.8",
+        "sourceLocalDrainXYmm": [
+          [
+            310,
+            355
+          ],
+          [
+            890,
+            355
+          ]
+        ],
+        "modelLocalFittingXYmm": [
+          [
+            310,
+            325
+          ],
+          [
+            890,
+            325
+          ]
+        ],
+        "sourceWorldXYmm": [
+          [
+            10360,
+            705
+          ],
+          [
+            10940,
+            705
+          ]
+        ],
+        "modelWorldXYmm": [
+          [
+            10360,
+            675
+          ],
+          [
+            10940,
+            675
+          ]
+        ],
+        "modelMinusSourceMm": [
+          [
+            0,
+            -30
+          ],
+          [
+            0,
+            -30
+          ]
+        ],
+        "connection": "unverified",
+        "z": null,
+        "waterSupply": null
+      }
+    ],
+    "sourceModelMismatchMm": 30,
+    "sourceYMovementMm": -110,
+    "modelYMovementMm": -50,
+    "localDrainLabelsSwapWorldX": true,
+    "pipeConnected": false,
+    "actualUtilityV2Adopted": false
+  },
+  "aggregateStatic": {
+    "scope": "author front900 / side100 only for sink; source manufacturer front minimum unknown; prior HR/MRS manufacturer open rectangles distinct and SAR author front separate",
+    "targetSidePositiveOverlap": false,
+    "unrelatedFiveHoldStatus": "HOLD_UNCHANGED_A_B_NORTH_BOUNDARY_AUTHORED_FRONT",
+    "newWorsening": false,
+    "overallClearanceApproved": false,
+    "arms": [
+      {
+        "heading": 0,
+        "sink": [
+          [
+            10050,
+            350,
+            1200,
+            600
+          ],
+          [
+            10050,
+            -550,
+            1200,
+            900
+          ],
+          [
+            9950,
+            350,
+            100,
+            600
+          ],
+          [
+            11250,
+            350,
+            100,
+            600
+          ]
+        ],
+        "refs": {
+          "fixture-fictional-mini-super-hibiki-20261227-fridge-back": [
+            [
+              6650,
+              350,
+              1200,
+              683
+            ],
+            [
+              6592,
+              350,
+              1316,
+              1191
+            ],
+            [
+              6650,
+              1033,
+              1200,
+              900
+            ],
+            [
+              6550,
+              350,
+              100,
+              683
+            ],
+            [
+              7850,
+              350,
+              100,
+              683
+            ]
+          ],
+          "fixture-fictional-mini-super-hibiki-20261227-freezer-shop": [
+            [
+              11650,
+              6300,
+              743.5,
+              602
+            ],
+            [
+              11131.5,
+              6073,
+              1262,
+              1056
+            ],
+            [
+              10750,
+              6300,
+              900,
+              602
+            ],
+            [
+              11650,
+              6200,
+              743.5,
+              100
+            ],
+            [
+              11650,
+              6902,
+              743.5,
+              100
+            ]
+          ],
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-1": [
+            [
+              11750,
+              7500,
+              600,
+              890
+            ],
+            [
+              10850,
+              7500,
+              900,
+              890
+            ],
+            [
+              11750,
+              7400,
+              600,
+              100
+            ],
+            [
+              11750,
+              8390,
+              600,
+              100
+            ]
+          ],
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-2": [
+            [
+              11750,
+              9000,
+              600,
+              890
+            ],
+            [
+              10850,
+              9000,
+              900,
+              890
+            ],
+            [
+              11750,
+              8900,
+              600,
+              100
+            ],
+            [
+              11750,
+              9890,
+              600,
+              100
+            ]
+          ]
+        },
+        "outside": [
+          0,
+          660000,
+          0,
+          0
+        ],
+        "outsideStock": [
+          0,
+          900000,
+          0,
+          0
+        ],
+        "wallAreas": [
+          0,
+          192000,
+          0,
+          0
+        ],
+        "targetSideOverlap": 0,
+        "targetOtherBodyOrAuthorOverlap": 0,
+        "otherFloorCount": 27,
+        "wallCount": 5,
+        "allCross": [],
+        "otherHolds": [
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-cage-a",
+            "region": 1,
+            "outside": 471350,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                137120
+              ]
+            ]
+          },
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-stock-a",
+            "region": 1,
+            "outside": 825000,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                240000
+              ]
+            ]
+          },
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-stock-b",
+            "region": 1,
+            "outside": 825000,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                240000
+              ]
+            ]
+          },
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-freezer-back",
+            "region": 1,
+            "outside": 607200,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                176640
+              ]
+            ]
+          },
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-prep",
+            "region": 1,
+            "outside": 825000,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                240000
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": 180,
+        "sink": [
+          [
+            10050,
+            350,
+            1200,
+            600
+          ],
+          [
+            10050,
+            950,
+            1200,
+            900
+          ],
+          [
+            9950,
+            350,
+            100,
+            600
+          ],
+          [
+            11250,
+            350,
+            100,
+            600
+          ]
+        ],
+        "refs": {
+          "fixture-fictional-mini-super-hibiki-20261227-fridge-back": [
+            [
+              6650,
+              350,
+              1200,
+              683
+            ],
+            [
+              6592,
+              350,
+              1316,
+              1191
+            ],
+            [
+              6650,
+              1033,
+              1200,
+              900
+            ],
+            [
+              6550,
+              350,
+              100,
+              683
+            ],
+            [
+              7850,
+              350,
+              100,
+              683
+            ]
+          ],
+          "fixture-fictional-mini-super-hibiki-20261227-freezer-shop": [
+            [
+              11650,
+              6300,
+              743.5,
+              602
+            ],
+            [
+              11131.5,
+              6073,
+              1262,
+              1056
+            ],
+            [
+              10750,
+              6300,
+              900,
+              602
+            ],
+            [
+              11650,
+              6200,
+              743.5,
+              100
+            ],
+            [
+              11650,
+              6902,
+              743.5,
+              100
+            ]
+          ],
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-1": [
+            [
+              11750,
+              7500,
+              600,
+              890
+            ],
+            [
+              10850,
+              7500,
+              900,
+              890
+            ],
+            [
+              11750,
+              7400,
+              600,
+              100
+            ],
+            [
+              11750,
+              8390,
+              600,
+              100
+            ]
+          ],
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-2": [
+            [
+              11750,
+              9000,
+              600,
+              890
+            ],
+            [
+              10850,
+              9000,
+              900,
+              890
+            ],
+            [
+              11750,
+              8900,
+              600,
+              100
+            ],
+            [
+              11750,
+              9890,
+              600,
+              100
+            ]
+          ]
+        },
+        "outside": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outsideStock": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wallAreas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetSideOverlap": 0,
+        "targetOtherBodyOrAuthorOverlap": 0,
+        "otherFloorCount": 27,
+        "wallCount": 5,
+        "allCross": [],
+        "otherHolds": [
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-cage-a",
+            "region": 1,
+            "outside": 471350,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                137120
+              ]
+            ]
+          },
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-stock-a",
+            "region": 1,
+            "outside": 825000,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                240000
+              ]
+            ]
+          },
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-stock-b",
+            "region": 1,
+            "outside": 825000,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                240000
+              ]
+            ]
+          },
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-freezer-back",
+            "region": 1,
+            "outside": 607200,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                176640
+              ]
+            ]
+          },
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-prep",
+            "region": 1,
+            "outside": 825000,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                240000
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": 0,
+        "sink": [
+          [
+            10050,
+            350,
+            1200,
+            600
+          ],
+          [
+            10050,
+            -550,
+            1200,
+            900
+          ],
+          [
+            9950,
+            350,
+            100,
+            600
+          ],
+          [
+            11250,
+            350,
+            100,
+            600
+          ]
+        ],
+        "refs": {
+          "fixture-fictional-mini-super-hibiki-20261227-fridge-back": [
+            [
+              6650,
+              350,
+              1200,
+              683
+            ],
+            [
+              6592,
+              350,
+              1316,
+              1191
+            ],
+            [
+              6650,
+              1033,
+              1200,
+              900
+            ],
+            [
+              6550,
+              350,
+              100,
+              683
+            ],
+            [
+              7850,
+              350,
+              100,
+              683
+            ]
+          ],
+          "fixture-fictional-mini-super-hibiki-20261227-freezer-shop": [
+            [
+              11650,
+              6300,
+              743.5,
+              602
+            ],
+            [
+              11131.5,
+              6073,
+              1262,
+              1056
+            ],
+            [
+              10750,
+              6300,
+              900,
+              602
+            ],
+            [
+              11650,
+              6200,
+              743.5,
+              100
+            ],
+            [
+              11650,
+              6902,
+              743.5,
+              100
+            ]
+          ],
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-1": [
+            [
+              11750,
+              7500,
+              600,
+              890
+            ],
+            [
+              10850,
+              7500,
+              900,
+              890
+            ],
+            [
+              11750,
+              7400,
+              600,
+              100
+            ],
+            [
+              11750,
+              8390,
+              600,
+              100
+            ]
+          ],
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-2": [
+            [
+              11750,
+              9000,
+              600,
+              890
+            ],
+            [
+              10850,
+              9000,
+              900,
+              890
+            ],
+            [
+              11750,
+              8900,
+              600,
+              100
+            ],
+            [
+              11750,
+              9890,
+              600,
+              100
+            ]
+          ]
+        },
+        "outside": [
+          0,
+          660000,
+          0,
+          0
+        ],
+        "outsideStock": [
+          0,
+          900000,
+          0,
+          0
+        ],
+        "wallAreas": [
+          0,
+          192000,
+          0,
+          0
+        ],
+        "targetSideOverlap": 0,
+        "targetOtherBodyOrAuthorOverlap": 0,
+        "otherFloorCount": 27,
+        "wallCount": 5,
+        "allCross": [],
+        "otherHolds": [
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-cage-a",
+            "region": 1,
+            "outside": 471350,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                137120
+              ]
+            ]
+          },
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-stock-a",
+            "region": 1,
+            "outside": 825000,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                240000
+              ]
+            ]
+          },
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-stock-b",
+            "region": 1,
+            "outside": 825000,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                240000
+              ]
+            ]
+          },
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-freezer-back",
+            "region": 1,
+            "outside": 607200,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                176640
+              ]
+            ]
+          },
+          {
+            "id": "fixture-fictional-mini-super-hibiki-20261227-prep",
+            "region": 1,
+            "outside": 825000,
+            "wallHits": [
+              [
+                "wall-fictional-mini-super-hibiki-20261227-rear",
+                240000
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "ordinaryRaw": {
+    "csvA0A1Exact": true,
+    "csvNonTargetRowsExact": true,
+    "changedTargetRow": true,
+    "dxfA0A1Exact": true,
+    "dxfA0BSha256": [
+      "6b830ce9f328739ad44abf26dbbbf990df4009b2538d685909f6d8494def3a9a",
+      "3e85f0dab7535dfaf6b2c70ec96f5c8988479a672bfb0813e8855a5debb4a412"
+    ],
+    "dxfBEquality": false,
+    "dxfNonTargetRawExactOutsideFourTargetLines": true,
+    "changedFourLineTarget": true
+  },
+  "jisSvg": {
+    "status": "HOLD",
+    "errors": [
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）"
+    ],
+    "ordinaryOrFitSvgProduced": false
+  },
+  "fitSvg": {
+    "status": "HOLD",
+    "errors": [
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）"
+    ],
+    "ordinaryOrFitSvgProduced": false
+  },
+  "privateH1": {
+    "historicalControlExact": true,
+    "allB3B4A1Rejected": true,
+    "newReferenceProduced": false
+  },
+  "glb": {
+    "sourceSHA": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+    "sourceBytes": 173480,
+    "originalAuthenticated": true,
+    "isolatedRealExport": true,
+    "actualReparse": true,
+    "A0A1Exact": true,
+    "unchangedBinaryGeometry": true,
+    "targetRotationOnly": true,
+    "results": [
+      {
+        "native": {
+          "bounds": [
+            [
+              3.649999976158142,
+              0,
+              -7.850000011920928
+            ],
+            [
+              4.850000023841858,
+              0.800000011920929,
+              -7.24999998807907
+            ]
+          ],
+          "center": [
+            4.25,
+            0.4000000059604645,
+            -7.549999999999999
+          ],
+          "size": [
+            1.2000000476837158,
+            0.800000011920929,
+            0.6000000238418579
+          ],
+          "fittingMaterialBoundsCenter": [
+            4.25,
+            0.590749979019165,
+            -7.470749999582766
+          ],
+          "fittingMaterialDirectionDeltaZ": 0.07925000041723251,
+          "lowerGroups": [
+            {
+              "rawSignX": 1,
+              "vertexCount": 288,
+              "rawCenter": [
+                0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                3.9600000083446503,
+                0.5169999897480011,
+                -7.525000001490115
+              ],
+              "modelRelativePlanXZ": [
+                -0.28999999165534973,
+                0.02499999850988388
+              ]
+            },
+            {
+              "rawSignX": -1,
+              "vertexCount": 288,
+              "rawCenter": [
+                -0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                4.53999999165535,
+                0.5169999897480011,
+                -7.525000001490115
+              ],
+              "modelRelativePlanXZ": [
+                0.28999999165534973,
+                0.02499999850988388
+              ]
+            }
+          ],
+          "roles": {
+            "Dark polypropylene king drain fitting": 600,
+            "Satin stainless basin interior": 672,
+            "Satin SUS430 stainless sink and shelf": 992,
+            "SUS304 legs adjusters and drain trim": 1112
+          },
+          "triangles": 3376
+        },
+        "reopened": {
+          "bounds": [
+            [
+              3.649999976158142,
+              0,
+              -7.850000011920928
+            ],
+            [
+              4.850000023841858,
+              0.800000011920929,
+              -7.24999998807907
+            ]
+          ],
+          "center": [
+            4.25,
+            0.4000000059604645,
+            -7.549999999999999
+          ],
+          "size": [
+            1.2000000476837158,
+            0.800000011920929,
+            0.6000000238418579
+          ],
+          "fittingMaterialBoundsCenter": [
+            4.25,
+            0.590749979019165,
+            -7.470749999582766
+          ],
+          "fittingMaterialDirectionDeltaZ": 0.07925000041723251,
+          "lowerGroups": [
+            {
+              "rawSignX": 1,
+              "vertexCount": 288,
+              "rawCenter": [
+                0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                3.9600000083446503,
+                0.5169999897480011,
+                -7.525000001490115
+              ],
+              "modelRelativePlanXZ": [
+                -0.28999999165534973,
+                0.02499999850988388
+              ]
+            },
+            {
+              "rawSignX": -1,
+              "vertexCount": 288,
+              "rawCenter": [
+                -0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                4.53999999165535,
+                0.5169999897480011,
+                -7.525000001490115
+              ],
+              "modelRelativePlanXZ": [
+                0.28999999165534973,
+                0.02499999850988388
+              ]
+            }
+          ],
+          "roles": {
+            "Dark polypropylene king drain fitting": 600,
+            "Satin stainless basin interior": 672,
+            "Satin SUS430 stainless sink and shelf": 992,
+            "SUS304 legs adjusters and drain trim": 1112
+          },
+          "triangles": 3376
+        },
+        "rawSha256": "68f79510163fb576fe609cfdf2e9cb854489582607155e7b6448c2a6b0eb260b"
+      },
+      {
+        "native": {
+          "bounds": [
+            [
+              3.649999976158142,
+              0,
+              -7.850000011920928
+            ],
+            [
+              4.850000023841858,
+              0.800000011920929,
+              -7.24999998807907
+            ]
+          ],
+          "center": [
+            4.25,
+            0.4000000059604645,
+            -7.549999999999999
+          ],
+          "size": [
+            1.2000000476837158,
+            0.800000011920929,
+            0.6000000238418579
+          ],
+          "fittingMaterialBoundsCenter": [
+            4.25,
+            0.590749979019165,
+            -7.6292500004172314
+          ],
+          "fittingMaterialDirectionDeltaZ": -0.07925000041723251,
+          "lowerGroups": [
+            {
+              "rawSignX": 1,
+              "vertexCount": 288,
+              "rawCenter": [
+                0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                4.53999999165535,
+                0.5169999897480011,
+                -7.574999998509883
+              ],
+              "modelRelativePlanXZ": [
+                0.28999999165534973,
+                -0.02499999850988388
+              ]
+            },
+            {
+              "rawSignX": -1,
+              "vertexCount": 288,
+              "rawCenter": [
+                -0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                3.9600000083446503,
+                0.5169999897480011,
+                -7.574999998509883
+              ],
+              "modelRelativePlanXZ": [
+                -0.28999999165534973,
+                -0.02499999850988388
+              ]
+            }
+          ],
+          "roles": {
+            "Dark polypropylene king drain fitting": 600,
+            "Satin stainless basin interior": 672,
+            "Satin SUS430 stainless sink and shelf": 992,
+            "SUS304 legs adjusters and drain trim": 1112
+          },
+          "triangles": 3376
+        },
+        "reopened": {
+          "bounds": [
+            [
+              3.649999976158142,
+              0,
+              -7.850000011920928
+            ],
+            [
+              4.850000023841858,
+              0.800000011920929,
+              -7.24999998807907
+            ]
+          ],
+          "center": [
+            4.25,
+            0.4000000059604645,
+            -7.549999999999999
+          ],
+          "size": [
+            1.2000000476837158,
+            0.800000011920929,
+            0.6000000238418579
+          ],
+          "fittingMaterialBoundsCenter": [
+            4.25,
+            0.590749979019165,
+            -7.6292500004172314
+          ],
+          "fittingMaterialDirectionDeltaZ": -0.07925000041723251,
+          "lowerGroups": [
+            {
+              "rawSignX": 1,
+              "vertexCount": 288,
+              "rawCenter": [
+                0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                4.53999999165535,
+                0.5169999897480011,
+                -7.574999998509883
+              ],
+              "modelRelativePlanXZ": [
+                0.28999999165534973,
+                -0.02499999850988388
+              ]
+            },
+            {
+              "rawSignX": -1,
+              "vertexCount": 288,
+              "rawCenter": [
+                -0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                3.9600000083446503,
+                0.5169999897480011,
+                -7.574999998509883
+              ],
+              "modelRelativePlanXZ": [
+                -0.28999999165534973,
+                -0.02499999850988388
+              ]
+            }
+          ],
+          "roles": {
+            "Dark polypropylene king drain fitting": 600,
+            "Satin stainless basin interior": 672,
+            "Satin SUS430 stainless sink and shelf": 992,
+            "SUS304 legs adjusters and drain trim": 1112
+          },
+          "triangles": 3376
+        },
+        "rawSha256": "b2e182461d802a15119e79626dd775c0d44e93cf060d9ea62d19c07111dbcc8c"
+      },
+      {
+        "native": {
+          "bounds": [
+            [
+              3.649999976158142,
+              0,
+              -7.850000011920928
+            ],
+            [
+              4.850000023841858,
+              0.800000011920929,
+              -7.24999998807907
+            ]
+          ],
+          "center": [
+            4.25,
+            0.4000000059604645,
+            -7.549999999999999
+          ],
+          "size": [
+            1.2000000476837158,
+            0.800000011920929,
+            0.6000000238418579
+          ],
+          "fittingMaterialBoundsCenter": [
+            4.25,
+            0.590749979019165,
+            -7.470749999582766
+          ],
+          "fittingMaterialDirectionDeltaZ": 0.07925000041723251,
+          "lowerGroups": [
+            {
+              "rawSignX": 1,
+              "vertexCount": 288,
+              "rawCenter": [
+                0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                3.9600000083446503,
+                0.5169999897480011,
+                -7.525000001490115
+              ],
+              "modelRelativePlanXZ": [
+                -0.28999999165534973,
+                0.02499999850988388
+              ]
+            },
+            {
+              "rawSignX": -1,
+              "vertexCount": 288,
+              "rawCenter": [
+                -0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                4.53999999165535,
+                0.5169999897480011,
+                -7.525000001490115
+              ],
+              "modelRelativePlanXZ": [
+                0.28999999165534973,
+                0.02499999850988388
+              ]
+            }
+          ],
+          "roles": {
+            "Dark polypropylene king drain fitting": 600,
+            "Satin stainless basin interior": 672,
+            "Satin SUS430 stainless sink and shelf": 992,
+            "SUS304 legs adjusters and drain trim": 1112
+          },
+          "triangles": 3376
+        },
+        "reopened": {
+          "bounds": [
+            [
+              3.649999976158142,
+              0,
+              -7.850000011920928
+            ],
+            [
+              4.850000023841858,
+              0.800000011920929,
+              -7.24999998807907
+            ]
+          ],
+          "center": [
+            4.25,
+            0.4000000059604645,
+            -7.549999999999999
+          ],
+          "size": [
+            1.2000000476837158,
+            0.800000011920929,
+            0.6000000238418579
+          ],
+          "fittingMaterialBoundsCenter": [
+            4.25,
+            0.590749979019165,
+            -7.470749999582766
+          ],
+          "fittingMaterialDirectionDeltaZ": 0.07925000041723251,
+          "lowerGroups": [
+            {
+              "rawSignX": 1,
+              "vertexCount": 288,
+              "rawCenter": [
+                0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                3.9600000083446503,
+                0.5169999897480011,
+                -7.525000001490115
+              ],
+              "modelRelativePlanXZ": [
+                -0.28999999165534973,
+                0.02499999850988388
+              ]
+            },
+            {
+              "rawSignX": -1,
+              "vertexCount": 288,
+              "rawCenter": [
+                -0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                4.53999999165535,
+                0.5169999897480011,
+                -7.525000001490115
+              ],
+              "modelRelativePlanXZ": [
+                0.28999999165534973,
+                0.02499999850988388
+              ]
+            }
+          ],
+          "roles": {
+            "Dark polypropylene king drain fitting": 600,
+            "Satin stainless basin interior": 672,
+            "Satin SUS430 stainless sink and shelf": 992,
+            "SUS304 legs adjusters and drain trim": 1112
+          },
+          "triangles": 3376
+        },
+        "rawSha256": "68f79510163fb576fe609cfdf2e9cb854489582607155e7b6448c2a6b0eb260b"
+      }
+    ]
+  }
+}
