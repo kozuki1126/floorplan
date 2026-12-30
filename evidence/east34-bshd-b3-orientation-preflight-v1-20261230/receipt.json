@@ -1,0 +1,1314 @@
+{
+  "terminal": "PASS_READ_ONLY_EAST34_TRUE_B3_BSHD_B4_SHADOW_ONLY",
+  "sourceB3": "4ee6a940b6ac67c9ec916eff6241a6e1f4c877892be8cdd027873327db188add",
+  "historicalSHA": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+  "actualSource34": true,
+  "floorCount": 29,
+  "walls": [
+    [
+      0,
+      11420,
+      9000,
+      160
+    ],
+    [
+      0,
+      3205,
+      9000,
+      90
+    ],
+    [
+      8920,
+      0,
+      160,
+      11500
+    ]
+  ],
+  "manufacturerEnvelope": {
+    "fixture-fictional-cafe-morning-light-dish": [
+      2650,
+      250,
+      600,
+      991
+    ],
+    "fixture-fictional-cafe-morning-light-cold-table-reference": [
+      4604,
+      250,
+      1492,
+      1007
+    ]
+  },
+  "arms": [
+    {
+      "headingWash": 0,
+      "rows": [
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-sink",
+          "heading": 180,
+          "bands": {
+            "body": [
+              1300,
+              250,
+              1200,
+              600
+            ],
+            "authorFront": [
+              1300,
+              850,
+              1200,
+              900
+            ],
+            "authorSideWorldLeft": [
+              1200,
+              250,
+              100,
+              600
+            ],
+            "authorSideWorldRight": [
+              2500,
+              250,
+              100,
+              600
+            ]
+          },
+          "floorOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "kitchenOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          }
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-dish",
+          "heading": 180,
+          "bands": {
+            "body": [
+              2650,
+              250,
+              600,
+              600
+            ],
+            "authorFront": [
+              2650,
+              850,
+              600,
+              900
+            ],
+            "authorSideWorldLeft": [
+              2550,
+              250,
+              100,
+              600
+            ],
+            "authorSideWorldRight": [
+              3250,
+              250,
+              100,
+              600
+            ]
+          },
+          "floorOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "kitchenOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          }
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-cold-table-reference",
+          "heading": 180,
+          "bands": {
+            "body": [
+              4750,
+              250,
+              1200,
+              626
+            ],
+            "authorFront": [
+              4750,
+              876,
+              1200,
+              900
+            ],
+            "authorSideWorldLeft": [
+              4650,
+              250,
+              100,
+              626
+            ],
+            "authorSideWorldRight": [
+              5950,
+              250,
+              100,
+              626
+            ]
+          },
+          "floorOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "kitchenOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          }
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-wash",
+          "heading": 0,
+          "bands": {
+            "body": [
+              3400,
+              250,
+              600,
+              450
+            ],
+            "authorFront": [
+              3400,
+              -650,
+              600,
+              900
+            ],
+            "authorSideWorldLeft": [
+              3300,
+              250,
+              100,
+              450
+            ],
+            "authorSideWorldRight": [
+              4000,
+              250,
+              100,
+              450
+            ]
+          },
+          "floorOutside": {
+            "body": 0,
+            "authorFront": 390000,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "kitchenOutside": {
+            "body": 0,
+            "authorFront": 390000,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          }
+        }
+      ],
+      "cross": [
+        {
+          "target": "fixture-fictional-cafe-morning-light-sink",
+          "targetRegion": "authorSideWorldRight",
+          "other": "fixture-fictional-cafe-morning-light-dish",
+          "otherRegion": "authorSideWorldLeft",
+          "areaMm2": 30000
+        },
+        {
+          "target": "fixture-fictional-cafe-morning-light-sink",
+          "targetRegion": "authorFront",
+          "other": "fixture-fictional-cafe-morning-light-prep",
+          "otherRegion": "authorFront",
+          "areaMm2": 200000
+        },
+        {
+          "target": "fixture-fictional-cafe-morning-light-dish",
+          "targetRegion": "authorSideWorldLeft",
+          "other": "fixture-fictional-cafe-morning-light-sink",
+          "otherRegion": "authorSideWorldRight",
+          "areaMm2": 30000
+        },
+        {
+          "target": "fixture-fictional-cafe-morning-light-dish",
+          "targetRegion": "authorSideWorldRight",
+          "other": "fixture-fictional-cafe-morning-light-wash",
+          "otherRegion": "authorSideWorldLeft",
+          "areaMm2": 22500
+        },
+        {
+          "target": "fixture-fictional-cafe-morning-light-wash",
+          "targetRegion": "authorSideWorldLeft",
+          "other": "fixture-fictional-cafe-morning-light-dish",
+          "otherRegion": "authorSideWorldRight",
+          "areaMm2": 22500
+        }
+      ],
+      "allFloorPairs": [
+        [
+          "fixture-fictional-cafe-morning-light-sink",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-dish",
+          "authorSideWorldLeft",
+          30000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-sink",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-prep",
+          "authorFront",
+          200000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-dish",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-wash",
+          "authorSideWorldLeft",
+          22500
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-c0s",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat0-c1s",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-c0s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          74100
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-c0s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "authorFront",
+          276900
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-c1s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          74100
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-c1s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "authorFront",
+          276900
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          152100
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "body",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "authorFront",
+          3900
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "body",
+          3900
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "authorFront",
+          347100
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          152100
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "body",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "authorFront",
+          3900
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "body",
+          3900
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "authorFront",
+          347100
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-c0s",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat2-c1s",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-c0s",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat3-c1s",
+          "authorSideWorldLeft",
+          37600
+        ]
+      ],
+      "officialDrainXYmm": [
+        3700,
+        495
+      ],
+      "cgProxyDrainXYmm": [
+        3700,
+        465
+      ],
+      "sourceMinusModelYmm": 30,
+      "shelfHoleCGXYmm": [
+        3700,
+        475
+      ],
+      "selectedDiameter": null,
+      "waterPlanYmm": null,
+      "waterFLmm": 970,
+      "sourceDrainZmm": null,
+      "connectionId": null
+    },
+    {
+      "headingWash": 180,
+      "rows": [
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-sink",
+          "heading": 180,
+          "bands": {
+            "body": [
+              1300,
+              250,
+              1200,
+              600
+            ],
+            "authorFront": [
+              1300,
+              850,
+              1200,
+              900
+            ],
+            "authorSideWorldLeft": [
+              1200,
+              250,
+              100,
+              600
+            ],
+            "authorSideWorldRight": [
+              2500,
+              250,
+              100,
+              600
+            ]
+          },
+          "floorOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "kitchenOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          }
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-dish",
+          "heading": 180,
+          "bands": {
+            "body": [
+              2650,
+              250,
+              600,
+              600
+            ],
+            "authorFront": [
+              2650,
+              850,
+              600,
+              900
+            ],
+            "authorSideWorldLeft": [
+              2550,
+              250,
+              100,
+              600
+            ],
+            "authorSideWorldRight": [
+              3250,
+              250,
+              100,
+              600
+            ]
+          },
+          "floorOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "kitchenOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          }
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-cold-table-reference",
+          "heading": 180,
+          "bands": {
+            "body": [
+              4750,
+              250,
+              1200,
+              626
+            ],
+            "authorFront": [
+              4750,
+              876,
+              1200,
+              900
+            ],
+            "authorSideWorldLeft": [
+              4650,
+              250,
+              100,
+              626
+            ],
+            "authorSideWorldRight": [
+              5950,
+              250,
+              100,
+              626
+            ]
+          },
+          "floorOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "kitchenOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          }
+        },
+        {
+          "fixtureId": "fixture-fictional-cafe-morning-light-wash",
+          "heading": 180,
+          "bands": {
+            "body": [
+              3400,
+              250,
+              600,
+              450
+            ],
+            "authorFront": [
+              3400,
+              700,
+              600,
+              900
+            ],
+            "authorSideWorldLeft": [
+              3300,
+              250,
+              100,
+              450
+            ],
+            "authorSideWorldRight": [
+              4000,
+              250,
+              100,
+              450
+            ]
+          },
+          "floorOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "kitchenOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          }
+        }
+      ],
+      "cross": [
+        {
+          "target": "fixture-fictional-cafe-morning-light-sink",
+          "targetRegion": "authorSideWorldRight",
+          "other": "fixture-fictional-cafe-morning-light-dish",
+          "otherRegion": "authorSideWorldLeft",
+          "areaMm2": 30000
+        },
+        {
+          "target": "fixture-fictional-cafe-morning-light-sink",
+          "targetRegion": "authorFront",
+          "other": "fixture-fictional-cafe-morning-light-prep",
+          "otherRegion": "authorFront",
+          "areaMm2": 200000
+        },
+        {
+          "target": "fixture-fictional-cafe-morning-light-dish",
+          "targetRegion": "authorSideWorldLeft",
+          "other": "fixture-fictional-cafe-morning-light-sink",
+          "otherRegion": "authorSideWorldRight",
+          "areaMm2": 30000
+        },
+        {
+          "target": "fixture-fictional-cafe-morning-light-dish",
+          "targetRegion": "authorSideWorldRight",
+          "other": "fixture-fictional-cafe-morning-light-wash",
+          "otherRegion": "authorSideWorldLeft",
+          "areaMm2": 22500
+        },
+        {
+          "target": "fixture-fictional-cafe-morning-light-wash",
+          "targetRegion": "authorSideWorldLeft",
+          "other": "fixture-fictional-cafe-morning-light-dish",
+          "otherRegion": "authorSideWorldRight",
+          "areaMm2": 22500
+        }
+      ],
+      "allFloorPairs": [
+        [
+          "fixture-fictional-cafe-morning-light-sink",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-dish",
+          "authorSideWorldLeft",
+          30000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-sink",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-prep",
+          "authorFront",
+          200000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-dish",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-wash",
+          "authorSideWorldLeft",
+          22500
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-c0s",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat0-c1s",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-c0s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          74100
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-c0s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "authorFront",
+          276900
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-c1s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          74100
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat0-c1s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "authorFront",
+          276900
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          152100
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "body",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "authorFront",
+          3900
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "body",
+          3900
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "authorFront",
+          347100
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          152100
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "body",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "authorFront",
+          3900
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "body",
+          3900
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "authorFront",
+          347100
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat2-c0s",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat2-c1s",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "body",
+          183300
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "authorFront",
+          148200
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "authorSideWorldLeft",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-t",
+          "authorFront",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "authorSideWorldRight",
+          47000
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "authorSideWorldLeft",
+          37600
+        ],
+        [
+          "fixture-fictional-cafe-morning-light-seat3-c0s",
+          "authorSideWorldRight",
+          "fixture-fictional-cafe-morning-light-seat3-c1s",
+          "authorSideWorldLeft",
+          37600
+        ]
+      ],
+      "officialDrainXYmm": [
+        3700,
+        455
+      ],
+      "cgProxyDrainXYmm": [
+        3700,
+        485
+      ],
+      "sourceMinusModelYmm": -30,
+      "shelfHoleCGXYmm": [
+        3700,
+        475
+      ],
+      "selectedDiameter": null,
+      "waterPlanYmm": null,
+      "waterFLmm": 970,
+      "sourceDrainZmm": null,
+      "connectionId": null
+    }
+  ],
+  "priorThreeHeadingsUnchanged": true,
+  "newWorsening": false,
+  "priorSourceAndModelGeometry": {
+    "nearSHA": "f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06",
+    "bytes": 69696,
+    "roles": {
+      "Control black polymer and recess proxy": 48,
+      "Polished stainless fittings proxy": 320,
+      "Satin stainless steel proxy": 824,
+      "White dispenser polymer proxy": 216
+    },
+    "lowerVertexCutoffLocalYm": 0.8,
+    "lowerVertexCount": 148,
+    "lowerBoundsMm": [
+      [
+        -32.0,
+        567.0,
+        -22.0
+      ],
+      [
+        32.0,
+        696.0,
+        42.0
+      ]
+    ],
+    "rawCenterXZMm": [
+      0,
+      10
+    ],
+    "authoredCGLocalPlanYmm": -10
+  },
+  "manufacturerDiameterConflict": [
+    "25A",
+    "50A"
+  ],
+  "selectedDrainNominal": null,
+  "manufacturerForwardThreshold": null,
+  "actualPipeConnection": false,
+  "physicalHygieneInstallationRoute": false,
+  "nativeActual": false,
+  "nativeMutation": false
+}
