@@ -1,0 +1,53 @@
+{
+  "status": "ACTUAL_READ_ONLY_SEVEN_INDUSTRY_NATIVE_CANDIDATE_INDEX_V2",
+  "prefix": "evidence/seven-industry-native-candidate-index-v2-20261230/",
+  "priorV1Prefix": "evidence/seven-industry-native-candidate-index-v1-20261230/",
+  "priorV1IndexGit": "0ca919156994996d9c1f0d618ea79e95adec0cf9",
+  "files": {
+    "audit.py": "83c81c0a91b1ac3267e0c79f092e7d074c86d277",
+    "README.md": "ac52fea9abbf06d19206e70d5256c49fe7d27016",
+    "scoped-native-regions.json": "3de12f18cf98e2fb2ba57d18b70caf119a9bdeda",
+    "matrix.csv": "ae923a25bfc05199d6b0ed2fc203324c7167e5b3",
+    "index.json": "681719bb296c00199ffc9fd10af76832df2f7651",
+    "diagnostic.svg": "1692a21a20b60e83f323bc8f2cc6a63441149c12",
+    "remote-archive-verification.py": "f547282bd7bfc10dbc960ef5b98d6ac295d10d4f",
+    "remote-archive-receipt.json": "f081cab25d39a023676f61241f6d37dd7ad84c9e"
+  },
+  "actual": {
+    "priorWorkerArtifactsReadbackLatest": 87,
+    "priorYoruV1WorkerArtifactsReadbackAdditional": 24,
+    "fixtures": 177,
+    "rotations": 13,
+    "knownPlacedScope": 21,
+    "unassessed": 156,
+    "manufacturerEnvelopeApplicablePlaced": 7,
+    "authorFrontFlaggedBeforeAfter": [
+      14,
+      1
+    ],
+    "wallFlaggedBeforeAfter": [
+      8,
+      0
+    ],
+    "manufacturerRegionFlaggedBeforeAfter": [
+      5,
+      0
+    ],
+    "sourceUtilityPoints": 12
+  },
+  "exactV1Comparison": {
+    "originalsAndLinksAllSeven": true,
+    "nonYoruSixRowsExact": true,
+    "YoruOneAdditionalRotation": true
+  },
+  "remoteB2": {
+    "candidateGit": "fe08eb56a720ddb97fa7bbe515d69f192e2e5035",
+    "archiveGit": "2618835871b22ab29eabe1aed54b0c5695dd98f3",
+    "archiveBytes": 76140,
+    "archiveMembers": 41,
+    "archiveSHA256": "63263b244d718b4ff6c3f096d4f4bdf838cc9838472ee79b461c807481449a8e",
+    "remoteOutputByteExactLocal": 25,
+    "sealedWorkerOutputs": 24
+  },
+  "scope": "No public/native overwrite, no actual physical clearance/route approval. Source/read-only diagnostic SVG only, no PNG needed or generated; no UI/TS/browser/Blender execution."
+}
