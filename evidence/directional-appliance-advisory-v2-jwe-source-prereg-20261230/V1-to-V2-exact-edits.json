@@ -1,0 +1,69 @@
+{
+  "source": [
+    {
+      "before": "DirectionalApplianceAdvisoryV1",
+      "after": "DirectionalApplianceAdvisoryV2",
+      "count": 3
+    },
+    {
+      "before": "directionalApplianceAdvisoryV1",
+      "after": "directionalApplianceAdvisoryV2",
+      "count": 1
+    },
+    {
+      "before": "const RTS_ID='hoshizaki-rts90std-front459';\ntype ProductId=typeof MRS_ID|typeof RT_ID|typeof RTS_ID;",
+      "after": "const RTS_ID='hoshizaki-rts90std-front459';\nconst JWE_ID='hoshizaki-jwe400tuc';\ntype ProductId=typeof MRS_ID|typeof RT_ID|typeof RTS_ID|typeof JWE_ID;",
+      "count": 1
+    },
+    {
+      "before": "引戸軌跡・機械室実開口・換気性能は未確認。'})\n});",
+      "after": "引戸軌跡・機械室実開口・換気性能は未確認。'}),\n [JWE_ID]:Object.freeze({id:JWE_ID,model:'JWE-400TUC',kind:'custom',shapeKey:'dishwasher-undercounter',maker:'ホシザキ',\n  fixtureSourceUrl:'https://www.hoshizaki.co.jp/dimensions/JWE-400TUC_D33654.PDF',sourceUrl:'https://www.hoshizaki.co.jp/dimensions/JWE-400TUC_D33654.PDF#page=1',drawing:'D33654 / 2025-03-10改訂',\n  revision:'0.1.2',nearSha256:'0a858b39a2e29f69df2eb4868697a1fd8f1f13d2fd0075dcf180779221399cb6',nearBytes:106360,widthMm:600,nominalDepthMm:600,closedDepthMm:600,heightMm:800,openDepthMm:991,documentedSideProjectionMm:null,manufacturerAirflowFrontMm:null,\n  referenceNote:'資料の開時前方391mmは全幅の保守帯で比較。側方操作域・給排気必要寸法は未評価。高さ800〜820mmの脚調整に対し登録Nearは閉扉H800mm固定。資料の開口高さ370mm、本体余裕約10mmは別条件であり、給排気・配管空間は別途必要。洗浄・給排水・電源・放熱・衛生・開閉軌跡・設置は未確認。'})\n});",
+      "count": 1
+    },
+    {
+      "before": "f.assetPresetId===RTS_ID?SPECS[RTS_ID]:undefined;",
+      "after": "f.assetPresetId===RTS_ID?SPECS[RTS_ID]:f.assetPresetId===JWE_ID?SPECS[JWE_ID]:undefined;",
+      "count": 1
+    },
+    {
+      "before": "function eligible(f:Fixture,s:SourceSpec,c:DirectionalApplianceAdvisoryContext)",
+      "after": "// For a dishwasher-looking asset with an absent/unknown preset, report HOLD\n// without transferring any JWE dimensions or front direction to it.\nfunction isUnqualifiedDishwasher(f:Fixture){return f.model==='JWE-400TUC'||f.shapeKey==='dishwasher-undercounter';}\nfunction eligible(f:Fixture,s:SourceSpec,c:DirectionalApplianceAdvisoryContext)",
+      "count": 1
+    },
+    {
+      "before": "if(s.openDepthMm!==null&&s.documentedSideProjectionMm!==null){\n  const front=(s.openDepthMm-s.closedDepthMm)/1000,side=s.documentedSideProjectionMm/1000,opened=s.openDepthMm/1000;\n  // Conservatively bound BOTH sides even though a manufacturer drawing depicts\n  // a side projection. Regions partition the rectangular open envelope; they\n  // are not a swept path, verified handing, or required working space.\n  regions.push({id:'open-front',polygon:orientedFixtureFront(f,front)},\n   {id:'open-side-left',polygon:localRect(f,-w/2-side,-d/2-front,side,opened)},\n   {id:'open-side-right',polygon:localRect(f,w/2,-d/2-front,side,opened)});\n }",
+      "after": "if(s.openDepthMm!==null){\n  const front=(s.openDepthMm-s.closedDepthMm)/1000,opened=s.openDepthMm/1000;\n  // An explicitly documented forward reference exists independently of any\n  // documented side dimension (JWE). Never convert unknown side extent to zero.\n  regions.push({id:'open-front',polygon:orientedFixtureFront(f,front)});\n  if(s.documentedSideProjectionMm!==null){\n   const side=s.documentedSideProjectionMm/1000;\n   // Legacy MRS/RT: both sides conservatively bounded; not a swept path,\n   // verified handing, or required working space.\n   regions.push({id:'open-side-left',polygon:localRect(f,-w/2-side,-d/2-front,side,opened)},\n    {id:'open-side-right',polygon:localRect(f,w/2,-d/2-front,side,opened)});\n  }\n }",
+      "count": 1
+    },
+    {
+      "before": " if(!fs.some(f=>known(f)))return {status:'not-applicable'};\n const unknown=(reason:string):DirectionalApplianceAdvisoryV2=>({status:'not-assessed',summary:'開扉参考寸法の確認保留',reason,scope:SCOPE});",
+      "after": " const unknown=(reason:string):DirectionalApplianceAdvisoryV2=>({status:'not-assessed',summary:'開扉参考寸法の確認保留',reason,scope:SCOPE});\n if(!fs.some(f=>known(f)))return fs.some(isUnqualifiedDishwasher)?unknown('食器洗浄機の専用型番・原寸・登録を確認できません'):{status:'not-applicable'};",
+      "count": 1
+    }
+  ],
+  "disclosure": [
+    {
+      "before": "DirectionalApplianceAdvisoryV1",
+      "after": "DirectionalApplianceAdvisoryV2",
+      "count": 2
+    },
+    {
+      "before": "directionalApplianceAdvisoryV1",
+      "after": "directionalApplianceAdvisoryV2",
+      "count": 1
+    },
+    {
+      "before": "DirectionalApplianceAdvisoryDisclosureV1",
+      "after": "DirectionalApplianceAdvisoryDisclosureV2",
+      "count": 1
+    },
+    {
+      "before": "／側方図示{mm(result.product.documentedSideProjectionMm)}を左右に保守的に反映</p>}",
+      "after": "{result.product.documentedSideProjectionMm===null?'／側方操作範囲：未評価（0mmと見なしません）':<>／側方図示{mm(result.product.documentedSideProjectionMm)}を左右に保守的に反映</>}</p>}",
+      "count": 1
+    }
+  ],
+  "inverseExact": true,
+  "sourceAndUiExactV1FromCommit": "808cb0a415d219988baa0b98aa7ecc64d9801891",
+  "testFilesVersionedExtension": true
+}
