@@ -1,0 +1,221 @@
+{
+  "status": "PASS_AUTHENTICATED_NATIVE_STATIC_NUMERIC_AUDIT_ONLY_INSTALLATION_HOLD",
+  "scope": "No new render or app run; source exact native A0/B/A1, prior real isolated export metadata, actual existing Near raw POSITION bounds and conservative axis-aligned plan arithmetic. Not opening sweep, airflow simulation, operational or construction verification.",
+  "sourceRef": "7e57934b0ba26e01ef920a58184a66a983341307",
+  "sourceDrawing": "https://www.galilei.co.jp/Files/siyozu/MRS-060FWSR2-15.pdf",
+  "sourceDrawingDate": "2025-03-28",
+  "documentedIntakeDirection": "front lower machine region",
+  "documentedOutletDirection": "rear lower machine region",
+  "referenceFullClosedDepthMm": 743.5,
+  "drawingRearStripMm": 50,
+  "sourceOpenTotalDepthMm": 1262,
+  "sourceOpenDepthIncreaseMm": 518.5,
+  "sourceOpenSideProjectionMm": 227,
+  "source50mmIsNotMinimumClearance": true,
+  "rawNearSHA256": "c2494bf24e7d745aeb8c8f8ee2dc00d6f93c964263335c87efbb760f443703ff",
+  "nearRoleRawPOSITIONBounds": {
+    "Black closed door rails and low machine fascia": {
+      "minMm": [
+        -299.899995,
+        10.2,
+        278.450012
+      ],
+      "maxMm": [
+        299.899995,
+        1460.800052,
+        325.910002
+      ],
+      "vertices": 80,
+      "triangles": 40
+    },
+    "Illustrative single translucent closed glass pane": {
+      "minMm": [
+        -263.799995,
+        361.999989,
+        323.249996
+      ],
+      "maxMm": [
+        263.799995,
+        1434.000015,
+        323.249996
+      ],
+      "vertices": 4,
+      "triangles": 2
+    },
+    "Light painted steel shelves": {
+      "minMm": [
+        -245.000005,
+        430.000007,
+        -180.000007
+      ],
+      "maxMm": [
+        245.000005,
+        1149.999976,
+        219.999999
+      ],
+      "vertices": 216,
+      "triangles": 120
+    },
+    "Satin metal rear panel handle and feet": {
+      "minMm": [
+        -287.0,
+        0.0,
+        -371.749997
+      ],
+      "maxMm": [
+        298.000008,
+        1460.800052,
+        371.749997
+      ],
+      "vertices": 792,
+      "triangles": 454
+    },
+    "White painted cabinet and aluminium side frame": {
+      "minMm": [
+        -300.999999,
+        10.2,
+        -321.749985
+      ],
+      "maxMm": [
+        300.999999,
+        1500.0,
+        325.749993
+      ],
+      "vertices": 192,
+      "triangles": 96
+    }
+  },
+  "candidateAirflowClearanceFormula": "authored rear envelope to nominal wall minus actual inward trim / localized services projection, if measured; not an airflow specification",
+  "rows": [
+    {
+      "scenario": "local",
+      "candidateSHA256": "dd0b32982843184192959b3c9f47eb2148e06a387ee54ec5d02bcdc53bedaa6d",
+      "priorReceiptSHA256": "5b89f6603723e3ae345f3d3b0d371fa7e9a668c56dfe644b130c371824d02279",
+      "originalSHA256": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+      "actualA0A1SHA256": "9c0415339e3e34e31a72f08839ec429cdf1674806eff62edf32add72b644cb16",
+      "oneNativeRotationOnly": true,
+      "closedAabbMm": [
+        9450.0,
+        5800.0,
+        743.5,
+        602.0
+      ],
+      "frontA0": "+X",
+      "frontB": "-X",
+      "rearB": "+X",
+      "eastWall": {
+        "id": "wall-mart-right",
+        "centerlineXmm": 10800.0,
+        "thicknessMm": 150.0,
+        "solidInnerFaceXmm": 10725.0,
+        "hostOpeningCount": 0
+      },
+      "rearExtentBmm": 10193.5,
+      "paintedCabinetRearReferenceBmm": 10143.5,
+      "rearEnvelopeToWallMm": 531.5,
+      "paintedCabinetReferenceToWallMm": 581.5,
+      "rearStripeMm": [
+        10193.5,
+        5800.0,
+        531.5,
+        602.0
+      ],
+      "rearStripeFloorAndWallOverlap": [],
+      "otherFloorFixtureCount": 20,
+      "obstacleCount": 0,
+      "closedReferenceNearestWesternFaceNormalGapMm": 2224.0,
+      "closedGapOpposingId": "fx-mart-gondola2-3",
+      "openSourceBoundingWestMm": [
+        8931.5,
+        5573.0,
+        1262.0,
+        1056.0
+      ],
+      "openWestOverlaps": [],
+      "openEastOldMm": [
+        9450.0,
+        5573.0,
+        1262.0,
+        1056.0
+      ],
+      "oldOpenEastInnerWallResidualMm": 13.0,
+      "openSourceBoundingNearestWesternFaceNormalGapMm": 1705.5,
+      "openGapOpposingId": "fx-mart-gondola2-3",
+      "nearestClosedSideFixtureGapMmIfProjectedXOverlap": 774.0,
+      "nearestClosedSideFixtureId": "fx-mart-wall-single2",
+      "nearestClosedSide": "north",
+      "floorFixtureBBoxOnly": true,
+      "baseboardProjectionUnknown": true,
+      "unrecordedTrimOrServicesUnknown": true,
+      "airflowApertureAndHeatAcceptanceUnknown": true
+    },
+    {
+      "scenario": "hibiki",
+      "candidateSHA256": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f",
+      "priorReceiptSHA256": "1eb449c904dabac6b3b2613b69a1850dbb051cd178d5eb8a368c35bca81ba495",
+      "originalSHA256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "actualA0A1SHA256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "oneNativeRotationOnly": true,
+      "closedAabbMm": [
+        11650.0,
+        6300.0,
+        743.5,
+        602.0
+      ],
+      "frontA0": "+X",
+      "frontB": "-X",
+      "rearB": "+X",
+      "eastWall": {
+        "id": "wall-fictional-mini-super-hibiki-20261227-right",
+        "centerlineXmm": 12800.0,
+        "thicknessMm": 160.0,
+        "solidInnerFaceXmm": 12720.0,
+        "hostOpeningCount": 0
+      },
+      "rearExtentBmm": 12393.5,
+      "paintedCabinetRearReferenceBmm": 12343.5,
+      "rearEnvelopeToWallMm": 326.5,
+      "paintedCabinetReferenceToWallMm": 376.5,
+      "rearStripeMm": [
+        12393.5,
+        6300.0,
+        326.5,
+        602.0
+      ],
+      "rearStripeFloorAndWallOverlap": [],
+      "otherFloorFixtureCount": 27,
+      "obstacleCount": 0,
+      "closedReferenceNearestWesternFaceNormalGapMm": 3874.0,
+      "closedGapOpposingId": "fixture-fictional-mini-super-hibiki-20261227-high-1",
+      "openSourceBoundingWestMm": [
+        11131.5,
+        6073.0,
+        1262.0,
+        1056.0
+      ],
+      "openWestOverlaps": [],
+      "openEastOldMm": [
+        11650.0,
+        6073.0,
+        1262.0,
+        1056.0
+      ],
+      "oldOpenEastInnerWallResidualMm": -192.0,
+      "openSourceBoundingNearestWesternFaceNormalGapMm": 3355.5,
+      "openGapOpposingId": "fixture-fictional-mini-super-hibiki-20261227-high-1",
+      "nearestClosedSideFixtureGapMmIfProjectedXOverlap": 598.0,
+      "nearestClosedSideFixtureId": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+      "nearestClosedSide": "south",
+      "floorFixtureBBoxOnly": true,
+      "baseboardProjectionUnknown": true,
+      "unrecordedTrimOrServicesUnknown": true,
+      "airflowApertureAndHeatAcceptanceUnknown": true
+    }
+  ],
+  "physicalApproved": false,
+  "airflowApproved": false,
+  "installationApproved": false,
+  "routeApproved": false,
+  "actualAppBrowser": false,
+  "sourceOrCatalogMutation": false
+}
