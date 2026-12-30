@@ -1,0 +1,26 @@
+# W5 private job eligibility V1 — separate source-only UI candidate
+
+## Existing implementation and non-duplicative next step
+
+The existing dormant V1 progress summary already derives valid plan count and current-witness queue diagnostics (pending unrendered, staged original preview, cancelled). The archived V1 adapter proposes exact, ephemeral package witness and independently authenticated receipt; no authority channel exists. Live source baseline1504 remains unchanged. Both dependencies are not in the runtime tree.
+
+This V1 job readout is a three-addition-only candidate, to replace that proposal's view rather than duplicate it. Reuse V1 summary's strict count/receipt helper and adapter's live getters; after checking current committed design/history, epoch, level, generation and no pending producer, read witness/queue twice and snapshot last. Fail closed if stale or inconsistent. It never grants work eligibility: only explains what blocks progression. A source edit, invalid current plan or pending inspection exposes no count; ineligible/private flag OFF exposes no panel. Input ZIP preparing, new package required after reopen, external receipt missing, matched private preview only, and cancelled reference are separately visible. Existing original PNG is diagnostic, no completed/accepted count, cannot resume.
+
+No keys, HTTP endpoint, auth receipt transport, engine command, local file import, video, queue dispatch or renderer/video/quality admission. No mutation/persistence of native project, camera source, lease, history, ordinary exports, queue receipt, UI feature flag, or existing source. actualFinishedFrames=null, acceptedFrames=null by construction, not 0 and not any historic preview count. Genuine future finished frame count requires a new separately authenticated per-frame job/slot/source/pose/artifact verification including renderer capture, completeness and replay protection; it must not infer completion from staged preview or pending decrease. No new schema here.
+
+## Suggested integration (not performed)
+
+Follow prior adapter's V1 APP-WIRING-PLAN (exact after-download witness mint, independent external validator, coherent ephemeral authority and fresh challenge). Supply only the app-owned current getter and adapter under existing PRIVATE_W5_ENABLED_V4 and existing scope. Replace proposed V1 presentation view with this component inside existing private details, not a new parallel widget or ordinary export. App render tick on witness/receipt/expiry/revocation, committed edit/replacement/history/plan change, scope/level/generation, unmount and new export. The existing adapter invalidates at all these transitions; never cache component counts and never treat old snapshot/old file as authority. Without fully implemented live adapter, do not mount. New/reopened project requires a new successful source-bound private ZIP witness, regardless of identical bytes; current plan from a trusted new snapshot may be displayed separately. Cancelled receipt cannot be rolled back by late older result; verifier transport must enforce monotonic current receipt and revocation. No start/resume button or progress bar. 4 compact metrics with no percentage, one short reason line. Actual 1440/390/320 layout, screen-reader, keyboard, default OFF and output exactness remain future validation.
+
+## Exact source/inverse and gates
+
+Baseline runtime source1504 SHA-256 f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511; dependency proposal adapter blob a032d8c2f1811d0649f14fb3905a0674b79e56da, previous V1 progress blob 8990e87c1e382f2ba4d31e2dadfa0b95293f22ab. Historical Python queue blob 25bdf62588cde48b0ad53976110aaa32e5553095; historical raw A0/A1 blob 3cf2f09f761ffe2297d0418ddb67b1d3f862bccb. No historical numeric count is embedded.
+
+Candidate destination paths (all absent on the verified development branch at source preparation):
+- src/lib/privateWalkthroughJobEligibilityV1.ts
+- src/lib/privateWalkthroughJobEligibilityV1.test.ts
+- src/components/WalkthroughPrivateJobEligibilityReadoutV1.ts
+
+No existing file edit; exact inverse remove only these three exact-hash additions from a future dependency-qualified stage. Prior V1 source prerequisites remain untouched. Do NOT add any of these runtime files or integrate now; archived evidence only. Verify full source inventory before/after future stage, dependency pins, then target unit (9 cases with multiple subcases) and SSR checks, App/Node TypeScript, full default and existing exact modes, ordinary GLB/ZIP and design serialization byte-exact independent A0/B/A1, private scoped browser 1440/390/320 using actual authenticated current witness, old stale/reopened/cancelled/revoked receipts rejection, no new rendered credit/control. No renderer proof claim. Keep memory gate >=4,500,000 KiB and workspace free >=400 MiB unchanged, unavailable at preparation. Only Node built-in stripTypeScriptTypes + SourceTextModule parse for three sources (syntax, not execution/typecheck). No target tests, builds, SSR/browser, renderer or dispatch actually run.
+
+Historical W5 raw verification stays exactly separate and cannot be reused for the newly corrected MUGI sample or a fresh application session.
