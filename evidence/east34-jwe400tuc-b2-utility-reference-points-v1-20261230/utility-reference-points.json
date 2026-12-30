@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "presetId": "hoshizaki-jwe400tuc",
+  "model": "JWE-400TUC",
+  "revision": "0.1.2",
+  "sourceDrawingUrl": "https://www.hoshizaki.co.jp/dimensions/JWE-400TUC_D33654.PDF#page=1",
+  "sourceDrawingNumber": "D33654",
+  "drawingRevisionDate": "2025-03-10",
+  "authoredEnvelopeMm": [
+    600,
+    600,
+    800
+  ],
+  "units": "mm",
+  "localDatum": "closed envelope unrotated top-left; local front -Y; positive local X right, Y down; plan only",
+  "sourcePointReading": {
+    "pageRear": "top",
+    "pageFront": "bottom",
+    "horizontal": "right edge",
+    "vertical": "rear edge",
+    "dimensionOnly": true
+  },
+  "sourcePoints": [
+    {
+      "id": "A",
+      "utilityKind": "water",
+      "subtype": "hot_water_inlet",
+      "localReferenceMm": [
+        135,
+        131,
+        null
+      ],
+      "drawingRightOffsetMm": 135,
+      "drawingRearOffsetMm": 469,
+      "manufacturerConnectionReference": "G1/2; 45-degree indexable; designated connection to water heater",
+      "geometryStatus": "MANUFACTURER_DRAWING_PLAN_REFERENCE_ONLY",
+      "connectorHeightStatus": "UNKNOWN",
+      "connectionId": null,
+      "connectionStatus": "UNVERIFIED",
+      "doNotAutoConnect": true
+    },
+    {
+      "id": "B",
+      "utilityKind": "drain",
+      "subtype": "drain_outlet",
+      "localReferenceMm": [
+        457,
+        131,
+        null
+      ],
+      "drawingRightOffsetMm": 457,
+      "drawingRearOffsetMm": 469,
+      "manufacturerConnectionReference": "drain hose phi38.5 x phi28; external L1500 noted, drain elbow supplied",
+      "geometryStatus": "MANUFACTURER_DRAWING_PLAN_REFERENCE_ONLY",
+      "connectorHeightStatus": "UNKNOWN",
+      "connectionId": null,
+      "connectionStatus": "UNVERIFIED",
+      "doNotAutoConnect": true
+    }
+  ],
+  "verifiedNativeSourceAssetId": "builtin-hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2",
+  "nativeCandidateSnapshotSha256": "ccd236bb998c9998500e4eb042a3c08a1dd71d03bc3c26bd1968ba57137b402d",
+  "nativeCandidateFixtureId": "fixture-fictional-cafe-morning-light-dish",
+  "selectedCandidateReferenceWorldPoints": [
+    {
+      "id": "A",
+      "pointMm": [
+        3115,
+        719,
+        null
+      ]
+    },
+    {
+      "id": "B",
+      "pointMm": [
+        2793,
+        719,
+        null
+      ]
+    }
+  ],
+  "notRuntimeRegistration": true,
+  "notUtilityRequirementMutation": true,
+  "actualNetwork": false,
+  "installationApproved": false
+}
