@@ -1,0 +1,93 @@
+{
+  "status": "V3_SOURCE_ONLY_NOT_EXECUTED_NO_RUNTIME_IMPORTS",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "sourceEvidence": {
+    "path": "evidence/bshd064h-two-native-sanitary-datum-screen-v1-20261230/receipt.json",
+    "git": "8fc770c7569df85152f10150483c8d9a712f49c8",
+    "sha256": "5bf949ba6f925edc7ed958d6b15e706c1cd789dac6f59d49ac80663e2553b6b0",
+    "actualNativeSourceRecheck": true
+  },
+  "priorV2ExactReadback": {
+    "core": "55edb11521a34c5703b1bac862b1ff4d3afd2ca9",
+    "ui": "2fd707233023d9e2df2ee148c62f595a2cd3673b",
+    "test": "e50bc8743984827402df81736fc9f11d81dde220",
+    "allExact": true,
+    "noEdits": true
+  },
+  "priorV1TransitiveUnchanged": true,
+  "files": {
+    "utilityReferencePointLayerV3.ts": "32ff83653d1c44a00a721537dee49fbf53a0d464f262d58d9ab44b38a7ab3a00",
+    "UtilityReferenceLayerV3.tsx": "0df88639a32cec5b438e572a56e0b1f01d87dea1521146ed39fcd34b4babffb3",
+    "UtilityReferenceLayerV3.test.tsx": "fc55d48bc64b3fc0b43f133ca6836919df36621c535574190432a51bce87b57c",
+    "audit.py": "b4855d3e8349823699c0a7e3e7490682c8ccd441eae65bfd7fbfc97593e8cc81",
+    "receipt.json": "2b306ba70ba9ec05435eb6756fb2da34c0b8617aabb2e1a8a1880eb731cbbb2d"
+  },
+  "sourceManufacturerRefs": {
+    "site": "https://www.maruzen-kitchen.co.jp/product/cleaning-all/automatic-hand-wash/item-bshd_010/",
+    "catalog": "https://www.maruzen-kitchen.co.jp/catalog/pdf/44516.pdf#page=2",
+    "drawing": "https://www.epoch88.com/wp-content/item_spec/BSHD-064H.pdf#page=1",
+    "drawingNo": "09299 / 2020.7",
+    "drainNominalOfficialSite": "25A",
+    "drainNominalCatalogDrawing": "50A",
+    "selected": null,
+    "status": "CONFLICT_UNCONFIRMED"
+  },
+  "sourcePoint": {
+    "officialLocalMm": [
+      300,
+      245,
+      null
+    ],
+    "cgProxyLocalMm": [
+      300,
+      215,
+      null
+    ],
+    "cgForwardOffsetMm": 30,
+    "sourceSupplyLocalLateralMm": 300,
+    "sourceSupplyFLmm": 970,
+    "sourceSupplyPlanY": null,
+    "sourceSupplyPlanMarker": false,
+    "sourceSupplyActualKind": null,
+    "connectionId": null
+  },
+  "exactRawNear": {
+    "sha": "f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06",
+    "bytes": 69696,
+    "triangles": 1408,
+    "roles": 4
+  },
+  "observation": {
+    "memAvailableKiB": 4403868,
+    "workspaceFreeBytes": 349990912,
+    "sourceAdvisoryGatePass": false,
+    "copiedWorkspaceGatePass": false
+  },
+  "resourceGate": {
+    "memAvailableKiBMin": 4500000,
+    "workspaceFreeBytesMin": 419430400,
+    "oldDistinctNativeWorkerGateUnchanged": true,
+    "actualSourceTestExecuted": false
+  },
+  "testPrereg": {
+    "actualPinnedSourceSnapshotChecks": 2,
+    "additionalTests": 4,
+    "scope": "East34 separately saved B2 SHA ccd236bb... and YORU original e85f66...; official drain and CG proxy coordinate, supply FL & lateral center with Y null and no marker, nominal conflict no choice; 90/180 arbitrary reference transform, invalid strict identity fail closed, V2 JWE/BS2 structural+SSR exact parity, no default marker, no connection or pipe."
+  },
+  "restoreV3Paths": [
+    "src/lib/utilityReferencePointLayerV3.ts",
+    "src/components/UtilityReferenceLayerV3.tsx",
+    "src/components/UtilityReferenceLayerV3.test.tsx"
+  ],
+  "inverse": "V2 unchanged and directly delegated for all non-BSHD results, V1 transitive unchanged. Remove three V3 files to recover existing source candidate set, no integration this turn.",
+  "futureGates": [
+    "Existing source pins and V1/V2 tests byte exact; target 6 tests and App+Node TSC only with resource gates",
+    "Browser 1440/390/320 source display/zoom/keyboard and exact A0/B/A1 price, history, JSON/CSV/SVG/DXF/GLB/ZIP / utility analysis warning counts parity",
+    "No automatic orientation correction, supply connector, source diameter selection, utility requirement mutation, routing or actual connection"
+  ],
+  "sourceMutation": false,
+  "branchMutation": false
+}
