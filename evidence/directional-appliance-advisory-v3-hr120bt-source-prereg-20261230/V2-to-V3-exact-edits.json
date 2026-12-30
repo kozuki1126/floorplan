@@ -1,0 +1,61 @@
+{
+  "sourceBaseGit": "776152b7f9b697f1131068eb16ee1127a0546c5a",
+  "sourceEdits": [
+    [
+      "import { fixturePlacementMode, mrs060Nominal, rts90Nominal }",
+      "import { fixturePlacementMode, mrs060Nominal, rts90Nominal, hr120btNominal }"
+    ],
+    [
+      "const JWE_ID='hoshizaki-jwe400tuc';\ntype ProductId=typeof MRS_ID|typeof RT_ID|typeof RTS_ID|typeof JWE_ID;",
+      "const JWE_ID='hoshizaki-jwe400tuc';\nconst HR_ID='hoshizaki-hr120bt-handle683';\ntype ProductId=typeof MRS_ID|typeof RT_ID|typeof RTS_ID|typeof JWE_ID|typeof HR_ID;"
+    ],
+    [
+      "洗浄・給排水・電源・放熱・衛生・開閉軌跡・設置は未確認。'})\n});",
+      "洗浄・給排水・電源・放熱・衛生・開閉軌跡・設置は未確認。'}),\n [HR_ID]:Object.freeze({id:HR_ID,model:'HR-120BT',kind:'fridge',shapeKey:'fridge-four-door-single-refrigerator-closed',maker:'ホシザキ',\n  fixtureSourceUrl:'https://www.epoch88.com/wp-content/item_spec/HR-120BT.pdf',sourceUrl:'https://www.epoch88.com/wp-content/item_spec/HR-120BT.pdf#page=1',drawing:'メーカー原図 D39032 / 2024-09-30（販売店保存）',\n  revision:'0.1.0',nearSha256:'53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64',nearBytes:118700,widthMm:1200,nominalDepthMm:650,closedDepthMm:683,heightMm:1910,openDepthMm:1191,documentedSideProjectionMm:58,manufacturerAirflowFrontMm:null,\n  referenceNote:'取手突出33mm込み閉時D683、開時D1191・側方各58mmの図示値から全幅保守比較。正面上部吸込・上方／背面吹出、放熱・配管・上部余裕は別途未評価。本体余裕約10mmは放熱の最小据付距離ではありません。脚調整H1910〜1940mmに対し登録NearはH1910mm固定。メーカー原図の販売店保存版を寸法参考に使用。扉軌跡・冷却・実動線・衛生・施工未確認。'})\n});"
+    ],
+    [
+      "f.assetPresetId===JWE_ID?SPECS[JWE_ID]:undefined;",
+      "f.assetPresetId===JWE_ID?SPECS[JWE_ID]:f.assetPresetId===HR_ID?SPECS[HR_ID]:undefined;"
+    ],
+    [
+      "function isUnqualifiedDishwasher(f:Fixture){return f.model==='JWE-400TUC'||f.shapeKey==='dishwasher-undercounter';}",
+      "function isUnqualifiedDishwasher(f:Fixture){return f.model==='JWE-400TUC'||f.shapeKey==='dishwasher-undercounter';}\n// New source-only family guard: exact HR-120BT only. Do not borrow its dimensions\n// for a similarly named four-door refrigerator/freezer or unknown preset.\nfunction isUnqualifiedHr120bt(f:Fixture){return f.model==='HR-120BT'||f.model==='HR-120BT-ML'||f.model==='HRF-120BT3'||f.shapeKey==='fridge-four-door-single-refrigerator-closed'||f.assetPresetId?.startsWith('hoshizaki-hr120bt')===true||f.assetPresetId?.startsWith('hoshizaki-hrf120bt3')===true;}"
+    ],
+    [
+      "||(s.id===MRS_ID&&!mrs060Nominal(f))||(s.id===RTS_ID&&!rts90Nominal(f))",
+      "||(s.id===MRS_ID&&!mrs060Nominal(f))||(s.id===RTS_ID&&!rts90Nominal(f))||(s.id===HR_ID&&!hr120btNominal(f))"
+    ],
+    [
+      "if(!fs.some(f=>known(f)))return fs.some(isUnqualifiedDishwasher)?unknown('食器洗浄機の専用型番・原寸・登録を確認できません'):{status:'not-applicable'};",
+      "if(!fs.some(f=>known(f)))return fs.some(isUnqualifiedDishwasher)?unknown('食器洗浄機の専用型番・原寸・登録を確認できません'):fs.some(isUnqualifiedHr120bt)?unknown('縦型冷蔵庫の専用型番・原寸・登録を確認できません'):{status:'not-applicable'};"
+    ],
+    [
+      "export type DirectionalApplianceAdvisoryV2 =",
+      "export type DirectionalApplianceAdvisoryV3 ="
+    ],
+    [
+      "export function directionalApplianceAdvisoryV2(c:DirectionalApplianceAdvisoryContext,selectedFixtureId:string):DirectionalApplianceAdvisoryV2 {",
+      "export function directionalApplianceAdvisoryV3(c:DirectionalApplianceAdvisoryContext,selectedFixtureId:string):DirectionalApplianceAdvisoryV3 {"
+    ],
+    [
+      "const unknown=(reason:string):DirectionalApplianceAdvisoryV2=>",
+      "const unknown=(reason:string):DirectionalApplianceAdvisoryV3=>"
+    ]
+  ],
+  "uiBaseGit": "5939bb2d58e47ac34395f110785c1d251dff8a5e",
+  "uiRenames": [
+    [
+      "DirectionalApplianceAdvisoryV2",
+      "DirectionalApplianceAdvisoryV3"
+    ],
+    [
+      "directionalApplianceAdvisoryV2",
+      "directionalApplianceAdvisoryV3"
+    ],
+    [
+      "DirectionalApplianceAdvisoryDisclosureV2",
+      "DirectionalApplianceAdvisoryDisclosureV3"
+    ]
+  ],
+  "inverseExact": true
+}
