@@ -1,0 +1,2067 @@
+{
+  "status": "ACTUAL_READ_ONLY_173_PRESET_GROUPS_AND_HR120BT_STATIC_SCREEN",
+  "catalogSHA": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+  "registrySHA": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+  "alignmentSHA": "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154",
+  "priorCoveredExclusion": [
+    "galilei-mrs060fwsr2-15-closed-rear7435-reference",
+    "hoshizaki-jwe400tuc",
+    "hoshizaki-rt120mncgml",
+    "hoshizaki-rts90std-front459"
+  ],
+  "unassessed173": 173,
+  "uniquePresetCount": 50,
+  "categoryCounts": {
+    "lighting": 27,
+    "furniture": 50,
+    "display": 51,
+    "refrigeration": 20,
+    "kitchen": 21,
+    "sanitary": 2,
+    "ticketing": 1,
+    "pos": 1
+  },
+  "triageCounts": {
+    "separate_overhead_mount_light_ventilation_scope_HOLD": 27,
+    "ordinary_furniture_use_access_scope_HOLD_not_automatic_manufacturer_door": 50,
+    "display_loading_access_scope_HOLD_not_automatic_manufacturer_door": 51,
+    "open_display_replenishment_and_airflow_scope_HOLD": 11,
+    "equipment_operation_utility_support_scope_HOLD": 23,
+    "cold_door_or_access_ventilation_source_review_HOLD": 9,
+    "transaction_service_operation_scope_HOLD": 2
+  },
+  "groups": [
+    {
+      "presetId": "panasonic-xfx450denle9",
+      "catalogCategory": "lighting",
+      "count": 27,
+      "sampleCount": 3,
+      "samples": [
+        "East34",
+        "LOCAL",
+        "MUGI"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "XFX450DEN LE9"
+      ],
+      "triage": "separate_overhead_mount_light_ventilation_scope_HOLD",
+      "sourceUrls": [
+        "https://www2.panasonic.biz/jp/catalog/lighting/products/nsl/shiyouzu/2026/10/07/2026100700201508.PDF"
+      ],
+      "placementIdsBySample": {
+        "East34": [
+          "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-1",
+          "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-2",
+          "fixture-cafe-P0-CEIL1-kitchen-XFX-off-reference-3"
+        ],
+        "LOCAL": [
+          "fixture-fictional-localmart-xfx-stock",
+          "fixture-fictional-localmart-xfx-chilled-west",
+          "fixture-fictional-localmart-xfx-chilled-east",
+          "fixture-fictional-localmart-xfx-staff-north",
+          "fixture-fictional-localmart-xfx-central-north",
+          "fixture-fictional-localmart-xfx-east-north",
+          "fixture-fictional-localmart-xfx-staff-south",
+          "fixture-fictional-localmart-xfx-central-south",
+          "fixture-fictional-localmart-xfx-east-south",
+          "fixture-fictional-localmart-xfx-checkout",
+          "fixture-fictional-localmart-xfx-entry",
+          "fixture-fictional-localmart-xfx-frozen"
+        ],
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-xfx-01-01",
+          "fixture-fictional-bakery-mugi-xfx-01-02",
+          "fixture-fictional-bakery-mugi-xfx-01-03",
+          "fixture-fictional-bakery-mugi-xfx-02-01",
+          "fixture-fictional-bakery-mugi-xfx-02-02",
+          "fixture-fictional-bakery-mugi-xfx-02-03",
+          "fixture-fictional-bakery-mugi-xfx-03-01",
+          "fixture-fictional-bakery-mugi-xfx-03-02",
+          "fixture-fictional-bakery-mugi-xfx-03-03",
+          "fixture-fictional-bakery-mugi-xfx-04-01",
+          "fixture-fictional-bakery-mugi-xfx-04-02",
+          "fixture-fictional-bakery-mugi-xfx-04-03"
+        ]
+      }
+    },
+    {
+      "presetId": "ikea-sandsberg-chair-80605430-black",
+      "catalogCategory": "furniture",
+      "count": 24,
+      "sampleCount": 2,
+      "samples": [
+        "East34",
+        "YORU"
+      ],
+      "actualKindSet": [
+        "chair"
+      ],
+      "modelSet": [
+        "SANDSBERG 806.054.30"
+      ],
+      "triage": "ordinary_furniture_use_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.ikea.com/jp/ja/p/sandsberg-chair-black-80605430/"
+      ],
+      "placementIdsBySample": {
+        "East34": [
+          "fixture-fictional-cafe-morning-light-seat0-c0n",
+          "fixture-fictional-cafe-morning-light-seat0-c0s",
+          "fixture-fictional-cafe-morning-light-seat0-c1n",
+          "fixture-fictional-cafe-morning-light-seat0-c1s",
+          "fixture-fictional-cafe-morning-light-seat1-c0n",
+          "fixture-fictional-cafe-morning-light-seat1-c0s",
+          "fixture-fictional-cafe-morning-light-seat1-c1n",
+          "fixture-fictional-cafe-morning-light-seat1-c1s",
+          "fixture-fictional-cafe-morning-light-seat2-c0n",
+          "fixture-fictional-cafe-morning-light-seat2-c0s",
+          "fixture-fictional-cafe-morning-light-seat2-c1n",
+          "fixture-fictional-cafe-morning-light-seat2-c1s",
+          "fixture-fictional-cafe-morning-light-seat3-c0n",
+          "fixture-fictional-cafe-morning-light-seat3-c0s",
+          "fixture-fictional-cafe-morning-light-seat3-c1n",
+          "fixture-fictional-cafe-morning-light-seat3-c1s"
+        ],
+        "YORU": [
+          "fixture-fictional-ramen-yoru-seat0-c0n",
+          "fixture-fictional-ramen-yoru-seat0-c0s",
+          "fixture-fictional-ramen-yoru-seat0-c1n",
+          "fixture-fictional-ramen-yoru-seat0-c1s",
+          "fixture-fictional-ramen-yoru-seat1-c0n",
+          "fixture-fictional-ramen-yoru-seat1-c0s",
+          "fixture-fictional-ramen-yoru-seat1-c1n",
+          "fixture-fictional-ramen-yoru-seat1-c1s"
+        ]
+      }
+    },
+    {
+      "presetId": "storeexpress-61-535-29-1-black-board-double",
+      "catalogCategory": "display",
+      "count": 10,
+      "sampleCount": 2,
+      "samples": [
+        "HIBIKI",
+        "LOCAL"
+      ],
+      "actualKindSet": [
+        "shelf"
+      ],
+      "modelSet": [
+        "61-535-29-1"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.store-express.com/shop/g/g61-535-29-1/"
+      ],
+      "placementIdsBySample": {
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-low-1",
+          "fixture-fictional-mini-super-hibiki-20261227-low-2",
+          "fixture-fictional-mini-super-hibiki-20261227-low-3",
+          "fixture-fictional-mini-super-hibiki-20261227-low-4"
+        ],
+        "LOCAL": [
+          "fx-mart-gondola1-1",
+          "fx-mart-gondola1-2",
+          "fx-mart-gondola1-3",
+          "fx-mart-gondola2-1",
+          "fx-mart-gondola2-2",
+          "fx-mart-gondola2-3"
+        ]
+      }
+    },
+    {
+      "presetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+      "catalogCategory": "refrigeration",
+      "count": 8,
+      "sampleCount": 2,
+      "samples": [
+        "HIBIKI",
+        "LOCAL"
+      ],
+      "actualKindSet": [
+        "fridge"
+      ],
+      "modelSet": [
+        "SAR-350TVC"
+      ],
+      "triage": "open_display_replenishment_and_airflow_scope_HOLD",
+      "sourceUrls": [
+        "https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-350TVC"
+      ],
+      "placementIdsBySample": {
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+          "fixture-fictional-mini-super-hibiki-20261227-chilled-2"
+        ],
+        "LOCAL": [
+          "fx-mart-chilled1",
+          "fx-mart-chilled2",
+          "fx-mart-chilled3",
+          "fx-mart-chilled4",
+          "fx-mart-chilled5",
+          "fx-mart-chilled6"
+        ]
+      }
+    },
+    {
+      "presetId": "aichi-display-nkb120-back-open-box-shelf-reference",
+      "catalogCategory": "display",
+      "count": 6,
+      "sampleCount": 2,
+      "samples": [
+        "HIBIKI",
+        "MUGI"
+      ],
+      "actualKindSet": [
+        "shelf"
+      ],
+      "modelSet": [
+        "NKB-120"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.aichi-display.co.jp/item/nkb-mokuseiboxhitosyunou"
+      ],
+      "placementIdsBySample": {
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-wood-1",
+          "fixture-fictional-mini-super-hibiki-20261227-wood-2",
+          "fixture-fictional-mini-super-hibiki-20261227-wood-3"
+        ],
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-bread-a",
+          "fixture-fictional-bakery-mugi-20261227-bread-b",
+          "fixture-fictional-bakery-mugi-20261227-bread-c"
+        ]
+      }
+    },
+    {
+      "presetId": "ikea-sandsberg-09420394-black",
+      "catalogCategory": "furniture",
+      "count": 6,
+      "sampleCount": 2,
+      "samples": [
+        "East34",
+        "YORU"
+      ],
+      "actualKindSet": [
+        "table4"
+      ],
+      "modelSet": [
+        "SANDSBERG 094.203.94"
+      ],
+      "triage": "ordinary_furniture_use_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.ikea.com/jp/ja/p/sandsberg-table-black-s09420394/"
+      ],
+      "placementIdsBySample": {
+        "East34": [
+          "fixture-fictional-cafe-morning-light-seat0-t",
+          "fixture-fictional-cafe-morning-light-seat1-t",
+          "fixture-fictional-cafe-morning-light-seat2-t",
+          "fixture-fictional-cafe-morning-light-seat3-t"
+        ],
+        "YORU": [
+          "fixture-fictional-ramen-yoru-seat0-t",
+          "fixture-fictional-ramen-yoru-seat1-t"
+        ]
+      }
+    },
+    {
+      "presetId": "ikea-billy-80-202",
+      "catalogCategory": "furniture",
+      "count": 5,
+      "sampleCount": 1,
+      "samples": [
+        "SHIORI"
+      ],
+      "actualKindSet": [
+        "shelf"
+      ],
+      "modelSet": [
+        "BILLY 005.220.47 / white"
+      ],
+      "triage": "ordinary_furniture_use_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.ikea.com/jp/ja/p/billy-bookcase-white-00522047/"
+      ],
+      "placementIdsBySample": {
+        "SHIORI": [
+          "fixture-fictional-retail-shiori-margin-20261228-books-left-1",
+          "fixture-fictional-retail-shiori-margin-20261228-books-left-2",
+          "fixture-fictional-retail-shiori-margin-20261228-books-left-3",
+          "fixture-fictional-retail-shiori-margin-20261228-books-left-4",
+          "fixture-fictional-retail-shiori-margin-20261228-books-right"
+        ]
+      }
+    },
+    {
+      "presetId": "ikea-stig-10498419-black-63",
+      "catalogCategory": "furniture",
+      "count": 5,
+      "sampleCount": 1,
+      "samples": [
+        "YORU"
+      ],
+      "actualKindSet": [
+        "chair"
+      ],
+      "modelSet": [
+        "STIG 104.984.19"
+      ],
+      "triage": "ordinary_furniture_use_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.ikea.com/jp/ja/p/stig-bar-stool-with-backrest-counter-height-black-black-10498419/"
+      ],
+      "placementIdsBySample": {
+        "YORU": [
+          "fixture-fictional-ramen-yoru-stool0",
+          "fixture-fictional-ramen-yoru-stool1",
+          "fixture-fictional-ramen-yoru-stool2",
+          "fixture-fictional-ramen-yoru-stool3",
+          "fixture-fictional-ramen-yoru-stool4"
+        ]
+      }
+    },
+    {
+      "presetId": "storeexpress-61-818-91-2-black-min1160",
+      "catalogCategory": "display",
+      "count": 5,
+      "sampleCount": 1,
+      "samples": [
+        "ATELIER"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "61-818-91-2"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.store-express.com/shop/g/g61-818-91-2/"
+      ],
+      "placementIdsBySample": {
+        "ATELIER": [
+          "fx-atelier-left1",
+          "fx-atelier-left2",
+          "fx-atelier-left3",
+          "fx-atelier-right1",
+          "fx-atelier-right2"
+        ]
+      }
+    },
+    {
+      "presetId": "maruzen-bs2-126n",
+      "catalogCategory": "kitchen",
+      "count": 4,
+      "sampleCount": 4,
+      "samples": [
+        "East34",
+        "HIBIKI",
+        "MUGI",
+        "YORU"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "BS2-126N"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS2-126N.pdf"
+      ],
+      "placementIdsBySample": {
+        "East34": [
+          "fixture-fictional-cafe-morning-light-sink"
+        ],
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-sink"
+        ],
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-sink"
+        ],
+        "YORU": [
+          "fixture-fictional-ramen-yoru-sink"
+        ]
+      }
+    },
+    {
+      "presetId": "storeexpress-61-651-3-4-black-net-double",
+      "catalogCategory": "display",
+      "count": 4,
+      "sampleCount": 1,
+      "samples": [
+        "HIBIKI"
+      ],
+      "actualKindSet": [
+        "shelf"
+      ],
+      "modelSet": [
+        "61-651-3-4"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.store-express.com/shop/g/g61-651-3-4/"
+      ],
+      "placementIdsBySample": {
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-high-1",
+          "fixture-fictional-mini-super-hibiki-20261227-high-2",
+          "fixture-fictional-mini-super-hibiki-20261227-high-3",
+          "fixture-fictional-mini-super-hibiki-20261227-high-4"
+        ]
+      }
+    },
+    {
+      "presetId": "storeexpress-61-830-18-1-white-smalltop-open-h1100",
+      "catalogCategory": "display",
+      "count": 4,
+      "sampleCount": 4,
+      "samples": [
+        "ATELIER",
+        "East34",
+        "MUGI",
+        "SHIORI"
+      ],
+      "actualKindSet": [
+        "counter"
+      ],
+      "modelSet": [
+        "61-830-18-1"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.store-express.com/shop/g/g61-830-18-1/"
+      ],
+      "placementIdsBySample": {
+        "ATELIER": [
+          "fx-atelier-checkout"
+        ],
+        "East34": [
+          "fixture-fictional-cafe-service-redesign-bl005-reference"
+        ],
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-cash"
+        ],
+        "SHIORI": [
+          "fixture-fictional-retail-shiori-margin-20261228-checkout"
+        ]
+      }
+    },
+    {
+      "presetId": "tanico-tre-pr-150",
+      "catalogCategory": "display",
+      "count": 4,
+      "sampleCount": 3,
+      "samples": [
+        "HIBIKI",
+        "LOCAL",
+        "MUGI"
+      ],
+      "actualKindSet": [
+        "shelf"
+      ],
+      "modelSet": [
+        "TRE-PR-150"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://tanico.co.jp/product/category/detail/33"
+      ],
+      "placementIdsBySample": {
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-stock-a",
+          "fixture-fictional-mini-super-hibiki-20261227-stock-b"
+        ],
+        "LOCAL": [
+          "fx-mart-receiving-rack"
+        ],
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-ingredient-rack"
+        ]
+      }
+    },
+    {
+      "presetId": "hoshizaki-hr120bt-handle683",
+      "catalogCategory": "refrigeration",
+      "count": 3,
+      "sampleCount": 3,
+      "samples": [
+        "HIBIKI",
+        "MUGI",
+        "YORU"
+      ],
+      "actualKindSet": [
+        "fridge"
+      ],
+      "modelSet": [
+        "HR-120BT"
+      ],
+      "triage": "cold_door_or_access_ventilation_source_review_HOLD",
+      "sourceUrls": [
+        "https://www.epoch88.com/wp-content/item_spec/HR-120BT.pdf"
+      ],
+      "placementIdsBySample": {
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-fridge-back"
+        ],
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-fridge"
+        ],
+        "YORU": [
+          "fixture-fictional-ramen-yoru-fridge"
+        ]
+      }
+    },
+    {
+      "presetId": "ikea-kallax-20351884-white-upright",
+      "catalogCategory": "furniture",
+      "count": 3,
+      "sampleCount": 2,
+      "samples": [
+        "ATELIER",
+        "SHIORI"
+      ],
+      "actualKindSet": [
+        "shelf"
+      ],
+      "modelSet": [
+        "KALLAX 203.518.84"
+      ],
+      "triage": "ordinary_furniture_use_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.ikea.com/jp/ja/p/kallax-shelving-unit-white-20351884/"
+      ],
+      "placementIdsBySample": {
+        "ATELIER": [
+          "fx-atelier-kallax"
+        ],
+        "SHIORI": [
+          "fixture-fictional-retail-shiori-margin-20261228-stationery-right-1",
+          "fixture-fictional-retail-shiori-margin-20261228-stationery-right-2"
+        ]
+      }
+    },
+    {
+      "presetId": "ikea-norden-70422394-white-one-leaf",
+      "catalogCategory": "furniture",
+      "count": 3,
+      "sampleCount": 1,
+      "samples": [
+        "SHIORI"
+      ],
+      "actualKindSet": [
+        "table2"
+      ],
+      "modelSet": [
+        "NORDEN 704.223.94"
+      ],
+      "triage": "ordinary_furniture_use_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.ikea.com/jp/ja/p/norden-gateleg-table-white-70422394/"
+      ],
+      "placementIdsBySample": {
+        "SHIORI": [
+          "fixture-fictional-retail-shiori-margin-20261228-packing-table",
+          "fixture-fictional-retail-shiori-margin-20261228-new-books-table",
+          "fixture-fictional-retail-shiori-margin-20261228-stationery-table"
+        ]
+      }
+    },
+    {
+      "presetId": "panasonic-sar-es120fu-open-glass",
+      "catalogCategory": "refrigeration",
+      "count": 3,
+      "sampleCount": 2,
+      "samples": [
+        "HIBIKI",
+        "LOCAL"
+      ],
+      "actualKindSet": [
+        "fridge"
+      ],
+      "modelSet": [
+        "SAR-ES120FU"
+      ],
+      "triage": "open_display_replenishment_and_airflow_scope_HOLD",
+      "sourceUrls": [
+        "https://panasonic.co.jp/hvac-cc/biz/products/cold-chain/item/details.php?no=SAR-ES120FU"
+      ],
+      "placementIdsBySample": {
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-island-1",
+          "fixture-fictional-mini-super-hibiki-20261227-island-2"
+        ],
+        "LOCAL": [
+          "fx-mart-island"
+        ]
+      }
+    },
+    {
+      "presetId": "storeexpress-61-809-53-2-white",
+      "catalogCategory": "display",
+      "count": 3,
+      "sampleCount": 2,
+      "samples": [
+        "HIBIKI",
+        "MUGI"
+      ],
+      "actualKindSet": [
+        "counter"
+      ],
+      "modelSet": [
+        "61-809-53-2"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.store-express.com/shop/g/g61-809-53-2/"
+      ],
+      "placementIdsBySample": {
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-bag-aux-1",
+          "fixture-fictional-mini-super-hibiki-20261227-bag-aux-2"
+        ],
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-pack-aux"
+        ]
+      }
+    },
+    {
+      "presetId": "tanico-tre-wt150nb",
+      "catalogCategory": "kitchen",
+      "count": 3,
+      "sampleCount": 3,
+      "samples": [
+        "East34",
+        "HIBIKI",
+        "MUGI"
+      ],
+      "actualKindSet": [
+        "counter"
+      ],
+      "modelSet": [
+        "TRE-WT-150NB"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf?20251001="
+      ],
+      "placementIdsBySample": {
+        "East34": [
+          "fixture-fictional-cafe-morning-light-pickup-table-reference"
+        ],
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-prep"
+        ],
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-prep-mid"
+        ]
+      }
+    },
+    {
+      "presetId": "tanico-tre-wt180nb",
+      "catalogCategory": "kitchen",
+      "count": 3,
+      "sampleCount": 3,
+      "samples": [
+        "East34",
+        "MUGI",
+        "YORU"
+      ],
+      "actualKindSet": [
+        "counter"
+      ],
+      "modelSet": [
+        "TRE-WT-180NB"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf"
+      ],
+      "placementIdsBySample": {
+        "East34": [
+          "fixture-fictional-cafe-morning-light-prep"
+        ],
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-prep-large"
+        ],
+        "YORU": [
+          "fixture-fictional-ramen-yoru-prep"
+        ]
+      }
+    },
+    {
+      "presetId": "makitech-mpr3-c-cage-8576561700-reference",
+      "catalogCategory": "furniture",
+      "count": 2,
+      "sampleCount": 1,
+      "samples": [
+        "HIBIKI"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "MPR-3"
+      ],
+      "triage": "ordinary_furniture_use_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.makitech.co.jp/support/download?id=9999"
+      ],
+      "placementIdsBySample": {
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-cage-a",
+          "fixture-fictional-mini-super-hibiki-20261227-cage-b"
+        ]
+      }
+    },
+    {
+      "presetId": "maruzen-bshd064h",
+      "catalogCategory": "sanitary",
+      "count": 2,
+      "sampleCount": 2,
+      "samples": [
+        "East34",
+        "YORU"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "BSHD-064H"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.maruzen-kitchen.co.jp/catalog/pdf/44516.pdf#page=2"
+      ],
+      "placementIdsBySample": {
+        "East34": [
+          "fixture-fictional-cafe-morning-light-wash"
+        ],
+        "YORU": [
+          "fixture-fictional-ramen-yoru-wash"
+        ]
+      }
+    },
+    {
+      "presetId": "maruzen-mbrc620",
+      "catalogCategory": "kitchen",
+      "count": 2,
+      "sampleCount": 1,
+      "samples": [
+        "MUGI"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "MBRC-620"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.maruzen-kitchen.co.jp/catalog/pdf/46001.pdf#page=32"
+      ],
+      "placementIdsBySample": {
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-cart-a",
+          "fixture-fictional-bakery-mugi-20261227-cart-b"
+        ]
+      }
+    },
+    {
+      "presetId": "okamura-63y6am-za75",
+      "catalogCategory": "display",
+      "count": 2,
+      "sampleCount": 2,
+      "samples": [
+        "ATELIER",
+        "LOCAL"
+      ],
+      "actualKindSet": [
+        "shelf"
+      ],
+      "modelSet": [
+        "63Y6AM ZA75"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://product.okamura.co.jp/ext/DispProductDetail.do?PID=63Y6AMZA75&volumeName=00001"
+      ],
+      "placementIdsBySample": {
+        "ATELIER": [
+          "fx-atelier-stock"
+        ],
+        "LOCAL": [
+          "fx-mart-stock"
+        ]
+      }
+    },
+    {
+      "presetId": "okamura-6h75lg-za75-single1240",
+      "catalogCategory": "display",
+      "count": 2,
+      "sampleCount": 1,
+      "samples": [
+        "SHIORI"
+      ],
+      "actualKindSet": [
+        "shelf"
+      ],
+      "modelSet": [
+        "6H75LG ZA75"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://gmd.okamura.jp/iportal/CatalogPageGroupDetail.do?catalogID=27936770000&method=initial_screen&pageGroupID=348&volumeID=OKM05"
+      ],
+      "placementIdsBySample": {
+        "SHIORI": [
+          "fixture-fictional-retail-shiori-margin-20261228-stock-1",
+          "fixture-fictional-retail-shiori-margin-20261228-stock-2"
+        ]
+      }
+    },
+    {
+      "presetId": "storeexpress-61-26-5-1-white-board-single",
+      "catalogCategory": "display",
+      "count": 2,
+      "sampleCount": 1,
+      "samples": [
+        "LOCAL"
+      ],
+      "actualKindSet": [
+        "shelf"
+      ],
+      "modelSet": [
+        "61-26-5-1"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.store-express.com/shop/g/g61-26-5-1/"
+      ],
+      "placementIdsBySample": {
+        "LOCAL": [
+          "fx-mart-wall-single1",
+          "fx-mart-wall-single2"
+        ]
+      }
+    },
+    {
+      "presetId": "storeexpress-61-427-34-1-white-curtainless",
+      "catalogCategory": "display",
+      "count": 2,
+      "sampleCount": 1,
+      "samples": [
+        "ATELIER"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "61-427-34-1"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.store-express.com/shop/g/g61-427-34-1/"
+      ],
+      "placementIdsBySample": {
+        "ATELIER": [
+          "fx-atelier-fitting1",
+          "fx-atelier-fitting2"
+        ]
+      }
+    },
+    {
+      "presetId": "storeexpress-61-778-61-2-black-net-basket-three-tier",
+      "catalogCategory": "furniture",
+      "count": 2,
+      "sampleCount": 2,
+      "samples": [
+        "LOCAL",
+        "SHIORI"
+      ],
+      "actualKindSet": [
+        "shelf"
+      ],
+      "modelSet": [
+        "61-778-61-2"
+      ],
+      "triage": "ordinary_furniture_use_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.store-express.com/shop/g/g61-778-61-2/"
+      ],
+      "placementIdsBySample": {
+        "LOCAL": [
+          "fx-mart-basket"
+        ],
+        "SHIORI": [
+          "fixture-fictional-retail-shiori-margin-20261228-small-items"
+        ]
+      }
+    },
+    {
+      "presetId": "storeexpress-61-838-6-1-black-flat-open-h910-reference",
+      "catalogCategory": "display",
+      "count": 2,
+      "sampleCount": 1,
+      "samples": [
+        "HIBIKI"
+      ],
+      "actualKindSet": [
+        "counter"
+      ],
+      "modelSet": [
+        "61-838-6-1"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.store-express.com/shop/g/g61-838-6-1/"
+      ],
+      "placementIdsBySample": {
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-cash-1",
+          "fixture-fictional-mini-super-hibiki-20261227-cash-2"
+        ]
+      }
+    },
+    {
+      "presetId": "storeexpress-lateral-showcase-90-180",
+      "catalogCategory": "display",
+      "count": 2,
+      "sampleCount": 2,
+      "samples": [
+        "ATELIER",
+        "SHIORI"
+      ],
+      "actualKindSet": [
+        "shelf"
+      ],
+      "modelSet": [
+        "61-830-39-2"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.store-express.com/shop/g/g61-830-39-2/"
+      ],
+      "placementIdsBySample": {
+        "ATELIER": [
+          "fx-atelier-windowdisplay"
+        ],
+        "SHIORI": [
+          "fixture-fictional-retail-shiori-margin-20261228-pen-case"
+        ]
+      }
+    },
+    {
+      "presetId": "aicohsha-as25c-closed",
+      "catalogCategory": "kitchen",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "MUGI"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "AS25C"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://aicohsha.co.jp/wp-content/uploads/2020/03/AS25C.pdf"
+      ],
+      "placementIdsBySample": {
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-mixer"
+        ]
+      }
+    },
+    {
+      "presetId": "cimbali-m26dt2cptts-handle600",
+      "catalogCategory": "kitchen",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "East34"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "M26-DT/2CPT(TS)"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.fmi.co.jp/app/wp-content/uploads/2025/12/RRL-161C_M26-DT_2CPT_TS.pdf"
+      ],
+      "placementIdsBySample": {
+        "East34": [
+          "fixture-fictional-cafe-morning-light-m26"
+        ]
+      }
+    },
+    {
+      "presetId": "cimbali-mod2-empty-hopper",
+      "catalogCategory": "kitchen",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "East34"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "MOD-2 (MAGNUM ON DEMAND)"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.fmi.co.jp/app/wp-content/uploads/2024/01/RRL-117E_MOD-2.pdf"
+      ],
+      "placementIdsBySample": {
+        "East34": [
+          "fixture-fictional-cafe-morning-light-mod2"
+        ]
+      }
+    },
+    {
+      "presetId": "first-comabo-cm691-yellow-open",
+      "catalogCategory": "display",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "ATELIER"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "CM-691"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.comabo.jp/pdf/t_sp_202011.pdf"
+      ],
+      "placementIdsBySample": {
+        "ATELIER": [
+          "fx-atelier-sign"
+        ]
+      }
+    },
+    {
+      "presetId": "fujimak-frbc121eb-closed",
+      "catalogCategory": "refrigeration",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "MUGI"
+      ],
+      "actualKindSet": [
+        "freezer"
+      ],
+      "modelSet": [
+        "FRBC121EB"
+      ],
+      "triage": "cold_door_or_access_ventilation_source_review_HOLD",
+      "sourceUrls": [
+        "https://www.fujimak.co.jp/products/02/000344.html"
+      ],
+      "placementIdsBySample": {
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-blast"
+        ]
+      }
+    },
+    {
+      "presetId": "glory-vtb20-closed-ticket-reference-d360-estimated",
+      "catalogCategory": "ticketing",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "YORU"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "VT-B20"
+      ],
+      "triage": "transaction_service_operation_scope_HOLD",
+      "sourceUrls": [
+        "https://www.glory.co.jp/files/topics/59_ext_24_0.pdf"
+      ],
+      "placementIdsBySample": {
+        "YORU": [
+          "fixture-fictional-ramen-yoru-vtb20-static-ticket-trial"
+        ]
+      }
+    },
+    {
+      "presetId": "hoshizaki-hr75bt3",
+      "catalogCategory": "refrigeration",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "East34"
+      ],
+      "actualKindSet": [
+        "fridge"
+      ],
+      "modelSet": [
+        "HR-75BT3"
+      ],
+      "triage": "cold_door_or_access_ventilation_source_review_HOLD",
+      "sourceUrls": [
+        "https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/re-lineup/"
+      ],
+      "placementIdsBySample": {
+        "East34": [
+          "fixture-fictional-cafe-morning-light-fridge"
+        ]
+      }
+    },
+    {
+      "presetId": "hoshizaki-im25m2",
+      "catalogCategory": "refrigeration",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "YORU"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "IM-25M-2"
+      ],
+      "triage": "cold_door_or_access_ventilation_source_review_HOLD",
+      "sourceUrls": [
+        "https://www.hoshizaki.co.jp/dimensions/IM-25M-2_D27882.PDF"
+      ],
+      "placementIdsBySample": {
+        "YORU": [
+          "fixture-fictional-ramen-yoru-ice"
+        ]
+      }
+    },
+    {
+      "presetId": "hoshizaki-rts120std",
+      "catalogCategory": "refrigeration",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "MUGI"
+      ],
+      "actualKindSet": [
+        "fridge"
+      ],
+      "modelSet": [
+        "RTS-120STD"
+      ],
+      "triage": "cold_door_or_access_ventilation_source_review_HOLD",
+      "sourceUrls": [
+        "https://www.hoshizaki.co.jp/p/ssb/rts-120std.html"
+      ],
+      "placementIdsBySample": {
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-cold"
+        ]
+      }
+    },
+    {
+      "presetId": "hoshizaki-ssb48dt",
+      "catalogCategory": "refrigeration",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "East34"
+      ],
+      "actualKindSet": [
+        "fridge"
+      ],
+      "modelSet": [
+        "SSB-48DT"
+      ],
+      "triage": "cold_door_or_access_ventilation_source_review_HOLD",
+      "sourceUrls": [
+        "https://www.hoshizaki.co.jp/p/ssb/lineup.html"
+      ],
+      "placementIdsBySample": {
+        "East34": [
+          "fixture-fictional-cafe-morning-light-display"
+        ]
+      }
+    },
+    {
+      "presetId": "jcm-jcmc310-closed",
+      "catalogCategory": "refrigeration",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "HIBIKI"
+      ],
+      "actualKindSet": [
+        "fridge"
+      ],
+      "modelSet": [
+        "JCMC-310"
+      ],
+      "triage": "cold_door_or_access_ventilation_source_review_HOLD",
+      "sourceUrls": [
+        "https://www.jcm3.co.jp/products/detail/96"
+      ],
+      "placementIdsBySample": {
+        "HIBIKI": [
+          "fixture-fictional-mini-super-hibiki-20261227-freezer-back"
+        ]
+      }
+    },
+    {
+      "presetId": "maruzen-mbkh4e-handle680-closed",
+      "catalogCategory": "kitchen",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "MUGI"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "MBKH-4E"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.epoch88.com/wp-content/item_spec/MBKH-4E%28L%29.pdf#page=1"
+      ],
+      "placementIdsBySample": {
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-proofer"
+        ]
+      }
+    },
+    {
+      "presetId": "maruzen-mgf18k-bg-chimney1015",
+      "catalogCategory": "kitchen",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "YORU"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "MGF-18K"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MGF-18K.pdf"
+      ],
+      "placementIdsBySample": {
+        "YORU": [
+          "fixture-fictional-ramen-yoru-fryer"
+        ]
+      }
+    },
+    {
+      "presetId": "maruzen-mgtx126f-backguard1000",
+      "catalogCategory": "kitchen",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "YORU"
+      ],
+      "actualKindSet": [
+        "stove"
+      ],
+      "modelSet": [
+        "MGTX-126F"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/MGTX-126F.pdf"
+      ],
+      "placementIdsBySample": {
+        "YORU": [
+          "fixture-fictional-ramen-yoru-range"
+        ]
+      }
+    },
+    {
+      "presetId": "maruzen-mrycl06-fixed-lift1190",
+      "catalogCategory": "kitchen",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "YORU"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "MRY-CL06"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.maruzen-kitchen.co.jp/product/search/syouninzu/MRY-CL06.pdf"
+      ],
+      "placementIdsBySample": {
+        "YORU": [
+          "fixture-fictional-ramen-yoru-noodle-fixed-trial"
+        ]
+      }
+    },
+    {
+      "presetId": "storeexpress-61-139-7-1-shoe-mirror-stool",
+      "catalogCategory": "display",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "ATELIER"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "61-139-7-1"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://www.store-express.com/shop/g/g61-139-7-1/"
+      ],
+      "placementIdsBySample": {
+        "ATELIER": [
+          "fx-atelier-mirror"
+        ]
+      }
+    },
+    {
+      "presetId": "tanico-tre-wt90nb",
+      "catalogCategory": "kitchen",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "MUGI"
+      ],
+      "actualKindSet": [
+        "counter"
+      ],
+      "modelSet": [
+        "TRE-WT-90NB"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.tanico.co.jp/catalog/PDF/sougou/88.pdf?20251001="
+      ],
+      "placementIdsBySample": {
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-20261227-prep-small"
+        ]
+      }
+    },
+    {
+      "presetId": "teraoka-webspeeza-sl-s",
+      "catalogCategory": "pos",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "LOCAL"
+      ],
+      "actualKindSet": [
+        "register"
+      ],
+      "modelSet": [
+        "WebSpeezaSL-S"
+      ],
+      "triage": "transaction_service_operation_scope_HOLD",
+      "sourceUrls": [
+        "https://www.teraokaseiko.com/jp/products/PRD00328/"
+      ],
+      "placementIdsBySample": {
+        "LOCAL": [
+          "fx-mart-pos"
+        ]
+      }
+    },
+    {
+      "presetId": "yamato-pvn901ec100",
+      "catalogCategory": "display",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "LOCAL"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "PVN901E-C100"
+      ],
+      "triage": "display_loading_access_scope_HOLD_not_automatic_manufacturer_door",
+      "sourceUrls": [
+        "https://yamato-web.com/pages/121"
+      ],
+      "placementIdsBySample": {
+        "LOCAL": [
+          "fx-mart-cart"
+        ]
+      }
+    },
+    {
+      "presetId": "yamato-uds211w10-min168",
+      "catalogCategory": "kitchen",
+      "count": 1,
+      "sampleCount": 1,
+      "samples": [
+        "MUGI"
+      ],
+      "actualKindSet": [
+        "custom"
+      ],
+      "modelSet": [
+        "UDS-211W-10"
+      ],
+      "triage": "equipment_operation_utility_support_scope_HOLD",
+      "sourceUrls": [
+        "https://www.yamato-scale.co.jp/products/50064/"
+      ],
+      "placementIdsBySample": {
+        "MUGI": [
+          "fixture-fictional-bakery-mugi-BL039-scale-authored-reference-v1"
+        ]
+      }
+    }
+  ],
+  "selected": {
+    "sku": "HR-120BT",
+    "sourceDrawingUrl": "https://www.epoch88.com/wp-content/item_spec/HR-120BT.pdf#page=1",
+    "manufacturerProductUrl": "https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/hr-120t/",
+    "drawingNumber": "D39032",
+    "drawingCreated": "2024-09-30",
+    "manufacturerDrawingHostedByDealer": true,
+    "directManufacturerDrawingAccess": "failed; official product confirms exact model and nominal dimensions; drawing is manufacturer-authored actual archive reference",
+    "nominalBodyMm": [
+      1200,
+      650,
+      1910
+    ],
+    "occupiedClosedMm": [
+      1200,
+      683,
+      1910
+    ],
+    "openTotalDepthRefMm": 1191,
+    "frontProjectionBeyondBodyRefMm": 541,
+    "frontExtensionBeyondClosedEnvelopeMm": 508,
+    "sideRefEachMm": 58,
+    "manufacturerOpenConservativeMm": [
+      1316,
+      1191
+    ],
+    "bodyMarginApproxMm": 10,
+    "otherVentilationPipingSpaceSeparate": true,
+    "frontIntakeTopAndRearDischargeSourceDirectionOnly": true,
+    "notHRF120BT3NorHR120BTML": true,
+    "rawSHA": "53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64",
+    "rawBytes": 118700,
+    "roles": {
+      "Clear coated stainless four closed doors": {
+        "boundsMm": [
+          [
+            -574.999988,
+            137.999997,
+            258.50001
+          ],
+          [
+            574.999988,
+            1570.000052,
+            308.499992
+          ]
+        ],
+        "triangles": 112
+      },
+      "Graphite closed handles and resin feet": {
+        "boundsMm": [
+          [
+            -574.999988,
+            0.0,
+            -308.499992
+          ],
+          [
+            574.999988,
+            1690.999985,
+            341.500014
+          ]
+        ],
+        "triangles": 1564
+      },
+      "Matte zinc reference rear and bottom": {
+        "boundsMm": [
+          [
+            -600.000024,
+            90.000004,
+            -341.500014
+          ],
+          [
+            600.000024,
+            1909.800053,
+            258.300006
+          ]
+        ],
+        "triangles": 24
+      },
+      "Satin stainless body and single head panel": {
+        "boundsMm": [
+          [
+            -600.000024,
+            92.0,
+            -339.300007
+          ],
+          [
+            600.000024,
+            1909.999967,
+            314.999998
+          ]
+        ],
+        "triangles": 112
+      },
+      "Single inactive status window": {
+        "boundsMm": [
+          [
+            328.000009,
+            1646.999955,
+            308.699995
+          ],
+          [
+            518.000007,
+            1702.999949,
+            311.199993
+          ]
+        ],
+        "triangles": 12
+      }
+    },
+    "rows": [
+      {
+        "sample": "YORU",
+        "industry": "ramen",
+        "nativeSHA": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+        "A": {
+          "id": "fixture-fictional-ramen-yoru-fridge",
+          "model": "HR-120BT",
+          "heading": 0,
+          "frontDirection": "north",
+          "otherFloorCount": 23,
+          "wallCount": 1,
+          "regions": {
+            "closed": {
+              "boundsMm": [
+                500.0,
+                2950.0,
+                1200.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "manufacturer_open_reference": {
+              "boundsMm": [
+                442.0,
+                2442.0,
+                1316.0,
+                1191.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_front_hint": {
+              "boundsMm": [
+                500.0,
+                2050.0,
+                1200.0,
+                900.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_side_left_hint": {
+              "boundsMm": [
+                400.0,
+                2950.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_side_right_hint": {
+              "boundsMm": [
+                1700.0,
+                2950.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            }
+          }
+        },
+        "hypotheticalB": {
+          "id": "fixture-fictional-ramen-yoru-fridge",
+          "model": "HR-120BT",
+          "heading": 180,
+          "frontDirection": "south",
+          "otherFloorCount": 23,
+          "wallCount": 1,
+          "regions": {
+            "closed": {
+              "boundsMm": [
+                500.0,
+                2950.0,
+                1200.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "manufacturer_open_reference": {
+              "boundsMm": [
+                442.0,
+                2950.0,
+                1316.0,
+                1191.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_front_hint": {
+              "boundsMm": [
+                500.0,
+                3633.0,
+                1200.0,
+                900.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_side_left_hint": {
+              "boundsMm": [
+                1700.0,
+                2950.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_side_right_hint": {
+              "boundsMm": [
+                400.0,
+                2950.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            }
+          }
+        },
+        "hypotheticalBWithPriorMRSOnlyIfApplicable": null,
+        "candidateRearWallReference": null
+      },
+      {
+        "sample": "MUGI",
+        "industry": "bakery",
+        "nativeSHA": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+        "A": {
+          "id": "fixture-fictional-bakery-mugi-20261227-fridge",
+          "model": "HR-120BT",
+          "heading": 0,
+          "frontDirection": "north",
+          "otherFloorCount": 16,
+          "wallCount": 5,
+          "regions": {
+            "closed": {
+              "boundsMm": [
+                1500.0,
+                350.0,
+                1200.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "manufacturer_open_reference": {
+              "boundsMm": [
+                1442.0,
+                -158.0,
+                1316.0,
+                1191.0
+              ],
+              "floorOutsideMm2": 207928.0,
+              "wallHits": [
+                {
+                  "id": "wall-fictional-bakery-mugi-20261227-rear",
+                  "areaMm2": 210560.0
+                }
+              ],
+              "otherFloorHits": []
+            },
+            "authored_front_hint": {
+              "boundsMm": [
+                1500.0,
+                -550.0,
+                1200.0,
+                900.0
+              ],
+              "floorOutsideMm2": 660000.0,
+              "wallHits": [
+                {
+                  "id": "wall-fictional-bakery-mugi-20261227-rear",
+                  "areaMm2": 192000.0
+                }
+              ],
+              "otherFloorHits": []
+            },
+            "authored_side_left_hint": {
+              "boundsMm": [
+                1400.0,
+                350.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_side_right_hint": {
+              "boundsMm": [
+                2700.0,
+                350.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            }
+          }
+        },
+        "hypotheticalB": {
+          "id": "fixture-fictional-bakery-mugi-20261227-fridge",
+          "model": "HR-120BT",
+          "heading": 180,
+          "frontDirection": "south",
+          "otherFloorCount": 16,
+          "wallCount": 5,
+          "regions": {
+            "closed": {
+              "boundsMm": [
+                1500.0,
+                350.0,
+                1200.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "manufacturer_open_reference": {
+              "boundsMm": [
+                1442.0,
+                350.0,
+                1316.0,
+                1191.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_front_hint": {
+              "boundsMm": [
+                1500.0,
+                1033.0,
+                1200.0,
+                900.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_side_left_hint": {
+              "boundsMm": [
+                2700.0,
+                350.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_side_right_hint": {
+              "boundsMm": [
+                1400.0,
+                350.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            }
+          }
+        },
+        "hypotheticalBWithPriorMRSOnlyIfApplicable": null,
+        "candidateRearWallReference": {
+          "solidWallInnerFaceYmm": 80.0,
+          "candidateRearClosedFaceYmm": 350.0,
+          "nominalRearAabbToWallMm": 270.0,
+          "wallHostOpeningCount": 0,
+          "upperExhaustAndCeilingObstructionsNotAssessed": true,
+          "actualAirflowRequirementUnknown": true,
+          "trimServiceAndBaseboardUnknown": true
+        }
+      },
+      {
+        "sample": "HIBIKI",
+        "industry": "mini-super",
+        "nativeSHA": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+        "A": {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-fridge-back",
+          "model": "HR-120BT",
+          "heading": 0,
+          "frontDirection": "north",
+          "otherFloorCount": 27,
+          "wallCount": 5,
+          "regions": {
+            "closed": {
+              "boundsMm": [
+                6650.0,
+                350.0,
+                1200.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "manufacturer_open_reference": {
+              "boundsMm": [
+                6592.0,
+                -158.0,
+                1316.0,
+                1191.0
+              ],
+              "floorOutsideMm2": 207928.0,
+              "wallHits": [
+                {
+                  "id": "wall-fictional-mini-super-hibiki-20261227-rear",
+                  "areaMm2": 210560.0
+                }
+              ],
+              "otherFloorHits": []
+            },
+            "authored_front_hint": {
+              "boundsMm": [
+                6650.0,
+                -550.0,
+                1200.0,
+                900.0
+              ],
+              "floorOutsideMm2": 660000.0,
+              "wallHits": [
+                {
+                  "id": "wall-fictional-mini-super-hibiki-20261227-rear",
+                  "areaMm2": 192000.0
+                }
+              ],
+              "otherFloorHits": []
+            },
+            "authored_side_left_hint": {
+              "boundsMm": [
+                6550.0,
+                350.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_side_right_hint": {
+              "boundsMm": [
+                7850.0,
+                350.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            }
+          }
+        },
+        "hypotheticalB": {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-fridge-back",
+          "model": "HR-120BT",
+          "heading": 180,
+          "frontDirection": "south",
+          "otherFloorCount": 27,
+          "wallCount": 5,
+          "regions": {
+            "closed": {
+              "boundsMm": [
+                6650.0,
+                350.0,
+                1200.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "manufacturer_open_reference": {
+              "boundsMm": [
+                6592.0,
+                350.0,
+                1316.0,
+                1191.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_front_hint": {
+              "boundsMm": [
+                6650.0,
+                1033.0,
+                1200.0,
+                900.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_side_left_hint": {
+              "boundsMm": [
+                7850.0,
+                350.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_side_right_hint": {
+              "boundsMm": [
+                6550.0,
+                350.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            }
+          }
+        },
+        "hypotheticalBWithPriorMRSOnlyIfApplicable": {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-fridge-back",
+          "model": "HR-120BT",
+          "heading": 180,
+          "frontDirection": "south",
+          "otherFloorCount": 27,
+          "wallCount": 5,
+          "regions": {
+            "closed": {
+              "boundsMm": [
+                6650.0,
+                350.0,
+                1200.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "manufacturer_open_reference": {
+              "boundsMm": [
+                6592.0,
+                350.0,
+                1316.0,
+                1191.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_front_hint": {
+              "boundsMm": [
+                6650.0,
+                1033.0,
+                1200.0,
+                900.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_side_left_hint": {
+              "boundsMm": [
+                7850.0,
+                350.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            },
+            "authored_side_right_hint": {
+              "boundsMm": [
+                6550.0,
+                350.0,
+                100.0,
+                683.0
+              ],
+              "floorOutsideMm2": 0.0,
+              "wallHits": [],
+              "otherFloorHits": []
+            }
+          }
+        },
+        "candidateRearWallReference": {
+          "solidWallInnerFaceYmm": 80.0,
+          "candidateRearClosedFaceYmm": 350.0,
+          "nominalRearAabbToWallMm": 270.0,
+          "wallHostOpeningCount": 0,
+          "upperExhaustAndCeilingObstructionsNotAssessed": true,
+          "actualAirflowRequirementUnknown": true,
+          "trimServiceAndBaseboardUnknown": true
+        }
+      }
+    ]
+  },
+  "unknownOrUnregistered": "HOLD. Catalog ID/category mapping is source membership only. Other SKU geometry, source envelope, installation, actual operations and native UI not verified. No model/fixture write.",
+  "unassessedCountAfterThisScreen": "173 historic baseline; 3 newly candidate-static-screened, 170 other direction scopes not newly processed. Not general coverage or actual native rotation."
+}
