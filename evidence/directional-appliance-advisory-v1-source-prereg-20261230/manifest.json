@@ -1,0 +1,68 @@
+{
+  "status": "DORMANT_SOURCE_ONLY_ADVISORY_CANDIDATE_WITH_SEPARATE_RTS90_STATIC_ACTUAL",
+  "files": {
+    "directionalApplianceAdvisoryV1.ts": {
+      "bytes": 16154,
+      "sha256": "6c79e9c2b0b02c666e875db06ffbf9dbb85b9db02d07827530086a1d61daac52",
+      "git": "77812e985e45c15a2796d53229742aece374e063"
+    },
+    "directionalApplianceAdvisoryV1.test.ts": {
+      "bytes": 9096,
+      "sha256": "3e68a1fcd8fa89499a54b65313b75fcc7ead679f17da8cd5f067344bb605c0d2",
+      "git": "34aeb1b41a1840d3cea4c82233b783fb26d48627"
+    },
+    "DirectionalApplianceAdvisoryDisclosureV1.tsx": {
+      "bytes": 3546,
+      "sha256": "394503583868cd03d0a2abadde79ea1378fa55304e015b64312e0f35867ed11b",
+      "git": "fce845d44eb67877976edce029254a54314b6644"
+    },
+    "DirectionalApplianceAdvisoryDisclosureV1.test.tsx": {
+      "bytes": 3416,
+      "sha256": "d293cbce23e7569ea980a13de734dd8f4ea8b7add4482f29a7ddcc2090642c7b",
+      "git": "541d2835b7a4cda3ecaf17270fe8bf739f4f6e8f"
+    },
+    "rts90-front-band-audit.py": {
+      "bytes": 2570,
+      "sha256": "5626ff825379992a79f43654448a56e0b6d764fdcd34e4b4790823fe5d04a8a8",
+      "git": "59dae2044bf54032bea4c41aeb6b353f47fab0f0"
+    },
+    "rts90-front-band-actual.json": {
+      "bytes": 1235,
+      "sha256": "d2dd1310b1cece92d72f59e0081f61f0e44a29c2317abccad03d7fdac013b74f",
+      "git": "026bce497a4809a8921efb02e24f950860855e04"
+    },
+    "README.md": {
+      "bytes": 7100,
+      "sha256": "b3eecfe568d40ba938247f8b172ba94ae4ce2e64d25c3e9a16719564abeabfba",
+      "git": "debb774889814a11f7771ad5b72f8d91a5a10974"
+    }
+  },
+  "sourceBase": 1504,
+  "sourceRuntimeSHA256": "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511",
+  "sourceDependencySHA256": {
+    "src/lib/geometry.ts": "2b0874297ad6ae5859498393ee31dfb15fd45afb3d1862bc37dc3468e8123653",
+    "src/lib/fixturePlacement.ts": "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599",
+    "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+    "src/lib/fixtureAutoPlacement.ts": "c180886009dc09d664a448c8cfd9ce5bac456d5ec49bdfab64942ce5f2549f9f",
+    "src/components/Inspector.tsx": "ed93c86b6a139ab9aad7d835876ad92a81d415b33ff128d75744de54cec51077",
+    "src/components/InspectorDiagramMeasurementDisclosure.tsx": "050bc969e0c1f0e9d15a45a4b8b119cb37e53959097d5d3f0e986bb7cc2eef44",
+    "src/lib/mrs060DrawingReference.ts": "e7da6a59826c33f953072d2bc03d9f93bea490ccf797ee9072c0da063d642936",
+    "src/components/ThreePreview.tsx": "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154",
+    "src/types.ts": "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60"
+  },
+  "sourceDependencyPinNote": "existing source pin values independently read, full candidate compile/app integration unexecuted",
+  "sourceTypescriptTestsExecuted": false,
+  "sourceSsrTestsExecuted": false,
+  "knownNoRuntimeWiring": true,
+  "currentResourceGateHold": "MemAvailable ~4474868KiB below existing 4.5M precondition, child read-only FS",
+  "rtsStaticActualSeparate": {
+    "status": "PASS_RTS90_PROVISIONAL_NATIVE_STATIC_AIRFLOW_BAND_ONLY",
+    "elapsedSeconds": 0.103,
+    "rawReceiptSHA256": "d2dd1310b1cece92d72f59e0081f61f0e44a29c2317abccad03d7fdac013b74f"
+  },
+  "noNativeDataPriceChange": true,
+  "physicalApproved": false,
+  "airflowApproved": false,
+  "routeApproved": false,
+  "branchMutation": false
+}
