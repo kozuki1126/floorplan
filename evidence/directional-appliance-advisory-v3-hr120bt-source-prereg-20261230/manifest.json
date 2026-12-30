@@ -1,0 +1,58 @@
+{
+  "schema": "directional-appliance-advisory-v3-hr120bt-source-prereg",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "baseV2Commit": "7067f7f",
+  "baseV2SourceGit": "776152b7f9b697f1131068eb16ee1127a0546c5a",
+  "exactInverseSourceAndUI": true,
+  "files": {
+    "directionalApplianceAdvisoryV3.ts": {
+      "bytes": 19513,
+      "sha256": "8517cd498181668818ab75c21ae9600d7e0dea80dc8f26976c61fc8d1cdff151",
+      "git": "390c8103ecc8fc259d2777fd2385613e69c03830"
+    },
+    "directionalApplianceAdvisoryV3.test.ts": {
+      "bytes": 7311,
+      "sha256": "c234b765e1aaaccfea6603c13394eb641f5b5c6be786cab120117f00f3402ba5",
+      "git": "7c4eeb4fd269416fe1bd8c63c95718881cffb4ef"
+    },
+    "DirectionalApplianceAdvisoryDisclosureV3.tsx": {
+      "bytes": 3668,
+      "sha256": "7e43ac20bd989824379200e91d21a7ce69885615cfba8b1f6f5ea24b508e884e",
+      "git": "4e619c6e212c72bec6a5caec1908d539122a58ec"
+    },
+    "DirectionalApplianceAdvisoryDisclosureV3.test.tsx": {
+      "bytes": 3147,
+      "sha256": "63feb9594e0be0e8e9789aedb230805247421de1d5acd067829274e2b556dfa6",
+      "git": "3cafbf03fbcf902cc6bc43db219e11853098e3b0"
+    },
+    "V2-to-V3-exact-edits.json": {
+      "bytes": 4471,
+      "sha256": "042a5b1d4a4045a2f4beed1ed333d3186016f351e9182acc9f44d4691e9564da",
+      "git": "2790b4ba71f9a757b227ea0b108bda0dfc4a3469"
+    },
+    "README.md": {
+      "bytes": 4834,
+      "sha256": "63b1b866b767222a4eaa2aacd4d8b46ac5aa7192041cfefa5222cb536692e84b",
+      "git": "b58493128cb3f7420fc3e18f303af730cae4bdbb"
+    }
+  },
+  "staticAuditReceiptGit": "619a736e704ff94b7213136bbdb7070d8c13ad0c",
+  "mugiActualNativeBGit": "55002bead328c2772f8e184ae25d908614a7c607",
+  "mugiActualManifestGit": "8a3b24ef3b85c40fbf419970b96a90c28417f0fd",
+  "mugiActualInverseExact": true,
+  "sourceNativePinsReadOnly": "5/5",
+  "memoryGateKiB": 4500000,
+  "observedMemAvailableKiB": 4433020,
+  "syntaxOnly": "TS strip+VM parse; TSX inverse/versioned source review only",
+  "actualTests": false,
+  "actualTypecheck": false,
+  "actualSSR": false,
+  "actualBrowser": false,
+  "runtimeIntegrated": false,
+  "normalExportChanged": false,
+  "registryChanged": false,
+  "physicalApproved": false,
+  "routeApproved": false,
+  "airflowApproved": false,
+  "automaticRotation": false
+}
