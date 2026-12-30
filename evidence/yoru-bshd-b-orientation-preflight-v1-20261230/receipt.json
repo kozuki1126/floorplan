@@ -1,0 +1,282 @@
+{
+  "terminal": "PASS_READ_ONLY_YORU_TRUE_B_BSHD_B2_SHADOW_ONLY",
+  "sourceB": "d01e6b9a3580c3f9cca97c5c1cfc0f3e6f07bbd4f2373682a61121a7269b95dc",
+  "historicalSHA": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+  "actualSource24": true,
+  "arms": [
+    {
+      "headingWash": 0,
+      "rows": [
+        {
+          "fixtureId": "fixture-fictional-ramen-yoru-sink",
+          "heading": 180,
+          "bands": {
+            "body": [
+              4600,
+              250,
+              1200,
+              600
+            ],
+            "authorFront": [
+              4600,
+              850,
+              1200,
+              900
+            ],
+            "authorSideWorldLeft": [
+              4500,
+              250,
+              100,
+              600
+            ],
+            "authorSideWorldRight": [
+              5800,
+              250,
+              100,
+              600
+            ]
+          },
+          "floorOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "kitchenOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          }
+        },
+        {
+          "fixtureId": "fixture-fictional-ramen-yoru-wash",
+          "heading": 0,
+          "bands": {
+            "body": [
+              6000,
+              250,
+              600,
+              450
+            ],
+            "authorFront": [
+              6000,
+              -650,
+              600,
+              900
+            ],
+            "authorSideWorldLeft": [
+              5900,
+              250,
+              100,
+              450
+            ],
+            "authorSideWorldRight": [
+              6600,
+              250,
+              100,
+              450
+            ]
+          },
+          "floorOutside": {
+            "body": 0,
+            "authorFront": 390000,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "kitchenOutside": {
+            "body": 0,
+            "authorFront": 390000,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          }
+        }
+      ],
+      "cross": [
+        {
+          "target": "fixture-fictional-ramen-yoru-sink",
+          "targetRegion": "authorSideWorldLeft",
+          "other": "fixture-fictional-ramen-yoru-prep",
+          "otherRegion": "authorSideWorldRight",
+          "areaMm2": 30000
+        }
+      ],
+      "officialDrainXYmm": [
+        6300,
+        495
+      ],
+      "cgProxyDrainXYmm": [
+        6300,
+        465
+      ],
+      "sourceMinusModelYmm": 30,
+      "shelfHoleCGXYmm": [
+        6300,
+        475
+      ],
+      "selectedDiameter": null,
+      "waterPlanYmm": null,
+      "waterFLmm": 970,
+      "sourceDrainZmm": null,
+      "connectionId": null
+    },
+    {
+      "headingWash": 180,
+      "rows": [
+        {
+          "fixtureId": "fixture-fictional-ramen-yoru-sink",
+          "heading": 180,
+          "bands": {
+            "body": [
+              4600,
+              250,
+              1200,
+              600
+            ],
+            "authorFront": [
+              4600,
+              850,
+              1200,
+              900
+            ],
+            "authorSideWorldLeft": [
+              4500,
+              250,
+              100,
+              600
+            ],
+            "authorSideWorldRight": [
+              5800,
+              250,
+              100,
+              600
+            ]
+          },
+          "floorOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "kitchenOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          }
+        },
+        {
+          "fixtureId": "fixture-fictional-ramen-yoru-wash",
+          "heading": 180,
+          "bands": {
+            "body": [
+              6000,
+              250,
+              600,
+              450
+            ],
+            "authorFront": [
+              6000,
+              700,
+              600,
+              900
+            ],
+            "authorSideWorldLeft": [
+              5900,
+              250,
+              100,
+              450
+            ],
+            "authorSideWorldRight": [
+              6600,
+              250,
+              100,
+              450
+            ]
+          },
+          "floorOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          },
+          "kitchenOutside": {
+            "body": 0,
+            "authorFront": 0,
+            "authorSideWorldLeft": 0,
+            "authorSideWorldRight": 0
+          }
+        }
+      ],
+      "cross": [
+        {
+          "target": "fixture-fictional-ramen-yoru-sink",
+          "targetRegion": "authorSideWorldLeft",
+          "other": "fixture-fictional-ramen-yoru-prep",
+          "otherRegion": "authorSideWorldRight",
+          "areaMm2": 30000
+        }
+      ],
+      "officialDrainXYmm": [
+        6300,
+        455
+      ],
+      "cgProxyDrainXYmm": [
+        6300,
+        485
+      ],
+      "sourceMinusModelYmm": -30,
+      "shelfHoleCGXYmm": [
+        6300,
+        475
+      ],
+      "selectedDiameter": null,
+      "waterPlanYmm": null,
+      "waterFLmm": 970,
+      "sourceDrainZmm": null,
+      "connectionId": null
+    }
+  ],
+  "priorBS2Unchanged": true,
+  "retainedBS2PrepAuthorSideHoldMm2": 30000,
+  "newWorsening": false,
+  "priorSourceAndModelGeometry": {
+    "nearSHA": "f597377f21384464bc717acb8b06ffa4144dc506487a451fd807534ac3983e06",
+    "bytes": 69696,
+    "roles": {
+      "Control black polymer and recess proxy": 48,
+      "Polished stainless fittings proxy": 320,
+      "Satin stainless steel proxy": 824,
+      "White dispenser polymer proxy": 216
+    },
+    "lowerVertexCutoffLocalYm": 0.8,
+    "lowerVertexCount": 148,
+    "lowerBoundsMm": [
+      [
+        -32.0,
+        567.0,
+        -22.0
+      ],
+      [
+        32.0,
+        696.0,
+        42.0
+      ]
+    ],
+    "rawCenterXZMm": [
+      0,
+      10
+    ],
+    "authoredCGLocalPlanYmm": -10
+  },
+  "manufacturerDiameterConflict": [
+    "25A",
+    "50A"
+  ],
+  "selectedDrainNominal": null,
+  "manufacturerForwardThreshold": null,
+  "actualPipeConnection": false,
+  "physicalHygieneInstallationRoute": false,
+  "nativeActual": false,
+  "nativeMutation": false
+}
