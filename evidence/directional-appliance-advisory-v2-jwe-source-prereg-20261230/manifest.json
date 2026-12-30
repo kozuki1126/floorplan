@@ -1,0 +1,93 @@
+{
+  "status": "VERSIONED_JWE_DIRECTIONAL_SOURCE_ONLY_PREREG",
+  "baseV1Commit": "808cb0a415d219988baa0b98aa7ecc64d9801891",
+  "baseSource": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "v1Pins": {
+    "directionalApplianceAdvisoryV1.ts": "77812e985e45c15a2796d53229742aece374e063",
+    "directionalApplianceAdvisoryV1.test.ts": "34aeb1b41a1840d3cea4c82233b783fb26d48627",
+    "DirectionalApplianceAdvisoryDisclosureV1.tsx": "fce845d44eb67877976edce029254a54314b6644",
+    "DirectionalApplianceAdvisoryDisclosureV1.test.tsx": "541d2835b7a4cda3ecaf17270fe8bf739f4f6e8f"
+  },
+  "jweEvidence": {
+    "commit": "8b6d2b0",
+    "receiptGit": "2a1ad694dad329e47eba36c6504905f3b83fadb9",
+    "receiptSHA256": "9e2a9cf24d78e3917e658c585d18f01eb1812779e5cf1c2c9c37a1bf5b6944b6",
+    "nativeSHA256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+    "nearSHA256": "0a858b39a2e29f69df2eb4868697a1fd8f1f13d2fd0075dcf180779221399cb6",
+    "nearBytes": 106360,
+    "nominalMm": [
+      600,
+      600,
+      800
+    ],
+    "adjustableMaxHeightMm": 820,
+    "sourceForwardReferenceMm": 391,
+    "sourceFullOpenReferenceDepthMm": 991,
+    "sourceSideProjectionMm": null,
+    "manufacturerAirflowFrontMm": null,
+    "oldFloorOverrunMm": 141,
+    "oldFloorOverlapMm2": 84600,
+    "oldAuthorFrontOverlapMm2": 390000,
+    "candidateStaticFloorOverlapMm2": 0,
+    "actualTS": false
+  },
+  "sourceUrl": "https://www.hoshizaki.co.jp/dimensions/JWE-400TUC_D33654.PDF#page=1",
+  "sourcePdfVisuallyRechecked": true,
+  "dependencySHA256": {
+    "src/data/fixtureAssets.ts": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+    "src/lib/geometry.ts": "2b0874297ad6ae5859498393ee31dfb15fd45afb3d1862bc37dc3468e8123653",
+    "src/lib/fixturePlacement.ts": "fa76545635a18c5a1e03800e0ec31c0a0b7f599ae927a3630a36330ff20eb599",
+    "src/lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+    "src/components/ThreePreview.tsx": "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154",
+    "src/types.ts": "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60"
+  },
+  "sourceAndDisclosureInverseExact": true,
+  "files": {
+    "directionalApplianceAdvisoryV2.ts": {
+      "bytes": 17695,
+      "sha256": "0a8bd7241c8a2f35c811c49b36aa4bdd0f89e997068e01a5bdd54d94b4639d41",
+      "git": "776152b7f9b697f1131068eb16ee1127a0546c5a"
+    },
+    "directionalApplianceAdvisoryV2.test.ts": {
+      "bytes": 14400,
+      "sha256": "cb0d43973e1cc77f864780bb8de5741fe02bfbd5ea5388e7dc1c221379def60d",
+      "git": "0bea071c0533b30a8cf97ed044d5e03816bfcbe1"
+    },
+    "DirectionalApplianceAdvisoryDisclosureV2.tsx": {
+      "bytes": 3668,
+      "sha256": "ebbd40c3aa52efd9734adfab44f90c023c60f154ad28b5d6ab8fe9a40b583028",
+      "git": "5939bb2d58e47ac34395f110785c1d251dff8a5e"
+    },
+    "DirectionalApplianceAdvisoryDisclosureV2.test.tsx": {
+      "bytes": 6287,
+      "sha256": "35e73a19b6d4a4d1ae37524bf958c63dfb67eb1b0da0d6b566c7f47b03c73692",
+      "git": "b881f23a32ca80899e99cbc039a6c93a8589ceac"
+    },
+    "V1-to-V2-exact-edits.json": {
+      "bytes": 5523,
+      "sha256": "f8cf315d6e248d21661d1f61d71b05f150e2dff66589571b5f28c8b75c8b1c15",
+      "git": "daeaa162111f7eeb5b0df3cb0e58684098d884b8"
+    }
+  },
+  "actualValidation": {
+    "tsSyntaxOnly": true,
+    "tsxSourceReviewOnly": true,
+    "typescriptTypecheck": false,
+    "focusedTests": false,
+    "ssr": false,
+    "browser": false,
+    "oldV1PreservationTestPlanned": true
+  },
+  "resourceHold": "Read-only sandbox; MemAvailable 4452556 / 4451716 / 4388892 KiB below 4500000KiB; no compile/run, no stage creation",
+  "runtimeAdoption": false,
+  "nativeDataChanged": false,
+  "priceChanged": false,
+  "automaticRotation": false,
+  "physicalApproved": false,
+  "airflowApproved": false,
+  "routeApproved": false,
+  "noBranchMutation": true
+}
