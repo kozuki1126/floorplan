@@ -1,0 +1,977 @@
+{
+  "status": "PASS_HEADLESS_ORIENTATION_NATIVE_HISTORY_ISOLATED_GLB_JIS_FIT_H1_HOLD_PRESERVED",
+  "name": "hibiki",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "sourceNativeSha256": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f",
+  "fixtureId": "fixture-fictional-mini-super-hibiki-20261227-fridge-back",
+  "actualBrowser": false,
+  "actualFullSceneGlb": false,
+  "actualRoute": false,
+  "physical": false,
+  "files": {
+    "hibiki-A0-native.json": {
+      "bytes": 55795,
+      "sha256": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f"
+    },
+    "hibiki-B-native.json": {
+      "bytes": 55797,
+      "sha256": "f5274f5a457b04b7b70ccdb167a4721e80625dc292ddc6198e426c721e756be7"
+    },
+    "hibiki-A1-native.json": {
+      "bytes": 55795,
+      "sha256": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f"
+    },
+    "hibiki-A0-fixture.csv": {
+      "bytes": 15521,
+      "sha256": "fa69f8859eef74517b02e09a26af6891bae84b79c96930880af8c3ef530a0f84"
+    },
+    "hibiki-A0-plan.dxf": {
+      "bytes": 82672,
+      "sha256": "ac59e82b4f6a6f706070298512208c704c101e750ab45524a41cb6e3c639b4df"
+    },
+    "hibiki-B-fixture.csv": {
+      "bytes": 15523,
+      "sha256": "483087553d0b24dc58a033736619b53f870b68e24aeddbc071ca0cbe96078cad"
+    },
+    "hibiki-B-plan.dxf": {
+      "bytes": 82672,
+      "sha256": "e69eb94bc33124060aff268e8d266c2427ab6fd9b0a72dc08f090120a097f5c4"
+    },
+    "hibiki-A1-fixture.csv": {
+      "bytes": 15521,
+      "sha256": "fa69f8859eef74517b02e09a26af6891bae84b79c96930880af8c3ef530a0f84"
+    },
+    "hibiki-A1-plan.dxf": {
+      "bytes": 82672,
+      "sha256": "ac59e82b4f6a6f706070298512208c704c101e750ab45524a41cb6e3c639b4df"
+    },
+    "hibiki-A0-isolated.glb": {
+      "bytes": 124180,
+      "sha256": "442acfd154bdaf98e72ba0e334c24ce6c64481e1a362b6280ab347a88c618514"
+    },
+    "hibiki-B-isolated.glb": {
+      "bytes": 124232,
+      "sha256": "a7b7795f337eda4eca2de7ea3347a0fe72ec33eec38458244b904977b282328a"
+    },
+    "hibiki-A1-isolated.glb": {
+      "bytes": 124180,
+      "sha256": "442acfd154bdaf98e72ba0e334c24ce6c64481e1a362b6280ab347a88c618514"
+    }
+  },
+  "native": {
+    "sourceByteUnchanged": true,
+    "oneHistory": true,
+    "undoRedoActual": true,
+    "exactOnlyRotationDiff": true,
+    "reopenedByteExact": true,
+    "originalRawSha256": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f",
+    "originalCanonicalSha256": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f"
+  },
+  "aggregateNative": {
+    "historicalSHA": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+    "priorMrsB1SHA": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f",
+    "oneAdditionalHrRotation": true,
+    "exactTwoRotationsVsHistorical": true
+  },
+  "staticProjection": {
+    "scope": "manufacturer exterior opening and separate author hints; no swept path, route, ventilation or installation; HR rear270mm only reference",
+    "arms": [
+      {
+        "headings": [
+          0,
+          90
+        ],
+        "regionOrder": [
+          "hrClosed",
+          "hrOpen",
+          "hrAuthorFront",
+          "hrSide1",
+          "hrSide2",
+          "mrsClosed",
+          "mrsOpen",
+          "mrsAuthorFront",
+          "mrsSide1",
+          "mrsSide2"
+        ],
+        "scope": [
+          [
+            6650,
+            350,
+            1200,
+            683
+          ],
+          [
+            6592,
+            -158,
+            1316,
+            1191
+          ],
+          [
+            6650,
+            -550,
+            1200,
+            900
+          ],
+          [
+            6550,
+            350,
+            100,
+            683
+          ],
+          [
+            7850,
+            350,
+            100,
+            683
+          ],
+          [
+            11650,
+            6300,
+            743.5,
+            602
+          ],
+          [
+            11650,
+            6073,
+            1262,
+            1056
+          ],
+          [
+            12393.5,
+            6300,
+            900,
+            602
+          ],
+          [
+            11650,
+            6200,
+            743.5,
+            100
+          ],
+          [
+            11650,
+            6902,
+            743.5,
+            100
+          ]
+        ],
+        "outside": [
+          0,
+          207928,
+          660000,
+          0,
+          0,
+          0,
+          118272,
+          297087,
+          0,
+          0
+        ],
+        "othersArea": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wall": [
+          0,
+          210560,
+          192000,
+          0,
+          0,
+          0,
+          168960,
+          96320,
+          0,
+          0
+        ],
+        "cross": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "otherFloorCount": 26,
+        "wallCount": 5
+      },
+      {
+        "headings": [
+          0,
+          270
+        ],
+        "regionOrder": [
+          "hrClosed",
+          "hrOpen",
+          "hrAuthorFront",
+          "hrSide1",
+          "hrSide2",
+          "mrsClosed",
+          "mrsOpen",
+          "mrsAuthorFront",
+          "mrsSide1",
+          "mrsSide2"
+        ],
+        "scope": [
+          [
+            6650,
+            350,
+            1200,
+            683
+          ],
+          [
+            6592,
+            -158,
+            1316,
+            1191
+          ],
+          [
+            6650,
+            -550,
+            1200,
+            900
+          ],
+          [
+            6550,
+            350,
+            100,
+            683
+          ],
+          [
+            7850,
+            350,
+            100,
+            683
+          ],
+          [
+            11650,
+            6300,
+            743.5,
+            602
+          ],
+          [
+            11131.5,
+            6073,
+            1262,
+            1056
+          ],
+          [
+            10750,
+            6300,
+            900,
+            602
+          ],
+          [
+            11650,
+            6200,
+            743.5,
+            100
+          ],
+          [
+            11650,
+            6902,
+            743.5,
+            100
+          ]
+        ],
+        "outside": [
+          0,
+          207928,
+          660000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "othersArea": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wall": [
+          0,
+          210560,
+          192000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cross": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "otherFloorCount": 26,
+        "wallCount": 5
+      },
+      {
+        "headings": [
+          180,
+          270
+        ],
+        "regionOrder": [
+          "hrClosed",
+          "hrOpen",
+          "hrAuthorFront",
+          "hrSide1",
+          "hrSide2",
+          "mrsClosed",
+          "mrsOpen",
+          "mrsAuthorFront",
+          "mrsSide1",
+          "mrsSide2"
+        ],
+        "scope": [
+          [
+            6650,
+            350,
+            1200,
+            683
+          ],
+          [
+            6592,
+            350,
+            1316,
+            1191
+          ],
+          [
+            6650,
+            1033,
+            1200,
+            900
+          ],
+          [
+            6550,
+            350,
+            100,
+            683
+          ],
+          [
+            7850,
+            350,
+            100,
+            683
+          ],
+          [
+            11650,
+            6300,
+            743.5,
+            602
+          ],
+          [
+            11131.5,
+            6073,
+            1262,
+            1056
+          ],
+          [
+            10750,
+            6300,
+            900,
+            602
+          ],
+          [
+            11650,
+            6200,
+            743.5,
+            100
+          ],
+          [
+            11650,
+            6902,
+            743.5,
+            100
+          ]
+        ],
+        "outside": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "othersArea": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wall": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cross": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "otherFloorCount": 26,
+        "wallCount": 5
+      },
+      {
+        "headings": [
+          0,
+          270
+        ],
+        "regionOrder": [
+          "hrClosed",
+          "hrOpen",
+          "hrAuthorFront",
+          "hrSide1",
+          "hrSide2",
+          "mrsClosed",
+          "mrsOpen",
+          "mrsAuthorFront",
+          "mrsSide1",
+          "mrsSide2"
+        ],
+        "scope": [
+          [
+            6650,
+            350,
+            1200,
+            683
+          ],
+          [
+            6592,
+            -158,
+            1316,
+            1191
+          ],
+          [
+            6650,
+            -550,
+            1200,
+            900
+          ],
+          [
+            6550,
+            350,
+            100,
+            683
+          ],
+          [
+            7850,
+            350,
+            100,
+            683
+          ],
+          [
+            11650,
+            6300,
+            743.5,
+            602
+          ],
+          [
+            11131.5,
+            6073,
+            1262,
+            1056
+          ],
+          [
+            10750,
+            6300,
+            900,
+            602
+          ],
+          [
+            11650,
+            6200,
+            743.5,
+            100
+          ],
+          [
+            11650,
+            6902,
+            743.5,
+            100
+          ]
+        ],
+        "outside": [
+          0,
+          207928,
+          660000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "othersArea": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wall": [
+          0,
+          210560,
+          192000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cross": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "otherFloorCount": 26,
+        "wallCount": 5
+      }
+    ]
+  },
+  "ordinaryRaw": {
+    "csvA0A1Exact": true,
+    "csvNonTargetRowsExact": true,
+    "changedTargetRow": true,
+    "dxfA0A1Exact": true,
+    "dxfA0BSha256": [
+      "ac59e82b4f6a6f706070298512208c704c101e750ab45524a41cb6e3c639b4df",
+      "e69eb94bc33124060aff268e8d266c2427ab6fd9b0a72dc08f090120a097f5c4"
+    ],
+    "dxfBEquality": false,
+    "dxfNonTargetRawExactOutsideFourTargetLines": true,
+    "changedFourLineTarget": true
+  },
+  "jisSvg": {
+    "status": "HOLD",
+    "errors": [
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）"
+    ],
+    "ordinaryOrFitSvgProduced": false
+  },
+  "fitSvg": {
+    "status": "HOLD",
+    "errors": [
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）"
+    ],
+    "ordinaryOrFitSvgProduced": false
+  },
+  "privateH1": {
+    "historicalControlExact": true,
+    "allB1B2A1Rejected": true,
+    "newReferenceProduced": false,
+    "publicExport": false
+  },
+  "helperMarks": {
+    "actualPureHelper": true,
+    "completeSvg": false,
+    "marks": [
+      {
+        "heading": 0,
+        "frontDelta": [
+          0,
+          -0.325
+        ]
+      },
+      {
+        "heading": 180,
+        "frontDelta": [
+          3.9801020972288984e-17,
+          0.325
+        ]
+      },
+      {
+        "heading": 0,
+        "frontDelta": [
+          0,
+          -0.325
+        ]
+      }
+    ]
+  },
+  "glb": {
+    "sourceSHA": "53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64",
+    "sourceBytes": 118700,
+    "originalAuthenticated": true,
+    "isolatedRealExport": true,
+    "actualReparse": true,
+    "A0A1Exact": true,
+    "unchangedBinaryGeometry": true,
+    "targetRotationOnly": true,
+    "results": [
+      {
+        "native": {
+          "bounds": [
+            [
+              0.24999997615814173,
+              0,
+              -7.850000014066696
+            ],
+            [
+              1.4500000238418576,
+              1.909999966621399,
+              -7.166999985933304
+            ]
+          ],
+          "center": [
+            0.8499999999999996,
+            0.9549999833106995,
+            -7.5085
+          ],
+          "size": [
+            1.2000000476837158,
+            1.909999966621399,
+            0.6830000281333923
+          ],
+          "doorCenter": [
+            0.8499999999999996,
+            0.854000024497509,
+            -7.792000000834465
+          ],
+          "doorFrontDeltaZ": -0.283500000834465,
+          "roles": {
+            "Clear coated stainless four closed doors": 112,
+            "Graphite closed handles and resin feet": 1564,
+            "Matte zinc reference rear and bottom": 24,
+            "Satin stainless body and single head panel": 112,
+            "Single inactive status window": 12
+          },
+          "triangles": 1824
+        },
+        "reopened": {
+          "bounds": [
+            [
+              0.24999997615814173,
+              0,
+              -7.850000014066696
+            ],
+            [
+              1.4500000238418576,
+              1.909999966621399,
+              -7.166999985933304
+            ]
+          ],
+          "center": [
+            0.8499999999999996,
+            0.9549999833106995,
+            -7.5085
+          ],
+          "size": [
+            1.2000000476837158,
+            1.909999966621399,
+            0.6830000281333923
+          ],
+          "doorCenter": [
+            0.8499999999999996,
+            0.854000024497509,
+            -7.792000000834465
+          ],
+          "doorFrontDeltaZ": -0.283500000834465,
+          "roles": {
+            "Clear coated stainless four closed doors": 112,
+            "Graphite closed handles and resin feet": 1564,
+            "Matte zinc reference rear and bottom": 24,
+            "Satin stainless body and single head panel": 112,
+            "Single inactive status window": 12
+          },
+          "triangles": 1824
+        },
+        "rawSha256": "442acfd154bdaf98e72ba0e334c24ce6c64481e1a362b6280ab347a88c618514"
+      },
+      {
+        "native": {
+          "bounds": [
+            [
+              0.24999997615814173,
+              0,
+              -7.850000014066696
+            ],
+            [
+              1.4500000238418576,
+              1.909999966621399,
+              -7.166999985933304
+            ]
+          ],
+          "center": [
+            0.8499999999999996,
+            0.9549999833106995,
+            -7.5085
+          ],
+          "size": [
+            1.2000000476837158,
+            1.909999966621399,
+            0.6830000281333923
+          ],
+          "doorCenter": [
+            0.8499999999999996,
+            0.854000024497509,
+            -7.224999999165535
+          ],
+          "doorFrontDeltaZ": 0.283500000834465,
+          "roles": {
+            "Clear coated stainless four closed doors": 112,
+            "Graphite closed handles and resin feet": 1564,
+            "Matte zinc reference rear and bottom": 24,
+            "Satin stainless body and single head panel": 112,
+            "Single inactive status window": 12
+          },
+          "triangles": 1824
+        },
+        "reopened": {
+          "bounds": [
+            [
+              0.24999997615814173,
+              0,
+              -7.850000014066696
+            ],
+            [
+              1.4500000238418576,
+              1.909999966621399,
+              -7.166999985933304
+            ]
+          ],
+          "center": [
+            0.8499999999999996,
+            0.9549999833106995,
+            -7.5085
+          ],
+          "size": [
+            1.2000000476837158,
+            1.909999966621399,
+            0.6830000281333923
+          ],
+          "doorCenter": [
+            0.8499999999999996,
+            0.854000024497509,
+            -7.224999999165535
+          ],
+          "doorFrontDeltaZ": 0.283500000834465,
+          "roles": {
+            "Clear coated stainless four closed doors": 112,
+            "Graphite closed handles and resin feet": 1564,
+            "Matte zinc reference rear and bottom": 24,
+            "Satin stainless body and single head panel": 112,
+            "Single inactive status window": 12
+          },
+          "triangles": 1824
+        },
+        "rawSha256": "a7b7795f337eda4eca2de7ea3347a0fe72ec33eec38458244b904977b282328a"
+      },
+      {
+        "native": {
+          "bounds": [
+            [
+              0.24999997615814173,
+              0,
+              -7.850000014066696
+            ],
+            [
+              1.4500000238418576,
+              1.909999966621399,
+              -7.166999985933304
+            ]
+          ],
+          "center": [
+            0.8499999999999996,
+            0.9549999833106995,
+            -7.5085
+          ],
+          "size": [
+            1.2000000476837158,
+            1.909999966621399,
+            0.6830000281333923
+          ],
+          "doorCenter": [
+            0.8499999999999996,
+            0.854000024497509,
+            -7.792000000834465
+          ],
+          "doorFrontDeltaZ": -0.283500000834465,
+          "roles": {
+            "Clear coated stainless four closed doors": 112,
+            "Graphite closed handles and resin feet": 1564,
+            "Matte zinc reference rear and bottom": 24,
+            "Satin stainless body and single head panel": 112,
+            "Single inactive status window": 12
+          },
+          "triangles": 1824
+        },
+        "reopened": {
+          "bounds": [
+            [
+              0.24999997615814173,
+              0,
+              -7.850000014066696
+            ],
+            [
+              1.4500000238418576,
+              1.909999966621399,
+              -7.166999985933304
+            ]
+          ],
+          "center": [
+            0.8499999999999996,
+            0.9549999833106995,
+            -7.5085
+          ],
+          "size": [
+            1.2000000476837158,
+            1.909999966621399,
+            0.6830000281333923
+          ],
+          "doorCenter": [
+            0.8499999999999996,
+            0.854000024497509,
+            -7.792000000834465
+          ],
+          "doorFrontDeltaZ": -0.283500000834465,
+          "roles": {
+            "Clear coated stainless four closed doors": 112,
+            "Graphite closed handles and resin feet": 1564,
+            "Matte zinc reference rear and bottom": 24,
+            "Satin stainless body and single head panel": 112,
+            "Single inactive status window": 12
+          },
+          "triangles": 1824
+        },
+        "rawSha256": "442acfd154bdaf98e72ba0e334c24ce6c64481e1a362b6280ab347a88c618514"
+      }
+    ]
+  }
+}
