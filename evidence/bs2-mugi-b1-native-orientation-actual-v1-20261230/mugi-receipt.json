@@ -1,0 +1,1224 @@
+{
+  "status": "PASS_HEADLESS_MUGI_BS2_B2_FRONT_ONLY_CART_HOLDS_W5_SOURCE_SEPARATE",
+  "name": "mugi",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "sourceNativeSha256": "5505e1c16bf0edde73fce80f63c37664fa033d644b1f292ca3a15c2d44d60846",
+  "fixtureId": "fixture-fictional-bakery-mugi-20261227-sink",
+  "actualBrowser": false,
+  "actualFullSceneGlb": false,
+  "actualRoute": false,
+  "physical": false,
+  "files": {
+    "mugi-A0-native.json": {
+      "bytes": 52253,
+      "sha256": "5505e1c16bf0edde73fce80f63c37664fa033d644b1f292ca3a15c2d44d60846"
+    },
+    "mugi-B-native.json": {
+      "bytes": 52255,
+      "sha256": "fab9561a9c2053862c034472dc97d44b25b4c4ba1d0eac68b5c41fb41724e278"
+    },
+    "mugi-A1-native.json": {
+      "bytes": 52253,
+      "sha256": "5505e1c16bf0edde73fce80f63c37664fa033d644b1f292ca3a15c2d44d60846"
+    },
+    "mugi-A0-fixture.csv": {
+      "bytes": 15328,
+      "sha256": "55ae830134324115241075457af5c1dcb5df0691f6d6e3f5b3e8c0b630e3f2dc"
+    },
+    "mugi-A0-plan.dxf": {
+      "bytes": 76208,
+      "sha256": "300d88dcc931368431c0baceb34d4583f1c900f586b825ed95ee003dfe5a0ecb"
+    },
+    "mugi-B-fixture.csv": {
+      "bytes": 15330,
+      "sha256": "876668b4a6fa15b7b7bb5fe28941140fbee4e075ef54403418d6350cba19b1c5"
+    },
+    "mugi-B-plan.dxf": {
+      "bytes": 76208,
+      "sha256": "cee6cf745a9025e7fe76cff5d6c9c5c48c3ff8a59927b733969eb0ef46b9d9a9"
+    },
+    "mugi-A1-fixture.csv": {
+      "bytes": 15328,
+      "sha256": "55ae830134324115241075457af5c1dcb5df0691f6d6e3f5b3e8c0b630e3f2dc"
+    },
+    "mugi-A1-plan.dxf": {
+      "bytes": 76208,
+      "sha256": "300d88dcc931368431c0baceb34d4583f1c900f586b825ed95ee003dfe5a0ecb"
+    },
+    "mugi-A0-jis.svg": {
+      "bytes": 106365,
+      "sha256": "e348c110305be9f887b6e4244f51065b7d543ea41065f69363431e4d860a0dac"
+    },
+    "mugi-B-jis.svg": {
+      "bytes": 106367,
+      "sha256": "e2e666bbc900016db9360ebaf8784e8c1bb9ce090a1866306f1242b93ccabb57"
+    },
+    "mugi-A1-jis.svg": {
+      "bytes": 106365,
+      "sha256": "e348c110305be9f887b6e4244f51065b7d543ea41065f69363431e4d860a0dac"
+    },
+    "mugi-A0-fit.svg": {
+      "bytes": 101296,
+      "sha256": "355049f14185301fd4a43be9406f4624974ef44bd64f039ee1870883bbadfc7b"
+    },
+    "mugi-B-fit.svg": {
+      "bytes": 101332,
+      "sha256": "c4a095259f7904d7e94e4b24651e63af0c5dc8f595f5c58f36ebe51de1a80254"
+    },
+    "mugi-A1-fit.svg": {
+      "bytes": 101296,
+      "sha256": "355049f14185301fd4a43be9406f4624974ef44bd64f039ee1870883bbadfc7b"
+    },
+    "mugi-A0-isolated.glb": {
+      "bytes": 176884,
+      "sha256": "75f4b860f040544f3d1bfac02de54e820e7821fbf427c171da07be4306089f3d"
+    },
+    "mugi-B-isolated.glb": {
+      "bytes": 176932,
+      "sha256": "50ebf660260841f6bf9bac0fe93209e68e571c1223e9a45e260f4ed40c6efb8e"
+    },
+    "mugi-A1-isolated.glb": {
+      "bytes": 176884,
+      "sha256": "75f4b860f040544f3d1bfac02de54e820e7821fbf427c171da07be4306089f3d"
+    }
+  },
+  "native": {
+    "sourceByteUnchanged": true,
+    "oneHistory": true,
+    "undoRedoActual": true,
+    "exactOnlyRotationDiff": true,
+    "reopenedByteExact": true,
+    "originalRawSha256": "5505e1c16bf0edde73fce80f63c37664fa033d644b1f292ca3a15c2d44d60846",
+    "originalCanonicalSha256": "5505e1c16bf0edde73fce80f63c37664fa033d644b1f292ca3a15c2d44d60846"
+  },
+  "aggregate": {
+    "historicalOriginalSha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "priorExactB1Sha256": "5505e1c16bf0edde73fce80f63c37664fa033d644b1f292ca3a15c2d44d60846",
+    "oneAdditionalRotationOnly": true,
+    "twoRotationOnlyVsHistoricalOriginal": true,
+    "hr120PreservedInAllArms": true,
+    "overhead12AndSupportedSurface1Unchanged": true
+  },
+  "w5": {
+    "originalHistoricalCanonicalSha256": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7",
+    "B1CanonicalSha256": "6496845046f0c3ab57a880b8170ed26cec5e5980d6f18bf75ade7ab1ad081f6e",
+    "B2CanonicalSha256": "2e44ec2172780e49c3c66f0d9ccf6c71a49f4a99e017f170ee0ae4cbc7f6553a",
+    "A1CanonicalSha256": "6496845046f0c3ab57a880b8170ed26cec5e5980d6f18bf75ade7ab1ad081f6e",
+    "oldSourceNotCurrentB1OrB2": true,
+    "oldQueueOrReceiptReuse": false,
+    "newW5WitnessIssued": false,
+    "renderOrDispatch": false
+  },
+  "utilityReference": {
+    "arms": [
+      {
+        "heading": 0,
+        "sourceDrawing": "07276 / 2018.8",
+        "sourceLocalDrainXYmm": [
+          [
+            310,
+            355
+          ],
+          [
+            890,
+            355
+          ]
+        ],
+        "modelLocalFittingXYmm": [
+          [
+            310,
+            325
+          ],
+          [
+            890,
+            325
+          ]
+        ],
+        "sourceWorldXYmm": [
+          [
+            6760,
+            705
+          ],
+          [
+            7340,
+            705
+          ]
+        ],
+        "modelWorldXYmm": [
+          [
+            6760,
+            675
+          ],
+          [
+            7340,
+            675
+          ]
+        ],
+        "modelMinusSourceMm": [
+          [
+            0,
+            -30
+          ],
+          [
+            0,
+            -30
+          ]
+        ],
+        "connection": "unverified",
+        "z": null,
+        "waterSupply": null
+      },
+      {
+        "heading": 180,
+        "sourceDrawing": "07276 / 2018.8",
+        "sourceLocalDrainXYmm": [
+          [
+            310,
+            355
+          ],
+          [
+            890,
+            355
+          ]
+        ],
+        "modelLocalFittingXYmm": [
+          [
+            310,
+            325
+          ],
+          [
+            890,
+            325
+          ]
+        ],
+        "sourceWorldXYmm": [
+          [
+            7340,
+            595
+          ],
+          [
+            6760,
+            595
+          ]
+        ],
+        "modelWorldXYmm": [
+          [
+            7340,
+            625
+          ],
+          [
+            6760,
+            625
+          ]
+        ],
+        "modelMinusSourceMm": [
+          [
+            0,
+            30
+          ],
+          [
+            0,
+            30
+          ]
+        ],
+        "connection": "unverified",
+        "z": null,
+        "waterSupply": null
+      },
+      {
+        "heading": 0,
+        "sourceDrawing": "07276 / 2018.8",
+        "sourceLocalDrainXYmm": [
+          [
+            310,
+            355
+          ],
+          [
+            890,
+            355
+          ]
+        ],
+        "modelLocalFittingXYmm": [
+          [
+            310,
+            325
+          ],
+          [
+            890,
+            325
+          ]
+        ],
+        "sourceWorldXYmm": [
+          [
+            6760,
+            705
+          ],
+          [
+            7340,
+            705
+          ]
+        ],
+        "modelWorldXYmm": [
+          [
+            6760,
+            675
+          ],
+          [
+            7340,
+            675
+          ]
+        ],
+        "modelMinusSourceMm": [
+          [
+            0,
+            -30
+          ],
+          [
+            0,
+            -30
+          ]
+        ],
+        "connection": "unverified",
+        "z": null,
+        "waterSupply": null
+      }
+    ],
+    "sourceModelMismatchMm": 30,
+    "sourceYMovementMm": -110,
+    "modelYMovementMm": -50,
+    "localDrainLabelsSwapWorldX": true,
+    "pipeConnected": false,
+    "actualUtilityV2Adopted": false
+  },
+  "aggregateStatic": {
+    "scope": "authored front900 / side100 only for sink; source manufacturer front minimum unknown; prior HR open rectangle distinct; no route, clearance or installation claim",
+    "targetSidePositiveOverlap": false,
+    "unrelatedRetainedHoldsMm2": [
+      306900,
+      99000
+    ],
+    "unrelatedHoldStatus": "HOLD_UNCHANGED_A_B_CART_REFERENCE_BANDS",
+    "newWorsening": false,
+    "overallClearanceApproved": false,
+    "arms": [
+      {
+        "heading": 0,
+        "sink": [
+          [
+            6450,
+            350,
+            1200,
+            600
+          ],
+          [
+            6450,
+            -550,
+            1200,
+            900
+          ],
+          [
+            6350,
+            350,
+            100,
+            600
+          ],
+          [
+            7650,
+            350,
+            100,
+            600
+          ]
+        ],
+        "HR": [
+          [
+            1500,
+            350,
+            1200,
+            683
+          ],
+          [
+            1442,
+            350,
+            1316,
+            1191
+          ],
+          [
+            1500,
+            1033,
+            1200,
+            900
+          ],
+          [
+            1400,
+            350,
+            100,
+            683
+          ],
+          [
+            2700,
+            350,
+            100,
+            683
+          ]
+        ],
+        "outside": [
+          0,
+          660000,
+          0,
+          0
+        ],
+        "outsideKitchen": [
+          0,
+          900000,
+          0,
+          0
+        ],
+        "wallAreas": [
+          0,
+          192000,
+          0,
+          0
+        ],
+        "targetSideOverlap": 0,
+        "targetOtherBodyOrAuthorOverlap": 0,
+        "otherFloorCount": 16,
+        "wallCount": 5,
+        "allCross": [
+          {
+            "one": "fixture-fictional-bakery-mugi-20261227-cart-a",
+            "oneRegion": 0,
+            "two": "fixture-fictional-bakery-mugi-20261227-cart-b",
+            "twoRegion": 1,
+            "mm2": 306900
+          },
+          {
+            "one": "fixture-fictional-bakery-mugi-20261227-cart-a",
+            "oneRegion": 1,
+            "two": "fixture-fictional-bakery-mugi-20261227-cart-b",
+            "twoRegion": 1,
+            "mm2": 99000
+          }
+        ]
+      },
+      {
+        "heading": 180,
+        "sink": [
+          [
+            6450,
+            350,
+            1200,
+            600
+          ],
+          [
+            6450,
+            950,
+            1200,
+            900
+          ],
+          [
+            6350,
+            350,
+            100,
+            600
+          ],
+          [
+            7650,
+            350,
+            100,
+            600
+          ]
+        ],
+        "HR": [
+          [
+            1500,
+            350,
+            1200,
+            683
+          ],
+          [
+            1442,
+            350,
+            1316,
+            1191
+          ],
+          [
+            1500,
+            1033,
+            1200,
+            900
+          ],
+          [
+            1400,
+            350,
+            100,
+            683
+          ],
+          [
+            2700,
+            350,
+            100,
+            683
+          ]
+        ],
+        "outside": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "outsideKitchen": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "wallAreas": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "targetSideOverlap": 0,
+        "targetOtherBodyOrAuthorOverlap": 0,
+        "otherFloorCount": 16,
+        "wallCount": 5,
+        "allCross": [
+          {
+            "one": "fixture-fictional-bakery-mugi-20261227-cart-a",
+            "oneRegion": 0,
+            "two": "fixture-fictional-bakery-mugi-20261227-cart-b",
+            "twoRegion": 1,
+            "mm2": 306900
+          },
+          {
+            "one": "fixture-fictional-bakery-mugi-20261227-cart-a",
+            "oneRegion": 1,
+            "two": "fixture-fictional-bakery-mugi-20261227-cart-b",
+            "twoRegion": 1,
+            "mm2": 99000
+          }
+        ]
+      },
+      {
+        "heading": 0,
+        "sink": [
+          [
+            6450,
+            350,
+            1200,
+            600
+          ],
+          [
+            6450,
+            -550,
+            1200,
+            900
+          ],
+          [
+            6350,
+            350,
+            100,
+            600
+          ],
+          [
+            7650,
+            350,
+            100,
+            600
+          ]
+        ],
+        "HR": [
+          [
+            1500,
+            350,
+            1200,
+            683
+          ],
+          [
+            1442,
+            350,
+            1316,
+            1191
+          ],
+          [
+            1500,
+            1033,
+            1200,
+            900
+          ],
+          [
+            1400,
+            350,
+            100,
+            683
+          ],
+          [
+            2700,
+            350,
+            100,
+            683
+          ]
+        ],
+        "outside": [
+          0,
+          660000,
+          0,
+          0
+        ],
+        "outsideKitchen": [
+          0,
+          900000,
+          0,
+          0
+        ],
+        "wallAreas": [
+          0,
+          192000,
+          0,
+          0
+        ],
+        "targetSideOverlap": 0,
+        "targetOtherBodyOrAuthorOverlap": 0,
+        "otherFloorCount": 16,
+        "wallCount": 5,
+        "allCross": [
+          {
+            "one": "fixture-fictional-bakery-mugi-20261227-cart-a",
+            "oneRegion": 0,
+            "two": "fixture-fictional-bakery-mugi-20261227-cart-b",
+            "twoRegion": 1,
+            "mm2": 306900
+          },
+          {
+            "one": "fixture-fictional-bakery-mugi-20261227-cart-a",
+            "oneRegion": 1,
+            "two": "fixture-fictional-bakery-mugi-20261227-cart-b",
+            "twoRegion": 1,
+            "mm2": 99000
+          }
+        ]
+      }
+    ]
+  },
+  "ordinaryRaw": {
+    "csvA0A1Exact": true,
+    "csvNonTargetRowsExact": true,
+    "changedTargetRow": true,
+    "dxfA0A1Exact": true,
+    "dxfA0BSha256": [
+      "300d88dcc931368431c0baceb34d4583f1c900f586b825ed95ee003dfe5a0ecb",
+      "cee6cf745a9025e7fe76cff5d6c9c5c48c3ff8a59927b733969eb0ef46b9d9a9"
+    ],
+    "dxfBEquality": false,
+    "dxfNonTargetRawExactOutsideFourTargetLines": true,
+    "changedFourLineTarget": true
+  },
+  "jisSvg": {
+    "status": "PASS_JIS_SYMBOL_ONLY",
+    "A0A1Exact": true,
+    "nonTargetFixtureSymbolsExact": true,
+    "marks": [
+      {
+        "rotation": 0,
+        "centerSvg": [
+          519,
+          212.3333333333333
+        ],
+        "modelDrainDeltasMm": [
+          [
+            -290.00000000000057,
+            25.000000000000284
+          ],
+          [
+            289.99999999999886,
+            25.000000000000284
+          ]
+        ],
+        "notchDeltaSvg": -8,
+        "nonTargetSiblingCount": 73,
+        "nonTargetSha256": "d8367ce1ce65398d305b0b73786d577a28a295b2c49e767bf14ff38f1fbd05a6"
+      },
+      {
+        "rotation": 180,
+        "centerSvg": [
+          519,
+          212.3333333333333
+        ],
+        "modelDrainDeltasMm": [
+          [
+            290.00000000000057,
+            -25.00000000000032
+          ],
+          [
+            -289.99999999999886,
+            -25.00000000000025
+          ]
+        ],
+        "notchDeltaSvg": 8,
+        "nonTargetSiblingCount": 73,
+        "nonTargetSha256": "d8367ce1ce65398d305b0b73786d577a28a295b2c49e767bf14ff38f1fbd05a6"
+      },
+      {
+        "rotation": 0,
+        "centerSvg": [
+          519,
+          212.3333333333333
+        ],
+        "modelDrainDeltasMm": [
+          [
+            -290.00000000000057,
+            25.000000000000284
+          ],
+          [
+            289.99999999999886,
+            25.000000000000284
+          ]
+        ],
+        "notchDeltaSvg": -8,
+        "nonTargetSiblingCount": 73,
+        "nonTargetSha256": "d8367ce1ce65398d305b0b73786d577a28a295b2c49e767bf14ff38f1fbd05a6"
+      }
+    ]
+  },
+  "fitSvg": {
+    "status": "PASS_FIT_SYMBOL_ONLY",
+    "A0A1Exact": true,
+    "nonTargetFixtureSymbolsExact": true,
+    "marks": [
+      {
+        "rotation": 0,
+        "centerSvg": [
+          561.421875,
+          103.921875
+        ],
+        "modelDrainDeltasMm": [
+          [
+            -289.9999999999996,
+            25
+          ],
+          [
+            289.9999999999996,
+            25
+          ]
+        ],
+        "notchDeltaSvg": -12.525000000000006,
+        "nonTargetSiblingCount": 73,
+        "nonTargetSha256": "64726a44c4a9678c92013c2ecbe58321459c1be01220b63c95df73d84a109366"
+      },
+      {
+        "rotation": 180,
+        "centerSvg": [
+          561.421875,
+          103.921875
+        ],
+        "modelDrainDeltasMm": [
+          [
+            289.9999999999996,
+            -25.000000000000036
+          ],
+          [
+            -289.9999999999996,
+            -24.999999999999964
+          ]
+        ],
+        "notchDeltaSvg": 12.524999999999991,
+        "nonTargetSiblingCount": 73,
+        "nonTargetSha256": "64726a44c4a9678c92013c2ecbe58321459c1be01220b63c95df73d84a109366"
+      },
+      {
+        "rotation": 0,
+        "centerSvg": [
+          561.421875,
+          103.921875
+        ],
+        "modelDrainDeltasMm": [
+          [
+            -289.9999999999996,
+            25
+          ],
+          [
+            289.9999999999996,
+            25
+          ]
+        ],
+        "notchDeltaSvg": -12.525000000000006,
+        "nonTargetSiblingCount": 73,
+        "nonTargetSha256": "64726a44c4a9678c92013c2ecbe58321459c1be01220b63c95df73d84a109366"
+      }
+    ]
+  },
+  "glb": {
+    "sourceSHA": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+    "sourceBytes": 173480,
+    "originalAuthenticated": true,
+    "isolatedRealExport": true,
+    "actualReparse": true,
+    "A0A1Exact": true,
+    "unchangedBinaryGeometry": true,
+    "targetRotationOnly": true,
+    "results": [
+      {
+        "native": {
+          "bounds": [
+            [
+              1.649999976158142,
+              0,
+              -6.050000011920929
+            ],
+            [
+              2.850000023841858,
+              0.800000011920929,
+              -5.449999988079071
+            ]
+          ],
+          "center": [
+            2.25,
+            0.4000000059604645,
+            -5.75
+          ],
+          "size": [
+            1.2000000476837158,
+            0.800000011920929,
+            0.6000000238418579
+          ],
+          "fittingMaterialBoundsCenter": [
+            2.25,
+            0.590749979019165,
+            -5.6707499995827675
+          ],
+          "fittingMaterialDirectionDeltaZ": 0.07925000041723251,
+          "lowerGroups": [
+            {
+              "rawSignX": 1,
+              "vertexCount": 288,
+              "rawCenter": [
+                0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                1.9600000083446503,
+                0.5169999897480011,
+                -5.725000001490116
+              ],
+              "modelRelativePlanXZ": [
+                -0.28999999165534973,
+                0.02499999850988388
+              ]
+            },
+            {
+              "rawSignX": -1,
+              "vertexCount": 288,
+              "rawCenter": [
+                -0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                2.5399999916553497,
+                0.5169999897480011,
+                -5.725000001490116
+              ],
+              "modelRelativePlanXZ": [
+                0.28999999165534973,
+                0.02499999850988388
+              ]
+            }
+          ],
+          "roles": {
+            "Dark polypropylene king drain fitting": 600,
+            "Satin stainless basin interior": 672,
+            "Satin SUS430 stainless sink and shelf": 992,
+            "SUS304 legs adjusters and drain trim": 1112
+          },
+          "triangles": 3376
+        },
+        "reopened": {
+          "bounds": [
+            [
+              1.649999976158142,
+              0,
+              -6.050000011920929
+            ],
+            [
+              2.850000023841858,
+              0.800000011920929,
+              -5.449999988079071
+            ]
+          ],
+          "center": [
+            2.25,
+            0.4000000059604645,
+            -5.75
+          ],
+          "size": [
+            1.2000000476837158,
+            0.800000011920929,
+            0.6000000238418579
+          ],
+          "fittingMaterialBoundsCenter": [
+            2.25,
+            0.590749979019165,
+            -5.6707499995827675
+          ],
+          "fittingMaterialDirectionDeltaZ": 0.07925000041723251,
+          "lowerGroups": [
+            {
+              "rawSignX": 1,
+              "vertexCount": 288,
+              "rawCenter": [
+                0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                1.9600000083446503,
+                0.5169999897480011,
+                -5.725000001490116
+              ],
+              "modelRelativePlanXZ": [
+                -0.28999999165534973,
+                0.02499999850988388
+              ]
+            },
+            {
+              "rawSignX": -1,
+              "vertexCount": 288,
+              "rawCenter": [
+                -0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                2.5399999916553497,
+                0.5169999897480011,
+                -5.725000001490116
+              ],
+              "modelRelativePlanXZ": [
+                0.28999999165534973,
+                0.02499999850988388
+              ]
+            }
+          ],
+          "roles": {
+            "Dark polypropylene king drain fitting": 600,
+            "Satin stainless basin interior": 672,
+            "Satin SUS430 stainless sink and shelf": 992,
+            "SUS304 legs adjusters and drain trim": 1112
+          },
+          "triangles": 3376
+        },
+        "rawSha256": "75f4b860f040544f3d1bfac02de54e820e7821fbf427c171da07be4306089f3d"
+      },
+      {
+        "native": {
+          "bounds": [
+            [
+              1.649999976158142,
+              0,
+              -6.050000011920929
+            ],
+            [
+              2.850000023841858,
+              0.800000011920929,
+              -5.449999988079071
+            ]
+          ],
+          "center": [
+            2.25,
+            0.4000000059604645,
+            -5.75
+          ],
+          "size": [
+            1.2000000476837158,
+            0.800000011920929,
+            0.6000000238418579
+          ],
+          "fittingMaterialBoundsCenter": [
+            2.25,
+            0.590749979019165,
+            -5.8292500004172325
+          ],
+          "fittingMaterialDirectionDeltaZ": -0.07925000041723251,
+          "lowerGroups": [
+            {
+              "rawSignX": 1,
+              "vertexCount": 288,
+              "rawCenter": [
+                0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                2.5399999916553497,
+                0.5169999897480011,
+                -5.774999998509884
+              ],
+              "modelRelativePlanXZ": [
+                0.28999999165534973,
+                -0.02499999850988388
+              ]
+            },
+            {
+              "rawSignX": -1,
+              "vertexCount": 288,
+              "rawCenter": [
+                -0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                1.9600000083446503,
+                0.5169999897480011,
+                -5.774999998509884
+              ],
+              "modelRelativePlanXZ": [
+                -0.28999999165534973,
+                -0.02499999850988388
+              ]
+            }
+          ],
+          "roles": {
+            "Dark polypropylene king drain fitting": 600,
+            "Satin stainless basin interior": 672,
+            "Satin SUS430 stainless sink and shelf": 992,
+            "SUS304 legs adjusters and drain trim": 1112
+          },
+          "triangles": 3376
+        },
+        "reopened": {
+          "bounds": [
+            [
+              1.649999976158142,
+              0,
+              -6.050000011920929
+            ],
+            [
+              2.850000023841858,
+              0.800000011920929,
+              -5.449999988079071
+            ]
+          ],
+          "center": [
+            2.25,
+            0.4000000059604645,
+            -5.75
+          ],
+          "size": [
+            1.2000000476837158,
+            0.800000011920929,
+            0.6000000238418579
+          ],
+          "fittingMaterialBoundsCenter": [
+            2.25,
+            0.590749979019165,
+            -5.8292500004172325
+          ],
+          "fittingMaterialDirectionDeltaZ": -0.07925000041723251,
+          "lowerGroups": [
+            {
+              "rawSignX": 1,
+              "vertexCount": 288,
+              "rawCenter": [
+                0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                2.5399999916553497,
+                0.5169999897480011,
+                -5.774999998509884
+              ],
+              "modelRelativePlanXZ": [
+                0.28999999165534973,
+                -0.02499999850988388
+              ]
+            },
+            {
+              "rawSignX": -1,
+              "vertexCount": 288,
+              "rawCenter": [
+                -0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                1.9600000083446503,
+                0.5169999897480011,
+                -5.774999998509884
+              ],
+              "modelRelativePlanXZ": [
+                -0.28999999165534973,
+                -0.02499999850988388
+              ]
+            }
+          ],
+          "roles": {
+            "Dark polypropylene king drain fitting": 600,
+            "Satin stainless basin interior": 672,
+            "Satin SUS430 stainless sink and shelf": 992,
+            "SUS304 legs adjusters and drain trim": 1112
+          },
+          "triangles": 3376
+        },
+        "rawSha256": "50ebf660260841f6bf9bac0fe93209e68e571c1223e9a45e260f4ed40c6efb8e"
+      },
+      {
+        "native": {
+          "bounds": [
+            [
+              1.649999976158142,
+              0,
+              -6.050000011920929
+            ],
+            [
+              2.850000023841858,
+              0.800000011920929,
+              -5.449999988079071
+            ]
+          ],
+          "center": [
+            2.25,
+            0.4000000059604645,
+            -5.75
+          ],
+          "size": [
+            1.2000000476837158,
+            0.800000011920929,
+            0.6000000238418579
+          ],
+          "fittingMaterialBoundsCenter": [
+            2.25,
+            0.590749979019165,
+            -5.6707499995827675
+          ],
+          "fittingMaterialDirectionDeltaZ": 0.07925000041723251,
+          "lowerGroups": [
+            {
+              "rawSignX": 1,
+              "vertexCount": 288,
+              "rawCenter": [
+                0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                1.9600000083446503,
+                0.5169999897480011,
+                -5.725000001490116
+              ],
+              "modelRelativePlanXZ": [
+                -0.28999999165534973,
+                0.02499999850988388
+              ]
+            },
+            {
+              "rawSignX": -1,
+              "vertexCount": 288,
+              "rawCenter": [
+                -0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                2.5399999916553497,
+                0.5169999897480011,
+                -5.725000001490116
+              ],
+              "modelRelativePlanXZ": [
+                0.28999999165534973,
+                0.02499999850988388
+              ]
+            }
+          ],
+          "roles": {
+            "Dark polypropylene king drain fitting": 600,
+            "Satin stainless basin interior": 672,
+            "Satin SUS430 stainless sink and shelf": 992,
+            "SUS304 legs adjusters and drain trim": 1112
+          },
+          "triangles": 3376
+        },
+        "reopened": {
+          "bounds": [
+            [
+              1.649999976158142,
+              0,
+              -6.050000011920929
+            ],
+            [
+              2.850000023841858,
+              0.800000011920929,
+              -5.449999988079071
+            ]
+          ],
+          "center": [
+            2.25,
+            0.4000000059604645,
+            -5.75
+          ],
+          "size": [
+            1.2000000476837158,
+            0.800000011920929,
+            0.6000000238418579
+          ],
+          "fittingMaterialBoundsCenter": [
+            2.25,
+            0.590749979019165,
+            -5.6707499995827675
+          ],
+          "fittingMaterialDirectionDeltaZ": 0.07925000041723251,
+          "lowerGroups": [
+            {
+              "rawSignX": 1,
+              "vertexCount": 288,
+              "rawCenter": [
+                0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                1.9600000083446503,
+                0.5169999897480011,
+                -5.725000001490116
+              ],
+              "modelRelativePlanXZ": [
+                -0.28999999165534973,
+                0.02499999850988388
+              ]
+            },
+            {
+              "rawSignX": -1,
+              "vertexCount": 288,
+              "rawCenter": [
+                -0.28999999165534973,
+                0.5169999897480011,
+                -0.02499999850988388
+              ],
+              "worldCenter": [
+                2.5399999916553497,
+                0.5169999897480011,
+                -5.725000001490116
+              ],
+              "modelRelativePlanXZ": [
+                0.28999999165534973,
+                0.02499999850988388
+              ]
+            }
+          ],
+          "roles": {
+            "Dark polypropylene king drain fitting": 600,
+            "Satin stainless basin interior": 672,
+            "Satin SUS430 stainless sink and shelf": 992,
+            "SUS304 legs adjusters and drain trim": 1112
+          },
+          "triangles": 3376
+        },
+        "rawSha256": "75f4b860f040544f3d1bfac02de54e820e7821fbf427c171da07be4306089f3d"
+      }
+    ]
+  }
+}
