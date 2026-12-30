@@ -1,0 +1,342 @@
+{
+  "status": "PASS_READONLY_EAST34_NATIVE_STATIC_DIAGNOSTIC_ONLY_REQUIREMENT_UNFULFILLED",
+  "nativeSHA256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+  "currentRegisteredLedgerSHA256": "000e405b6db84dd77c8b966c7c4c92d5ad164e8ff5a6692c9dd9e90df83ec369",
+  "registeredRows": 157,
+  "backlogRows": 68,
+  "backlogGit": "d9e6f12924aeeb8453f4ca85080406f5fb436edf",
+  "backlogSHA256": "024706e115c84d7ce2a981236a54c8f66288be556ed35507be4bf4296964153d",
+  "requirement": {
+    "key": "milk",
+    "label": "乳製品保冷",
+    "priority": "P0",
+    "backlogIds": [
+      "BL-010",
+      "BL-014"
+    ],
+    "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+    "state": "unplaced-reference",
+    "sizeBasis": "設計仮予約寸法（製品寸法ではない）"
+  },
+  "placementCountsMatchingP0VariantsAndExisting": {
+    "hoshizaki-rts90std-front459": 0,
+    "hoshizaki-rt150mncj-handle626": 0,
+    "hoshizaki-rt120mncgml": 1
+  },
+  "otherFloorFixtureCount": 28,
+  "nativeSupportChildCount": 0,
+  "nativeUtilityEntryCount": 0,
+  "existingRT120": {
+    "fixture": {
+      "id": "fixture-fictional-cafe-morning-light-cold-table-reference",
+      "name": "RT-120MNCG-ML 冷蔵コールドテーブル（取手込D626・閉扉）",
+      "kind": "custom",
+      "levelId": "level_ground",
+      "assetPresetId": "hoshizaki-rt120mncgml",
+      "manufacturer": "ホシザキ",
+      "model": "RT-120MNCG-ML",
+      "sourceUrl": "https://www.hoshizaki.co.jp/dimensions/RT-120MNCG-ML_D22287.PDF#page=1",
+      "shapeKey": "cold-worktable-closed",
+      "placementMode": "floor",
+      "x": 4.75,
+      "y": 0.25,
+      "width": 1.2,
+      "depth": 0.626,
+      "height": 0.8,
+      "rotation": 0,
+      "color": "#a6b0b3",
+      "fixtureTypeId": "type-fixture-fictional-cafe-morning-light-cold-table-reference",
+      "phase": "new",
+      "locked": false
+    },
+    "authoredTypeFrontClearanceMm": 900,
+    "authoredTypeSideClearanceMm": 100,
+    "sourceClosedNominalMm": [
+      1200,
+      600,
+      800
+    ],
+    "sourceClosedReferenceMm": [
+      1200,
+      626,
+      800
+    ],
+    "sourceOpenTotalDepthMm": 1007,
+    "sourceOneSideProjectionMm": 146,
+    "sourceReferenceVolumeLitres": 245,
+    "sourceAdjustableTemperatureC": [
+      -3,
+      12
+    ],
+    "rawNearSHA256": "807cd04e8f52a852620196042e3b391fbf087951faaf7ab3d270c92e98778921",
+    "actualRawGeometry": {
+      "positionsBoundsMm": [
+        [
+          -600.000024,
+          0.0,
+          -313.000023
+        ],
+        [
+          600.000024,
+          799.999952,
+          312.999994
+        ]
+      ],
+      "rawRoles": {
+        "door": {
+          "minMm": [
+            -279.000014,
+            128.999978,
+            234.000012
+          ],
+          "maxMm": [
+            559.000015,
+            751.999974,
+            287.0
+          ],
+          "triangles": 216
+        },
+        "doorGasket": {
+          "minMm": [
+            -599.799991,
+            0.0,
+            -312.80002
+          ],
+          "maxMm": [
+            575.999975,
+            751.999974,
+            287.0
+          ],
+          "triangles": 428
+        },
+        "handle": {
+          "minMm": [
+            -599.999964,
+            196.999997,
+            -312.999994
+          ],
+          "maxMm": [
+            435.000002,
+            713.999987,
+            312.999994
+          ],
+          "triangles": 1020
+        },
+        "worktop": {
+          "minMm": [
+            -600.000024,
+            99.999994,
+            -313.000023
+          ],
+          "maxMm": [
+            600.000024,
+            799.999952,
+            287.0
+          ],
+          "triangles": 276
+        }
+      },
+      "triangles": 1940,
+      "rootMetadata": {
+        "assetId": "hoshizaki-rt120mncgml",
+        "revision": "0.1.2",
+        "lod": "near",
+        "fidelity": "Independent exterior approximation, static doors",
+        "manufacturerEndorsement": false,
+        "doorState": "closed",
+        "nominalCavityMm": "840x441x604",
+        "catalogBodyDepthMm": 600,
+        "handleProjectionMm": 26,
+        "placementMode": "floor"
+      }
+    },
+    "sourceDrawingURL": "https://www.hoshizaki.co.jp/dimensions/RT-120MNCG-ML_D22287.PDF#page=1",
+    "sourceDrawingId": "D22287 / created 2018-10-23, revision 2023-05-21",
+    "sourceAirflow": "manufacturer drawing shows rear/side exhaust and machine region front intake/exhaust; exact site handling unknown",
+    "closedRearToNorthFootprintBoundaryBmm": 250,
+    "northWallAuthored": false,
+    "actualNorthWallAndTrimDistanceUnknown": true,
+    "closedLeftFixtureXGapMm": 750,
+    "closedRightFixtureXGapMm": 250,
+    "oldOpenOutsideNorthMm": 131,
+    "oldFrontAuthoredStripOutsideNorthMm": 650,
+    "BSourceOpenFrontYmm": 1257,
+    "BFrontStripEndYmm": 1776
+  },
+  "A_B_static": [
+    {
+      "label": "A_current",
+      "rotationDeg": 0,
+      "frontDirectionApp": "-Y",
+      "closedBoxMm": [
+        4750.0,
+        250.0,
+        1200.0,
+        626.0
+      ],
+      "closedOutsideFootprintMm2": 0.0,
+      "closedOverlaps": [],
+      "conservativeOpenBoxMm": [
+        4604.0,
+        -131.0,
+        1492.0,
+        1007.0
+      ],
+      "openOutsideFootprintMm2": 195452.0,
+      "openOutsideKitchenMm2": 195452.0,
+      "openOverlaps": [],
+      "authoredFrontClearanceStripMm": [
+        4750.0,
+        -650.0,
+        1200.0,
+        900.0
+      ],
+      "stripOutsideFootprintMm2": 780000.0,
+      "stripOutsideKitchenMm2": 780000.0,
+      "stripOverlaps": []
+    },
+    {
+      "label": "B_rotation_only_hypothesis",
+      "rotationDeg": 180,
+      "frontDirectionApp": "+Y",
+      "closedBoxMm": [
+        4750.0,
+        250.0,
+        1200.0,
+        626.0
+      ],
+      "closedOutsideFootprintMm2": 0.0,
+      "closedOverlaps": [],
+      "conservativeOpenBoxMm": [
+        4604.0,
+        250.0,
+        1492.0,
+        1007.0
+      ],
+      "openOutsideFootprintMm2": 0.0,
+      "openOutsideKitchenMm2": 0.0,
+      "openOverlaps": [],
+      "authoredFrontClearanceStripMm": [
+        4750.0,
+        876.0,
+        1200.0,
+        900.0
+      ],
+      "stripOutsideFootprintMm2": 0.0,
+      "stripOutsideKitchenMm2": 0.0,
+      "stripOverlaps": []
+    }
+  ],
+  "optionalRegisteredRTS90": {
+    "presetId": "hoshizaki-rts90std-front459",
+    "rotationDegHypothetical": 180,
+    "closedAabbMm": [
+      6900.0,
+      250.0,
+      900.0,
+      459.0
+    ],
+    "outsideFootprintMm2": 0.0,
+    "outsideKitchenMm2": 0.0,
+    "overlaps": [],
+    "nearbySSBClosedFaceGapXmm": 215.0,
+    "eastNominalWallInnerFaceGapXmm": 1120.0,
+    "frontOperationUnknown": true,
+    "milkSpecificUseUnconfirmed": true,
+    "rawNearSHA256": "e1e1e298b2189ca1edc0df56f2ef1a33ba174ea2bd3c51304c6aabeb847bcbfb",
+    "actualRawGeometry": {
+      "positionsBoundsMm": [
+        [
+          -449.999988,
+          0.0,
+          -229.499996
+        ],
+        [
+          449.999988,
+          800.000012,
+          229.499996
+        ]
+      ],
+      "rawRoles": {
+        "body": {
+          "minMm": [
+            -449.999988,
+            0.0,
+            -229.499996
+          ],
+          "maxMm": [
+            449.999988,
+            759.949982,
+            229.499996
+          ],
+          "triangles": 1344
+        },
+        "glass-left": {
+          "minMm": [
+            -213.0,
+            157.000005,
+            224.5
+          ],
+          "maxMm": [
+            73.5,
+            731.000006,
+            224.5
+          ],
+          "triangles": 2
+        },
+        "glass-right": {
+          "minMm": [
+            95.5,
+            157.000005,
+            208.499998
+          ],
+          "maxMm": [
+            381.999999,
+            731.000006,
+            208.499998
+          ],
+          "triangles": 2
+        },
+        "steel": {
+          "minMm": [
+            -449.999988,
+            759.99999,
+            -229.499996
+          ],
+          "maxMm": [
+            449.999988,
+            800.000012,
+            220.500007
+          ],
+          "triangles": 36
+        }
+      },
+      "triangles": 1384,
+      "rootMetadata": {
+        "assetId": "hoshizaki-rts90std-front459",
+        "revision": "0.1.2",
+        "lod": "near",
+        "placementMode": "floor",
+        "supportSurface": false,
+        "manufacturerEndorsement": false,
+        "nominalWidthMm": 900,
+        "nominalDepthMm": 450,
+        "nominalHeightMm": 800,
+        "frontProjectionReferenceMm": 9,
+        "staticClosedSlidingDoors": true,
+        "appearance": "illustrative-unverified",
+        "installation": "unverified"
+      }
+    },
+    "sourceDrawingURL": "https://www.hoshizaki.co.jp/dimensions/RTS-90STD_D27314.PDF#page=1",
+    "sourceConfidence": "existing ledger official D27314 2019-10-04 archived exact size, current official browser redirected maintenance; not newly reverified"
+  },
+  "scope": "No actual runtime rotation or placement, no new Native or model, no route/operation/installation or cost claim. BL010/014 requirement not fulfilled. 900mm authored clearance is current fixtureType field, not regulation or manufacturer clearance. A north boundary is floor plan footprint, not authored north wall.",
+  "recommendedNext": "Reuse existing RT120 orientation-only actual native helper when separately resource-approved; keep plan milk requirement unresolved until dedicated refrigeration role, usable temperature, capacity and hygiene verified. Consider registered RTS90 only if independent additional unit required; no new model or automatic quantity.",
+  "originalNativeUnchanged": true,
+  "physicalApproved": false,
+  "routeApproved": false,
+  "actualRuntimeRotation": false,
+  "newNative": false,
+  "newModel": false
+}
