@@ -1,0 +1,30 @@
+/** Separate dense drawing-set candidate, never a PlanSvgOptions field.
+ * Original single-sheet API still throws its precise density error. */
+export const DENSE_SET_ZONE_HOLD_V1='製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）';
+export interface DenseSetPrimaryObservationV1 {
+ projectId:string;levelId:string;revision:string;drawingNumber:string;scale:PlanDrawingScaleResolution;
+ commonPrefix:string;panel:{x:number;y:number;width:number;height:number};
+ wallPhaseLengthM:Readonly<Record<ProjectPhase,number>>;
+ zones:ReadonlyArray<{rowId:string;id:string;number:number;name:string;kind:Zone['kind'];xM:number;yM:number;widthM:number;depthM:number;areaM2:number;labelPresent:boolean}>;
+ openings:ReadonlyArray<{rowId:string;id:string;mark:string;name:string;hostWallId:string;kind:Opening['kind'];widthM:number;heightM:number;offsetM:number;sillM:number;operation:string;handing:string;ordinaryOperation:string;ordinarySourceText:string;variant:string;leafCount:number;opensToward:string|null;placedWidthM:number;placedCenterOffsetM:number}>;
+}
+export type DenseSetPageLinkV1=Readonly<{sheetNumber:string;sheetId:string;kind:'zones'|'openings';sha256:string;rowIds:readonly string[]}>;
+type DenseSetContextV1={observe?:(x:DenseSetPrimaryObservationV1)=>void;linked?:{expected:DenseSetPrimaryObservationV1;sourceSHA256:string;pages:readonly DenseSetPageLinkV1[]}};
+function denseSetOptionsV1(document:FloorplanDocument,levelId:string,mode:PlanDrawingScaleMode):PlanSvgOptions {
+ if((mode!=='jis'&&mode!=='fit')||document.levels.length!==1||document.levels[0]?.id!==levelId||document.underlays.length||document.ceilings.length||document.verticalConnections.length)
+  throw Error('dense-set-unsupported-scope');
+ return {levelId,drawingScaleMode:mode,respectLayerVisibility:false};
+}
+export function observeDenseSetPrimaryV1(document:FloorplanDocument,levelId:string,mode:PlanDrawingScaleMode):DenseSetPrimaryObservationV1|null {
+ const options=denseSetOptionsV1(document,levelId,mode);
+ let observed:DenseSetPrimaryObservationV1|null=null;
+ try {buildPlanSvgInternal(document,options,undefined,{observe:x=>{observed=x;}});return null;}
+ catch(e){if(!(e instanceof Error)||e.message!==DENSE_SET_ZONE_HOLD_V1)throw e;}
+ if(!observed)throw Error('dense-set-missing-observation');
+ return observed;
+}
+export function buildDenseSetPrimaryV1(document:FloorplanDocument,levelId:string,mode:PlanDrawingScaleMode,expected:DenseSetPrimaryObservationV1,sourceSHA256:string,pages:readonly DenseSetPageLinkV1[]):string {
+ const options=denseSetOptionsV1(document,levelId,mode),observed=observeDenseSetPrimaryV1(document,levelId,mode);
+ if(!observed||JSON.stringify(observed)!==JSON.stringify(expected))throw Error('dense-set-observation-changed');
+ return buildPlanSvgInternal(document,options,undefined,{linked:{expected,sourceSHA256,pages}});
+}
