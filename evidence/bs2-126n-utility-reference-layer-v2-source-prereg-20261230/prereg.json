@@ -1,0 +1,90 @@
+{
+  "status": "V2_SOURCE_ONLY_NOT_EXECUTED_NO_RUNTIME_IMPORTS",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "manufacturerSource": "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS2-126N.pdf#page=1",
+  "priorV1ExactReadback": {
+    "core": "3ef5ea56b8c63863228cf41f4cbcf5049d2c1d01",
+    "ui": "ef20108462ef323956402e53755b8dad0df07df5",
+    "test": "69b8921cfebdb096b15f7f4aa144b5780f781dff",
+    "allExact": true,
+    "noEdits": true
+  },
+  "files": {
+    "utilityReferencePointLayerV2.ts": "b68ab4db8c3a947a459a8a5d674303597425fdc11067b952a96c8f96a8d6a4ff",
+    "UtilityReferenceLayerV2.tsx": "5cba0c87a54a07ea19237f428faaafa16b5329a76a99e249f84a71213045f3bc",
+    "UtilityReferenceLayerV2.test.tsx": "3196eff4f657351e826830693ac78e65cc8808b7b2b97dcd00ccc0fad8673306",
+    "audit.py": "da518290a4ed48a6a98462f49632618e7d34730a83097a0cb64e634e6dc0122b",
+    "receipt.json": "ebcd7e12ebd94276944ad84357214c2217e194364032e925dc457f4e24d11a35",
+    "sink-source-cg-reference.svg": "7f0b72c31085b96ffc0d9909b27acacd234285b56f48852e385bdbc99327c276"
+  },
+  "observation": {
+    "memAvailableKiB": 4425744,
+    "workspaceFreeBytes": 349990912,
+    "tmpFreeBytes": 1403944960,
+    "sourceAdvisoryGatePass": false,
+    "copiedWorkspaceGatePass": false
+  },
+  "resourceGate": {
+    "memAvailableKiBMin": 4500000,
+    "workspaceFreeBytesMin": 419430400,
+    "sourceExecution": false,
+    "oldDistinctNativeWorkerGateUnchanged": true
+  },
+  "sourceAudit": {
+    "actualReadOnlyPython": true,
+    "sourceDrawing": "07276 / 2018.8",
+    "officialLocalMm": [
+      [
+        310,
+        355
+      ],
+      [
+        890,
+        355
+      ]
+    ],
+    "cgProxyLocalMm": [
+      [
+        310,
+        325
+      ],
+      [
+        890,
+        325
+      ]
+    ],
+    "deltaMm": 30,
+    "rawNearSHA": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+    "rawNearBytes": 173480,
+    "rawTriangles": 3376,
+    "rawMaterialRoles": 4,
+    "sourceWaterInletUnknown": true,
+    "zUnknown": true,
+    "actualConnection": false
+  },
+  "testPrereg": {
+    "actualPinnedSourceSnapshotChecks": 4,
+    "additionalTests": 4,
+    "scope": "East34 B2 / YORU historical / MUGI HR candidate / HIBIKI 2-rotation candidate (not public). Test source-only exact input SHA; coordinates all, 180/arbitrary rotation, fail closed, V1 JWE/non-BS2 structural and SSR exact parity, no default marker, scope lease and low zoom, official source markers and separate CG rings; no write."
+  },
+  "restoreV2Paths": [
+    "src/lib/utilityReferencePointLayerV2.ts",
+    "src/components/UtilityReferenceLayerV2.tsx",
+    "src/components/UtilityReferenceLayerV2.test.tsx"
+  ],
+  "distinctV1DependencyPaths": [
+    "src/lib/utilityReferencePointLayerV1.ts",
+    "src/components/UtilityReferenceLayerV1.tsx"
+  ],
+  "inverse": "No V1 file edits; V2 wrapper delegates all non-BS2 output to V1 exactly, removal of three V2 files restores prior standalone source set. Future integration opt-in only with separate A0/B/A1 tests, no runtime change now.",
+  "futureGates": [
+    "Targeted TS/Vitest, App+Node TSC only if resource gates met",
+    "V1 tests and V2 tests exact source staged separately",
+    "Current native source and candidate raw SHA immutability, normal JSON/CSV/SVG/DXF/GLB/ZIP/analysis warning count byte parity",
+    "Browser 1440/390/320 keyboard/touch progressive disclosure & non-hit overlay, no state persistence or auto-connection",
+    "Default OFF and source dependency exact; no model correction, no utility network, no price/history/export mutation"
+  ]
+}
