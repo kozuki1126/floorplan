@@ -1,0 +1,1079 @@
+{
+  "status": "PASS_HEADLESS_TWO_SEQUENTIAL_ORIENTATIONS_NATIVE_ISOLATED_GLB_JIS_FIT_H1_HOLD_PRESERVED",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "sourceNativeSha256": "f5274f5a457b04b7b70ccdb167a4721e80625dc292ddc6198e426c721e756be7",
+  "fixtureIds": [
+    "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+    "fixture-fictional-mini-super-hibiki-20261227-chilled-2"
+  ],
+  "actualBrowser": false,
+  "actualFullSceneGlb": false,
+  "multiSelectionUi": false,
+  "actualRoute": false,
+  "physical": false,
+  "airflow": false,
+  "files": {
+    "hibiki-A0-native.json": {
+      "bytes": 55797,
+      "sha256": "f5274f5a457b04b7b70ccdb167a4721e80625dc292ddc6198e426c721e756be7"
+    },
+    "hibiki-B-native.json": {
+      "bytes": 55799,
+      "sha256": "505e0d131affad65c38056d081c84d64799442edd479c6aed32bd8d9348544ca"
+    },
+    "hibiki-A1-native.json": {
+      "bytes": 55797,
+      "sha256": "f5274f5a457b04b7b70ccdb167a4721e80625dc292ddc6198e426c721e756be7"
+    },
+    "hibiki-A0-fixture.csv": {
+      "bytes": 15523,
+      "sha256": "483087553d0b24dc58a033736619b53f870b68e24aeddbc071ca0cbe96078cad"
+    },
+    "hibiki-A0-plan.dxf": {
+      "bytes": 82672,
+      "sha256": "e69eb94bc33124060aff268e8d266c2427ab6fd9b0a72dc08f090120a097f5c4"
+    },
+    "hibiki-B-fixture.csv": {
+      "bytes": 15525,
+      "sha256": "cebc3a0cfade1fe1987544a7e4cfaa00d7c930410e3dd12d590cae302e9ac657"
+    },
+    "hibiki-B-plan.dxf": {
+      "bytes": 82672,
+      "sha256": "6b830ce9f328739ad44abf26dbbbf990df4009b2538d685909f6d8494def3a9a"
+    },
+    "hibiki-A1-fixture.csv": {
+      "bytes": 15523,
+      "sha256": "483087553d0b24dc58a033736619b53f870b68e24aeddbc071ca0cbe96078cad"
+    },
+    "hibiki-A1-plan.dxf": {
+      "bytes": 82672,
+      "sha256": "e69eb94bc33124060aff268e8d266c2427ab6fd9b0a72dc08f090120a097f5c4"
+    },
+    "hibiki-A0-sar1-isolated.glb": {
+      "bytes": 72240,
+      "sha256": "e2404cd8db4ad341625d8c4fd75b2f12f0884962d4fb7df866690dabe1e407c0"
+    },
+    "hibiki-B-sar1-isolated.glb": {
+      "bytes": 72240,
+      "sha256": "d6c6f41a8e6cf39e4eced2ebdc945833f6f154899aa956739b1ef77c12f2b81e"
+    },
+    "hibiki-A1-sar1-isolated.glb": {
+      "bytes": 72240,
+      "sha256": "e2404cd8db4ad341625d8c4fd75b2f12f0884962d4fb7df866690dabe1e407c0"
+    },
+    "hibiki-A0-sar2-isolated.glb": {
+      "bytes": 72236,
+      "sha256": "11e0b6f78404fd4189779d59436b042c043176c9befc8be9d75a8e370744323d"
+    },
+    "hibiki-B-sar2-isolated.glb": {
+      "bytes": 72240,
+      "sha256": "39f5c52dd3ef48026eb09a316aae1422671b02105c8c9202fb11a9da480e2cb3"
+    },
+    "hibiki-A1-sar2-isolated.glb": {
+      "bytes": 72236,
+      "sha256": "11e0b6f78404fd4189779d59436b042c043176c9befc8be9d75a8e370744323d"
+    }
+  },
+  "history": {
+    "actualSequentialPlannerCalls": 2,
+    "actualReducerCommits": 2,
+    "undoCount": 2,
+    "redoCount": 2,
+    "intermediateOnlyFirstChanged": true,
+    "multiSelectionUiOperationProven": false,
+    "atomicTwoFixtureCommitClaim": false,
+    "exactFourRotationsVsHistorical": true,
+    "priorMRSandHRPreserved": true
+  },
+  "native": {
+    "A0A1Exact": true,
+    "priorB2RawExact": true,
+    "reopenedAllExact": true
+  },
+  "staticProjection": {
+    "arms": [
+      [
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+          "heading": 90,
+          "bands": [
+            [
+              11750,
+              7500,
+              600,
+              890
+            ],
+            [
+              12350,
+              7500,
+              900,
+              890
+            ],
+            [
+              11750,
+              7400,
+              600,
+              100
+            ],
+            [
+              11750,
+              8390,
+              600,
+              100
+            ]
+          ],
+          "outside": [
+            0,
+            400500,
+            0,
+            0
+          ],
+          "wall": [
+            0,
+            142400,
+            0,
+            0
+          ],
+          "otherArea": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherFloorCount": 27,
+          "wallCount": 5
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+          "heading": 90,
+          "bands": [
+            [
+              11750,
+              9000,
+              600,
+              890
+            ],
+            [
+              12350,
+              9000,
+              900,
+              890
+            ],
+            [
+              11750,
+              8900,
+              600,
+              100
+            ],
+            [
+              11750,
+              9890,
+              600,
+              100
+            ]
+          ],
+          "outside": [
+            0,
+            400500,
+            0,
+            0
+          ],
+          "wall": [
+            0,
+            142400,
+            0,
+            0
+          ],
+          "otherArea": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherFloorCount": 27,
+          "wallCount": 5
+        }
+      ],
+      [
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+          "heading": 270,
+          "bands": [
+            [
+              11750,
+              7500,
+              600,
+              890
+            ],
+            [
+              10850,
+              7500,
+              900,
+              890
+            ],
+            [
+              11750,
+              7400,
+              600,
+              100
+            ],
+            [
+              11750,
+              8390,
+              600,
+              100
+            ]
+          ],
+          "outside": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "wall": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherArea": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherFloorCount": 27,
+          "wallCount": 5
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+          "heading": 270,
+          "bands": [
+            [
+              11750,
+              9000,
+              600,
+              890
+            ],
+            [
+              10850,
+              9000,
+              900,
+              890
+            ],
+            [
+              11750,
+              8900,
+              600,
+              100
+            ],
+            [
+              11750,
+              9890,
+              600,
+              100
+            ]
+          ],
+          "outside": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "wall": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherArea": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherFloorCount": 27,
+          "wallCount": 5
+        }
+      ],
+      [
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+          "heading": 90,
+          "bands": [
+            [
+              11750,
+              7500,
+              600,
+              890
+            ],
+            [
+              12350,
+              7500,
+              900,
+              890
+            ],
+            [
+              11750,
+              7400,
+              600,
+              100
+            ],
+            [
+              11750,
+              8390,
+              600,
+              100
+            ]
+          ],
+          "outside": [
+            0,
+            400500,
+            0,
+            0
+          ],
+          "wall": [
+            0,
+            142400,
+            0,
+            0
+          ],
+          "otherArea": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherFloorCount": 27,
+          "wallCount": 5
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+          "heading": 90,
+          "bands": [
+            [
+              11750,
+              9000,
+              600,
+              890
+            ],
+            [
+              12350,
+              9000,
+              900,
+              890
+            ],
+            [
+              11750,
+              8900,
+              600,
+              100
+            ],
+            [
+              11750,
+              9890,
+              600,
+              100
+            ]
+          ],
+          "outside": [
+            0,
+            400500,
+            0,
+            0
+          ],
+          "wall": [
+            0,
+            142400,
+            0,
+            0
+          ],
+          "otherArea": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "otherFloorCount": 27,
+          "wallCount": 5
+        }
+      ]
+    ],
+    "scope": "author inputs 900mm front /100mm sides only, no manufacturer threshold, operation, ventilation, replenishment route or clearance guarantee; cross prior MRS/HR 80 exact zero and both SAR16 exact zero per arm"
+  },
+  "ordinaryRaw": {
+    "csvA0A1Exact": true,
+    "onlyTwoTargetRowsRotation": true,
+    "dxfA0A1Exact": true,
+    "dxfNonTargetExactOutsideEightLines": true,
+    "rawTargetChangedBoth": true
+  },
+  "jisSvg": {
+    "status": "HOLD",
+    "errors": [
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）"
+    ],
+    "ordinaryOrFitSvgProduced": false
+  },
+  "fitSvg": {
+    "status": "HOLD",
+    "errors": [
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）",
+      "製図表の収容不可：ゾーン表の続き図面が必要です（出力保留）"
+    ],
+    "ordinaryOrFitSvgProduced": false
+  },
+  "privateH1": {
+    "historicalControlExact": true,
+    "allB2B3A1Rejected": true,
+    "newReferenceProduced": false
+  },
+  "helperMarks": {
+    "actualPureHelper": true,
+    "completeSvg": false,
+    "marks": [
+      [
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+          "heading": 90,
+          "frontDelta": [
+            0.14949999999999974,
+            -9.15423482362645e-18
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+          "heading": 90,
+          "frontDelta": [
+            0.14949999999999974,
+            -9.15423482362645e-18
+          ]
+        }
+      ],
+      [
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+          "heading": 270,
+          "frontDelta": [
+            -0.14949999999999974,
+            2.7462704470879347e-17
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+          "heading": 270,
+          "frontDelta": [
+            -0.14949999999999974,
+            2.7462704470879347e-17
+          ]
+        }
+      ],
+      [
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+          "heading": 90,
+          "frontDelta": [
+            0.14949999999999974,
+            -9.15423482362645e-18
+          ]
+        },
+        {
+          "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+          "heading": 90,
+          "frontDelta": [
+            0.14949999999999974,
+            -9.15423482362645e-18
+          ]
+        }
+      ]
+    ]
+  },
+  "glb": {
+    "fixture-fictional-mini-super-hibiki-20261227-chilled-1": {
+      "sourceSHA": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+      "sourceBytes": 66852,
+      "originalAuthenticated": true,
+      "A0A1Exact": true,
+      "BINExact": true,
+      "onlyOwnerYawMetadata": true,
+      "actualReparse": true,
+      "results": [
+        {
+          "native": {
+            "bounds": [
+              [
+                5.349999988079071,
+                0,
+                -0.6999999928474425
+              ],
+              [
+                5.950000011920929,
+                1.5,
+                0.1899999928474428
+              ]
+            ],
+            "center": [
+              5.65,
+              0.75,
+              -0.2549999999999999
+            ],
+            "size": [
+              0.6000000238418579,
+              1.5,
+              0.8899999856948853
+            ],
+            "glassCenters": [
+              [
+                5.721999996900559,
+                0.92494997382164,
+                0.16750001430511482
+              ],
+              [
+                5.721999996900559,
+                0.92494997382164,
+                -0.6775000143051146
+              ]
+            ],
+            "frontWitnessDeltaX": 0.07199999690055847,
+            "roles": {
+              "White baked painted steel body": 252,
+              "Dark intake recess and OFF cues": 266,
+              "Illustrative translucent side glass": 4,
+              "Satin shelf fascia and hardware": 720
+            },
+            "triangles": 1242,
+            "glassPanes": 2
+          },
+          "reopened": {
+            "bounds": [
+              [
+                5.349999988079071,
+                0,
+                -0.6999999928474425
+              ],
+              [
+                5.950000011920929,
+                1.5,
+                0.1899999928474428
+              ]
+            ],
+            "center": [
+              5.65,
+              0.75,
+              -0.2549999999999999
+            ],
+            "size": [
+              0.6000000238418579,
+              1.5,
+              0.8899999856948853
+            ],
+            "glassCenters": [
+              [
+                5.721999996900559,
+                0.92494997382164,
+                0.16750001430511482
+              ],
+              [
+                5.721999996900559,
+                0.92494997382164,
+                -0.6775000143051146
+              ]
+            ],
+            "frontWitnessDeltaX": 0.07199999690055847,
+            "roles": {
+              "White baked painted steel body": 252,
+              "Dark intake recess and OFF cues": 266,
+              "Illustrative translucent side glass": 4,
+              "Satin shelf fascia and hardware": 720
+            },
+            "triangles": 1242,
+            "glassPanes": 2
+          },
+          "rawSha256": "e2404cd8db4ad341625d8c4fd75b2f12f0884962d4fb7df866690dabe1e407c0"
+        },
+        {
+          "native": {
+            "bounds": [
+              [
+                5.349999988079071,
+                0,
+                -0.6999999928474425
+              ],
+              [
+                5.950000011920929,
+                1.5,
+                0.1899999928474428
+              ]
+            ],
+            "center": [
+              5.65,
+              0.75,
+              -0.2549999999999999
+            ],
+            "size": [
+              0.6000000238418579,
+              1.5,
+              0.8899999856948853
+            ],
+            "glassCenters": [
+              [
+                5.578000003099442,
+                0.92494997382164,
+                -0.6775000143051146
+              ],
+              [
+                5.578000003099442,
+                0.92494997382164,
+                0.16750001430511488
+              ]
+            ],
+            "frontWitnessDeltaX": -0.07199999690055847,
+            "roles": {
+              "White baked painted steel body": 252,
+              "Dark intake recess and OFF cues": 266,
+              "Illustrative translucent side glass": 4,
+              "Satin shelf fascia and hardware": 720
+            },
+            "triangles": 1242,
+            "glassPanes": 2
+          },
+          "reopened": {
+            "bounds": [
+              [
+                5.349999988079071,
+                0,
+                -0.6999999928474425
+              ],
+              [
+                5.950000011920929,
+                1.5,
+                0.1899999928474428
+              ]
+            ],
+            "center": [
+              5.65,
+              0.75,
+              -0.2549999999999999
+            ],
+            "size": [
+              0.6000000238418579,
+              1.5,
+              0.8899999856948853
+            ],
+            "glassCenters": [
+              [
+                5.578000003099442,
+                0.92494997382164,
+                -0.6775000143051146
+              ],
+              [
+                5.578000003099442,
+                0.92494997382164,
+                0.16750001430511488
+              ]
+            ],
+            "frontWitnessDeltaX": -0.07199999690055847,
+            "roles": {
+              "White baked painted steel body": 252,
+              "Dark intake recess and OFF cues": 266,
+              "Illustrative translucent side glass": 4,
+              "Satin shelf fascia and hardware": 720
+            },
+            "triangles": 1242,
+            "glassPanes": 2
+          },
+          "rawSha256": "d6c6f41a8e6cf39e4eced2ebdc945833f6f154899aa956739b1ef77c12f2b81e"
+        },
+        {
+          "native": {
+            "bounds": [
+              [
+                5.349999988079071,
+                0,
+                -0.6999999928474425
+              ],
+              [
+                5.950000011920929,
+                1.5,
+                0.1899999928474428
+              ]
+            ],
+            "center": [
+              5.65,
+              0.75,
+              -0.2549999999999999
+            ],
+            "size": [
+              0.6000000238418579,
+              1.5,
+              0.8899999856948853
+            ],
+            "glassCenters": [
+              [
+                5.721999996900559,
+                0.92494997382164,
+                0.16750001430511482
+              ],
+              [
+                5.721999996900559,
+                0.92494997382164,
+                -0.6775000143051146
+              ]
+            ],
+            "frontWitnessDeltaX": 0.07199999690055847,
+            "roles": {
+              "White baked painted steel body": 252,
+              "Dark intake recess and OFF cues": 266,
+              "Illustrative translucent side glass": 4,
+              "Satin shelf fascia and hardware": 720
+            },
+            "triangles": 1242,
+            "glassPanes": 2
+          },
+          "reopened": {
+            "bounds": [
+              [
+                5.349999988079071,
+                0,
+                -0.6999999928474425
+              ],
+              [
+                5.950000011920929,
+                1.5,
+                0.1899999928474428
+              ]
+            ],
+            "center": [
+              5.65,
+              0.75,
+              -0.2549999999999999
+            ],
+            "size": [
+              0.6000000238418579,
+              1.5,
+              0.8899999856948853
+            ],
+            "glassCenters": [
+              [
+                5.721999996900559,
+                0.92494997382164,
+                0.16750001430511482
+              ],
+              [
+                5.721999996900559,
+                0.92494997382164,
+                -0.6775000143051146
+              ]
+            ],
+            "frontWitnessDeltaX": 0.07199999690055847,
+            "roles": {
+              "White baked painted steel body": 252,
+              "Dark intake recess and OFF cues": 266,
+              "Illustrative translucent side glass": 4,
+              "Satin shelf fascia and hardware": 720
+            },
+            "triangles": 1242,
+            "glassPanes": 2
+          },
+          "rawSha256": "e2404cd8db4ad341625d8c4fd75b2f12f0884962d4fb7df866690dabe1e407c0"
+        }
+      ]
+    },
+    "fixture-fictional-mini-super-hibiki-20261227-chilled-2": {
+      "sourceSHA": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+      "sourceBytes": 66852,
+      "originalAuthenticated": true,
+      "A0A1Exact": true,
+      "BINExact": true,
+      "onlyOwnerYawMetadata": true,
+      "actualReparse": true,
+      "results": [
+        {
+          "native": {
+            "bounds": [
+              [
+                5.349999988079071,
+                0,
+                0.8000000071525584
+              ],
+              [
+                5.950000011920929,
+                1.5,
+                1.6899999928474436
+              ]
+            ],
+            "center": [
+              5.65,
+              0.75,
+              1.245000000000001
+            ],
+            "size": [
+              0.6000000238418579,
+              1.5,
+              0.8899999856948853
+            ],
+            "glassCenters": [
+              [
+                5.721999996900559,
+                0.92494997382164,
+                1.6675000143051157
+              ],
+              [
+                5.721999996900559,
+                0.92494997382164,
+                0.8224999856948862
+              ]
+            ],
+            "frontWitnessDeltaX": 0.07199999690055847,
+            "roles": {
+              "White baked painted steel body": 252,
+              "Dark intake recess and OFF cues": 266,
+              "Illustrative translucent side glass": 4,
+              "Satin shelf fascia and hardware": 720
+            },
+            "triangles": 1242,
+            "glassPanes": 2
+          },
+          "reopened": {
+            "bounds": [
+              [
+                5.349999988079071,
+                0,
+                0.8000000071525584
+              ],
+              [
+                5.950000011920929,
+                1.5,
+                1.6899999928474436
+              ]
+            ],
+            "center": [
+              5.65,
+              0.75,
+              1.245000000000001
+            ],
+            "size": [
+              0.6000000238418579,
+              1.5,
+              0.8899999856948853
+            ],
+            "glassCenters": [
+              [
+                5.721999996900559,
+                0.92494997382164,
+                1.6675000143051157
+              ],
+              [
+                5.721999996900559,
+                0.92494997382164,
+                0.8224999856948862
+              ]
+            ],
+            "frontWitnessDeltaX": 0.07199999690055847,
+            "roles": {
+              "White baked painted steel body": 252,
+              "Dark intake recess and OFF cues": 266,
+              "Illustrative translucent side glass": 4,
+              "Satin shelf fascia and hardware": 720
+            },
+            "triangles": 1242,
+            "glassPanes": 2
+          },
+          "rawSha256": "11e0b6f78404fd4189779d59436b042c043176c9befc8be9d75a8e370744323d"
+        },
+        {
+          "native": {
+            "bounds": [
+              [
+                5.349999988079071,
+                0,
+                0.8000000071525584
+              ],
+              [
+                5.950000011920929,
+                1.5,
+                1.6899999928474436
+              ]
+            ],
+            "center": [
+              5.65,
+              0.75,
+              1.245000000000001
+            ],
+            "size": [
+              0.6000000238418579,
+              1.5,
+              0.8899999856948853
+            ],
+            "glassCenters": [
+              [
+                5.578000003099442,
+                0.92494997382164,
+                0.8224999856948862
+              ],
+              [
+                5.578000003099442,
+                0.92494997382164,
+                1.6675000143051157
+              ]
+            ],
+            "frontWitnessDeltaX": -0.07199999690055847,
+            "roles": {
+              "White baked painted steel body": 252,
+              "Dark intake recess and OFF cues": 266,
+              "Illustrative translucent side glass": 4,
+              "Satin shelf fascia and hardware": 720
+            },
+            "triangles": 1242,
+            "glassPanes": 2
+          },
+          "reopened": {
+            "bounds": [
+              [
+                5.349999988079071,
+                0,
+                0.8000000071525584
+              ],
+              [
+                5.950000011920929,
+                1.5,
+                1.6899999928474436
+              ]
+            ],
+            "center": [
+              5.65,
+              0.75,
+              1.245000000000001
+            ],
+            "size": [
+              0.6000000238418579,
+              1.5,
+              0.8899999856948853
+            ],
+            "glassCenters": [
+              [
+                5.578000003099442,
+                0.92494997382164,
+                0.8224999856948862
+              ],
+              [
+                5.578000003099442,
+                0.92494997382164,
+                1.6675000143051157
+              ]
+            ],
+            "frontWitnessDeltaX": -0.07199999690055847,
+            "roles": {
+              "White baked painted steel body": 252,
+              "Dark intake recess and OFF cues": 266,
+              "Illustrative translucent side glass": 4,
+              "Satin shelf fascia and hardware": 720
+            },
+            "triangles": 1242,
+            "glassPanes": 2
+          },
+          "rawSha256": "39f5c52dd3ef48026eb09a316aae1422671b02105c8c9202fb11a9da480e2cb3"
+        },
+        {
+          "native": {
+            "bounds": [
+              [
+                5.349999988079071,
+                0,
+                0.8000000071525584
+              ],
+              [
+                5.950000011920929,
+                1.5,
+                1.6899999928474436
+              ]
+            ],
+            "center": [
+              5.65,
+              0.75,
+              1.245000000000001
+            ],
+            "size": [
+              0.6000000238418579,
+              1.5,
+              0.8899999856948853
+            ],
+            "glassCenters": [
+              [
+                5.721999996900559,
+                0.92494997382164,
+                1.6675000143051157
+              ],
+              [
+                5.721999996900559,
+                0.92494997382164,
+                0.8224999856948862
+              ]
+            ],
+            "frontWitnessDeltaX": 0.07199999690055847,
+            "roles": {
+              "White baked painted steel body": 252,
+              "Dark intake recess and OFF cues": 266,
+              "Illustrative translucent side glass": 4,
+              "Satin shelf fascia and hardware": 720
+            },
+            "triangles": 1242,
+            "glassPanes": 2
+          },
+          "reopened": {
+            "bounds": [
+              [
+                5.349999988079071,
+                0,
+                0.8000000071525584
+              ],
+              [
+                5.950000011920929,
+                1.5,
+                1.6899999928474436
+              ]
+            ],
+            "center": [
+              5.65,
+              0.75,
+              1.245000000000001
+            ],
+            "size": [
+              0.6000000238418579,
+              1.5,
+              0.8899999856948853
+            ],
+            "glassCenters": [
+              [
+                5.721999996900559,
+                0.92494997382164,
+                1.6675000143051157
+              ],
+              [
+                5.721999996900559,
+                0.92494997382164,
+                0.8224999856948862
+              ]
+            ],
+            "frontWitnessDeltaX": 0.07199999690055847,
+            "roles": {
+              "White baked painted steel body": 252,
+              "Dark intake recess and OFF cues": 266,
+              "Illustrative translucent side glass": 4,
+              "Satin shelf fascia and hardware": 720
+            },
+            "triangles": 1242,
+            "glassPanes": 2
+          },
+          "rawSha256": "11e0b6f78404fd4189779d59436b042c043176c9befc8be9d75a8e370744323d"
+        }
+      ]
+    }
+  }
+}
