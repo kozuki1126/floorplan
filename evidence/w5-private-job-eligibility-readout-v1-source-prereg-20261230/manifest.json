@@ -1,0 +1,50 @@
+{
+  "schema": "floorplan-private-w5-job-eligibility-readout-v1-source-prereg",
+  "state": "SOURCE_ONLY_SYNTAX_NO_RUNTIME_WIRING_OR_EXECUTION",
+  "baseline1504": "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511",
+  "dependencyAdapter": "a032d8c2f1811d0649f14fb3905a0674b79e56da",
+  "dependencyProgress": "8990e87c1e382f2ba4d31e2dadfa0b95293f22ab",
+  "priorQueuePy": "25bdf62588cde48b0ad53976110aaa32e5553095",
+  "priorRawA0A1Git": "3cf2f09f761ffe2297d0418ddb67b1d3f862bccb",
+  "files": {
+    "PREREG.md": {
+      "bytes": 5215,
+      "sha256": "3cfbd1747a090c3d2fc67bddb9285725016c10bd6bdb2e3604c03029a8c61d64",
+      "git": "e9e0a4a0a40f824db45da37b6391373c37eb779b"
+    },
+    "WalkthroughPrivateJobEligibilityReadoutV1.ts": {
+      "bytes": 1694,
+      "sha256": "aeebb68a134717e6970f614aff2283b3fca9e1d11abef3470ea819563b55921e",
+      "git": "633aec5bebb569b564912be6fa41b48a14b470b2"
+    },
+    "privateWalkthroughJobEligibilityV1.test.ts": {
+      "bytes": 7953,
+      "sha256": "57c7c868e1afa173db07e1eee1b0577a620e8b4490615a6dd00189679a9cf501",
+      "git": "22b2230ccb9668afd5d1515d368375456309df7d"
+    },
+    "privateWalkthroughJobEligibilityV1.ts": {
+      "bytes": 5370,
+      "sha256": "aa8c5a7fa6ef4c25b9fc71b45e65f0cc43affe2209beef2403935046e689a48f",
+      "git": "92d49fd29e19e14a9c801e36878c1e432db9339a"
+    }
+  },
+  "inverse": "remove exact 3 additions only; no existing source delta",
+  "syntaxOnly": "3 sources Node 24.24.0 stripTypeScriptTypes and SourceTextModule parse",
+  "testCasesPrepared": 9,
+  "executedTests": 0,
+  "typecheckExecuted": false,
+  "browserExecuted": false,
+  "runtimeIntegrated": false,
+  "trustedTransportImplemented": false,
+  "nativeMutation": false,
+  "frameDispatchAllowed": false,
+  "resumeDispatchAllowed": false,
+  "videoAdmission": false,
+  "actualFinishedFrames": null,
+  "acceptedFrames": null,
+  "memoryGateKiB": 4500000,
+  "workspaceGateBytes": 419430400,
+  "workspaceObservedBytes": 349990912,
+  "preparationMemAvailableKiB": 4381512,
+  "syntaxLastMemAvailableKiB": 3436024
+}
