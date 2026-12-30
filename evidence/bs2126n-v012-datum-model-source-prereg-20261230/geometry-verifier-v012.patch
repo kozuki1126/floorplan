@@ -1,0 +1,36 @@
+--- a/verify_bs2126n_geometry.py
++++ b/verify_bs2126n_geometry.py
+@@ -2,8 +2,10 @@
+ import struct,json,numpy as np
+ from pathlib import Path
+ root=Path(__file__).parent;results=[]
++assert root.name=='bs2-126n-v012-datum-candidate' and not (root/'geometry-validation.json').exists()
+ for lod in ('near','mid','far'):
+  b=(root/f'maruzen-bs2-126n-{lod}.glb').read_bytes();n=struct.unpack_from('<I',b,12)[0];j=json.loads(b[20:20+n]);raw=b[28+n:]
++ assert any(x.get('extras',{}).get('assetId')=='maruzen-bs2-126n' and x.get('extras',{}).get('revision')=='0.1.2' and x.get('extras',{}).get('lod')==lod for x in j['nodes'])
+  def ac(i):
+   x=j['accessors'][i];v=j['bufferViews'][x['bufferView']];dt={5126:'<f4',5123:'<u2',5125:'<u4',5121:'u1'}[x['componentType']];k={'VEC3':3,'SCALAR':1}[x['type']];s=np.dtype(dt).itemsize;return np.ndarray((x['count'],k),dtype=dt,buffer=raw,offset=v.get('byteOffset',0)+x.get('byteOffset',0),strides=(v.get('byteStride',s*k),s))
+  triangles=[];mats=[]
+@@ -26,14 +28,17 @@
+   cx=sx*.2875;dx=sx*.290
+   mouth=b[(b[:,0]*sx>0)&(abs(b[:,1]-.8)<1e-7)]
+   drain=f[(f[:,0]*sx>0)&(f[:,1]<.60)]
+-  depth=[cast([cx+x,.87,z],[0,-1,0])for x in(-.15,0,.15)for z in(-.14,.12)]
++  depth=[cast([cx+x,.87,z],[0,-1,0])for x in(-.15,0,.15)for z in(-.155,.150)]
+   # At a flange ring point, deepest top floor is550 actual.
+-  flange=cast([dx+.047,.87,-.025],[0,-1,0])
+-  through=[cast([dx+x,.87,-.025+z],[0,-1,0])for x,z in((0,0),(.015,0),(0,.015),(-.015,0),(0,-.015))]
++  flange=cast([dx+.047,.87,-.055],[0,-1,0])
++  through=[cast([dx+x,.87,-.055+z],[0,-1,0])for x,z in((0,0),(.015,0),(0,.015),(-.015,0),(0,-.015))]
+   shelf=[cast([cx+x,.30,z],[0,-1,0])for x in(-.12,.12)for z in(-.10,.10)]
+   ext=np.ptp(mouth[:,[0,2]],axis=0)*1000;dr=np.ptp(drain[:,[0,2]],axis=0)*1000
+-  checks={'mouth545x460':bool(np.max(abs(ext-[545,460]))<.01),'fitting186':bool(np.max(abs(dr-[186,186]))<.01),'sixInnerBowlDepthRays':all(v and 549.99<v['surfaceMm'][1]<558.01 and v['material'].startswith('Satin stainless basin') for v in depth),'actualDeepestFlange550':flange is not None and abs(flange['surfaceMm'][1]-550)<.01,'fiveThroughDrainShelfRays':all(v is None for v in through),'fourShelfSupportRays':all(v and abs(v['surfaceMm'][1]-200)<.01 for v in shelf)}
+-  bowls.append({'side':sx,'mouthExtentMm':ext.tolist(),'fittingExtentMm':dr.tolist(),'depthRays':depth,'flange':flange,'through':through,'shelf':shelf,'checks':checks,'pass':all(checks.values())})
++  mouthCenter=(mouth[:,[0,2]].min(0)+mouth[:,[0,2]].max(0))*500
++  drainCenter=(drain[:,[0,2]].min(0)+drain[:,[0,2]].max(0))*500
++  rimFrontRear=np.array([300-mouth[:,2].max()*1000,300+mouth[:,2].min()*1000])
++  checks={'mouthCenterXAndFrontPlusZ30':bool(np.max(abs(mouthCenter-[cx*1000,30]))<.01),'drainCenterXAndRearMinusZ55':bool(np.max(abs(drainCenter-[dx*1000,-55]))<.01),'frontRearRim40and100':bool(np.max(abs(rimFrontRear-[40,100]))<.01),'mouth545x460':bool(np.max(abs(ext-[545,460]))<.01),'fitting186':bool(np.max(abs(dr-[186,186]))<.01),'sixInnerBowlDepthRays':all(v and 549.99<v['surfaceMm'][1]<558.01 and v['material'].startswith('Satin stainless basin') for v in depth),'actualDeepestFlange550':flange is not None and abs(flange['surfaceMm'][1]-550)<.01,'fiveThroughDrainShelfRays':all(v is None for v in through),'fourShelfSupportRays':all(v and abs(v['surfaceMm'][1]-200)<.01 for v in shelf)}
++  bowls.append({'side':sx,'mouthExtentMm':ext.tolist(),'mouthCenterGltfXZmm':mouthCenter.tolist(),'rimFrontRearMm':rimFrontRear.tolist(),'fittingCenterGltfXZmm':drainCenter.tolist(),'fittingExtentMm':dr.tolist(),'depthRays':depth,'flange':flange,'through':through,'shelf':shelf,'checks':checks,'pass':all(checks.values())})
+  divider=[cast([0,.87,z],[0,-1,0])for z in(-.15,0,.15)]
+  joins=[cast([x,.79,z],[0,-1,0])for x in(-.550,.550)for z in(-.277,.277)]
+  checks={'fourStaticLegFasciaBrackets':all(v and abs(v['surfaceMm'][1]-760)<.01 and v['material'].startswith('SUS304') for v in joins),'fourFloorContacts':all(v and abs(v['surfaceMm'][1])<.01 for v in feet),'bothIndependentBowlsNominalAndDrain':all(v['pass']for v in bowls),'threeActualCenterDividerRays800':all(v and abs(v['surfaceMm'][1]-800)<.01 for v in divider)}
