@@ -1,0 +1,216 @@
+{
+  "terminal": "PASS_READ_ONLY_MUGI_B1_BS2_SHADOW_STATIC_ONLY",
+  "B1CurrentSHA": "5505e1c16bf0edde73fce80f63c37664fa033d644b1f292ca3a15c2d44d60846",
+  "historicOriginalSHA": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+  "fixtureCounts": {
+    "total": 30,
+    "floor": 17,
+    "ceilingExcludedFromPlanBodyAudit": 12,
+    "surfaceExcludedFromPlanBodyAudit": 1
+  },
+  "arms": [
+    {
+      "heading": 0,
+      "shadowOnly": false,
+      "bands": {
+        "body": [
+          6450,
+          350,
+          1200,
+          600
+        ],
+        "authorFront": [
+          6450,
+          -550,
+          1200,
+          900
+        ],
+        "authorSideWorldLeft": [
+          6350,
+          350,
+          100,
+          600
+        ],
+        "authorSideWorldRight": [
+          7650,
+          350,
+          100,
+          600
+        ]
+      },
+      "floorOutsideMm2": {
+        "body": 0,
+        "authorFront": 660000,
+        "authorSideWorldLeft": 0,
+        "authorSideWorldRight": 0
+      },
+      "kitchenOutsideMm2": {
+        "body": 0,
+        "authorFront": 900000,
+        "authorSideWorldLeft": 0,
+        "authorSideWorldRight": 0
+      },
+      "wallHits": [
+        [
+          "authorFront",
+          "wall-fictional-bakery-mugi-20261227-rear",
+          192000
+        ]
+      ],
+      "targetOtherBodyAndAuthorCross": [],
+      "targetHRCorrectedBandsCross": [],
+      "allFloorBandPositivePairs": [
+        [
+          "fixture-fictional-bakery-mugi-20261227-cart-a",
+          "body",
+          "fixture-fictional-bakery-mugi-20261227-cart-b",
+          "authorFront",
+          306900
+        ],
+        [
+          "fixture-fictional-bakery-mugi-20261227-cart-a",
+          "authorFront",
+          "fixture-fictional-bakery-mugi-20261227-cart-b",
+          "authorFront",
+          99000
+        ]
+      ],
+      "officialDrainXYmm": [
+        [
+          6760,
+          705
+        ],
+        [
+          7340,
+          705
+        ]
+      ],
+      "CGProxyDrainXYmm": [
+        [
+          6760,
+          675
+        ],
+        [
+          7340,
+          675
+        ]
+      ],
+      "modelMinusOfficialMM": [
+        [
+          0,
+          -30
+        ],
+        [
+          0,
+          -30
+        ]
+      ]
+    },
+    {
+      "heading": 180,
+      "shadowOnly": true,
+      "bands": {
+        "body": [
+          6450,
+          350,
+          1200,
+          600
+        ],
+        "authorFront": [
+          6450,
+          950,
+          1200,
+          900
+        ],
+        "authorSideWorldLeft": [
+          6350,
+          350,
+          100,
+          600
+        ],
+        "authorSideWorldRight": [
+          7650,
+          350,
+          100,
+          600
+        ]
+      },
+      "floorOutsideMm2": {
+        "body": 0,
+        "authorFront": 0,
+        "authorSideWorldLeft": 0,
+        "authorSideWorldRight": 0
+      },
+      "kitchenOutsideMm2": {
+        "body": 0,
+        "authorFront": 0,
+        "authorSideWorldLeft": 0,
+        "authorSideWorldRight": 0
+      },
+      "wallHits": [],
+      "targetOtherBodyAndAuthorCross": [],
+      "targetHRCorrectedBandsCross": [],
+      "allFloorBandPositivePairs": [
+        [
+          "fixture-fictional-bakery-mugi-20261227-cart-a",
+          "body",
+          "fixture-fictional-bakery-mugi-20261227-cart-b",
+          "authorFront",
+          306900
+        ],
+        [
+          "fixture-fictional-bakery-mugi-20261227-cart-a",
+          "authorFront",
+          "fixture-fictional-bakery-mugi-20261227-cart-b",
+          "authorFront",
+          99000
+        ]
+      ],
+      "officialDrainXYmm": [
+        [
+          7340,
+          595
+        ],
+        [
+          6760,
+          595
+        ]
+      ],
+      "CGProxyDrainXYmm": [
+        [
+          7340,
+          625
+        ],
+        [
+          6760,
+          625
+        ]
+      ],
+      "modelMinusOfficialMM": [
+        [
+          0,
+          30
+        ],
+        [
+          0,
+          30
+        ]
+      ]
+    }
+  ],
+  "targetSideHoldPositive": false,
+  "otherExistingAuthorHintHoldsMm2": [
+    306900,
+    99000
+  ],
+  "newWorsening": false,
+  "utilityConnectionVerified": false,
+  "sourceDrainZ": null,
+  "sourceWaterSupply": null,
+  "officialManufacturerFrontMinimum": null,
+  "formerW5OriginalSeparate": true,
+  "W5RenderAuthority": false,
+  "actualRotationExecuted": false,
+  "nativeMutation": false,
+  "recommended": "BS2-only B2 separate native candidate after parent authorization, retain all preexisting unrelated hints and no new W5 evidence"
+}
