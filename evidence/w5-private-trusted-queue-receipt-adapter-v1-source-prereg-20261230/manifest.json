@@ -1,0 +1,38 @@
+{
+  "schema": "floorplan-private-w5-trusted-queue-receipt-adapter-prereg-v1",
+  "state": "SOURCE_ONLY_NO_AUTHENTICATED_VERIFIER_TRANSPORT_OR_ACTUAL_TEST",
+  "baseline1504": "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511",
+  "sources": {
+    "privateWalkthroughQueueAdapterV1.ts": {
+      "sha256": "d3c0c2d52d9569773766e354f27c312665cf89e1404d2af9e6f316bec27d8086",
+      "git": "a032d8c2f1811d0649f14fb3905a0674b79e56da",
+      "bytes": 10272
+    },
+    "privateWalkthroughQueueAdapterV1.test.ts": {
+      "sha256": "58455812bf342912155819ae81a515c20a5dce85722fd0835f5fc24a32dcc967",
+      "git": "59b0349c4d6ac07d1b2028f7d8b03c6cd9d8f287",
+      "bytes": 9057
+    },
+    "APP-WIRING-PLAN.md": {
+      "sha256": "060d077cb86c194285c7a62a59d2a221929d036dbae6a1d7b94dcabf2b8af606",
+      "git": "55ea66019e4df7abbe2684c28f3d0b2afe87ce80",
+      "bytes": 7016
+    }
+  },
+  "priorRawA0A1Git": "3cf2f09f761ffe2297d0418ddb67b1d3f862bccb",
+  "priorRawValidationGit": "61b1a8dcf82ae675f55b56989650fe1e06bc1eec",
+  "priorProgressGit": "8990e87c1e382f2ba4d31e2dadfa0b95293f22ab",
+  "priorQueuePythonGit": "25bdf62588cde48b0ad53976110aaa32e5553095",
+  "memoryGateKiB": 4500000,
+  "observedMemAvailableKiB": 4432380,
+  "syntaxOnly": "stripTypeScriptTypes + SourceTextModule parse",
+  "actualTests": false,
+  "typecheck": false,
+  "authenticatedChannelImplemented": false,
+  "liveQueueWitnessProved": false,
+  "rendererAdmission": false,
+  "frameDispatchAllowed": false,
+  "videoAdmission": false,
+  "normalExportUiChanged": false,
+  "runtimeIntegrated": false
+}
