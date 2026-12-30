@@ -1,0 +1,70 @@
+{
+  "schema": "floorplan-mugi-focal-light-local-trial-driver-v1-source-prereg",
+  "state": "SOURCE_ONLY_NO_RENDERER_EXECUTION_OR_PERMIT",
+  "files": {
+    "PREREG.md": {
+      "bytes": 8030,
+      "sha256": "500624c94997fb3d087494f41a1c1fda6606b77946d32e706ae628734129ef76",
+      "git": "606843d6cbd236870ff0a2caa4f25de5a1dcb76d"
+    },
+    "trial_contract.py": {
+      "bytes": 9404,
+      "sha256": "185b555dbe112e080f629a2ca588e1eff1819e56cc1813bd72ac2b3eee57259f",
+      "git": "d65670e77d7cd4161bc0737d7ba89cf8b0668bae"
+    },
+    "trial_worker.py": {
+      "bytes": 18585,
+      "sha256": "872422a8d0213bfb5ee1803594b987e3d7456232c3311c34bf16dc208fffc647",
+      "git": "85070e0b3902fd8a0194b0561ea800b1c793b31a"
+    },
+    "trial_supervisor.py": {
+      "bytes": 13062,
+      "sha256": "6e8bee963bbad87b94d47a284dd8676eae205df9264819e888e3dc3b22c3f9fd",
+      "git": "aaacf710c6d74f953474e036cbfa894eac7cca81"
+    },
+    "review_trial.py": {
+      "bytes": 1903,
+      "sha256": "b8a7c4c14848aa1d0bc546314068b226dea33d82cb48ac1c81c989e584dcfe9a",
+      "git": "ddcde575581ccb633162471e3ebf5acee99d875e"
+    },
+    "test_fatal_contract.py": {
+      "bytes": 4869,
+      "sha256": "58ff2cce83c036a6836e79080a97a9f6dcdcf9e43709131c160276f2eda35936",
+      "git": "4f90153b96463cc89ac8833caba4dc0a980849ec"
+    },
+    "fatal-logic.log": {
+      "bytes": 956,
+      "sha256": "c09202873c8940cc091ae6421449e512d406d903a8e32a4b02a1d56d59fcc32e",
+      "git": "14be9f882e797758402955bf4109d633d587c6b1"
+    },
+    "source-readback.json": {
+      "bytes": 6401,
+      "sha256": "1830b51d1c35c387bed2d5e197f675be884dea7a25e8491d9508faa86eee6bd1",
+      "git": "23d4d049c99a074f6b491f1fd686da95494f3e1c"
+    }
+  },
+  "priorHistoricalDriverGit": "5c7bfd52a6e3eaadc0cb860ca241d41f4827f846",
+  "priorHistoricalGuardGit": "b759504b55300fbe0f8ced0ba1a4cdb763e38e17",
+  "sourceReadbackChecked": 26,
+  "missingOrUnverified": [
+    "aliasB",
+    "blenderBinary"
+  ],
+  "pureTestsPassed": 8,
+  "newActualDriverExecuted": false,
+  "newTrialRootCreated": false,
+  "newProbeExecuted": false,
+  "newBlenderExecuted": false,
+  "newRenderExecuted": false,
+  "externalPermitIssued": false,
+  "sourceMutation": false,
+  "queueMutation": false,
+  "rendererAdmission": false,
+  "qualityAdmission": false,
+  "frameAcceptedCount": null,
+  "renderedFrameCredit": null,
+  "memoryGateKiB": 4500000,
+  "workspaceGateBytes": 419430400,
+  "tmpStartGateBytes": 419430400,
+  "localMemoryGateHold": true
+}
