@@ -1,0 +1,51 @@
+{
+  "state": "PASS",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "before": {
+    "MemAvailableKiB": 4397988,
+    "tmpFreeBytes": 1392836608,
+    "workspaceFreeBytes": 349990912
+  },
+  "rootAuthorized": true,
+  "workspaceFullStageGateStillHOLD": true,
+  "command": [
+    "taskset",
+    "-c",
+    "0",
+    "/workspace/scratch/ccdb7c42ce26/floorplan-restored/node_modules/.bin/vitest",
+    "run",
+    "--configLoader",
+    "runner",
+    "--config",
+    "/tmp/bshd-yoru-b-native-worker-actual-v1/vitest.config.mts",
+    "--maxWorkers",
+    "1",
+    "--no-cache",
+    "--reporter=verbose"
+  ],
+  "guard": {
+    "memAvailableKiBMin": 4194304,
+    "tmpFreeBytesMin": 419430400,
+    "workspaceWrite": false,
+    "cacheDir": "/tmp/bshd-yoru-b-native-worker-actual-v1/vite-cache"
+  },
+  "actualBrowser": false,
+  "originalNativeWrite": false,
+  "appAdoption": false,
+  "exitCode": 0,
+  "after": {
+    "MemAvailableKiB": 4381900,
+    "tmpFreeBytes": 1391640576,
+    "workspaceFreeBytes": 349990912
+  },
+  "seconds": 36.59293183000409,
+  "childMaxRssKiB": 804436,
+  "sourceFingerprintUnchanged": true,
+  "originalNativeRawUnchanged": true,
+  "namedExternalCacheStatesUnchanged": true,
+  "rawLogSha256": "7609819ddf532bc4e5719bb64d2f329c03c0fa2ee1fe5450277227f4b142d0c7",
+  "postResourceGate": true
+}
