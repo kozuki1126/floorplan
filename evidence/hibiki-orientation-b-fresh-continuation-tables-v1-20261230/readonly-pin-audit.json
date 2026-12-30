@@ -1,0 +1,82 @@
+{
+  "status": "ACTUAL_READONLY_NATIVE_AND_OLD_ARCHIVE_PIN_INVERSE_ONLY_NOT_TABLE_PRODUCER",
+  "source": "read-only Node sorted-key JSON.stringify indent2 and Python zipfile CRC check, not executing app parse or ZIP producer",
+  "a0": {
+    "bytes": 55794,
+    "rawSHA256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+    "sortedCanonicalSHA256": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+    "revision": "2026-12-27T09:00:00.000Z",
+    "rotation": 90
+  },
+  "b": {
+    "bytes": 55795,
+    "rawSHA256": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f",
+    "sortedCanonicalSHA256": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f",
+    "revision": "2026-12-27T09:00:00.000Z",
+    "rotation": 270
+  },
+  "fixtureId": "fixture-fictional-mini-super-hibiki-20261227-freezer-shop",
+  "counts": {
+    "fixtures": 28,
+    "zones": 9,
+    "openings": 7,
+    "ceilings": 0,
+    "vertical": 0
+  },
+  "exactInverse": true,
+  "legacyH1": {
+    "bytes": 263567,
+    "sha256": "a51addebcabdf2d35fc3029cf4c19efaea8938954bba655a6efcf737887b67c5",
+    "zipCRCValid": true,
+    "members": [
+      [
+        "README.txt",
+        951,
+        "317ca5ccc4816731ec495b43031f2d4e01d32f151bded3c88316ad855c64d3ce",
+        "75b42c33"
+      ],
+      [
+        "manifest.json",
+        77501,
+        "2f896f51c4859e3d98edfe4ac5304c7fcbf7de445506787859bb25a2408b73ed",
+        "10d9c57a"
+      ],
+      [
+        "sheets/FP-01.svg",
+        137155,
+        "ea8cacff4a9b3b9ef22b0700359f9b6a896d550ce70a6da10c3dadbccf25e56b",
+        "0488ad20"
+      ],
+      [
+        "sheets/FP-01-Z01.svg",
+        19475,
+        "aca0260bed132c5a6fe2f69225d48d21e11d954ad2720f3db13c39c3cc8cbd1b",
+        "cf6c3d11"
+      ],
+      [
+        "sheets/FP-01-O01.svg",
+        27925,
+        "e1792003961a17f2ff1d3ed233d840325ccb3b5bc3cba8d413180bc08ac0b27f",
+        "f9de06e5"
+      ]
+    ]
+  },
+  "legacyV4SHA256": "2010d485702431db18f1bedbd1bd6eff8dc7d4a1ed61e73a676cab279efe30f3",
+  "syntax": {
+    "wrapper": {
+      "bytes": 8245,
+      "sha256": "09edeeda0bd62b003b194b8a4f8a01dafcbc12c23feed83c7836465dbf6e8503",
+      "git": "d55a4f8bc2f873ab3d58f6a36dbb908ac0562aac"
+    },
+    "test": {
+      "bytes": 4099,
+      "sha256": "f822f822273071d249404a675c2a8a30641e78d514e293c65c42a585dbff1ef4",
+      "git": "4a60855e9e42d330060e0e104aee5ba6adc494cd"
+    },
+    "method": "Node 24 stripTypeScriptTypes then vm.SourceTextModule parse only, not evaluation/typecheck"
+  },
+  "actualTSRuntime": false,
+  "actualNewTableZIP": false,
+  "actualVisual": false,
+  "resource": "read-only access; prior observed MemAvailable 4,460,084 and 4,493,248 KiB, below prior 4.5M gate; no heavy command/no filesystem mutation"
+}
