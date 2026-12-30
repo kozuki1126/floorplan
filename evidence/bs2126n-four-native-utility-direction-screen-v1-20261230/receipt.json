@@ -1,0 +1,782 @@
+{
+  "terminal": "PASS_BS2126N_SOURCE_LINK_OPERATION_DIRECTION_STATIC_ONLY",
+  "sourcePins": {
+    "lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+    "data/fixtureAssets.ts": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+    "components/ThreePreview.tsx": "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154",
+    "assets/builtin/maruzen-bs2-126n-v0.1.1-near.glb": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a"
+  },
+  "typesSHA": "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60",
+  "rawSource": {
+    "nearSHA": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+    "bytes": 173480,
+    "meshRoles": [
+      {
+        "mesh": "Hollow PP nominal186 king drain fitting",
+        "material": "Dark polypropylene king drain fitting",
+        "triangles": 600,
+        "min": [
+          -0.382999986410141,
+          0.4869999885559082,
+          -0.226500004529953
+        ],
+        "max": [
+          0.382999986410141,
+          0.6944999694824219,
+          0.06800000369548798
+        ]
+      },
+      {
+        "mesh": "Independent deep dry open sink bowl",
+        "material": "Satin stainless basin interior",
+        "triangles": 672,
+        "min": [
+          -0.5600000023841858,
+          0.5490000247955322,
+          -0.23000000417232513
+        ],
+        "max": [
+          0.5600000023841858,
+          0.800000011920929,
+          0.23000000417232513
+        ]
+      },
+      {
+        "mesh": "Formed deck half around bowl",
+        "material": "Satin SUS430 stainless sink and shelf",
+        "triangles": 992,
+        "min": [
+          -0.6000000238418579,
+          0.1899999976158142,
+          -0.30000001192092896
+        ],
+        "max": [
+          0.6000000238418579,
+          0.800000011920929,
+          0.30000001192092896
+        ]
+      },
+      {
+        "mesh": "Open drain flange ring",
+        "material": "SUS304 legs adjusters and drain trim",
+        "triangles": 1112,
+        "min": [
+          -0.5690000057220459,
+          0,
+          -0.2985000014305115
+        ],
+        "max": [
+          0.5690000057220459,
+          0.7599999904632568,
+          0.2985000014305115
+        ]
+      }
+    ],
+    "rootExtras": {
+      "assetId": "maruzen-bs2-126n",
+      "revision": "0.1.1",
+      "lod": "near",
+      "fidelity": "Original dry double hollow tapered stainless bowls, paired drain fittings and shelf apertures, four static adjustable legs",
+      "manufacturerEndorsement": false,
+      "state": "empty dry double compartment sink no backguard",
+      "placementMode": "floor"
+    }
+  },
+  "manufacturerDatum": {
+    "model": "BS2-126N",
+    "drawing": "07276 / 2018.8",
+    "drainLocalXmm": [
+      -290,
+      290
+    ],
+    "drainRearOffsetMm": 245,
+    "modelRearOffsetMm": 275,
+    "modelDrainOffsetTowardsFrontMm": 30,
+    "sourceRimFrontRearMm": [
+      40,
+      100
+    ],
+    "modelRimFrontRearMm": [
+      70,
+      70
+    ],
+    "modelBowlCenterShiftTowardsRearMm": 30,
+    "sourceNoNumericFrontWorkClearance": true
+  },
+  "rows": [
+    {
+      "sample": "East34",
+      "nativeSHA": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+      "id": "fixture-fictional-cafe-morning-light-sink",
+      "utilitiesNativeType": [],
+      "physicalPlumbingLinksProven": false,
+      "faucetModelPresent": false,
+      "A": {
+        "heading": 0,
+        "front": "north/-Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "1300.0",
+              "250.00",
+              "2500.0",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "1300.0",
+              "-650.00",
+              "2500.0",
+              "250.00"
+            ],
+            "outsidePlanMm2": "780000.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "1200.0",
+              "250.00",
+              "1300.0",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "2500.0",
+              "250.00",
+              "2600.0",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": null,
+        "nearestFrontFixtureAlongWidthMm": null,
+        "nearestRearWallAlongWidthMm": [
+          "2355.00",
+          "wall-fictional-cafe-service-redesign-kitchen-front"
+        ],
+        "manufacturerVerticalDrainCenterXYmm": [
+          [
+            "1610.0",
+            "605.00"
+          ],
+          [
+            "2190.0",
+            "605.00"
+          ]
+        ],
+        "modelApproximateDrainXYmm": [
+          [
+            "1610.0",
+            "575.00"
+          ],
+          [
+            "2190.0",
+            "575.00"
+          ]
+        ]
+      },
+      "hypotheticalSameCenter180_B": {
+        "heading": 180,
+        "front": "south/+Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "1300.0",
+              "250.00",
+              "2500.0",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "1300.0",
+              "850.00",
+              "2500.0",
+              "1750.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "2500.0",
+              "250.00",
+              "2600.0",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "1200.0",
+              "250.00",
+              "1300.0",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "2355.00",
+          "wall-fictional-cafe-service-redesign-kitchen-front"
+        ],
+        "nearestFrontFixtureAlongWidthMm": [
+          "1550.00",
+          "fixture-fictional-cafe-morning-light-prep"
+        ],
+        "nearestRearWallAlongWidthMm": null,
+        "manufacturerVerticalDrainCenterXYmm": [
+          [
+            "2190.0",
+            "495.00"
+          ],
+          [
+            "1610.0",
+            "495.00"
+          ]
+        ],
+        "modelApproximateDrainXYmm": [
+          [
+            "2190.0",
+            "525.00"
+          ],
+          [
+            "1610.0",
+            "525.00"
+          ]
+        ]
+      },
+      "otherFloorCount": 28,
+      "wallCount": 3
+    },
+    {
+      "sample": "YORU",
+      "nativeSHA": "e85f66ab7ce5a68e66d261b12add0f8e51218c124f46802ed3e9bf2cdfc871f1",
+      "id": "fixture-fictional-ramen-yoru-sink",
+      "utilitiesNativeType": [],
+      "physicalPlumbingLinksProven": false,
+      "faucetModelPresent": false,
+      "A": {
+        "heading": 0,
+        "front": "north/-Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "4600.0",
+              "250.00",
+              "5800.0",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "4600.0",
+              "-650.00",
+              "5800.0",
+              "250.00"
+            ],
+            "outsidePlanMm2": "780000.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "4500.0",
+              "250.00",
+              "4600.0",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "5800.0",
+              "250.00",
+              "5900.0",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": null,
+        "nearestFrontFixtureAlongWidthMm": null,
+        "nearestRearWallAlongWidthMm": [
+          "10570.00",
+          "wall-fictional-ramen-yoru-front"
+        ],
+        "manufacturerVerticalDrainCenterXYmm": [
+          [
+            "4910.0",
+            "605.00"
+          ],
+          [
+            "5490.0",
+            "605.00"
+          ]
+        ],
+        "modelApproximateDrainXYmm": [
+          [
+            "4910.0",
+            "575.00"
+          ],
+          [
+            "5490.0",
+            "575.00"
+          ]
+        ]
+      },
+      "hypotheticalSameCenter180_B": {
+        "heading": 180,
+        "front": "south/+Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "4600.0",
+              "250.00",
+              "5800.0",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "4600.0",
+              "850.00",
+              "5800.0",
+              "1750.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "5800.0",
+              "250.00",
+              "5900.0",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "4500.0",
+              "250.00",
+              "4600.0",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "10570.00",
+          "wall-fictional-ramen-yoru-front"
+        ],
+        "nearestFrontFixtureAlongWidthMm": null,
+        "nearestRearWallAlongWidthMm": null,
+        "manufacturerVerticalDrainCenterXYmm": [
+          [
+            "5490.0",
+            "495.00"
+          ],
+          [
+            "4910.0",
+            "495.00"
+          ]
+        ],
+        "modelApproximateDrainXYmm": [
+          [
+            "5490.0",
+            "525.00"
+          ],
+          [
+            "4910.0",
+            "525.00"
+          ]
+        ]
+      },
+      "otherFloorCount": 23,
+      "wallCount": 1
+    },
+    {
+      "sample": "MUGI",
+      "nativeSHA": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+      "id": "fixture-fictional-bakery-mugi-20261227-sink",
+      "utilitiesNativeType": [],
+      "physicalPlumbingLinksProven": false,
+      "faucetModelPresent": false,
+      "A": {
+        "heading": 0,
+        "front": "north/-Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "6450.00",
+              "350.00",
+              "7650.00",
+              "950.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "6450.00",
+              "-550.00",
+              "7650.00",
+              "350.00"
+            ],
+            "outsidePlanMm2": "660000.0000",
+            "wallHits": {
+              "wall-fictional-bakery-mugi-20261227-rear": "192000.0000"
+            },
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "6350.00",
+              "350.00",
+              "6450.00",
+              "950.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "7650.00",
+              "350.00",
+              "7750.00",
+              "950.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "270.00",
+          "wall-fictional-bakery-mugi-20261227-rear"
+        ],
+        "nearestFrontFixtureAlongWidthMm": null,
+        "nearestRearWallAlongWidthMm": [
+          "4280.00",
+          "wall-fictional-bakery-mugi-20261227-partition"
+        ],
+        "manufacturerVerticalDrainCenterXYmm": [
+          [
+            "6760.00",
+            "705.00"
+          ],
+          [
+            "7340.00",
+            "705.00"
+          ]
+        ],
+        "modelApproximateDrainXYmm": [
+          [
+            "6760.00",
+            "675.00"
+          ],
+          [
+            "7340.00",
+            "675.00"
+          ]
+        ]
+      },
+      "hypotheticalSameCenter180_B": {
+        "heading": 180,
+        "front": "south/+Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "6450.00",
+              "350.00",
+              "7650.00",
+              "950.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "6450.00",
+              "950.00",
+              "7650.00",
+              "1850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "7650.00",
+              "350.00",
+              "7750.00",
+              "950.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "6350.00",
+              "350.00",
+              "6450.00",
+              "950.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "4280.00",
+          "wall-fictional-bakery-mugi-20261227-partition"
+        ],
+        "nearestFrontFixtureAlongWidthMm": [
+          "2700.00",
+          "fixture-fictional-bakery-mugi-20261227-prep-small"
+        ],
+        "nearestRearWallAlongWidthMm": [
+          "270.00",
+          "wall-fictional-bakery-mugi-20261227-rear"
+        ],
+        "manufacturerVerticalDrainCenterXYmm": [
+          [
+            "7340.00",
+            "595.00"
+          ],
+          [
+            "6760.00",
+            "595.00"
+          ]
+        ],
+        "modelApproximateDrainXYmm": [
+          [
+            "7340.00",
+            "625.00"
+          ],
+          [
+            "6760.00",
+            "625.00"
+          ]
+        ]
+      },
+      "otherFloorCount": 16,
+      "wallCount": 5
+    },
+    {
+      "sample": "HIBIKI",
+      "nativeSHA": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "id": "fixture-fictional-mini-super-hibiki-20261227-sink",
+      "utilitiesNativeType": [],
+      "physicalPlumbingLinksProven": false,
+      "faucetModelPresent": false,
+      "A": {
+        "heading": 0,
+        "front": "north/-Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "10050.00",
+              "350.00",
+              "11250.00",
+              "950.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "10050.00",
+              "-550.00",
+              "11250.00",
+              "350.00"
+            ],
+            "outsidePlanMm2": "660000.0000",
+            "wallHits": {
+              "wall-fictional-mini-super-hibiki-20261227-rear": "192000.0000"
+            },
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "9950.00",
+              "350.00",
+              "10050.00",
+              "950.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "11250.00",
+              "350.00",
+              "11350.00",
+              "950.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "270.00",
+          "wall-fictional-mini-super-hibiki-20261227-rear"
+        ],
+        "nearestFrontFixtureAlongWidthMm": null,
+        "nearestRearWallAlongWidthMm": [
+          "3380.00",
+          "wall-fictional-mini-super-hibiki-20261227-partition"
+        ],
+        "manufacturerVerticalDrainCenterXYmm": [
+          [
+            "10360.00",
+            "705.00"
+          ],
+          [
+            "10940.00",
+            "705.00"
+          ]
+        ],
+        "modelApproximateDrainXYmm": [
+          [
+            "10360.00",
+            "675.00"
+          ],
+          [
+            "10940.00",
+            "675.00"
+          ]
+        ]
+      },
+      "hypotheticalSameCenter180_B": {
+        "heading": 180,
+        "front": "south/+Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "10050.00",
+              "350.00",
+              "11250.00",
+              "950.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "10050.00",
+              "950.00",
+              "11250.00",
+              "1850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "11250.00",
+              "350.00",
+              "11350.00",
+              "950.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "9950.00",
+              "350.00",
+              "10050.00",
+              "950.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "3380.00",
+          "wall-fictional-mini-super-hibiki-20261227-partition"
+        ],
+        "nearestFrontFixtureAlongWidthMm": [
+          "7150.00",
+          "fixture-fictional-mini-super-hibiki-20261227-island-1"
+        ],
+        "nearestRearWallAlongWidthMm": [
+          "270.00",
+          "wall-fictional-mini-super-hibiki-20261227-rear"
+        ],
+        "manufacturerVerticalDrainCenterXYmm": [
+          [
+            "10940.00",
+            "595.00"
+          ],
+          [
+            "10360.00",
+            "595.00"
+          ]
+        ],
+        "modelApproximateDrainXYmm": [
+          [
+            "10940.00",
+            "625.00"
+          ],
+          [
+            "10360.00",
+            "625.00"
+          ]
+        ]
+      },
+      "otherFloorCount": 27,
+      "wallCount": 5
+    }
+  ],
+  "scope": "read-only exact native/model source; author front/side hints not manufacturer dimensions; source sink top accessible, nominal operator front is a design hypothesis; no new asset, pipe, model, placement, approval, actual camera, route or safety claim."
+}
