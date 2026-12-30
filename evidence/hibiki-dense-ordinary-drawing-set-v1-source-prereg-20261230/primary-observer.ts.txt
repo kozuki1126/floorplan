@@ -1,0 +1,25 @@
+  if(denseSet){
+    if(!sidePanelLayout||!footprintResolution.ok||!showSpaces||!showFixtures||!showObstacles||!showWalls||!showOpenings||!showCeilings||!showAnnotations
+      ||verticalConnections.length||verticalDiagnostics.length||ceilings.length||hasLevelFootprintOverride||openingEntries.length!==planOpenings.length
+      ||openingEntries.some(v=>v.exteriorPlan)||documentVerticalConnections.length)
+      throw Error('dense-set-unsupported-geometry');
+    const rowId=(role:string,id:string)=>[project.id,resolvedLevelId,role,id].map(encodeURIComponent).join(':');
+    const observed:DenseSetPrimaryObservationV1={
+      projectId:project.id,levelId:resolvedLevelId,revision:document.updatedAt,drawingNumber,scale:{...drawingScale},
+      commonPrefix:parts.join('\n'),panel:{x:MARGIN+planAreaW+PANEL_GAP,y:plotTop,width:scheduleW,height:drawH},
+      wallPhaseLengthM:Object.fromEntries((['new','existing','demolish'] as const).map(phase=>[phase,walls.filter(w=>w.phase===phase).reduce((n,w)=>n+Math.hypot(w.end.x-w.start.x,w.end.y-w.start.y),0)])) as Record<ProjectPhase,number>,
+      zones:zones.map((z,i)=>({rowId:rowId('zone-native',z.id),id:z.id,number:i+1,name:z.name,kind:z.kind,xM:z.x,yM:z.y,widthM:z.width,depthM:z.depth,areaM2:zoneArea(z),labelPresent:zoneLabelLayouts.some(v=>v.index===i)})),
+      openings:openingEntries.map(({opening:o,mark,geometry:g})=>{
+        const operation=openingOperationLabel(o),sill=o.kind==='window'?` / SL${Math.round(o.sillHeight*1000)}`:'';
+        return {rowId:rowId('opening-native',o.id),id:o.id,mark,name:o.name,hostWallId:o.hostWallId,kind:o.kind,widthM:o.width,heightM:o.height,offsetM:o.offset,sillM:o.sillHeight,
+          operation:o.operation,handing:o.handing,ordinaryOperation:operation,ordinarySourceText:`${mark} ${openingScheduleName(o,mark)} ${Math.round(o.width*1000)}×${Math.round(o.height*1000)} @${Math.round(o.offset*1000)}${sill} ${operation}`,
+          variant:g.semantics.variant,leafCount:g.semantics.leafCount,opensToward:g.semantics.opensToward??null,placedWidthM:g.placement.placedWidthM,placedCenterOffsetM:g.placement.centerOffsetM};
+      }),
+    };
+    if(observed.openings.some((o,i)=>o.id!==planOpenings[i]?.id||!Number.isFinite(o.placedWidthM)||!Number.isFinite(o.placedCenterOffsetM)||Math.abs(o.widthM-o.placedWidthM)>1e-9||Math.abs(o.offsetM-o.placedCenterOffsetM)>1e-9)
+      ||new Set(observed.openings.map(o=>o.mark)).size!==observed.openings.length||new Set([...observed.zones,...observed.openings].map(r=>r.rowId)).size!==observed.zones.length+observed.openings.length)
+      throw Error('dense-set-opening-lineage');
+    denseSet.observe?.(observed);
+    if(denseSet.linked&&JSON.stringify(observed)!==JSON.stringify(denseSet.linked.expected))throw Error('dense-set-live-primary-changed');
+  }
+
