@@ -1,0 +1,549 @@
+{
+  "status": "PASS_HEADLESS_ORIENTATION_NATIVE_HISTORY_ISOLATED_GLB_SVG_RESULTS_SEPARATE",
+  "name": "mugi",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "sourceNativeSha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+  "fixtureId": "fixture-fictional-bakery-mugi-20261227-fridge",
+  "actualBrowser": false,
+  "actualFullSceneGlb": false,
+  "actualRoute": false,
+  "physical": false,
+  "files": {
+    "mugi-A0-native.json": {
+      "bytes": 52251,
+      "sha256": "015ca5c9c0a66392d9f4975bf34781d82a980b41515d1bd6880ddd4d2d62be5e"
+    },
+    "mugi-B-native.json": {
+      "bytes": 52253,
+      "sha256": "5505e1c16bf0edde73fce80f63c37664fa033d644b1f292ca3a15c2d44d60846"
+    },
+    "mugi-A1-native.json": {
+      "bytes": 52251,
+      "sha256": "015ca5c9c0a66392d9f4975bf34781d82a980b41515d1bd6880ddd4d2d62be5e"
+    },
+    "mugi-A0-fixture.csv": {
+      "bytes": 15326,
+      "sha256": "fbf59ee3f298e8515dd84360dfc3ace8ddd31bef17067837746aa8a4f1391900"
+    },
+    "mugi-A0-plan.dxf": {
+      "bytes": 76208,
+      "sha256": "05024d215afca13aed7f623bc04595123b247f4381b8815dba505f9bfc233815"
+    },
+    "mugi-B-fixture.csv": {
+      "bytes": 15328,
+      "sha256": "55ae830134324115241075457af5c1dcb5df0691f6d6e3f5b3e8c0b630e3f2dc"
+    },
+    "mugi-B-plan.dxf": {
+      "bytes": 76208,
+      "sha256": "300d88dcc931368431c0baceb34d4583f1c900f586b825ed95ee003dfe5a0ecb"
+    },
+    "mugi-A1-fixture.csv": {
+      "bytes": 15326,
+      "sha256": "fbf59ee3f298e8515dd84360dfc3ace8ddd31bef17067837746aa8a4f1391900"
+    },
+    "mugi-A1-plan.dxf": {
+      "bytes": 76208,
+      "sha256": "05024d215afca13aed7f623bc04595123b247f4381b8815dba505f9bfc233815"
+    },
+    "mugi-A0-jis.svg": {
+      "bytes": 106361,
+      "sha256": "3c536890bbe0119392a9e2751ff5190966967b6564a0b0cf46e436f7c6f855a1"
+    },
+    "mugi-B-jis.svg": {
+      "bytes": 106365,
+      "sha256": "e348c110305be9f887b6e4244f51065b7d543ea41065f69363431e4d860a0dac"
+    },
+    "mugi-A1-jis.svg": {
+      "bytes": 106361,
+      "sha256": "3c536890bbe0119392a9e2751ff5190966967b6564a0b0cf46e436f7c6f855a1"
+    },
+    "mugi-A0-fit.svg": {
+      "bytes": 101297,
+      "sha256": "0b892455c11b8a4747aa4cc728478b4200054af1f897b462f36769b4a213a1f7"
+    },
+    "mugi-B-fit.svg": {
+      "bytes": 101296,
+      "sha256": "355049f14185301fd4a43be9406f4624974ef44bd64f039ee1870883bbadfc7b"
+    },
+    "mugi-A1-fit.svg": {
+      "bytes": 101297,
+      "sha256": "0b892455c11b8a4747aa4cc728478b4200054af1f897b462f36769b4a213a1f7"
+    },
+    "mugi-A0-isolated.glb": {
+      "bytes": 124088,
+      "sha256": "aad960b94fb8205ee8b5df5c40489f44539e6adaac238f29bdbaafed5006348b"
+    },
+    "mugi-B-isolated.glb": {
+      "bytes": 124136,
+      "sha256": "d69e84b1cb28168120de471c0ccbc4261409b251f794686c98ee5463bf275083"
+    },
+    "mugi-A1-isolated.glb": {
+      "bytes": 124088,
+      "sha256": "aad960b94fb8205ee8b5df5c40489f44539e6adaac238f29bdbaafed5006348b"
+    }
+  },
+  "native": {
+    "sourceByteUnchanged": true,
+    "oneHistory": true,
+    "undoRedoActual": true,
+    "exactOnlyRotationDiff": true,
+    "reopenedByteExact": true,
+    "originalRawSha256": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "originalCanonicalSha256": "015ca5c9c0a66392d9f4975bf34781d82a980b41515d1bd6880ddd4d2d62be5e"
+  },
+  "staticProjection": {
+    "scope": "manufacturer open and author front only; not physical sweep, installation, airflow or route; rear270mm reference not requirement",
+    "arms": [
+      {
+        "rotation": 0,
+        "openRef": [
+          1442,
+          -158,
+          1316,
+          1191
+        ],
+        "author900": [
+          1500,
+          -550,
+          1200,
+          900
+        ],
+        "outside": [
+          207928,
+          660000
+        ],
+        "other": [
+          0,
+          0
+        ],
+        "wall": [
+          210560,
+          192000
+        ],
+        "otherFloorCount": 16,
+        "wallCount": 5
+      },
+      {
+        "rotation": 180,
+        "openRef": [
+          1442,
+          350,
+          1316,
+          1191
+        ],
+        "author900": [
+          1500,
+          1033,
+          1200,
+          900
+        ],
+        "outside": [
+          0,
+          0
+        ],
+        "other": [
+          0,
+          0
+        ],
+        "wall": [
+          0,
+          0
+        ],
+        "otherFloorCount": 16,
+        "wallCount": 5
+      },
+      {
+        "rotation": 0,
+        "openRef": [
+          1442,
+          -158,
+          1316,
+          1191
+        ],
+        "author900": [
+          1500,
+          -550,
+          1200,
+          900
+        ],
+        "outside": [
+          207928,
+          660000
+        ],
+        "other": [
+          0,
+          0
+        ],
+        "wall": [
+          210560,
+          192000
+        ],
+        "otherFloorCount": 16,
+        "wallCount": 5
+      }
+    ]
+  },
+  "ordinaryRaw": {
+    "csvA0A1Exact": true,
+    "csvNonTargetRowsExact": true,
+    "changedTargetRow": true,
+    "dxfA0A1Exact": true,
+    "dxfA0BSha256": [
+      "05024d215afca13aed7f623bc04595123b247f4381b8815dba505f9bfc233815",
+      "300d88dcc931368431c0baceb34d4583f1c900f586b825ed95ee003dfe5a0ecb"
+    ],
+    "dxfBEquality": false,
+    "dxfNonTargetRawExactOutsideFourTargetLines": true,
+    "changedFourLineTarget": true
+  },
+  "jisSvg": {
+    "status": "PASS_JIS_SYMBOL_ONLY",
+    "A0A1Exact": true,
+    "nonTargetFixtureSymbolsExact": true,
+    "marks": [
+      {
+        "rotation": 0,
+        "centerSvg": [
+          354,
+          213.7166666666666
+        ],
+        "frontStripDeltaSvg": [
+          0,
+          -10.833333333333314
+        ],
+        "notchDeltaSvg": -9.383333333333326,
+        "nonTargetSiblingCount": 73,
+        "nonTargetSha256": "200c7503a559941927907eb3b39c40873f0807d7ef8825ce2f4bd67be73cafae"
+      },
+      {
+        "rotation": 180,
+        "centerSvg": [
+          354,
+          213.7166666666666
+        ],
+        "frontStripDeltaSvg": [
+          1.326700699076297e-15,
+          10.833333333333314
+        ],
+        "notchDeltaSvg": 9.383333333333354,
+        "nonTargetSiblingCount": 73,
+        "nonTargetSha256": "200c7503a559941927907eb3b39c40873f0807d7ef8825ce2f4bd67be73cafae"
+      },
+      {
+        "rotation": 0,
+        "centerSvg": [
+          354,
+          213.7166666666666
+        ],
+        "frontStripDeltaSvg": [
+          0,
+          -10.833333333333314
+        ],
+        "notchDeltaSvg": -9.383333333333326,
+        "nonTargetSiblingCount": 73,
+        "nonTargetSha256": "200c7503a559941927907eb3b39c40873f0807d7ef8825ce2f4bd67be73cafae"
+      }
+    ]
+  },
+  "fitSvg": {
+    "status": "PASS_FIT_SYMBOL_ONLY",
+    "A0A1Exact": true,
+    "nonTargetFixtureSymbolsExact": true,
+    "marks": [
+      {
+        "rotation": 0,
+        "centerSvg": [
+          303.09375,
+          106.08765625000001
+        ],
+        "frontStripDeltaSvg": [
+          0,
+          -16.960937500000014
+        ],
+        "notchDeltaSvg": -14.690781250000015,
+        "nonTargetSiblingCount": 73,
+        "nonTargetSha256": "2dd487c5baf74204b184c169ff63111c4aeea9949af7533a78f7b7801c466e82"
+      },
+      {
+        "rotation": 180,
+        "centerSvg": [
+          303.09375,
+          106.08765625000001
+        ],
+        "frontStripDeltaSvg": [
+          2.0771157819913327e-15,
+          16.960937500000014
+        ],
+        "notchDeltaSvg": 14.690781249999986,
+        "nonTargetSiblingCount": 73,
+        "nonTargetSha256": "2dd487c5baf74204b184c169ff63111c4aeea9949af7533a78f7b7801c466e82"
+      },
+      {
+        "rotation": 0,
+        "centerSvg": [
+          303.09375,
+          106.08765625000001
+        ],
+        "frontStripDeltaSvg": [
+          0,
+          -16.960937500000014
+        ],
+        "notchDeltaSvg": -14.690781250000015,
+        "nonTargetSiblingCount": 73,
+        "nonTargetSha256": "2dd487c5baf74204b184c169ff63111c4aeea9949af7533a78f7b7801c466e82"
+      }
+    ]
+  },
+  "glb": {
+    "sourceSHA": "53735430e5395689eca6fd531e28046a993c663cec7e5b0b499cde383439bd64",
+    "sourceBytes": 118700,
+    "originalAuthenticated": true,
+    "isolatedRealExport": true,
+    "actualReparse": true,
+    "A0A1Exact": true,
+    "unchangedBinaryGeometry": true,
+    "targetRotationOnly": true,
+    "results": [
+      {
+        "native": {
+          "bounds": [
+            [
+              -3.3000000238418576,
+              0,
+              -6.050000014066697
+            ],
+            [
+              -2.099999976158142,
+              1.909999966621399,
+              -5.366999985933305
+            ]
+          ],
+          "center": [
+            -2.6999999999999997,
+            0.9549999833106995,
+            -5.708500000000001
+          ],
+          "size": [
+            1.2000000476837158,
+            1.909999966621399,
+            0.6830000281333923
+          ],
+          "doorCenter": [
+            -2.6999999999999997,
+            0.854000024497509,
+            -5.992000000834466
+          ],
+          "doorFrontDeltaZ": -0.283500000834465,
+          "roles": {
+            "Clear coated stainless four closed doors": 112,
+            "Graphite closed handles and resin feet": 1564,
+            "Matte zinc reference rear and bottom": 24,
+            "Satin stainless body and single head panel": 112,
+            "Single inactive status window": 12
+          },
+          "triangles": 1824
+        },
+        "reopened": {
+          "bounds": [
+            [
+              -3.3000000238418576,
+              0,
+              -6.050000014066697
+            ],
+            [
+              -2.099999976158142,
+              1.909999966621399,
+              -5.366999985933305
+            ]
+          ],
+          "center": [
+            -2.6999999999999997,
+            0.9549999833106995,
+            -5.708500000000001
+          ],
+          "size": [
+            1.2000000476837158,
+            1.909999966621399,
+            0.6830000281333923
+          ],
+          "doorCenter": [
+            -2.6999999999999997,
+            0.854000024497509,
+            -5.992000000834466
+          ],
+          "doorFrontDeltaZ": -0.283500000834465,
+          "roles": {
+            "Clear coated stainless four closed doors": 112,
+            "Graphite closed handles and resin feet": 1564,
+            "Matte zinc reference rear and bottom": 24,
+            "Satin stainless body and single head panel": 112,
+            "Single inactive status window": 12
+          },
+          "triangles": 1824
+        },
+        "rawSha256": "aad960b94fb8205ee8b5df5c40489f44539e6adaac238f29bdbaafed5006348b"
+      },
+      {
+        "native": {
+          "bounds": [
+            [
+              -3.3000000238418576,
+              0,
+              -6.050000014066697
+            ],
+            [
+              -2.099999976158142,
+              1.909999966621399,
+              -5.366999985933305
+            ]
+          ],
+          "center": [
+            -2.6999999999999997,
+            0.9549999833106995,
+            -5.708500000000001
+          ],
+          "size": [
+            1.2000000476837158,
+            1.909999966621399,
+            0.6830000281333923
+          ],
+          "doorCenter": [
+            -2.6999999999999997,
+            0.854000024497509,
+            -5.424999999165536
+          ],
+          "doorFrontDeltaZ": 0.283500000834465,
+          "roles": {
+            "Clear coated stainless four closed doors": 112,
+            "Graphite closed handles and resin feet": 1564,
+            "Matte zinc reference rear and bottom": 24,
+            "Satin stainless body and single head panel": 112,
+            "Single inactive status window": 12
+          },
+          "triangles": 1824
+        },
+        "reopened": {
+          "bounds": [
+            [
+              -3.3000000238418576,
+              0,
+              -6.050000014066697
+            ],
+            [
+              -2.099999976158142,
+              1.909999966621399,
+              -5.366999985933305
+            ]
+          ],
+          "center": [
+            -2.6999999999999997,
+            0.9549999833106995,
+            -5.708500000000001
+          ],
+          "size": [
+            1.2000000476837158,
+            1.909999966621399,
+            0.6830000281333923
+          ],
+          "doorCenter": [
+            -2.6999999999999997,
+            0.854000024497509,
+            -5.424999999165536
+          ],
+          "doorFrontDeltaZ": 0.283500000834465,
+          "roles": {
+            "Clear coated stainless four closed doors": 112,
+            "Graphite closed handles and resin feet": 1564,
+            "Matte zinc reference rear and bottom": 24,
+            "Satin stainless body and single head panel": 112,
+            "Single inactive status window": 12
+          },
+          "triangles": 1824
+        },
+        "rawSha256": "d69e84b1cb28168120de471c0ccbc4261409b251f794686c98ee5463bf275083"
+      },
+      {
+        "native": {
+          "bounds": [
+            [
+              -3.3000000238418576,
+              0,
+              -6.050000014066697
+            ],
+            [
+              -2.099999976158142,
+              1.909999966621399,
+              -5.366999985933305
+            ]
+          ],
+          "center": [
+            -2.6999999999999997,
+            0.9549999833106995,
+            -5.708500000000001
+          ],
+          "size": [
+            1.2000000476837158,
+            1.909999966621399,
+            0.6830000281333923
+          ],
+          "doorCenter": [
+            -2.6999999999999997,
+            0.854000024497509,
+            -5.992000000834466
+          ],
+          "doorFrontDeltaZ": -0.283500000834465,
+          "roles": {
+            "Clear coated stainless four closed doors": 112,
+            "Graphite closed handles and resin feet": 1564,
+            "Matte zinc reference rear and bottom": 24,
+            "Satin stainless body and single head panel": 112,
+            "Single inactive status window": 12
+          },
+          "triangles": 1824
+        },
+        "reopened": {
+          "bounds": [
+            [
+              -3.3000000238418576,
+              0,
+              -6.050000014066697
+            ],
+            [
+              -2.099999976158142,
+              1.909999966621399,
+              -5.366999985933305
+            ]
+          ],
+          "center": [
+            -2.6999999999999997,
+            0.9549999833106995,
+            -5.708500000000001
+          ],
+          "size": [
+            1.2000000476837158,
+            1.909999966621399,
+            0.6830000281333923
+          ],
+          "doorCenter": [
+            -2.6999999999999997,
+            0.854000024497509,
+            -5.992000000834466
+          ],
+          "doorFrontDeltaZ": -0.283500000834465,
+          "roles": {
+            "Clear coated stainless four closed doors": 112,
+            "Graphite closed handles and resin feet": 1564,
+            "Matte zinc reference rear and bottom": 24,
+            "Satin stainless body and single head panel": 112,
+            "Single inactive status window": 12
+          },
+          "triangles": 1824
+        },
+        "rawSha256": "aad960b94fb8205ee8b5df5c40489f44539e6adaac238f29bdbaafed5006348b"
+      }
+    ]
+  }
+}
