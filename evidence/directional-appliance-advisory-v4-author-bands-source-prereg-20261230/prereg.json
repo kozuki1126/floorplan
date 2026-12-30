@@ -1,0 +1,56 @@
+{
+  "status": "V4_SOURCE_ONLY_NOT_EXECUTED_NO_RUNTIME_IMPORTS",
+  "source": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "priorV3": {
+    "prefix": "evidence/directional-appliance-advisory-v3-hr120bt-source-prereg-20261230/",
+    "commit": "6df03d9f92c95ff113187647c73447503860fe62",
+    "core": "390c8103ecc8fc259d2777fd2385613e69c03830",
+    "test": "7c4eeb4fd269416fe1bd8c63c95718881cffb4ef",
+    "ui": "4e619c6e212c72bec6a5caec1908d539122a58ec",
+    "uiTest": "3cafbf03fbcf902cc6bc43db219e11853098e3b0",
+    "allFetchedReadOnly": true,
+    "noEdits": true
+  },
+  "priorV1V2TransitiveUnchanged": true,
+  "files": {
+    "directionalApplianceAdvisoryV4.ts": "04e80a4bef58057aff335e4d472dbb1a5c40b6895ce91166bb5b7f1051ab774e",
+    "DirectionalApplianceAdvisoryDisclosureV4.tsx": "5644f3945bfd72b84ff62eba8ecfa952af9fa8c64655525de9b38f6b86d15b2a",
+    "directionalApplianceAdvisoryV4.test.tsx": "31a5c4561b94e460651f78e5f7992b8cb2382833dc3632ab2a797fab7d584ac3",
+    "audit.py": "69b2b3c57052ae86c6c482008add6a2e3827ccac380ccccbae9963324c192c9b",
+    "receipt.json": "9df1854784daf3e2256f7b37a32b974291535e7209724e68b32942a00ce81488"
+  },
+  "actualStaticSourceReadOnly": true,
+  "actualNativeSnapshotCount": 10,
+  "newExactSkuCount": 3,
+  "selectedAuthorBandRows": 28,
+  "manufacturerExpansionMinimumForThreeSkus": null,
+  "sourceModelDoorScope": "SAR front open, BS2/BSHD basin with no hinged door; no invented zero minimum or generic envelope",
+  "specificCases": {
+    "East34": "A BS2 front780000→B3 clear author bands; BSHD front390000 remains",
+    "YORU": "A BS2 front780000→B_bs2 clear; BSHD front390000 remains",
+    "HIBIKI": "SAR2 A front400500+wall each→B3 clear, BS2 front660000+wall remains",
+    "LOCAL": "6 SAR south front clear; 20mm adjacent gap vs side100 authored hint leads per-hit48000mm²; unchanged in MRS candidate",
+    "MUGI": "BS2 front660000+wall remains despite HR candidate"
+  },
+  "gate": {
+    "memAvailableKiBMin": 4500000,
+    "workspaceFreeBytesMin": 419430400,
+    "actualTsTests": false,
+    "oldNativeReadOnly4GiBGateUntouched": true
+  },
+  "testPrereg": {
+    "count": 8,
+    "scope": "Ten exact native A0/candidate snapshots source SHA; area and flags, separate product/property headings, unqualified/missing metadata fail closed, actual authored hints relative to inputs, no manufacturer requirement value, V3 old result/SSR byte parity and no new rotation callbacks, BSHD utility V3 guidance only"
+  },
+  "futureRestorePaths": [
+    "src/lib/directionalApplianceAdvisoryV4.ts",
+    "src/components/DirectionalApplianceAdvisoryDisclosureV4.tsx",
+    "src/components/directionalApplianceAdvisoryV4.test.tsx"
+  ],
+  "futureIntegration": "Default OFF, one selected fixture App builds full context; exact V3 delegation for old result and UI, utility V3 BSHD separate guidance only; 44px keyboard/touch/browser 1440/390/320, ordinary JSON/CSV/SVG/DXF/GLB/ZIP and warning counts exact, history/price/geometry untouched, no autoRotate",
+  "sourceMutation": false,
+  "branchMutation": false
+}
