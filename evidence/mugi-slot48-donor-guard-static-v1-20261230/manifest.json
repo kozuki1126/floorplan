@@ -1,0 +1,75 @@
+{
+  "schema": "mugi-focal-light-v1-donor-guard-static-plausibility-source-audit",
+  "state": "ACTUAL_READ_ONLY_STATIC_PLAUSIBILITY_ONLY_BVH_AND_RENDER_HOLD",
+  "pins": {
+    "archive": "4731388b5216fdbea6ecd4a4b6afc2e5ccc48efc6c9e7953c5bd1e3b94ee83d7",
+    "canonical": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7",
+    "walkthrough": "dec53941d29fecce3dbf50e8ce3a50b45a1ed842e1ed02fc86106cfca44e3c45",
+    "scene": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+    "nativeRaw": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "guard": "38a9fd769ac88912a8d0bc4a860eaf6ac85cf053a8a680f2a0a32d1c8e7aaed8"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 5496,
+      "sha256": "9420749e39efdf63ba379884515c5021e17991643f96160cc6fec6fd8b55b7f1",
+      "git": "9636c2ed47fa2b820f0ef231a4bbea323b58f59e"
+    },
+    "audit-static.py": {
+      "bytes": 10015,
+      "sha256": "bd65361da2f39dbb8a6e49abde1e5e159109752225ff1a1b0c4aa12276f4300e",
+      "git": "a80845d8514c34ad73f72737c00d53f68f3e453f"
+    },
+    "summary.json": {
+      "bytes": 16139,
+      "sha256": "b427cca1ef2ed3803362b4524fda09fccf578522b7166ce7c4db9c8f698f8c07",
+      "git": "674849f4a0001c64445188d69116066043410bbf"
+    },
+    "static-actual.json.gz.base64": {
+      "bytes": 14957,
+      "sha256": "ea7a7e79b8426dedfa5900d8b1f96f092d69c1d846d0b698d5e1145ac0332564",
+      "git": "6fdc1ce1b67d3c8f5b1c2f0088f7e7b12feca9da"
+    },
+    "make-diagnostic.py": {
+      "bytes": 4873,
+      "sha256": "5755abfb69543a2af118d43487f221aaef468c1f2e7c948457f73b4a11b151ec",
+      "git": "503c18c24b75de6292dfd13bcdc84075c54c5e9c"
+    },
+    "diagnostic.svg": {
+      "bytes": 42082,
+      "sha256": "3974bbdcbccfb975c16a2984e07a4967fd42fc4540268128cb4b0ed929970903",
+      "git": "5d0e0fca13c2c01585d73bacab167a7ab7e076c8"
+    }
+  },
+  "fullReceipt": {
+    "rawBytes": 215034,
+    "rawSha256": "701d647d84284571c61c9cc5b127fe9f46c94923c11a354c438e76ec22b4e6ca",
+    "gzipBytes": 11216,
+    "gzipSha256": "f2dd9842f8d14f019e167f2664c0193e2386a6de5cc9a865a7b4b6c989aa7d3f",
+    "representation": "base64(gzip mtime=0), strict decode readback verified"
+  },
+  "actualRepeatExact": true,
+  "diagnosticPreview": {
+    "pixels": [
+      1400,
+      850
+    ],
+    "bytes": 255566,
+    "sha256": "1e74e3230c636454a22bba121eaf518e5e7f4007723b971773e802fd64dc7cb0",
+    "visualChecked": true,
+    "CGImage": false
+  },
+  "guardCameraChanged": false,
+  "alternativeGenerated": false,
+  "actualBodyClearanceVerified": false,
+  "actualDonorPixelCoverageVerified": false,
+  "actualOwnerMaskProduced": false,
+  "newBVH": false,
+  "newRenderer": false,
+  "nativeMutation": false,
+  "queueMutation": false,
+  "memoryGateKiB": 4500000,
+  "workspaceGateBytes": 419430400,
+  "measuredMemAvailableKiB": 4413568,
+  "measuredWorkspaceFreeBytes": 349990912
+}
