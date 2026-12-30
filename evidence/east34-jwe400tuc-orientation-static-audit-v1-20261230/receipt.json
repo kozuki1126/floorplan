@@ -1,0 +1,346 @@
+{
+  "status": "READ_ONLY_STATIC_AABB_PASS_CANDIDATE_ONLY",
+  "nativeSHA": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+  "assetSHA": "0a858b39a2e29f69df2eb4868697a1fd8f1f13d2fd0075dcf180779221399cb6",
+  "assetBytes": 106360,
+  "roles": {
+    "Door stainless panel proxy": {
+      "triangles": 540,
+      "positionBoundsMm": [
+        [
+          -298.000008,
+          330.99997,
+          267.00002
+        ],
+        [
+          298.000008,
+          714.999974,
+          299.999982
+        ]
+      ]
+    },
+    "Inactive opaque control glass proxy": {
+      "triangles": 12,
+      "positionBoundsMm": [
+        [
+          -153.500006,
+          724.000037,
+          298.399985
+        ],
+        [
+          153.500006,
+          778.999984,
+          299.600005
+        ]
+      ]
+    },
+    "Neutral dark grips and rubber foot proxy": {
+      "triangles": 376,
+      "positionBoundsMm": [
+        [
+          -298.000008,
+          0.0,
+          -248.599991
+        ],
+        [
+          298.000008,
+          776.499987,
+          300.000012
+        ]
+      ]
+    },
+    "Satin stainless exterior proxy": {
+      "triangles": 888,
+      "positionBoundsMm": [
+        [
+          -300.000012,
+          44.0,
+          -300.000012
+        ],
+        [
+          300.000012,
+          800.000012,
+          300.000012
+        ]
+      ]
+    }
+  },
+  "alignmentSourceSHA": "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154",
+  "registrySHA": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+  "fixtureId": "fixture-fictional-cafe-morning-light-dish",
+  "manufacturerDrawing": {
+    "url": "https://www.hoshizaki.co.jp/dimensions/JWE-400TUC_D33654.PDF",
+    "drawing": "D33654",
+    "revisionDate": "2025-03-10",
+    "creationDate": "2023-01-06",
+    "nominalMm": [
+      600,
+      600,
+      800
+    ],
+    "adjustableHeightTopMm": 820,
+    "frontOpenExtensionReferenceMm": 391,
+    "totalOpenDepthReferenceMm": 991,
+    "doorOpeningClearHeightMm": 370,
+    "bodyMarginApproxMm": 10,
+    "separateVentPipeSpaceRequired": true,
+    "staticReferenceOnly": true
+  },
+  "otherFloorCount": 28,
+  "wallCount": 3,
+  "noSupportsNoObstaclesNoVerticalConnections": true,
+  "authorFrontClearanceMm": 900,
+  "authorSideClearanceMm": 100,
+  "A": {
+    "heading": 0,
+    "closed": {
+      "boundsMm": [
+        2650,
+        250,
+        600,
+        600
+      ],
+      "floorOutsideMm2": 0,
+      "kitchenOutsideMm2": 0,
+      "otherFloorHits": [],
+      "fullWallStrokeHits": [],
+      "nearestOtherFloorAabb": [
+        {
+          "id": "fixture-fictional-cafe-morning-light-sink",
+          "aabbSeparationMm": 150.0
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-wash",
+          "aabbSeparationMm": 150.0
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-cold-table-reference",
+          "aabbSeparationMm": 1500.0
+        }
+      ],
+      "nearestWallStrokeAabb": [
+        {
+          "id": "wall-fictional-cafe-service-redesign-kitchen-front",
+          "aabbSeparationMm": 2355.0
+        },
+        {
+          "id": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "aabbSeparationMm": 5670.0
+        },
+        {
+          "id": "wall-fictional-cafe-morning-light-front",
+          "aabbSeparationMm": 10570.0
+        }
+      ]
+    },
+    "manufacturerOpenReference": {
+      "boundsMm": [
+        2650,
+        -141,
+        600,
+        991
+      ],
+      "floorOutsideMm2": 84600,
+      "kitchenOutsideMm2": 84600,
+      "otherFloorHits": [],
+      "fullWallStrokeHits": [],
+      "nearestOtherFloorAabb": [
+        {
+          "id": "fixture-fictional-cafe-morning-light-sink",
+          "aabbSeparationMm": 150.0
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-wash",
+          "aabbSeparationMm": 150.0
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-cold-table-reference",
+          "aabbSeparationMm": 1500.0
+        }
+      ],
+      "nearestWallStrokeAabb": [
+        {
+          "id": "wall-fictional-cafe-service-redesign-kitchen-front",
+          "aabbSeparationMm": 2355.0
+        },
+        {
+          "id": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "aabbSeparationMm": 5670.0
+        },
+        {
+          "id": "wall-fictional-cafe-morning-light-front",
+          "aabbSeparationMm": 10570.0
+        }
+      ]
+    },
+    "authorFront900": {
+      "boundsMm": [
+        2650,
+        -650,
+        600,
+        900
+      ],
+      "floorOutsideMm2": 390000,
+      "kitchenOutsideMm2": 390000,
+      "otherFloorHits": [],
+      "fullWallStrokeHits": [],
+      "nearestOtherFloorAabb": [
+        {
+          "id": "fixture-fictional-cafe-morning-light-sink",
+          "aabbSeparationMm": 150.0
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-wash",
+          "aabbSeparationMm": 150.0
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-cold-table-reference",
+          "aabbSeparationMm": 1500.0
+        }
+      ],
+      "nearestWallStrokeAabb": [
+        {
+          "id": "wall-fictional-cafe-service-redesign-kitchen-front",
+          "aabbSeparationMm": 2955.0
+        },
+        {
+          "id": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "aabbSeparationMm": 5670.0
+        },
+        {
+          "id": "wall-fictional-cafe-morning-light-front",
+          "aabbSeparationMm": 11170.0
+        }
+      ]
+    }
+  },
+  "B": {
+    "heading": 180,
+    "closed": {
+      "boundsMm": [
+        2650,
+        250,
+        600,
+        600
+      ],
+      "floorOutsideMm2": 0,
+      "kitchenOutsideMm2": 0,
+      "otherFloorHits": [],
+      "fullWallStrokeHits": [],
+      "nearestOtherFloorAabb": [
+        {
+          "id": "fixture-fictional-cafe-morning-light-sink",
+          "aabbSeparationMm": 150.0
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-wash",
+          "aabbSeparationMm": 150.0
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-cold-table-reference",
+          "aabbSeparationMm": 1500.0
+        }
+      ],
+      "nearestWallStrokeAabb": [
+        {
+          "id": "wall-fictional-cafe-service-redesign-kitchen-front",
+          "aabbSeparationMm": 2355.0
+        },
+        {
+          "id": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "aabbSeparationMm": 5670.0
+        },
+        {
+          "id": "wall-fictional-cafe-morning-light-front",
+          "aabbSeparationMm": 10570.0
+        }
+      ]
+    },
+    "manufacturerOpenReference": {
+      "boundsMm": [
+        2650,
+        250,
+        600,
+        991
+      ],
+      "floorOutsideMm2": 0,
+      "kitchenOutsideMm2": 0,
+      "otherFloorHits": [],
+      "fullWallStrokeHits": [],
+      "nearestOtherFloorAabb": [
+        {
+          "id": "fixture-fictional-cafe-morning-light-sink",
+          "aabbSeparationMm": 150.0
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-wash",
+          "aabbSeparationMm": 150.0
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-prep",
+          "aabbSeparationMm": 1282.88
+        }
+      ],
+      "nearestWallStrokeAabb": [
+        {
+          "id": "wall-fictional-cafe-service-redesign-kitchen-front",
+          "aabbSeparationMm": 1964.0
+        },
+        {
+          "id": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "aabbSeparationMm": 5670.0
+        },
+        {
+          "id": "wall-fictional-cafe-morning-light-front",
+          "aabbSeparationMm": 10179.0
+        }
+      ]
+    },
+    "authorFront900": {
+      "boundsMm": [
+        2650,
+        850,
+        600,
+        900
+      ],
+      "floorOutsideMm2": 0,
+      "kitchenOutsideMm2": 0,
+      "otherFloorHits": [],
+      "fullWallStrokeHits": [],
+      "nearestOtherFloorAabb": [
+        {
+          "id": "fixture-fictional-cafe-morning-light-sink",
+          "aabbSeparationMm": 150.0
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-wash",
+          "aabbSeparationMm": 212.132
+        },
+        {
+          "id": "fixture-fictional-cafe-morning-light-prep",
+          "aabbSeparationMm": 851.469
+        }
+      ],
+      "nearestWallStrokeAabb": [
+        {
+          "id": "wall-fictional-cafe-service-redesign-kitchen-front",
+          "aabbSeparationMm": 1455.0
+        },
+        {
+          "id": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+          "aabbSeparationMm": 5670.0
+        },
+        {
+          "id": "wall-fictional-cafe-morning-light-front",
+          "aabbSeparationMm": 9670.0
+        }
+      ]
+    }
+  },
+  "gapOutsideNorthMm": 141,
+  "nativeMutation": false,
+  "actualNativeHeading": false,
+  "fullGLBOrRender": false,
+  "physicalInstallationOrAirflow": false,
+  "operationalHygieneOrRoute": false
+}
