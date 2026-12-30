@@ -1,0 +1,11 @@
+# 麦ノ庭 HR-120BT orientation v1 — exact native candidate
+
+Separate normally importable project file SHA256 `5505e1c16bf0edde73fce80f63c37664fa033d644b1f292ca3a15c2d44d60846` is exact actual output B from original BL039-linked 30-fixture native source SHA `fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b`. The only property changed is `/fixtures/1/rotation`, 0→180. A0 semantic exact original, A0/A1 six raw outputs byte exact and original bytes unchanged. Same project ID/name; preserve existing project before manual import. No actual browser import or app sample adoption.
+
+Actual source1504 native test 1/1 PASS, history one Undo/Redo, JSON reopen and save, both ordinary JIS-style and fit SVG source output, CSV/DXF non-target checks. Independent whole XML diff 3 target elements only of 536 JIS / 537 fit; all other elements/attributes/text exact. Actual isolated registered Near 1,824 triangles / five roles, same BIN, fixed owner translation, matrix yaw and exact rotation audit metadata only, actual door face ±283.5mm. Original raw and named source/cache state unchanged.
+
+Source-driven static reference open D1191+side58 and authored front900 separately: original floor outside 207928/660000 mm² and wall intersections 210560/192000 mm²; candidate all four zero, other 16 floor fixtures/five complete wall strokes considered. These are static rectangles, not opening paths, safety/airflow/operation/installation clearance. Manufacturer-authored D39032 [drawing hosted by distributor](https://www.epoch88.com/wp-content/item_spec/HR-120BT.pdf) and [manufacturer model page](https://www.hoshizaki.co.jp/p/f-refrigerator/vertical/hr-120t/). Top/rear exhaust and front intake require independent actual installation review; behind reference 270mm is not required minimum; no physical approval, route or formal JIS.
+
+The normal layout candidate does not change the old exact W5 MUGI source, slot48 or private video queue; any CG variant and footage require fresh source authority and independent render validation. No new CG, whole-store GLB, public deployment, registry or price changes.
+
+Lossless actual `actual-raw.tar.xz.base64` decodes to 60,856B SHA `7f2a8d7218ada692ecfa569966e379fbbd3046795fc338b2508e892a886654d7`; 25 exact members independently restored, receipt/manifest separately visible.
