@@ -1,0 +1,387 @@
+{
+  "status": "READ_ONLY_DRAWING_REFERENCE_POINT_TRANSFORM_ONLY",
+  "sourceDrawing": {
+    "url": "https://www.hoshizaki.co.jp/dimensions/JWE-400TUC_D33654.PDF#page=1",
+    "drawing": "D33654",
+    "created": "2023-01-06",
+    "revised": "2025-03-10",
+    "topDrawingPageDatum": "closed plan, rear edge top, front edge bottom, dimensions from right and rear",
+    "Buses457CrossNot510Detail": true,
+    "notScaledFromImage": true,
+    "referenceOnly": true,
+    "drawingConnectionHeightNotEstablished": true
+  },
+  "sourceOriginalSHA": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+  "actualB2SHA": "ccd236bb998c9998500e4eb042a3c08a1dd71d03bc3c26bd1968ba57137b402d",
+  "savedB2Exact": true,
+  "twoRotationOnlyVsOriginal": true,
+  "fixtureId": "fixture-fictional-cafe-morning-light-dish",
+  "fixtureDimensionsMm": [
+    600,
+    600,
+    800
+  ],
+  "referencePlanOrigin": "native authored x/y unrotated top-left; local front -Y; mm, Z unknown",
+  "assetModelId": "builtin-hoshizaki-jwe400tuc-0.1.2-near-0a858b39a2e2",
+  "sourceTypeSHA": "5cf60daaa63e0397cf852f844057a41d8df94afa6eefa5f13665ffad76022d60",
+  "utilitySchema": "FixtureTypeDefinition.utilities stores kind/label/capacity/unit; no actual connection topology implied",
+  "nativeFixtureTypes": 32,
+  "typesWithUtilityRequirement": 0,
+  "actualNetworkFound": false,
+  "nativeBL032": {
+    "backlogIds": [
+      "BL-032"
+    ],
+    "key": "filtration",
+    "label": "浄水・給排水",
+    "priority": "P1",
+    "reason": "業態の必要設備。原寸型番・設置条件を確認して制作/実装",
+    "sizeBasis": "設計仮予約寸法（製品寸法ではない）",
+    "state": "unplaced-reference"
+  },
+  "sinkEnvelopeReferences": {
+    "BS2-126N": {
+      "fixtureId": "fixture-fictional-cafe-morning-light-sink",
+      "closedBoxMm": [
+        1300,
+        250,
+        1200,
+        600
+      ],
+      "utilityRequirementCount": 0,
+      "actualConnectorOrConnectionUnknown": true
+    },
+    "BSHD-064H": {
+      "fixtureId": "fixture-fictional-cafe-morning-light-wash",
+      "closedBoxMm": [
+        3400,
+        250,
+        600,
+        450
+      ],
+      "utilityRequirementCount": 0,
+      "actualConnectorOrConnectionUnknown": true
+    }
+  },
+  "actualWalls": {
+    "wall-fictional-cafe-morning-light-front": [
+      -80.0,
+      11420.0,
+      9160.0,
+      160.0
+    ],
+    "wall-fictional-cafe-service-redesign-kitchen-front": [
+      -45.0,
+      3205.0,
+      9090.0,
+      90.0
+    ],
+    "wall-fictional-cafe-east-court-v1-fixed-window-host": [
+      8920.0,
+      -80.0,
+      160.0,
+      11660.0
+    ]
+  },
+  "rows": [
+    {
+      "source": {
+        "id": "A",
+        "kind": "water",
+        "meaning": "hot_water_inlet",
+        "drawingRightOffsetMm": 135,
+        "drawingRearOffsetMm": 469,
+        "manufacturerConnectionReference": "G1/2; 45-degree indexable; designated connection to water heater",
+        "localZmm": null
+      },
+      "normalizedLocalFrontMinusYReferenceMm": [
+        135,
+        131
+      ],
+      "worldShiftMm": [
+        330,
+        338
+      ],
+      "arms": [
+        {
+          "arm": "historical_A",
+          "pointMm": [
+            2785,
+            381
+          ],
+          "northFloorBoundaryDistanceMm": 381,
+          "sinkEnvelopeDistances": [
+            {
+              "model": "BS2-126N",
+              "nearestBoxPointMm": [
+                2500,
+                381
+              ],
+              "planAabbDistanceMm": 285.0
+            },
+            {
+              "model": "BSHD-064H",
+              "nearestBoxPointMm": [
+                3400,
+                381
+              ],
+              "planAabbDistanceMm": 615.0
+            }
+          ],
+          "nearestActualFullWallStroke": {
+            "wallId": "wall-fictional-cafe-service-redesign-kitchen-front",
+            "nearestBoxPointMm": [
+              2785,
+              3205.0
+            ],
+            "planAabbDistanceMm": 2824.0
+          },
+          "allActualWallStrokeDistances": [
+            {
+              "wallId": "wall-fictional-cafe-service-redesign-kitchen-front",
+              "nearestBoxPointMm": [
+                2785,
+                3205.0
+              ],
+              "planAabbDistanceMm": 2824.0
+            },
+            {
+              "wallId": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+              "nearestBoxPointMm": [
+                8920.0,
+                381
+              ],
+              "planAabbDistanceMm": 6135.0
+            },
+            {
+              "wallId": "wall-fictional-cafe-morning-light-front",
+              "nearestBoxPointMm": [
+                2785,
+                11420.0
+              ],
+              "planAabbDistanceMm": 11039.0
+            }
+          ]
+        },
+        {
+          "arm": "actual_B2",
+          "pointMm": [
+            3115,
+            719
+          ],
+          "northFloorBoundaryDistanceMm": 719,
+          "sinkEnvelopeDistances": [
+            {
+              "model": "BS2-126N",
+              "nearestBoxPointMm": [
+                2500,
+                719
+              ],
+              "planAabbDistanceMm": 615.0
+            },
+            {
+              "model": "BSHD-064H",
+              "nearestBoxPointMm": [
+                3400,
+                700
+              ],
+              "planAabbDistanceMm": 285.633
+            }
+          ],
+          "nearestActualFullWallStroke": {
+            "wallId": "wall-fictional-cafe-service-redesign-kitchen-front",
+            "nearestBoxPointMm": [
+              3115,
+              3205.0
+            ],
+            "planAabbDistanceMm": 2486.0
+          },
+          "allActualWallStrokeDistances": [
+            {
+              "wallId": "wall-fictional-cafe-service-redesign-kitchen-front",
+              "nearestBoxPointMm": [
+                3115,
+                3205.0
+              ],
+              "planAabbDistanceMm": 2486.0
+            },
+            {
+              "wallId": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+              "nearestBoxPointMm": [
+                8920.0,
+                719
+              ],
+              "planAabbDistanceMm": 5805.0
+            },
+            {
+              "wallId": "wall-fictional-cafe-morning-light-front",
+              "nearestBoxPointMm": [
+                3115,
+                11420.0
+              ],
+              "planAabbDistanceMm": 10701.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": {
+        "id": "B",
+        "kind": "drain",
+        "meaning": "drain_outlet",
+        "drawingRightOffsetMm": 457,
+        "drawingRearOffsetMm": 469,
+        "manufacturerConnectionReference": "drain hose phi38.5 x phi28; external L1500 noted, drain elbow supplied",
+        "localZmm": null
+      },
+      "normalizedLocalFrontMinusYReferenceMm": [
+        457,
+        131
+      ],
+      "worldShiftMm": [
+        -314,
+        338
+      ],
+      "arms": [
+        {
+          "arm": "historical_A",
+          "pointMm": [
+            3107,
+            381
+          ],
+          "northFloorBoundaryDistanceMm": 381,
+          "sinkEnvelopeDistances": [
+            {
+              "model": "BS2-126N",
+              "nearestBoxPointMm": [
+                2500,
+                381
+              ],
+              "planAabbDistanceMm": 607.0
+            },
+            {
+              "model": "BSHD-064H",
+              "nearestBoxPointMm": [
+                3400,
+                381
+              ],
+              "planAabbDistanceMm": 293.0
+            }
+          ],
+          "nearestActualFullWallStroke": {
+            "wallId": "wall-fictional-cafe-service-redesign-kitchen-front",
+            "nearestBoxPointMm": [
+              3107,
+              3205.0
+            ],
+            "planAabbDistanceMm": 2824.0
+          },
+          "allActualWallStrokeDistances": [
+            {
+              "wallId": "wall-fictional-cafe-service-redesign-kitchen-front",
+              "nearestBoxPointMm": [
+                3107,
+                3205.0
+              ],
+              "planAabbDistanceMm": 2824.0
+            },
+            {
+              "wallId": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+              "nearestBoxPointMm": [
+                8920.0,
+                381
+              ],
+              "planAabbDistanceMm": 5813.0
+            },
+            {
+              "wallId": "wall-fictional-cafe-morning-light-front",
+              "nearestBoxPointMm": [
+                3107,
+                11420.0
+              ],
+              "planAabbDistanceMm": 11039.0
+            }
+          ]
+        },
+        {
+          "arm": "actual_B2",
+          "pointMm": [
+            2793,
+            719
+          ],
+          "northFloorBoundaryDistanceMm": 719,
+          "sinkEnvelopeDistances": [
+            {
+              "model": "BS2-126N",
+              "nearestBoxPointMm": [
+                2500,
+                719
+              ],
+              "planAabbDistanceMm": 293.0
+            },
+            {
+              "model": "BSHD-064H",
+              "nearestBoxPointMm": [
+                3400,
+                700
+              ],
+              "planAabbDistanceMm": 607.297
+            }
+          ],
+          "nearestActualFullWallStroke": {
+            "wallId": "wall-fictional-cafe-service-redesign-kitchen-front",
+            "nearestBoxPointMm": [
+              2793,
+              3205.0
+            ],
+            "planAabbDistanceMm": 2486.0
+          },
+          "allActualWallStrokeDistances": [
+            {
+              "wallId": "wall-fictional-cafe-service-redesign-kitchen-front",
+              "nearestBoxPointMm": [
+                2793,
+                3205.0
+              ],
+              "planAabbDistanceMm": 2486.0
+            },
+            {
+              "wallId": "wall-fictional-cafe-east-court-v1-fixed-window-host",
+              "nearestBoxPointMm": [
+                8920.0,
+                719
+              ],
+              "planAabbDistanceMm": 6127.0
+            },
+            {
+              "wallId": "wall-fictional-cafe-morning-light-front",
+              "nearestBoxPointMm": [
+                2793,
+                11420.0
+              ],
+              "planAabbDistanceMm": 10701.0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "referenceDataContract": {
+    "schemaVersion": 1,
+    "units": "mm",
+    "source": "manufacturer drawing reference only",
+    "localPointZ": null,
+    "networkConnectionId": null,
+    "connectionStatus": "UNVERIFIED",
+    "utilityRequirementMutation": false,
+    "doNotAutoConnect": true
+  },
+  "physicalConnectionOrDrainRoute": false,
+  "hotWaterSupplyAndFiltrationUnverified": true,
+  "routingElevationSlopeTrapPipeSystemUnknown": true,
+  "installationSanitationOperationElectrical": false,
+  "noNorthWallInNative": true,
+  "nativeMutation": false,
+  "actualNewAppRun": false
+}
