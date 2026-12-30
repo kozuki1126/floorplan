@@ -1,0 +1,891 @@
+{
+  "terminal": "PASS_SAR350_EXISTING_LINK_AND_STATIC_DIRECTION_SCREEN_ONLY",
+  "sourcePins": {
+    "lib/verifiedImportRegistry.ts": "ac85554e046e645436c9800f9dfba11145546da1706b48897d4000a036ed6d8b",
+    "data/fixtureAssets.ts": "e902d2b30a80d5d0a90e8f3e8108a624145e415d3226632cf4788597369a9dd2",
+    "components/ThreePreview.tsx": "b49951800164db0e76879e3b89bce0d8e46b1e9ae5195c75eac5237ab4056154",
+    "assets/builtin/panasonic-sar350tvc-open-three-shelf-glass-sides-v0.1.0-near.glb": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f"
+  },
+  "rawSource": {
+    "nearSHA": "69496f02330cc5f27808a25f33c0f9e914b7744b786f85cf754bbdee39b3696f",
+    "bytes": 66852,
+    "meshRoles": [
+      {
+        "mesh": "Batch body",
+        "material": "White baked painted steel body",
+        "triangles": 252,
+        "min": [
+          -0.4449999928474426,
+          0.04500000178813934,
+          -0.30000001192092896
+        ],
+        "max": [
+          0.4449999928474426,
+          1.5,
+          0.30000001192092896
+        ]
+      },
+      {
+        "mesh": "Batch dark",
+        "material": "Dark intake recess and OFF cues",
+        "triangles": 266,
+        "min": [
+          -0.4180000126361847,
+          0,
+          -0.210999995470047
+        ],
+        "max": [
+          0.4180000126361847,
+          0.5,
+          0.30000001192092896
+        ]
+      },
+      {
+        "mesh": "Batch glass-left",
+        "material": "Illustrative translucent side glass",
+        "triangles": 2,
+        "min": [
+          -0.42250001430511475,
+          0.5002999901771545,
+          -0.14579999446868896
+        ],
+        "max": [
+          -0.42250001430511475,
+          1.3495999574661255,
+          0.2897999882698059
+        ]
+      },
+      {
+        "mesh": "Batch glass-right",
+        "material": "Illustrative translucent side glass",
+        "triangles": 2,
+        "min": [
+          0.42250001430511475,
+          0.5002999901771545,
+          -0.14579999446868896
+        ],
+        "max": [
+          0.42250001430511475,
+          1.3495999574661255,
+          0.2897999882698059
+        ]
+      },
+      {
+        "mesh": "Batch trim",
+        "material": "Satin shelf fascia and hardware",
+        "triangles": 720,
+        "min": [
+          -0.42500001192092896,
+          0,
+          -0.2029999941587448
+        ],
+        "max": [
+          0.42500001192092896,
+          1.3827999830245972,
+          0.29919999837875366
+        ]
+      }
+    ],
+    "rootExtras": {
+      "assetId": "panasonic-sar350tvc-open-three-shelf-glass-sides",
+      "revision": "0.1.0",
+      "lod": "near",
+      "placementMode": "floor",
+      "supportSurface": false,
+      "frontOpen": true,
+      "shelfCount": 3,
+      "shadeState": "STOWED_STATIC",
+      "sideGlassVisualOnly": true,
+      "sidePanelRemovalVerified": false,
+      "connectionVerified": false,
+      "installationVerified": false,
+      "operationVerified": false,
+      "temperatureVerified": false,
+      "loadVerified": false,
+      "completeInstallationEnvelope": false,
+      "manufacturerEndorsement": false,
+      "appIntegrated": false
+    }
+  },
+  "rows": [
+    {
+      "sample": "HIBIKI",
+      "nativeSHA": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-1",
+      "levelNominalHMinusEquipmentH_mm": "1800.0",
+      "registeredCeilingReferences": [],
+      "A": {
+        "heading": 90,
+        "front": "east/+X",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "11750.000",
+              "7500.000",
+              "12350.000",
+              "8390.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "12350.000",
+              "7500.000",
+              "13250.000",
+              "8390.000"
+            ],
+            "outsidePlanMm2": "400500.000000",
+            "wallHits": {
+              "wall-fictional-mini-super-hibiki-20261227-right": "142400.00000"
+            },
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "11750.000",
+              "7400.000",
+              "12350.000",
+              "7500.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "11750.000",
+              "8390.000",
+              "12350.000",
+              "8490.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "370.000",
+          "wall-fictional-mini-super-hibiki-20261227-right"
+        ],
+        "nearestFrontFixtureAlongWidthMm": null,
+        "nearestRearWallAlongWidthMm": [
+          "11670.000",
+          "wall-fictional-mini-super-hibiki-20261227-left"
+        ]
+      },
+      "hypotheticalSameCenter180Turn_B": {
+        "heading": 270,
+        "front": "west/-X",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "11750.000",
+              "7500.000",
+              "12350.000",
+              "8390.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "10850.000",
+              "7500.000",
+              "11750.000",
+              "8390.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "11750.000",
+              "8390.000",
+              "12350.000",
+              "8490.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "11750.000",
+              "7400.000",
+              "12350.000",
+              "7500.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "11670.000",
+          "wall-fictional-mini-super-hibiki-20261227-left"
+        ],
+        "nearestFrontFixtureAlongWidthMm": [
+          "1580.000",
+          "fixture-fictional-mini-super-hibiki-20261227-island-1"
+        ],
+        "nearestRearWallAlongWidthMm": [
+          "370.000",
+          "wall-fictional-mini-super-hibiki-20261227-right"
+        ]
+      },
+      "otherFloorCount": 27,
+      "wallCount": 5
+    },
+    {
+      "sample": "HIBIKI",
+      "nativeSHA": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+      "id": "fixture-fictional-mini-super-hibiki-20261227-chilled-2",
+      "levelNominalHMinusEquipmentH_mm": "1800.0",
+      "registeredCeilingReferences": [],
+      "A": {
+        "heading": 90,
+        "front": "east/+X",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "11750.000",
+              "9000.000",
+              "12350.000",
+              "9890.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "12350.000",
+              "9000.000",
+              "13250.000",
+              "9890.000"
+            ],
+            "outsidePlanMm2": "400500.000000",
+            "wallHits": {
+              "wall-fictional-mini-super-hibiki-20261227-right": "142400.00000"
+            },
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "11750.000",
+              "8900.000",
+              "12350.000",
+              "9000.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "11750.000",
+              "9890.000",
+              "12350.000",
+              "9990.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "370.000",
+          "wall-fictional-mini-super-hibiki-20261227-right"
+        ],
+        "nearestFrontFixtureAlongWidthMm": null,
+        "nearestRearWallAlongWidthMm": [
+          "11670.000",
+          "wall-fictional-mini-super-hibiki-20261227-left"
+        ]
+      },
+      "hypotheticalSameCenter180Turn_B": {
+        "heading": 270,
+        "front": "west/-X",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "11750.000",
+              "9000.000",
+              "12350.000",
+              "9890.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "10850.000",
+              "9000.000",
+              "11750.000",
+              "9890.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "11750.000",
+              "9890.000",
+              "12350.000",
+              "9990.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "11750.000",
+              "8900.000",
+              "12350.000",
+              "9000.000"
+            ],
+            "outsidePlanMm2": "0.000000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "11670.000",
+          "wall-fictional-mini-super-hibiki-20261227-left"
+        ],
+        "nearestFrontFixtureAlongWidthMm": [
+          "3974.000",
+          "fixture-fictional-mini-super-hibiki-20261227-high-3"
+        ],
+        "nearestRearWallAlongWidthMm": [
+          "370.000",
+          "wall-fictional-mini-super-hibiki-20261227-right"
+        ]
+      },
+      "otherFloorCount": 27,
+      "wallCount": 5
+    },
+    {
+      "sample": "LOCAL",
+      "nativeSHA": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+      "id": "fx-mart-chilled1",
+      "levelNominalHMinusEquipmentH_mm": "1200.0",
+      "registeredCeilingReferences": [
+        {
+          "id": "ceiling-mart-fitout-reference-ceil1",
+          "nominalElevationMinusEquipmentH_mm": "1140.00",
+          "projectedOverlapMm2": "534000.0000"
+        }
+      ],
+      "A": {
+        "heading": 180,
+        "front": "south/+Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "3500.00",
+              "250.00",
+              "4390.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "3500.00",
+              "850.00",
+              "4390.00",
+              "1750.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "4390.00",
+              "250.00",
+              "4490.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {
+              "fx-mart-chilled2": "48000.0000"
+            }
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "3400.00",
+              "250.00",
+              "3500.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "8675.00",
+          "wall-mart-front"
+        ],
+        "nearestFrontFixtureAlongWidthMm": [
+          "2150.000",
+          "fx-mart-gondola1-1"
+        ],
+        "nearestRearWallAlongWidthMm": [
+          "175.00",
+          "wall-mart-back"
+        ]
+      },
+      "hypotheticalSameCenter180Turn_B": null,
+      "otherFloorCount": 20,
+      "wallCount": 6
+    },
+    {
+      "sample": "LOCAL",
+      "nativeSHA": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+      "id": "fx-mart-chilled2",
+      "levelNominalHMinusEquipmentH_mm": "1200.0",
+      "registeredCeilingReferences": [
+        {
+          "id": "ceiling-mart-fitout-reference-ceil1",
+          "nominalElevationMinusEquipmentH_mm": "1140.00",
+          "projectedOverlapMm2": "534000.0000"
+        }
+      ],
+      "A": {
+        "heading": 180,
+        "front": "south/+Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "4410.00",
+              "250.00",
+              "5300.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "4410.00",
+              "850.00",
+              "5300.00",
+              "1750.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "5300.00",
+              "250.00",
+              "5400.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {
+              "fx-mart-chilled3": "48000.0000"
+            }
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "4310.00",
+              "250.00",
+              "4410.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {
+              "fx-mart-chilled1": "48000.0000"
+            }
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "8675.00",
+          "wall-mart-front"
+        ],
+        "nearestFrontFixtureAlongWidthMm": null,
+        "nearestRearWallAlongWidthMm": [
+          "175.00",
+          "wall-mart-back"
+        ]
+      },
+      "hypotheticalSameCenter180Turn_B": null,
+      "otherFloorCount": 20,
+      "wallCount": 6
+    },
+    {
+      "sample": "LOCAL",
+      "nativeSHA": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+      "id": "fx-mart-chilled3",
+      "levelNominalHMinusEquipmentH_mm": "1200.0",
+      "registeredCeilingReferences": [
+        {
+          "id": "ceiling-mart-fitout-reference-ceil1",
+          "nominalElevationMinusEquipmentH_mm": "1140.00",
+          "projectedOverlapMm2": "534000.0000"
+        }
+      ],
+      "A": {
+        "heading": 180,
+        "front": "south/+Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "5320.00",
+              "250.00",
+              "6210.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "5320.00",
+              "850.00",
+              "6210.00",
+              "1750.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "6210.00",
+              "250.00",
+              "6310.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {
+              "fx-mart-chilled4": "48000.0000"
+            }
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "5220.00",
+              "250.00",
+              "5320.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {
+              "fx-mart-chilled2": "48000.0000"
+            }
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "8675.00",
+          "wall-mart-front"
+        ],
+        "nearestFrontFixtureAlongWidthMm": null,
+        "nearestRearWallAlongWidthMm": [
+          "175.00",
+          "wall-mart-back"
+        ]
+      },
+      "hypotheticalSameCenter180Turn_B": null,
+      "otherFloorCount": 20,
+      "wallCount": 6
+    },
+    {
+      "sample": "LOCAL",
+      "nativeSHA": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+      "id": "fx-mart-chilled4",
+      "levelNominalHMinusEquipmentH_mm": "1200.0",
+      "registeredCeilingReferences": [
+        {
+          "id": "ceiling-mart-fitout-reference-ceil1",
+          "nominalElevationMinusEquipmentH_mm": "1140.00",
+          "projectedOverlapMm2": "534000.0000"
+        }
+      ],
+      "A": {
+        "heading": 180,
+        "front": "south/+Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "6230.00",
+              "250.00",
+              "7120.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "6230.00",
+              "850.00",
+              "7120.00",
+              "1750.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "7120.00",
+              "250.00",
+              "7220.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {
+              "fx-mart-chilled5": "48000.0000"
+            }
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "6130.00",
+              "250.00",
+              "6230.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {
+              "fx-mart-chilled3": "48000.0000"
+            }
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "8675.00",
+          "wall-mart-front"
+        ],
+        "nearestFrontFixtureAlongWidthMm": [
+          "2150.000",
+          "fx-mart-gondola2-1"
+        ],
+        "nearestRearWallAlongWidthMm": [
+          "175.00",
+          "wall-mart-back"
+        ]
+      },
+      "hypotheticalSameCenter180Turn_B": null,
+      "otherFloorCount": 20,
+      "wallCount": 6
+    },
+    {
+      "sample": "LOCAL",
+      "nativeSHA": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+      "id": "fx-mart-chilled5",
+      "levelNominalHMinusEquipmentH_mm": "1200.0",
+      "registeredCeilingReferences": [
+        {
+          "id": "ceiling-mart-fitout-reference-ceil1",
+          "nominalElevationMinusEquipmentH_mm": "1140.00",
+          "projectedOverlapMm2": "534000.0000"
+        }
+      ],
+      "A": {
+        "heading": 180,
+        "front": "south/+Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "7140.00",
+              "250.00",
+              "8030.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "7140.00",
+              "850.00",
+              "8030.00",
+              "1750.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "8030.00",
+              "250.00",
+              "8130.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {
+              "fx-mart-chilled6": "48000.0000"
+            }
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "7040.00",
+              "250.00",
+              "7140.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {
+              "fx-mart-chilled4": "48000.0000"
+            }
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "8675.00",
+          "wall-mart-front"
+        ],
+        "nearestFrontFixtureAlongWidthMm": [
+          "2150.000",
+          "fx-mart-gondola2-1"
+        ],
+        "nearestRearWallAlongWidthMm": [
+          "175.00",
+          "wall-mart-back"
+        ]
+      },
+      "hypotheticalSameCenter180Turn_B": null,
+      "otherFloorCount": 20,
+      "wallCount": 6
+    },
+    {
+      "sample": "LOCAL",
+      "nativeSHA": "29fd6955f3e94f915dd76383e03dd050028fd39de8c7d4cbf42217c5e850b4e7",
+      "id": "fx-mart-chilled6",
+      "levelNominalHMinusEquipmentH_mm": "1200.0",
+      "registeredCeilingReferences": [
+        {
+          "id": "ceiling-mart-fitout-reference-ceil1",
+          "nominalElevationMinusEquipmentH_mm": "1140.00",
+          "projectedOverlapMm2": "534000.0000"
+        }
+      ],
+      "A": {
+        "heading": 180,
+        "front": "south/+Y",
+        "regions": {
+          "closed": {
+            "boundsMm": [
+              "8050.00",
+              "250.00",
+              "8940.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredFront900": {
+            "boundsMm": [
+              "8050.00",
+              "850.00",
+              "8940.00",
+              "1750.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideLeft100": {
+            "boundsMm": [
+              "8940.00",
+              "250.00",
+              "9040.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {}
+          },
+          "authoredSideRight100": {
+            "boundsMm": [
+              "7950.00",
+              "250.00",
+              "8050.00",
+              "850.00"
+            ],
+            "outsidePlanMm2": "0.0000",
+            "wallHits": {},
+            "fixtureHits": {
+              "fx-mart-chilled5": "48000.0000"
+            }
+          }
+        },
+        "nearestFrontWallAlongWidthMm": [
+          "8675.00",
+          "wall-mart-front"
+        ],
+        "nearestFrontFixtureAlongWidthMm": [
+          "6500.00",
+          "fx-mart-island"
+        ],
+        "nearestRearWallAlongWidthMm": [
+          "175.00",
+          "wall-mart-back"
+        ]
+      },
+      "hypotheticalSameCenter180Turn_B": null,
+      "otherFloorCount": 20,
+      "wallCount": 6
+    }
+  ],
+  "otherSarSKUUnassessed": [
+    {
+      "sample": "HIBIKI",
+      "id": "fixture-fictional-mini-super-hibiki-20261227-island-1",
+      "heading": 0,
+      "dimsMm": [
+        "1170.00",
+        "870.00",
+        "830.00"
+      ]
+    },
+    {
+      "sample": "HIBIKI",
+      "id": "fixture-fictional-mini-super-hibiki-20261227-island-2",
+      "heading": 0,
+      "dimsMm": [
+        "1170.00",
+        "870.00",
+        "830.00"
+      ]
+    },
+    {
+      "sample": "LOCAL",
+      "id": "fx-mart-island",
+      "heading": 0,
+      "dimsMm": [
+        "1170.00",
+        "870.00",
+        "830.00"
+      ]
+    }
+  ],
+  "scope": "source read-only. Front 900 and side 100 are authored generic hints, not manufacturer minima; top nominal differences not verified ventilation clearance. Wall AABB does not subtract openings; no route or operation claim. No model, native edit, render, actual camera or stock claim."
+}
