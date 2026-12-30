@@ -1,0 +1,69 @@
+{
+  "assetId": "maruzen-bs2-126n",
+  "revision": "0.1.2",
+  "manufacturer": "Maruzen",
+  "model": "BS2-126N double compartment sink, no backguard, empty dry static",
+  "dimensionsMm": {
+    "width": 1200,
+    "depth": 600,
+    "height": 800
+  },
+  "placementMode": "floor",
+  "anchor": "bottom center nominal occupied envelope",
+  "axes": "glTF +Y up +Z operator front",
+  "sourceUrls": [
+    "https://www.maruzen-kitchen.co.jp/product/work-equipment/sink/item-snk_090/",
+    "https://www.maruzen-kitchen.co.jp/pdf/syouninzu/BS2-126N.pdf",
+    "https://www.maruzen-kitchen.co.jp/sougou/sougou-pdf5/BS2-N%2815.9%29.pdf",
+    "https://www.maruzen-kitchen.co.jp/catalog/pdf/48010.pdf#page=26"
+  ],
+  "sourceNote": "Official exact model approval drawing 2018.8 No07276 W1200 D600 H800, no backguard; 2015 series table model BS2-126N P/Q545 S460 T250, two bowls; top SUS430 sheet1mm, decorative panel0.6mm, SUS304 legs diameter38, two PP 50A dia186 king drain fittings, under-shelf drain holes and overflow. Source product photo and drawing referenced only; component slopes, radii, drain throat, shelf height/holes, underside and overflow placement approximate. No faucet, hoses, piping, water or proprietary CAD/photo/logo. Nominal 50A not exact pipe diameter or installation specification. Candidate source correction 2018.8 drawing 07276: rear-positive local Y mouth center -30mm, drain center +55mm (245mm from rear), front/rear rim40/100. Original forming radii, depth and overflow geometry remain illustrative, low taper and overflow translated to follow mouth; shelf aperture translated to follow drain. No hoses/faucet/piping, no dynamic or installed operation. Not generated or tested.",
+  "fidelity": {
+    "appearance": "Original dry double hollow tapered stainless bowls, paired drain fittings and shelf apertures, four static adjustable legs",
+    "dimensions": "Official nominal envelope, each bowl545x460x250, leg38 diameter and drain fitting186 diameter; other details approximate"
+  },
+  "qaTargets": {
+    "envelopeToleranceMm": 0.1,
+    "lodTriangles": {
+      "near": 4000,
+      "mid": 2500,
+      "far": 500
+    }
+  },
+  "limits": [
+    "No actual drainage, plumbing, fixture fit, installation, hygiene, load, water sealing, corrosion, regulation or app certification."
+  ],
+  "revisionNotes": "SOURCE-ONLY v0.1.2 private candidate; nominal mouth and drain datum offsets only. Preserves existing registered v0.1.1 and all native design/output authority. No actual geometry/visual/physical/installation admission.",
+  "nominalBowlsMm": [
+    [
+      545,
+      460,
+      250
+    ],
+    [
+      545,
+      460,
+      250
+    ]
+  ],
+  "nominalLegDiameterMm": 38,
+  "nominalDrainFittingOuterDiameterMm": 186,
+  "candidateStatus": "SOURCE_ONLY_RESOURCE_HOLD",
+  "predecessorNearSHA256": "53d8110509d3d920663c99c653059435e277d8bb334e8db836542bd4794a1c4a",
+  "datumReference": {
+    "drawing": "07276 / 2018.8",
+    "localAxes": "Blender -Y operator front/+Y rear; glTF +Z front/-Z rear; native heading0 -Y",
+    "mouthCenterLocalYmm": -30,
+    "frontRearRimMm": [
+      40,
+      100
+    ],
+    "drainCenterLocalXmm": [
+      -290,
+      290
+    ],
+    "drainCenterLocalYmm": 55,
+    "drainDistanceFromRearMm": 245,
+    "actualPipeConnectionVerified": false
+  }
+}
