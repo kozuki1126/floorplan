@@ -1,0 +1,34 @@
+    if(denseSet?.linked){
+      const {expected,sourceSHA256,pages}=denseSet.linked;
+      const hashes=pages.every(p=>/^[a-f0-9]{64}$/.test(p.sha256)&&p.sheetId&&p.rowIds.length>0);
+      const rowIds=(kind:'zones'|'openings')=>pages.filter(p=>p.kind===kind).flatMap(p=>p.rowIds);
+      const prefixes=(kind:'zones'|'openings')=>pages.filter(p=>p.kind===kind).every((p,i)=>p.sheetNumber===drawingNumber+'-'+(kind==='zones'?'Z':'O')+String(i+1).padStart(2,'0'));
+      if(!/^[a-f0-9]{64}$/.test(sourceSHA256)||!hashes||pages.length<2||new Set(pages.map(p=>p.sheetId)).size!==pages.length
+        ||new Set(pages.map(p=>p.sheetNumber)).size!==pages.length||!prefixes('zones')||!prefixes('openings')
+        ||JSON.stringify(rowIds('zones'))!==JSON.stringify(expected.zones.map(r=>r.rowId))
+        ||JSON.stringify(rowIds('openings'))!==JSON.stringify(expected.openings.map(r=>r.rowId)))
+        throw Error('dense-set-page-lineage');
+      const missing=expected.zones.filter(r=>!r.labelPresent).map(r=>r.number);
+      const lines:Array<{text:string;size:number;bold:boolean}>=[
+        {text:'平面図・続き表',size:20,bold:true},
+        {text:`図番 ${drawingNumber}｜本図 ${drawingScale.label}`,size:16,bold:true},
+        {text:`全${pages.length+1}枚｜続き表${pages.length}枚・${zones.length+openingEntries.length}行`,size:16,bold:true},
+        ...pages.map(p=>({text:`${p.sheetNumber}｜${p.kind==='zones'?'ゾーン表':'開口・建具表'} ${p.rowIds.length}行 NTS`,size:MIN_PRINT_TEXT,bold:false})),
+        {text:`平面札未配置：${missing.length?missing.map(n=>'No.'+n).join('、'):'なし'}`,size:MIN_PRINT_TEXT,bold:missing.length>0},
+        {text:'該当ゾーンの原点座標は続き表で参照',size:MIN_PRINT_TEXT,bold:false},
+        {text:`壁 新${expected.wallPhaseLengthM.new.toFixed(1)}m / 既${expected.wallPhaseLengthM.existing.toFixed(1)}m / 撤${expected.wallPhaseLengthM.demolish.toFixed(1)}m`,size:MIN_PRINT_TEXT,bold:false},
+        {text:'垂直動線・天井：原本登録なし',size:MIN_PRINT_TEXT,bold:false},
+        {text:'本図と続き表は同一原本・対象階',size:MIN_PRINT_TEXT,bold:false},
+        {text:'原本SHA・原本ID・ページ索引は付属記録',size:MIN_PRINT_TEXT,bold:false},
+        {text:'参考：施工・申請用途不可／規格適合未認証',size:MIN_PRINT_TEXT,bold:true},
+      ];
+      const start=panelY+35,step=34;
+      if(lines.some(l=>estimateScheduleTextWidth(l.text,l.size)>scheduleW-48)||start+(lines.length-1)*step+12>panelY+panelH-80)
+        throw Error('dense-set-index-overflow');
+      parts.push(
+        `<g id="zone-schedule" data-role="dense-set-page-index" data-source-document-sha256="${sourceSHA256}" data-drawing-certification="none">`,
+        `<rect x="${panelX}" y="${panelY}" width="${scheduleW}" height="${panelH}" rx="8" fill="#ffffff" stroke="#aeb7b4" stroke-width="1.2"/>`,
+        `<metadata data-role="dense-set-page-links">${esc(JSON.stringify({drawingNumber,sourceSHA256,pages,missingPlanLabels:missing}))}</metadata>`,
+        ...lines.map((l,i)=>`<text data-role="dense-set-index-line" x="${panelX+24}" y="${start+i*step}" font-size="${l.size}"${l.bold?' font-weight="bold"':''} fill="#34413c">${esc(l.text)}</text>`),
+      );
+    }else{
