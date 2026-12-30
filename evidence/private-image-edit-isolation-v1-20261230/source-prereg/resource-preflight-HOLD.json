@@ -1,0 +1,26 @@
+{
+  "schema": "floorplan-private-image-edit-isolation-preflight-v1",
+  "terminal": "HOLD_RESOURCE_PRE",
+  "scope": "source only; Python unit process never started; no AST/actual runtime/Blender/render claim",
+  "plannedSyntheticCases": 31,
+  "executedSyntheticCases": 0,
+  "plannedHistoricalProjectionCases": 2,
+  "executedHistoricalProjectionCases": 0,
+  "limits": {
+    "minMemAvailableKiB": 4500000,
+    "minTmpFreeBytes": 314572800,
+    "minWorkspaceFreeBytes": 314572800
+  },
+  "actual": {
+    "memAvailableKiB": 4465036,
+    "tmpFreeBytes": 1412775936,
+    "workspaceFreeBytes": 349990912,
+    "exitCode": 2,
+    "stdout": "resource-before memKiB=4465036 tmp=1412775936 workspace=349990912\nHOLD_RESOURCE_PRE\n"
+  },
+  "testProcessStarted": false,
+  "sourceAdmission": false,
+  "rendererAdmission": false,
+  "thresholdChanged": false,
+  "cleanup": false
+}
