@@ -1,0 +1,85 @@
+{
+  "terminal": "PREREG_ONLY_HIBIKI_B_FRESH_CONTINUATION_FOCUSED_NATIVE",
+  "baseSource": [
+    1504,
+    "f9dc0c8fd2b8bb1bd60ae8139a97b80af7035585caffbb6a77c7e61f0d3c7511"
+  ],
+  "candidateSource": [
+    1506,
+    "24c70053ef5700bc376ebfad78249b5debb9a15120d4812df7b0805be51ad878"
+  ],
+  "overlaySources": {
+    "src/lib/hibikiOrientedContinuationTablesV1.ts": "hibikiOrientedContinuationTablesV1.ts",
+    "src/lib/hibikiOrientedContinuationSessionPrototypeV1.ts": "hibikiOrientedContinuationSessionPrototypeV1.ts"
+  },
+  "localPins": {
+    "hibikiOrientedContinuationTablesV1.ts": "09edeeda0bd62b003b194b8a4f8a01dafcbc12c23feed83c7836465dbf6e8503",
+    "hibikiOrientedContinuationSessionPrototypeV1.ts": "8b6bd9e6662cab5191a75634be7a5a872b36710e804040fc9a1082de33b69146",
+    "actual.test.ts": "ce3b46b4b909cefbdcc4ebc7257e73830abec1e113ade0149122cf9f21cf74d3",
+    "focused.config.mjs": "cfd2a11dd1377c685b4396e9ab4faae4b841b777f012d76e45bc54d793038a42",
+    "independent.py": "60f87f10c382989c2ff70979d786e414c6230966b8d28e3f2523e19cd17173e4",
+    "run.py": "c19877b7c25d8103e96da252ae477fb39bd6f42028fbdeb0c8d82a35322711c0"
+  },
+  "externalPins": {
+    "/tmp/floorplan-combined1504-initial-actual/candidate/vite.config.ts": "1d63d63c7ff1964cd4b970d33388aa794bbd594bd073d95dd1f118ca6530cc07",
+    "/tmp/floorplan-combined1504-initial-actual/candidate/tsconfig.app.json": "13be63b3bfc9c0ee08500ff4e46c105b2dcc59a89807d871b63afd5cddd42387",
+    "/tmp/floorplan-combined1504-initial-actual/candidate/package.json": "33b31a6c080d951a017c884a384c7fb3aa26b8d8868bfeca867697dcb4599882",
+    "/tmp/floorplan-combined1504-initial-actual/candidate/package-lock.json": "2fa1935afbdf4d32802e55b05903a842f7284c5221ff5027ba5d80be0291ef5d",
+    "/tmp/floorplan-combined1504-initial-actual/candidate/node_modules/vitest/vitest.mjs": "39db22f579acf5639bbb17a261408debbde03f4692c0c439e77e7f13aeba74d6",
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd",
+    "/usr/bin/bwrap": "573236e5328ac2ebb08f59ae3a9805b4f8d12bdef14be8af4450d5463294985f",
+    "/tmp/hibiki-h1-private-export-v1-1490-actual/ordinary-native.json": "4f75a0c03c8c32809a973ccb5f258bdc26f847709778c1661032c82e2081839c",
+    "/tmp/hibiki-h1-private-export-v1-1490-actual/private-h1-reference.zip": "a51addebcabdf2d35fc3029cf4c19efaea8938954bba655a6efcf737887b67c5",
+    "/tmp/hibiki-h1-private-export-v1-1490-actual/fresh-v4-reference.zip": "2010d485702431db18f1bedbd1bd6eff8dc7d4a1ed61e73a676cab279efe30f3",
+    "/tmp/mrs060-oriented-sample-candidate-v1/hibiki-mrs060-orientation-v1.floorplan.json": "e74d351c967085b28ee04e85a617aaa0640c93e35276dad8a643eb388703bf2f"
+  },
+  "inputEnv": {
+    "HIBIKI_A0_NATIVE_PATH": "/tmp/hibiki-h1-private-export-v1-1490-actual/ordinary-native.json",
+    "HIBIKI_OLD_H1_PATH": "/tmp/hibiki-h1-private-export-v1-1490-actual/private-h1-reference.zip",
+    "HIBIKI_OLD_V4_PATH": "/tmp/hibiki-h1-private-export-v1-1490-actual/fresh-v4-reference.zip",
+    "HIBIKI_B_NATIVE_PATH": "/tmp/mrs060-oriented-sample-candidate-v1/hibiki-mrs060-orientation-v1.floorplan.json"
+  },
+  "outputEnv": {
+    "HIBIKI_OUT_A0": "source-a0.json",
+    "HIBIKI_OUT_A1": "source-a1.json",
+    "HIBIKI_OUT_B": "source-b.json",
+    "HIBIKI_OUT_ZIP": "fresh-B.zip",
+    "HIBIKI_OUT_RECEIPT": "qualification-receipt.json",
+    "HIBIKI_OUT_SCOPE": "scope-negatives.json"
+  },
+  "knownTarget": [
+    "sheets/A-01-Z01.svg",
+    "sheets/A-01-O01.svg"
+  ],
+  "knownCounts": [
+    9,
+    7
+  ],
+  "independentScope": "zip roster/CRC/bytes, actual B source in manifest and SVG, exact source native IDs/names, model wrap lines and row extents; not actual glyph raster, not primary plan",
+  "privateScope": "exact confirmed-import B only, legacy old H1 unchanged, owner/epoch/live design/duplicate/cancel/invalidated no-save test; positive table helper only, positive controller save not exercised",
+  "currentReadOnlyPreflight": {
+    "memAvailableKiBFirst": 4424644,
+    "memAvailableKiBSecond": 4457120,
+    "tmpAvailableBytes": 1412673536,
+    "workspaceAvailableBytes": 349990912,
+    "policy": "read-only",
+    "status": "RESOURCE_HOLD_NO_STAGE_NO_ACTUAL"
+  },
+  "gates": {
+    "beforeMemKiB": 4500000,
+    "afterMemKiB": 4500000,
+    "tmpBeforeMiB": 450,
+    "tmpAfterMiB": 400,
+    "fullOriginalWorkspace400MiBGateUnchanged": true,
+    "readOnlyBaseMount": true,
+    "oneCPUWorker": true,
+    "explicitParentAuthorization": true
+  },
+  "actualExecuted": false,
+  "browserActual": false,
+  "rasterActual": false,
+  "noAdoption": true,
+  "noGitBranchWrite": true,
+  "syntaxValidation": "Node strip TypeScript + vm.SourceTextModule syntax-only; Python compile; exact source/transformed fingerprints; no typecheck",
+  "record": "No output hashes predicted except authentic A0/B/A1 source. New generated ZIP is admitted only from actual output and independent structural proofs."
+}
