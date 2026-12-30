@@ -1,0 +1,47 @@
+{
+  "status": "PASS_RTS90_PROVISIONAL_NATIVE_STATIC_AIRFLOW_BAND_ONLY",
+  "nativeSHA256": "a856a80286ba934b400e27ede5b79500e3bd47138ad254de30087543d8f7e11c",
+  "candidatePreset": "hoshizaki-rts90std-front459",
+  "existingNearSHA256": "e1e1e298b2189ca1edc0df56f2ef1a33ba174ea2bd3c51304c6aabeb847bcbfb",
+  "rotationDeg": 180,
+  "frontApp": "+Y",
+  "nominalDrawingDepthMm": 450,
+  "closedReferenceDepthMm": 459,
+  "sourceManufacturerManual": "https://pro-chubo.com/cps/manual/m/55201.pdf#page=33",
+  "sourceManualId": "L1S105-03 / 2212",
+  "sourceFrontMinimumMm": 500,
+  "floorFixtureCount": 29,
+  "authoredWallCount": 3,
+  "checks": [
+    {
+      "name": "closed",
+      "rectMm": [
+        6900,
+        250,
+        900,
+        459
+      ],
+      "outsideFootprintMm2": 0,
+      "outsideKitchenMm2": 0,
+      "intersection": []
+    },
+    {
+      "name": "manufacturerFrontBand",
+      "rectMm": [
+        6900,
+        709,
+        900,
+        500
+      ],
+      "outsideFootprintMm2": 0,
+      "outsideKitchenMm2": 0,
+      "intersection": []
+    }
+  ],
+  "actualNativePlacement": false,
+  "airflowApproved": false,
+  "routeApproved": false,
+  "milkRequirementFulfilled": false,
+  "physicalApproved": false,
+  "noNewModel": true
+}
