@@ -1,0 +1,53 @@
+{
+  "schema": "floorplan-private-w5-slot48-matched-prereg-observation-v1",
+  "terminal": "SOURCE_ONLY_RESOURCE_HOLD",
+  "observedAtUTC": "2026-12-30T01:46:04Z",
+  "resource": {
+    "memAvailableKiB": 4486860,
+    "tmpFreeBytes": 1412767744,
+    "workspaceFreeBytes": 349990912
+  },
+  "limits": {
+    "minMemAvailableKiB": 4500000,
+    "minTmpFreeBytes": 314572800,
+    "minWorkspaceFreeBytes": 314572800
+  },
+  "sourceReads": {
+    "queueSHA256": "dffb2f47c0429f211324b25e172efeeefea5de8994de7392b8fc9c10e439c933",
+    "historicalCaptureSHA256": "72e86372816e80fda0882cf3e9200c2c60cecce44a695939d7e19109f1b12986",
+    "historicalMonitorSHA256": "222e94bd7df3f6f5d4e0c66ffd28a546cf83e591093c1005a23c6de267472128",
+    "fixedSalesLoaderSHA256": "4d406705130af58990919d55fb27d65017afe76775d9ca159fca6dda58434899",
+    "fixedSalesArchiveSHA256": "6873e2f9e2d971e914d9f9c88f9fcd128544334dbe62ca5b4d43417658f07947",
+    "historicalDriverGit": "5c7bfd52a6e3eaadc0cb860ca241d41f4827f846",
+    "historicalGuardGit": "b759504b55300fbe0f8ced0ba1a4cdb763e38e17"
+  },
+  "queueStateUnchanged": {
+    "declaredSlots": 144,
+    "pendingUnrendered": 143,
+    "stagedOriginalPreviewOnly": 1,
+    "acceptedFrames": null,
+    "renderedFrames": null,
+    "nextCandidateIndices": [
+      0,
+      23,
+      47,
+      71,
+      95,
+      96,
+      119,
+      143
+    ]
+  },
+  "comparisonCodeExecuted": false,
+  "actualDriverCollectorMonitorImplemented": false,
+  "actualBlenderImports": 0,
+  "actualNewRenders": 0,
+  "actualNewProbeRuns": 0,
+  "qualityAdmission": false,
+  "rendererAdmission": false,
+  "videoAdmission": false,
+  "dispatchAllowed": false,
+  "thresholdChanged": false,
+  "cleanup": false,
+  "privateHistory": "Historical 777020 KiB individual peak and 991.1987457700016s are context, not new VM baseline."
+}
