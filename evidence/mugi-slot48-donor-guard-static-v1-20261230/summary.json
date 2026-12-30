@@ -1,0 +1,744 @@
+{
+  "terminal": "READ_ONLY_STATIC_CAMERA_FEASIBILITY_ONLY",
+  "pins": {
+    "archive": "4731388b5216fdbea6ecd4a4b6afc2e5ccc48efc6c9e7953c5bd1e3b94ee83d7",
+    "canonical": "2bb505687985b92e123b47481fb919fc1ac0b2ba77073f4950d8b53451a515a7",
+    "walkthrough": "dec53941d29fecce3dbf50e8ce3a50b45a1ed842e1ed02fc86106cfca44e3c45",
+    "scene": "c8c44ef824794604fc908ff4bee1be57892c54fe4307a571ff729ff746cc9b09",
+    "nativeRaw": "fbc1456089b1e93a2f6d0e686b2786abb4cb2ca394bd461a0540d9433307845b",
+    "guard": "38a9fd769ac88912a8d0bc4a860eaf6ac85cf053a8a680f2a0a32d1c8e7aaed8"
+  },
+  "scope": "declared transformed accessor boxes and native authored rects, 0.15m reference point lattice. Not actual mesh collision, owner/first-hit/pixel mask or real clearance proof.",
+  "geometry": {
+    "nodes": 1211,
+    "triangles": 102162,
+    "triPrimitiveCount": 1055,
+    "nativeFixtures": 30,
+    "nativeObstacleCount": 0,
+    "nativeVerticalConnectionCount": 0,
+    "floorSlabNode": 2
+  },
+  "camera": {
+    "eyeBlenderM": [
+      0.0,
+      3.3,
+      1.62
+    ],
+    "aimBlenderM": [
+      0.0,
+      5.8,
+      0.9
+    ],
+    "planEyeM": [
+      4.8,
+      3.1
+    ],
+    "forward": [
+      0.0,
+      0.960942,
+      -0.276751
+    ],
+    "right": [
+      1.0,
+      -0.0,
+      0.0
+    ],
+    "up": [
+      0.0,
+      0.276751,
+      0.960942
+    ],
+    "horizontalFovDeg": 108.324694,
+    "verticalFovDeg": 75.826209,
+    "productionZoneId": "zone-fictional-bakery-mugi-20261227-production",
+    "productionZoneContainsEye": true,
+    "nearRectangleCornersBlenderM": [
+      [
+        -0.069231,
+        3.33727,
+        1.568741
+      ],
+      [
+        -0.069231,
+        3.358824,
+        1.643584
+      ],
+      [
+        0.069231,
+        3.33727,
+        1.568741
+      ],
+      [
+        0.069231,
+        3.358824,
+        1.643584
+      ]
+    ],
+    "nearConservativeAabbBlenderM": [
+      -0.069231,
+      3.33727,
+      1.568741,
+      0.069231,
+      3.358824,
+      1.643584
+    ],
+    "nearBoxOverlap": []
+  },
+  "authoredWalkthrough": {
+    "planId": "mugi-bl039-w5-private-3shot-v1",
+    "shots": [
+      {
+        "id": "entry",
+        "domain": "interior",
+        "positions": [
+          {
+            "timeSeconds": 0,
+            "xMm": 4850,
+            "yMm": 11850
+          },
+          {
+            "timeSeconds": 2,
+            "xMm": 4850,
+            "yMm": 11850
+          }
+        ],
+        "aim": {
+          "kind": "target",
+          "track": {
+            "interpolation": "linear",
+            "keys": [
+              {
+                "timeSeconds": 0,
+                "xMm": 4900,
+                "yMm": 7500,
+                "flMm": 1320
+              },
+              {
+                "timeSeconds": 2,
+                "xMm": 4900,
+                "yMm": 7500,
+                "flMm": 1320
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "sales",
+        "domain": "interior",
+        "positions": [
+          {
+            "timeSeconds": 0,
+            "xMm": 1200,
+            "yMm": 12100
+          },
+          {
+            "timeSeconds": 2,
+            "xMm": 1200,
+            "yMm": 12100
+          }
+        ],
+        "aim": {
+          "kind": "target",
+          "track": {
+            "interpolation": "linear",
+            "keys": [
+              {
+                "timeSeconds": 0,
+                "xMm": 5200,
+                "yMm": 9100,
+                "flMm": 1150
+              },
+              {
+                "timeSeconds": 2,
+                "xMm": 5200,
+                "yMm": 9100,
+                "flMm": 1150
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "checkout-return",
+        "domain": "interior",
+        "positions": [
+          {
+            "timeSeconds": 0,
+            "xMm": 4650,
+            "yMm": 8000
+          },
+          {
+            "timeSeconds": 2,
+            "xMm": 4650,
+            "yMm": 8000
+          }
+        ],
+        "aim": {
+          "kind": "target",
+          "track": {
+            "interpolation": "linear",
+            "keys": [
+              {
+                "timeSeconds": 0,
+                "xMm": 6000,
+                "yMm": 11600,
+                "flMm": 1100
+              },
+              {
+                "timeSeconds": 2,
+                "xMm": 6000,
+                "yMm": 11600,
+                "flMm": 1100
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "guardNotAuthoredShot": true,
+    "newRouteVerified": false
+  },
+  "nativePlanNearestRectangles": [
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "mode": "floor",
+      "rectPlanM": [
+        4.0,
+        3.65,
+        5.5,
+        4.25
+      ],
+      "distanceM": 0.55
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-prep-small",
+      "mode": "floor",
+      "rectPlanM": [
+        6.05,
+        3.65,
+        6.95,
+        4.25
+      ],
+      "distanceM": 1.36565
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-prep-large",
+      "mode": "floor",
+      "rectPlanM": [
+        1.65,
+        3.65,
+        3.45,
+        4.25
+      ],
+      "distanceM": 1.457738
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-proofer",
+      "mode": "floor",
+      "rectPlanM": [
+        3.8,
+        0.35,
+        4.57,
+        1.03
+      ],
+      "distanceM": 2.082739
+    },
+    {
+      "id": "wall-fictional-bakery-mugi-20261227-partition",
+      "mode": "wallInflatedAABB",
+      "rectPlanM": [
+        -0.07,
+        5.23,
+        9.67,
+        5.37
+      ],
+      "distanceM": 2.13
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-BL039-scale-authored-reference-v1",
+      "mode": "surface",
+      "rectPlanM": [
+        2.426,
+        3.815,
+        2.674,
+        4.085
+      ],
+      "distanceM": 2.243012
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-mixer",
+      "mode": "floor",
+      "rectPlanM": [
+        2.95,
+        0.35,
+        3.516,
+        1.197
+      ],
+      "distanceM": 2.295662
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-sink",
+      "mode": "floor",
+      "rectPlanM": [
+        6.45,
+        0.35,
+        7.65,
+        0.95
+      ],
+      "distanceM": 2.710166
+    },
+    {
+      "id": "fixture-fictional-bakery-mugi-20261227-fridge",
+      "mode": "floor",
+      "rectPlanM": [
+        1.5,
+        0.35,
+        2.7,
+        1.033
+      ],
+      "distanceM": 2.946606
+    },
+    {
+      "id": "wall-fictional-bakery-mugi-20261227-rear",
+      "mode": "wallInflatedAABB",
+      "rectPlanM": [
+        -0.08,
+        -0.08,
+        9.68,
+        0.08
+      ],
+      "distanceM": 3.02
+    }
+  ],
+  "rawBodyNearestBoxes": [
+    {
+      "node": 1093,
+      "primitive": 0,
+      "name": "Batch_Satin_SUS430_worktop_reference",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "loBlenderM": [
+        -0.8,
+        2.15,
+        0.8488
+      ],
+      "hiBlenderM": [
+        0.7,
+        2.75,
+        0.85
+      ],
+      "distanceM": 0.55
+    },
+    {
+      "node": 1092,
+      "primitive": 0,
+      "name": "Batch_Satin_steel_frame_and_round_legs",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "loBlenderM": [
+        -0.7998,
+        2.1502,
+        0.0301
+      ],
+      "hiBlenderM": [
+        0.6998,
+        2.7498,
+        0.8486
+      ],
+      "distanceM": 0.5502
+    },
+    {
+      "node": 1090,
+      "primitive": 0,
+      "name": "Batch_Dark_static_adjuster_foot_reference",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "loBlenderM": [
+        -0.785,
+        2.1845,
+        0.0
+      ],
+      "hiBlenderM": [
+        0.685,
+        2.7155,
+        0.03
+      ],
+      "distanceM": 0.5845
+    },
+    {
+      "node": 1091,
+      "primitive": 0,
+      "name": "Batch_Removable_solid_steel_panel_reference",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "loBlenderM": [
+        -0.6994,
+        2.21,
+        0.161
+      ],
+      "hiBlenderM": [
+        0.5994,
+        2.69,
+        0.175
+      ],
+      "distanceM": 0.61
+    },
+    {
+      "node": 1101,
+      "primitive": 0,
+      "name": "Batch_Satin_SUS430_worktop_reference",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-small",
+      "loBlenderM": [
+        1.25,
+        2.15,
+        0.8488
+      ],
+      "hiBlenderM": [
+        2.15,
+        2.75,
+        0.85
+      ],
+      "distanceM": 1.36565
+    },
+    {
+      "node": 1100,
+      "primitive": 0,
+      "name": "Batch_Satin_steel_frame_and_round_legs",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-small",
+      "loBlenderM": [
+        1.2502,
+        2.1502,
+        0.0301
+      ],
+      "hiBlenderM": [
+        2.1498,
+        2.7498,
+        0.8486
+      ],
+      "distanceM": 1.365914
+    },
+    {
+      "node": 1098,
+      "primitive": 0,
+      "name": "Batch_Dark_static_adjuster_foot_reference",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-small",
+      "loBlenderM": [
+        1.265,
+        2.1845,
+        0.0
+      ],
+      "hiBlenderM": [
+        2.135,
+        2.7155,
+        0.03
+      ],
+      "distanceM": 1.393508
+    },
+    {
+      "node": 1085,
+      "primitive": 0,
+      "name": "Worktop_sheet",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-large",
+      "loBlenderM": [
+        -3.15,
+        2.15,
+        0.8488
+      ],
+      "hiBlenderM": [
+        -1.35,
+        2.75,
+        0.85
+      ],
+      "distanceM": 1.457738
+    },
+    {
+      "node": 1047,
+      "primitive": 0,
+      "name": "Apron_longitudinal001",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-large",
+      "loBlenderM": [
+        -3.15,
+        2.732,
+        0.8088
+      ],
+      "hiBlenderM": [
+        -1.35,
+        2.75,
+        0.8488
+      ],
+      "distanceM": 1.457738
+    },
+    {
+      "node": 1045,
+      "primitive": 0,
+      "name": "Apron_end001",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-large",
+      "loBlenderM": [
+        -1.368,
+        2.168,
+        0.8088
+      ],
+      "hiBlenderM": [
+        -1.35,
+        2.732,
+        0.8488
+      ],
+      "distanceM": 1.464624
+    },
+    {
+      "node": 1099,
+      "primitive": 0,
+      "name": "Batch_Removable_solid_steel_panel_reference",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-small",
+      "loBlenderM": [
+        1.3506,
+        2.21,
+        0.161
+      ],
+      "hiBlenderM": [
+        2.0494,
+        2.69,
+        0.175
+      ],
+      "distanceM": 1.481965
+    },
+    {
+      "node": 1051,
+      "primitive": 0,
+      "name": "Collar_proxy003",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-large",
+      "loBlenderM": [
+        -1.432,
+        2.668,
+        0.035
+      ],
+      "hiBlenderM": [
+        -1.378,
+        2.722,
+        0.059
+      ],
+      "distanceM": 1.494312
+    }
+  ],
+  "rawEyeNearestBoxes": [
+    {
+      "node": 1093,
+      "primitive": 0,
+      "name": "Batch_Satin_SUS430_worktop_reference",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "loBlenderM": [
+        -0.8,
+        2.15,
+        0.8488
+      ],
+      "hiBlenderM": [
+        0.7,
+        2.75,
+        0.85
+      ],
+      "distanceM": 0.946256
+    },
+    {
+      "node": 1092,
+      "primitive": 0,
+      "name": "Batch_Satin_steel_frame_and_round_legs",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "loBlenderM": [
+        -0.7998,
+        2.1502,
+        0.0301
+      ],
+      "hiBlenderM": [
+        0.6998,
+        2.7498,
+        0.8486
+      ],
+      "distanceM": 0.947511
+    },
+    {
+      "node": 849,
+      "primitive": 0,
+      "name": "Ceiling_主天井_架空意匠参考_FL2940_",
+      "owner": "ceiling-fictional-bakery-mugi-reference-v1",
+      "loBlenderM": [
+        -4.8,
+        -6.4,
+        2.94
+      ],
+      "hiBlenderM": [
+        4.8,
+        6.4,
+        3.0
+      ],
+      "distanceM": 1.32
+    },
+    {
+      "node": 1161,
+      "primitive": 0,
+      "name": "Material_batch_White_powder-coated_steel_housing",
+      "owner": "fixture-fictional-bakery-mugi-xfx-02-02",
+      "loBlenderM": [
+        -0.625,
+        2.485,
+        2.91
+      ],
+      "hiBlenderM": [
+        0.625,
+        2.715,
+        2.94
+      ],
+      "distanceM": 1.416448
+    },
+    {
+      "node": 1159,
+      "primitive": 0,
+      "name": "Material_batch_Milky_polycarbonate_inactive_diffuser",
+      "owner": "fixture-fictional-bakery-mugi-xfx-02-02",
+      "loBlenderM": [
+        -0.605,
+        2.562,
+        2.89
+      ],
+      "hiBlenderM": [
+        0.605,
+        2.638,
+        2.911
+      ],
+      "distanceM": 1.432182
+    },
+    {
+      "node": 1160,
+      "primitive": 0,
+      "name": "Material_batch_Neutral_gray_end_seam_and_mounting_detail",
+      "owner": "fixture-fictional-bakery-mugi-xfx-02-02",
+      "loBlenderM": [
+        -0.605,
+        2.564,
+        2.9105
+      ],
+      "hiBlenderM": [
+        0.605,
+        2.636,
+        2.9175
+      ],
+      "distanceM": 1.451305
+    },
+    {
+      "node": 1101,
+      "primitive": 0,
+      "name": "Batch_Satin_SUS430_worktop_reference",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-small",
+      "loBlenderM": [
+        1.25,
+        2.15,
+        0.8488
+      ],
+      "hiBlenderM": [
+        2.15,
+        2.75,
+        0.85
+      ],
+      "distanceM": 1.567769
+    },
+    {
+      "node": 1091,
+      "primitive": 0,
+      "name": "Batch_Removable_solid_steel_panel_reference",
+      "owner": "fixture-fictional-bakery-mugi-20261227-prep-mid",
+      "loBlenderM": [
+        -0.6994,
+        2.21,
+        0.161
+      ],
+      "hiBlenderM": [
+        0.5994,
+        2.69,
+        0.175
+      ],
+      "distanceM": 1.568479
+    }
+  ],
+  "bodyScreen": {
+    "conceptVerticalBandM": [
+      0.02,
+      1.8
+    ],
+    "conceptPlanRadiusM": 0.35,
+    "minimumDeclaredXYCenterToBoxM": 0.55,
+    "declaredBoxResidualAfterRadiusM": 0.2,
+    "candidateStaticOnly": true,
+    "actualBodyClearanceVerified": false
+  },
+  "donorFloorReferenceSamples": [
+    {
+      "donor": 1,
+      "centerBlenderXYM": [
+        -3.2,
+        4.9
+      ],
+      "sampleCount": 316,
+      "frustumSampleCount": 116,
+      "segmentBoxClearSampleCount": 42,
+      "clearSampleProjectedBoundingBoxNotArea": [
+        9.039223,
+        545.860903,
+        263.065098,
+        681.728507
+      ],
+      "possibleBlockerCounts": {
+        "fixture-fictional-bakery-mugi-20261227-fridge": 58,
+        "fixture-fictional-bakery-mugi-20261227-mixer": 16
+      }
+    },
+    {
+      "donor": 2,
+      "centerBlenderXYM": [
+        0.0,
+        4.9
+      ],
+      "sampleCount": 316,
+      "frustumSampleCount": 206,
+      "segmentBoxClearSampleCount": 165,
+      "clearSampleProjectedBoundingBoxNotArea": [
+        271.211339,
+        472.49373,
+        1008.788661,
+        681.728507
+      ],
+      "possibleBlockerCounts": {
+        "fixture-fictional-bakery-mugi-20261227-mixer": 2,
+        "fixture-fictional-bakery-mugi-20261227-proofer": 33,
+        "厨房_production_BackPartition": 6
+      }
+    },
+    {
+      "donor": 3,
+      "centerBlenderXYM": [
+        3.2,
+        4.9
+      ],
+      "sampleCount": 316,
+      "frustumSampleCount": 116,
+      "segmentBoxClearSampleCount": 57,
+      "clearSampleProjectedBoundingBoxNotArea": [
+        994.416089,
+        472.49373,
+        1273.965446,
+        681.728507
+      ],
+      "possibleBlockerCounts": {
+        "fixture-fictional-bakery-mugi-20261227-sink": 53,
+        "fixture-fictional-bakery-mugi-20261227-ingredient-rack": 6
+      }
+    }
+  ],
+  "actualDonorPixelCoverageVerified": false,
+  "actualOwnerMaskProduced": false,
+  "newRayProbe": false,
+  "newRenderer": false,
+  "nativeMutation": false,
+  "fullReceipt": {
+    "rawBytes": 215034,
+    "rawSha256": "701d647d84284571c61c9cc5b127fe9f46c94923c11a354c438e76ec22b4e6ca",
+    "gzipBytes": 11216,
+    "gzipSha256": "f2dd9842f8d14f019e167f2664c0193e2386a6de5cc9a865a7b4b6c989aa7d3f",
+    "representation": "base64(gzip mtime=0), strict decode readback verified"
+  }
+}
