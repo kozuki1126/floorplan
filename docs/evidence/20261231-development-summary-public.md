@@ -22,6 +22,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Food-court study variants treat tenant service areas, common seating, shared circulation, and facility utility handoffs separately. Unconfirmed permissions and equipment installation requirements remain unknown rather than assumed or automatically satisfied.
 - Additional asset reuse and placement candidates were assessed before further model production. No new native project adoption, asset registration, live visual regression, or installation approval is claimed.
 
+## Evening checkpoint
+
+- Independent storefront and interior arrangement comparisons were expanded across the reference industries. Source-based dimensional, appearance, and usability comparisons distinguish geometric feasibility from actual rendered quality and operational suitability.
+- Further non-adopted candidates address window/frame component consistency, facade support diagnostics, physically consistent material scale, storefront signage representation, and detail-export verification. Proposed changes preserve the authoritative design data and await controlled runtime checks.
+- Food-court common-area and seating studies distinguish known asset references, unconfirmed asset requirements, and shared-facility responsibilities. Additional modeling specifications were prepared; operational and installation assumptions remain unverified.
+- The implementation sequence now prioritizes authoritative geometry and layout, followed by component and appearance verification, asset linkage, and controlled rendering. No candidate has been integrated or deployed during this checkpoint.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
