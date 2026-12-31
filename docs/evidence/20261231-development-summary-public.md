@@ -43,6 +43,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Further shared-facility planning and source-backed equipment-reference studies were prepared. Interface, installation, sanitation, and operation prerequisites remain unverified; no new assets or features are registered.
 - Compact explanatory UI candidates and bounded rendering diagnostics were prepared for later controlled verification. No new runtime or rendering output was obtained during this continuation.
 
+## Early-morning continuation checkpoint
+
+- Independent layout and frontage comparisons continue to distinguish editable planning references from authoritative geometry and actual operational clearance. Window, entrance, material-scale, and viewport diagnostics remain separate from construction and visual acceptance.
+- Additional camera-path and editorial coverage candidates were prepared against preserved source references. Draft shooting-plan data remain private and unexecuted; geometric visibility approximations do not establish final rendered visibility or video quality.
+- Further equipment-reference and shared-service studies include dimensional compatibility and separate presentation-only shape candidates. Existing registry and design quantities remain unchanged; material, support, hygiene, and installation behavior are unverified.
+- The verification sequence retains source identity, conservative acceptance gates, and controlled runtime checks before adoption. No new application output, browser test, Blender asset, or production change is claimed.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
