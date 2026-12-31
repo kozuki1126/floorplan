@@ -36,6 +36,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Additional manufacturer-reference modeling specifications were prepared, including component-level dimensional and geometry checks. These remain unexecuted candidates, not new Blender models or catalog registrations.
 - Reference drawing and schematic comparisons have informed the next implementation sequence. Runtime testing, real rendering, functionality, and construction or facility approval remain separate outstanding gates.
 
+## 2027-01-01 continuation checkpoint
+
+- Source-based storefront studies were extended to component boundaries, architectural material consistency, presentation-path parity, and international sign representation. Candidate remedies remain isolated from authoritative project data pending actual frame-by-frame visual and export comparison.
+- Independent arrangement variants preserve registered equipment and source layouts while examining nominal circulation, equipment access, and service-counter tradeoffs. Static clearance calculations do not establish actual staff or customer operation.
+- Further shared-facility planning and source-backed equipment-reference studies were prepared. Interface, installation, sanitation, and operation prerequisites remain unverified; no new assets or features are registered.
+- Compact explanatory UI candidates and bounded rendering diagnostics were prepared for later controlled verification. No new runtime or rendering output was obtained during this continuation.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
