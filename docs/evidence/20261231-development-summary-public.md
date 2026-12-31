@@ -50,6 +50,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Further equipment-reference and shared-service studies include dimensional compatibility and separate presentation-only shape candidates. Existing registry and design quantities remain unchanged; material, support, hygiene, and installation behavior are unverified.
 - The verification sequence retains source identity, conservative acceptance gates, and controlled runtime checks before adoption. No new application output, browser test, Blender asset, or production change is claimed.
 
+## Additional morning checkpoint
+
+- Indoor navigation studies now distinguish viewpoint staging, continuous movement, look-only operation, and architectural visibility from the existing editorial viewport and capture modes. Candidate changes require browser and runtime verification before adoption.
+- Additional storefront and tenant comparisons address the consistency of enclosure, lighting direction, threshold geometry, and surrounding presentation context. Detailed design references and verification specifications remain private.
+- Independent layouts and shared-service equipment studies continue to use source dimensions rather than automatically scaling or substituting assets. Presentation candidates do not modify design quantities, pricing, or formal catalog status.
+- No new runtime output, asset generation, formal registration, or release has been verified in this checkpoint.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
