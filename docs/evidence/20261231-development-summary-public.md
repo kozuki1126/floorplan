@@ -57,6 +57,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Independent layouts and shared-service equipment studies continue to use source dimensions rather than automatically scaling or substituting assets. Presentation candidates do not modify design quantities, pricing, or formal catalog status.
 - No new runtime output, asset generation, formal registration, or release has been verified in this checkpoint.
 
+## Morning continuation checkpoint
+
+- Independent retail and food-service layout studies were expanded, with dimensional comparisons that preserve the source projects and their equipment counts. Geometric staging and source-based clearance estimates remain separate from operational acceptance.
+- Further facade studies distinguish authored openings, component envelopes, support conflicts, and visual text representation. Proposed remedies are isolated pending controlled geometry, runtime, visual, and export verification.
+- More design-mode interaction and measurement candidates were prepared for later testing. Manufacturer-reference equipment studies remain private, unexecuted, and outside the formal asset registry.
+- The execution environment remains unavailable for verified native work, so none of these studies establishes a completed rendering, model, runtime change, or release.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
