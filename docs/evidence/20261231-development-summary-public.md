@@ -29,6 +29,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Food-court common-area and seating studies distinguish known asset references, unconfirmed asset requirements, and shared-facility responsibilities. Additional modeling specifications were prepared; operational and installation assumptions remain unverified.
 - The implementation sequence now prioritizes authoritative geometry and layout, followed by component and appearance verification, asset linkage, and controlled rendering. No candidate has been integrated or deployed during this checkpoint.
 
+## Late-evening checkpoint
+
+- Private comparisons now cover additional seating, service-counter, back-of-house movement, storefront enclosure, and shared food-court arrangements. Source project identities and registered equipment counts remain unchanged.
+- Geometry, material, lighting, and export-scope diagnostics were further separated from visual and operational acceptance. Future controlled comparisons will distinguish registered assets, requested imports, and procedural presentation without assuming that visibility establishes correctness.
+- Additional manufacturer-reference modeling specifications were prepared, including component-level dimensional and geometry checks. These remain unexecuted candidates, not new Blender models or catalog registrations.
+- Reference drawing and schematic comparisons have informed the next implementation sequence. Runtime testing, real rendering, functionality, and construction or facility approval remain separate outstanding gates.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
