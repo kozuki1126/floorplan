@@ -15,6 +15,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Further source-only candidates clarify estimate scope and retain exact provenance for future visual and procedural-geometry comparisons. Their checks are synthetic; no live adoption or regression result is claimed.
 - Explicit ceiling service-space planning is a prerequisite to validating placement of ceiling-mounted equipment. Current project data is not a certification of available clearance or installation feasibility.
 
+## Industry layout and facade checkpoint
+
+- Existing industry sample layouts were reviewed from their preserved project data, and independent schematic plan and elevation studies were prepared for private review. Proposed arrangement changes remain separate from the source projects and are not new application outputs.
+- Roadside storefront and commercial-tenant frontage studies distinguish authored wall openings, visible glazing, building boundaries, and separate architectural components. Static geometry and review criteria are not evidence of completed rendering or construction suitability.
+- Food-court study variants treat tenant service areas, common seating, shared circulation, and facility utility handoffs separately. Unconfirmed permissions and equipment installation requirements remain unknown rather than assumed or automatically satisfied.
+- Additional asset reuse and placement candidates were assessed before further model production. No new native project adoption, asset registration, live visual regression, or installation approval is claimed.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
