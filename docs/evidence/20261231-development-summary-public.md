@@ -64,6 +64,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - More design-mode interaction and measurement candidates were prepared for later testing. Manufacturer-reference equipment studies remain private, unexecuted, and outside the formal asset registry.
 - The execution environment remains unavailable for verified native work, so none of these studies establishes a completed rendering, model, runtime change, or release.
 
+## Further morning continuation checkpoint
+
+- Additional independent store-layout comparisons examine the distinction between static furniture envelopes, service and customer movement, and presentation needs. The source projects and their design quantities remain unchanged.
+- Additional storefront component studies distinguish architectural geometry from appearance and operational suitability; proposed remedies await controlled visual and geometry verification.
+- Source-only output and interaction candidates address export consistency, incomplete-asset handling, and viewport state. Their synthetic checks are not a live application build, a validated 3D artifact, or a native-device test.
+- Further manufacturer-reference equipment studies remain non-adopted, with dimensions and operating assumptions separated. No new Blender model generation or formal catalog registration has been verified.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
