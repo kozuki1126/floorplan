@@ -98,6 +98,12 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Additional source-only interaction and persistence candidates distinguish temporary previews, accepted design state, and output consistency. Storefront studies distinguish authored openings, appearance, and facility boundaries; detailed evidence remains private.
 - Manufacturer-reference studies continue without claiming new asset generation or changes to the formal registry. Native environment recovery, application integration, visual validation, and release remain outstanding.
 
+## Evening continuation checkpoint
+
+- Further independent business and food-court layouts clarify equipment configurations, nominal clearances, and distinctions between standalone storefronts and facility-controlled settings.
+- Source-only studies cover exterior entrance references, opening consistency, and recovery safeguards for interrupted design operations. Detailed source records, verification plans, and audit programs remain private.
+- Native model generation, catalog registration, application integration, new rendering, and release remain unverified. Formal registry and main branch remain unchanged.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
