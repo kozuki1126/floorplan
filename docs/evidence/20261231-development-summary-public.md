@@ -92,6 +92,12 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Equipment-reference investigations compare closed dimensions with operating envelopes and continue to distinguish existing assets from possible new variants. Detailed source data, technical candidates, and audit programs remain private.
 - No native build, implementation adoption, new rendering, generated model, or catalog registration has been verified during this checkpoint.
 
+## Late-afternoon continuation checkpoint
+
+- Independent layouts now include further specialist retail, service, and food-related uses, separating nominal footprint and operating clearance from accepted physical installation.
+- Additional source-only interaction and persistence candidates distinguish temporary previews, accepted design state, and output consistency. Storefront studies distinguish authored openings, appearance, and facility boundaries; detailed evidence remains private.
+- Manufacturer-reference studies continue without claiming new asset generation or changes to the formal registry. Native environment recovery, application integration, visual validation, and release remain outstanding.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
