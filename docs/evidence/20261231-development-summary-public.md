@@ -78,6 +78,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Independent equipment reference studies have been expanded without changing formal registry contents or implying verified installation. Specifications, test programs, and detailed evidence remain private.
 - The execution environment still prevents native implementation, new rendering and generated assets; no change in application behavior or deployment is claimed.
 
+## Early-afternoon continuation checkpoint
+
+- Additional independent store-design alternatives examine nominal operating envelopes, shared-facility boundaries, and storefront appearance against preserved equipment dimensions. They are schematic studies, not new native application projects or verified renderings.
+- Source-only safeguards for opening creation, editing, dependent walls, and direct manipulation were rehearsed together against the pinned source. Separate presentation diagnostics address architectural ownership and material consistency. The rehearsal checks source anchors and hypothetical behavior, not compilation or actual interaction.
+- Further manufacturer-reference equipment and fixture studies distinguish verified dimensions, conflicting published specifications, operational assumptions, and unverified interfaces. No new catalog registrations or live feature adoption are claimed.
+- Native execution remains unavailable. Detailed implementation candidates, source records, test plans and audit evidence are retained privately; this document only preserves a non-sensitive aggregate checkpoint.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
