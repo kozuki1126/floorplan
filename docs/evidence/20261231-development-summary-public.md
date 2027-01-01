@@ -130,6 +130,14 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Four recovered product references and one newly generated product reference were placed in isolated sample alternatives using native dimensions while preserving the original demand and source layouts. A further candidate is under verification. Formal catalog registration remains unchanged.
 - Additional bounded CPU render experiments examined packaging transparency and material-batched geometry. Visual and physical acceptance remain separate from dimensional checks; these experiments do not establish production graphics performance or verified installation.
 
+
+## Continued native development checkpoint (2027-01-02)
+
+- Since native execution recovered, 35 product-equivalent reference candidates and 103 LOD files have been generated and independently checked; multi-height visual-reference and CG-only families remain separate. Twenty-three isolated asset references (including four recovered models) have passed scoped integration checks. This is not formal catalog adoption.
+- Native-source fixture-roster tests, independent scene renderings, and plan references have been produced for multiple store configurations. Existing unmet requirements remain tracked. The new renderings exposed substantial visual-density, material, and lighting gaps; acceptance is still on hold.
+- Further isolated application tests and builds verify exact asset identity, original-scale admission, exclusion of unapproved reference prices, and invalid architectural opening rejection. Actual interactive browser and production behavior are not certified.
+- Detailed source documents, modeling assets, test implementations, visual evidence, audit programs and individual candidate records remain private. No change to the main branch, formal registration or production deployment is claimed.
+
 ## Current limits
 
 - Native development execution is available again, but live browser interaction, native GPU/mobile verification, detailed whole-store visual acceptance, and production release remain outstanding.
