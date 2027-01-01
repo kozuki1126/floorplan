@@ -122,7 +122,15 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Additional source-only storefront and asset-handling safeguards address component consistency, precise placement, durable data handling, and resource admission. Diagnostic checks are not evidence of a native application build or release.
 - Detailed design records, technical candidates, and audit plans remain private. Native execution, newly generated assets and renders, live integration and release remain unverified.
 
+
+## Native recovery and asset coverage checkpoint (2027-01-02)
+
+- The development environment recovered. Independent native Blender generation, GLB re-import and dimensional checks, focused TypeScript tests, and isolated application builds have now been verified. These are development-environment results, not production adoption or native-device/browser certification.
+- Ten new design-oriented manufacturer-reference product candidates were generated, plus a separate multi-height visual-reference family and six CG-only asset archetypes. Six existing product models were recovered without re-generating their source files. Detailed product identification, source geometry, verification programs and evidence remain private.
+- Four recovered product references and one newly generated product reference were placed in isolated sample alternatives using native dimensions while preserving the original demand and source layouts. A further candidate is under verification. Formal catalog registration remains unchanged.
+- Additional bounded CPU render experiments examined packaging transparency and material-batched geometry. Visual and physical acceptance remain separate from dimensional checks; these experiments do not establish production graphics performance or verified installation.
+
 ## Current limits
 
-- The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
-- No new model generation, catalog registration, live feature adoption, production deployment, or change to the main branch is claimed.
+- Native development execution is available again, but live browser interaction, native GPU/mobile verification, detailed whole-store visual acceptance, and production release remain outstanding.
+- Formal asset registration and the main branch remain unchanged. Detailed modeling files, audit methods, private reference materials and new implementation candidates are retained privately.
