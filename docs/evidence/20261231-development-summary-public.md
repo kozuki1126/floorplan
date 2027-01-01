@@ -116,6 +116,12 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Source-only storefront, opening-appearance, and design-state preservation candidates have been composed and rehearsed together. Native application, visual, and artifact verification remain required before adoption. Detailed design references and verification evidence remain private.
 - A reproducible build and visual-evidence recovery plan has been prepared. Native execution remains unavailable; no new model generation, registration, live integration, release, or production deployment is claimed.
 
+## Overnight continuation checkpoint
+
+- Further independent industry-layout and product-reference studies extend planning coverage across different store types. Geometric premises, nominal operating clearances, and acceptance remain separate; source projects and formal asset counts remain unchanged.
+- Additional source-only storefront and asset-handling safeguards address component consistency, precise placement, durable data handling, and resource admission. Diagnostic checks are not evidence of a native application build or release.
+- Detailed design records, technical candidates, and audit plans remain private. Native execution, newly generated assets and renders, live integration and release remain unverified.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
