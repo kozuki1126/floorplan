@@ -110,6 +110,12 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Further source-only studies examine consistency of architectural opening appearance, authored design-state preservation, and ownership of generated outputs. Detailed design references, test programs, and audit evidence remain private.
 - Additional equipment reference candidates remain unadopted. Native execution, new rendering, new model generation, formal registration, integration, and release remain outstanding.
 
+## Night continuation checkpoint
+
+- Independent layout and equipment-reference studies continue across additional food-service and specialist retail uses; nominal dimensions, operational assumptions, and actual installation acceptance remain distinct.
+- Source-only storefront, opening-appearance, and design-state preservation candidates have been composed and rehearsed together. Native application, visual, and artifact verification remain required before adoption. Detailed design references and verification evidence remain private.
+- A reproducible build and visual-evidence recovery plan has been prepared. Native execution remains unavailable; no new model generation, registration, live integration, release, or production deployment is claimed.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
