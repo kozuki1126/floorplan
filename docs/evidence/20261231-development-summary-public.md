@@ -71,6 +71,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Source-only output and interaction candidates address export consistency, incomplete-asset handling, and viewport state. Their synthetic checks are not a live application build, a validated 3D artifact, or a native-device test.
 - Further manufacturer-reference equipment studies remain non-adopted, with dimensions and operating assumptions separated. No new Blender model generation or formal catalog registration has been verified.
 
+## Late-morning continuation checkpoint
+
+- Additional industry-layout alternatives use original equipment dimensions and distinguish geometric placement, nominal operating clearances, and actual visual or operational acceptance. Food-service and retail studies remain separate from the preserved source projects.
+- Further exterior studies distinguish authored openings and material continuity across different presentation paths. Additional source-only geometry and interaction safeguards were rehearsed against the existing source, with implementation and runtime verification still outstanding.
+- Independent equipment reference studies have been expanded without changing formal registry contents or implying verified installation. Specifications, test programs, and detailed evidence remain private.
+- The execution environment still prevents native implementation, new rendering and generated assets; no change in application behavior or deployment is claimed.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
