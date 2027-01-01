@@ -85,6 +85,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Further manufacturer-reference equipment and fixture studies distinguish verified dimensions, conflicting published specifications, operational assumptions, and unverified interfaces. No new catalog registrations or live feature adoption are claimed.
 - Native execution remains unavailable. Detailed implementation candidates, source records, test plans and audit evidence are retained privately; this document only preserves a non-sensitive aggregate checkpoint.
 
+## Afternoon continuation checkpoint
+
+- The industry-layout studies have expanded to additional specialist retail and customer-service uses. They preserve referenced equipment dimensions and distinguish geometric occupancy from actual operating acceptance.
+- Source-only storefront and opening diagnostics now cover relationships among the architectural enclosure, glazing, and display components. Additional geometry and storage safeguards have been prepared against preserved source references.
+- Equipment-reference investigations compare closed dimensions with operating envelopes and continue to distinguish existing assets from possible new variants. Detailed source data, technical candidates, and audit programs remain private.
+- No native build, implementation adoption, new rendering, generated model, or catalog registration has been verified during this checkpoint.
+
 ## Current limits
 
 - The execution environment could not be attached during this period, so Blender, native build, browser, and new render verification remain pending. One approved QA run remains unexecuted.
