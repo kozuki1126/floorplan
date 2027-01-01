@@ -138,6 +138,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Further isolated application tests and builds verify exact asset identity, original-scale admission, exclusion of unapproved reference prices, and invalid architectural opening rejection. Actual interactive browser and production behavior are not certified.
 - Detailed source documents, modeling assets, test implementations, visual evidence, audit programs and individual candidate records remain private. No change to the main branch, formal registration or production deployment is claimed.
 
+## Further native development checkpoint (2027-01-02)
+
+- Native production has reached 68 new product-equivalent reference candidates and 202 LOD files. Thirty-two isolated asset-reference placements have passed scoped build and verification checks, including recovered references. Formal catalog registrations remain unchanged.
+- Further floor-plan, scene-roster, native asset identity, dimensional and clearance reviews preserve the original projects and unmet demands. Controlled presentation-only dressing experiments produced new comparison renderings without changing design quantities or prices. Whole-scene visual quality and installation acceptance remain outstanding.
+- Additional isolated interface and architectural opening candidates passed focused implementation checks. Real browser interaction, native GPU/mobile verification and production adoption have not been established.
+- Detailed manufacturer references, design records, implementation candidates, original modeling files, images and verification programs are retained privately. No formal registration, main-branch change or production deployment is claimed.
+
 ## Current limits
 
 - Native development execution is available again, but live browser interaction, native GPU/mobile verification, detailed whole-store visual acceptance, and production release remain outstanding.
