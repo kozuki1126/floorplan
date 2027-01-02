@@ -13661,6 +13661,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "246×208×150、t0.8、公称5.5L、空。容量6L機器の全量受け不可。支持/排出口適合/熱/衛生/価格未確認、床/自動支持不可。"
+  },
+  {
+    "id": "native-289-aichi-nw-90r",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "NW-90R",
+    "label": "片面ナチュラル陳列棚",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450,
+      0,
+      -225
+    ],
+    "modeledMaxMm": [
+      450,
+      1350,
+      225
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "7fbc0acec8979ba301431aedcb90efcd459c014d5db7a59584d9b012f07e153c",
+        "bytes": 86580,
+        "pack": {
+          "sha256": "f219ff2a791a400e9862d11c34689a73e46efa77c51d0061692ade680e0ce4b3",
+          "bytes": 57776
+        }
+      },
+      "mid": {
+        "sha256": "42bba2006b318ada964a31420d345f9964a1586eb91ef6ff8a3017f1500e42f2",
+        "bytes": 73532,
+        "pack": {
+          "sha256": "f219ff2a791a400e9862d11c34689a73e46efa77c51d0061692ade680e0ce4b3",
+          "bytes": 57776
+        }
+      },
+      "far": {
+        "sha256": "1552488bcbf60b6a93773caac999332bee5d2c982708af6ba025292b3dc3a28f",
+        "bytes": 68524,
+        "pack": {
+          "sha256": "f219ff2a791a400e9862d11c34689a73e46efa77c51d0061692ade680e0ce4b3",
+          "bytes": 57776
+        }
+      }
+    },
+    "warning": "900×450×1350、棚D320×2、FL580、ストッカー845×350×510。空。可動/収納適合/載荷/移動/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-290-cambro-8sfscw135",
+    "revision": "1",
+    "manufacturer": "CAMBRO",
+    "model": "8SFSCW135",
+    "label": "透明食品容器8qt",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -107.5,
+      0,
+      -107.5
+    ],
+    "modeledMaxMm": [
+      107.5,
+      230,
+      107.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "745dbc12b293e8e6053b3d817bd27c65b1459340d51c35bc1b6d014f36de09b0",
+        "bytes": 46664,
+        "pack": {
+          "sha256": "f219ff2a791a400e9862d11c34689a73e46efa77c51d0061692ade680e0ce4b3",
+          "bytes": 57776
+        }
+      },
+      "mid": {
+        "sha256": "c8129f8fb3f6f0af00af0fec9473dffa81286239698b4dd37edef5fde1443253",
+        "bytes": 42172,
+        "pack": {
+          "sha256": "f219ff2a791a400e9862d11c34689a73e46efa77c51d0061692ade680e0ce4b3",
+          "bytes": 57776
+        }
+      },
+      "far": {
+        "sha256": "f0c3304d2461811272220b49e4a5464c48ca513c4355656e5503ef7b4149138b",
+        "bytes": 42172,
+        "pack": {
+          "sha256": "f219ff2a791a400e9862d11c34689a73e46efa77c51d0061692ade680e0ce4b3",
+          "bytes": 57776
+        }
+      }
+    },
+    "warning": "開状態外形参考215×215×230、PC、公称7.6L、蓋なし。インチ/丸め資料差あり、HTP支持/温度/容量実測/食品衛生/価格未確認、自動支持/床置不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
