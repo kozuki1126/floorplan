@@ -15917,6 +15917,147 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称1500×750×800／取手込閉D776、左冷凍209L/右冷蔵197L、閉、開扉/冷却/排熱/電源/据付/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-334-hoshizaki-ssb85dtl",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "SSB-85DTL",
+    "label": "小型スライド扉冷蔵ショーケース",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -425,
+      0,
+      -225
+    ],
+    "modeledMaxMm": [
+      425,
+      1080,
+      232
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "7ca8efcfbde8fa241b375d4d96fff85740aa930f4fb33e1258a212501edd7a39",
+        "bytes": 329812,
+        "pack": {
+          "sha256": "216e29caae78032be683a751d8e7b16e0dde3d7f2c6f1cdfc0c148de61eaa969",
+          "bytes": 125910
+        }
+      },
+      "mid": {
+        "sha256": "5f75e196044d69735d9beb8efd6f08110b731a29b0a79d86481a9761119c5fe0",
+        "bytes": 194072,
+        "pack": {
+          "sha256": "216e29caae78032be683a751d8e7b16e0dde3d7f2c6f1cdfc0c148de61eaa969",
+          "bytes": 125910
+        }
+      },
+      "far": {
+        "sha256": "6503f0f38e46a7fe62fac966911a6d154db782f558122eeaa0ba1b025f2cfec2",
+        "bytes": 114404,
+        "pack": {
+          "sha256": "216e29caae78032be683a751d8e7b16e0dde3d7f2c6f1cdfc0c148de61eaa969",
+          "bytes": 125910
+        }
+      }
+    },
+    "warning": "公称850×450×1080／前方突出込参考D457、173L、単板ガラス/棚1/前脚2後キャスター2、静止空。ガラス・棚の実光学/走行/冷却/支持/保守/施工/価格未確認。床自動配置不可。"
+  },
+  {
+    "id": "native-335-hoshizaki-fm120m",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "FM-120M",
+    "label": "フレークアイス製氷機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      300,
+      800,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "ae0fe734dedec10f2a7b0ddde5ed4d50656322b18a0ee92b7727e61920503fc5",
+        "bytes": 152432,
+        "pack": {
+          "sha256": "216e29caae78032be683a751d8e7b16e0dde3d7f2c6f1cdfc0c148de61eaa969",
+          "bytes": 125910
+        }
+      },
+      "mid": {
+        "sha256": "8adfb91e705f2c79f010404148a84f8d858c2bae0ead91448dabad726c31ac00",
+        "bytes": 109464,
+        "pack": {
+          "sha256": "216e29caae78032be683a751d8e7b16e0dde3d7f2c6f1cdfc0c148de61eaa969",
+          "bytes": 125910
+        }
+      },
+      "far": {
+        "sha256": "6eda6392d4a3e2646845fa7c9c08c09e78e2ba4ea351dc18c377c0706ba6dd6b",
+        "bytes": 78936,
+        "pack": {
+          "sha256": "216e29caae78032be683a751d8e7b16e0dde3d7f2c6f1cdfc0c148de61eaa969",
+          "bytes": 125910
+        }
+      }
+    },
+    "warning": "600×600×800、共通外装参考・フレーク方式別型式、開端D880参考、製氷能力/機能/給排水/電源/排熱/衛生/据付/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-336-hoshizaki-jwe680c",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "JWE-680C",
+    "label": "大型ドアタイプ食器洗浄機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -320,
+      0,
+      -327.5
+    ],
+    "modeledMaxMm": [
+      403,
+      1469,
+      407.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "dde64bbeda99367a59bf142e6020b74b32cd526106777bf12d6c5cf23d29a0f2",
+        "bytes": 110688,
+        "pack": {
+          "sha256": "845c36ed7d87edacd869a3e08394409d4aabf2b200454b501303bea023274bc8",
+          "bytes": 40934
+        }
+      },
+      "mid": {
+        "sha256": "2c7e43d8ebcac89b84734b25b31c05bc3df21b78dcc04c902c52736b569dd901",
+        "bytes": 72136,
+        "pack": {
+          "sha256": "845c36ed7d87edacd869a3e08394409d4aabf2b200454b501303bea023274bc8",
+          "bytes": 40934
+        }
+      },
+      "far": {
+        "sha256": "3051b017e1ba07f4107905b858f22afbae7e83fcd69ebd9f91bfd845461f8069",
+        "bytes": 56960,
+        "pack": {
+          "sha256": "845c36ed7d87edacd869a3e08394409d4aabf2b200454b501303bea023274bc8",
+          "bytes": 40934
+        }
+      }
+    },
+    "warning": "公称640×655×1432、右操作盤と取手含む閉参考723×735×1469。外部ブースター別、開扉/熱/給排水/電源/洗浄/支持/衛生/施工/価格未確認、床自動配置不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
