@@ -11029,6 +11029,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称450×530×300＋BG150、水栓頂H540推定の空停止参考。卓上型・床置/自動支持禁止。4付属籠未配置、実動作・熱・給排水・電源・支持・衛生・価格未確認。"
+  },
+  {
+    "id": "native-233-rfkd-9060whh",
+    "revision": "1",
+    "manufacturer": "アール・エフ・ヤマカワ",
+    "model": "RFKD-9060WHH",
+    "label": "記載台 ハイ ホワイト",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      450,
+      1330,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "91b2d79723cc334694d0c59a8e5150942fc9b3233321b811e5a496e94fbf8a4f",
+        "bytes": 56856,
+        "pack": {
+          "sha256": "f3115d2e6ffc3f4eb77f7ce19e68923b51fa2f54af8260009fbeda7a655bde97",
+          "bytes": 82833
+        }
+      },
+      "mid": {
+        "sha256": "e2258ba611deadc4dc1b48718b2274c551fdf093d2cef82dff9eef4180e383ec",
+        "bytes": 49500,
+        "pack": {
+          "sha256": "f3115d2e6ffc3f4eb77f7ce19e68923b51fa2f54af8260009fbeda7a655bde97",
+          "bytes": 82833
+        }
+      },
+      "far": {
+        "sha256": "bfdc4f523bdd58dc47bc83f942a666f62c8342e84d92c4a4006371b52e79ade8",
+        "bytes": 42028,
+        "pack": {
+          "sha256": "f3115d2e6ffc3f4eb77f7ce19e68923b51fa2f54af8260009fbeda7a655bde97",
+          "bytes": 82833
+        }
+      }
+    },
+    "warning": "空の記載台静止参考、天板高950mm、書類ポケット・ペン収納。固定・耐荷重・転倒・利用適合・価格未確認。"
+  },
+  {
+    "id": "native-234-iws450",
+    "revision": "1",
+    "manufacturer": "小林熱機",
+    "model": "IWS450",
+    "label": "蓄氷シンク",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -225,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      225,
+      850,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "ba651d43ab597ad53f98f6844638eec5a68276eca99fecfa409d7ede2cb9129a",
+        "bytes": 375108,
+        "pack": {
+          "sha256": "f3115d2e6ffc3f4eb77f7ce19e68923b51fa2f54af8260009fbeda7a655bde97",
+          "bytes": 82833
+        }
+      },
+      "mid": {
+        "sha256": "f4d480b5e34630ea2f7e227421d15d6af7d1d005f7d44f6232e97a171197cc3a",
+        "bytes": 356860,
+        "pack": {
+          "sha256": "f3115d2e6ffc3f4eb77f7ce19e68923b51fa2f54af8260009fbeda7a655bde97",
+          "bytes": 82833
+        }
+      },
+      "far": {
+        "sha256": "592de6896f7cf9bf25e93217dcf31ef6c1bd74092f1c911c349c9decf78774f9",
+        "bytes": 342108,
+        "pack": {
+          "sha256": "f3115d2e6ffc3f4eb77f7ce19e68923b51fa2f54af8260009fbeda7a655bde97",
+          "bytes": 82833
+        }
+      }
+    },
+    "warning": "450×600×850mmの空停止参考、天板高750mm・槽・脚は写真推定。冷却・氷・排水・電源・保守余裕・施工・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
