@@ -10371,6 +10371,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "空・停止時の公称外形参考。実スリット/140穴、部位寸法/脚/引出一部推定。実加熱・引出操作/支持荷重・衛生・電源・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-219-ps-1",
+    "revision": "1",
+    "manufacturer": "タイジ",
+    "model": "PS-1",
+    "label": "卓上フーズクーラー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -96.5,
+      0,
+      -172.3
+    ],
+    "modeledMaxMm": [
+      96.5,
+      283.5,
+      172.3
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "4a609679bac4c540bef55763577a07b6e45e1d246a66d3e41d468e2825585476",
+        "bytes": 170572,
+        "pack": {
+          "sha256": "e18181e9e85344615cfd15e24fc563f775249d266da8ca94cd67f25a57f1c8e6",
+          "bytes": 110937
+        }
+      },
+      "mid": {
+        "sha256": "3d1b2b89b88b94562796837b28bcf3d30a0d6bb542e1d3bbc4e6fcd0f7b102ff",
+        "bytes": 139552,
+        "pack": {
+          "sha256": "e18181e9e85344615cfd15e24fc563f775249d266da8ca94cd67f25a57f1c8e6",
+          "bytes": 110937
+        }
+      },
+      "far": {
+        "sha256": "943522550fc4f72985f43d821fccc43ba40d75b2573f969bd094fec0262b5361",
+        "bytes": 121184,
+        "pack": {
+          "sha256": "e18181e9e85344615cfd15e24fc563f775249d266da8ca94cd67f25a57f1c8e6",
+          "bytes": 110937
+        }
+      }
+    },
+    "warning": "本体193×344.5×272.5mm、付属パンと閉蓋含むH283.5。卓上型、床置/自動支持禁止。冷却・排気・清掃・支持・衛生・光学・価格未確認。"
+  },
+  {
+    "id": "native-220-rf21508e-l8258",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RF21508E-L8258",
+    "label": "Dハイチェア ベージュ銀脚",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -210,
+      0,
+      -215
+    ],
+    "modeledMaxMm": [
+      210,
+      830,
+      215
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c735ed38a69807d1d605f9f8213b0186542934ba1af967fe847b2fc1a4f1b730",
+        "bytes": 89348,
+        "pack": {
+          "sha256": "e18181e9e85344615cfd15e24fc563f775249d266da8ca94cd67f25a57f1c8e6",
+          "bytes": 110937
+        }
+      },
+      "mid": {
+        "sha256": "4c272c8df6b51821af6b1a0686c5d5c0a8c9bc610759ad6d81aea8ac0a56bf4d",
+        "bytes": 57356,
+        "pack": {
+          "sha256": "e18181e9e85344615cfd15e24fc563f775249d266da8ca94cd67f25a57f1c8e6",
+          "bytes": 110937
+        }
+      },
+      "far": {
+        "sha256": "a2d6b8c8352fb1e84ad31206fdab288d94221b8d3214ffd0145e5449439ba480",
+        "bytes": 32960,
+        "pack": {
+          "sha256": "e18181e9e85344615cfd15e24fc563f775249d266da8ca94cd67f25a57f1c8e6",
+          "bytes": 110937
+        }
+      }
+    },
+    "warning": "座高730mm、前/後足掛け275/240mm、静止空単体。曲面・脚径等一部推定。耐荷重・転倒・高卓適合・価格未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
