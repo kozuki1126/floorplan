@@ -63,6 +63,7 @@ const pins:readonly QualifiedPin[]=Object.freeze([
  {id:"native-215-rfc-fobk",revision:"1",manufacturer:"RFヤマカワ",model:"RFC-FOBK",label:"フォリオループ脚チェア 黒",min:[-267.5,0,-280],max:[267.5,750,280],sha:"b366409160b31df05ff43143e921df74dca27c2a21caae56c7ab35304565a0c0",bytes:36916,warning:"単体・空の固定ループ脚、座高450mm。積重ね・着席/引き出し余裕・荷重・転倒・防炎は未認証。"},
  {id:"native-217-rfrct-h7560wh", revision:"1", manufacturer:"RFヤマカワ", model:"RFRCT-H7560WH", label:"リスタ カフェハイテーブル", min:[-375,0,-300], max:[375,1000,300], sha:"bfc2d63e53f774e66e43ce5cc15d6b4e9a81c77daea7086558df60a72d500f61", bytes:17156, warning:"空の固定1本脚・角ベース単体のみ。対称長辺+Zを参照向きとする。着席/ハイチェア組合せ、台上支持・荷重・転倒・据付は未認証。"},
  {id:"native-220-rf21508e-l8258", revision:"1", manufacturer:"RFヤマカワ", model:"RF21508E-L8258", label:"Dハイチェア ベージュ銀脚", min:[-210,0,-215], max:[210,830,215], sha:"c735ed38a69807d1d605f9f8213b0186542934ba1af967fe847b2fc1a4f1b730", bytes:89348, warning:"空の固定脚単体のみ、座高730mm・前/後足掛け275/240mm参考。着席/引き出し余裕・高卓組合せ・荷重・転倒・実据付は未認証。"},
+ {id:"native-222-rftrc-11wh", revision:"1", manufacturer:"RFヤマカワ", model:"RFTRC-11WH", label:"テンポ W1100 レジカウンター", min:[-550,0,-309], max:[550,1000,309], sha:"659d28be20768a820805ba93d38c2811b59ac81edb96bf0056d619b93a0a064e", bytes:47684, warning:"空・閉引出・内向き小天板の単体のみ。客側+Z/スタッフ側−Z、本体D500/荷物台込D618。脚調整幅・連結/開引出・機器支持・配線・操作余裕・荷重/据付未認証。"},
 ]);
 const same=(a:AxisTuple,b:AxisTuple)=>a.every((v,i)=>v===b[i]);
 export const NATIVE_FLOOR_REFERENCE_WARNING='寸法計画用の静止床置参考。実据付・固定・耐荷重・転倒・作業・価格は未認証。';

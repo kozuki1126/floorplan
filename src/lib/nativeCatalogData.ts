@@ -10559,6 +10559,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "空・閉引出・固定外形参考、本体D500、客側+Z。貫通切欠の全配線経路・耐荷重・機器支持・操作・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-223-rftrc-60oa",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFTRC-60OA",
+    "label": "テンポ W600 レジカウンター",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -309
+    ],
+    "modeledMaxMm": [
+      300,
+      1000,
+      309
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "354f47b622b93adeab4bf987ddc3c3d8a9d52eea0a40c16e2c36fa8898772e27",
+        "bytes": 39280,
+        "pack": {
+          "sha256": "ff072a0916a8463b1c1f7ad5cfd6daef1287cf6f8f6755ec25a3d210c7400a64",
+          "bytes": 86916
+        }
+      },
+      "mid": {
+        "sha256": "62d795a4c709278260b24cd6840e0fc7bd9448c7e32c143c62283e489c256272",
+        "bytes": 31108,
+        "pack": {
+          "sha256": "ff072a0916a8463b1c1f7ad5cfd6daef1287cf6f8f6755ec25a3d210c7400a64",
+          "bytes": 86916
+        }
+      },
+      "far": {
+        "sha256": "d2ed1499d698a0646e8099307e404f50441909427311e15e8c6bc7ca8b9d9c18",
+        "bytes": 24844,
+        "pack": {
+          "sha256": "ff072a0916a8463b1c1f7ad5cfd6daef1287cf6f8f6755ec25a3d210c7400a64",
+          "bytes": 86916
+        }
+      }
+    },
+    "warning": "空・閉引出・固定外形参考、本体D500、客側+Z。貫通切欠の全配線経路・耐荷重・機器支持・操作・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-224-mef-3tae",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MEF-3TAE",
+    "label": "卓上電気フライヤー 3L",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -110,
+      0,
+      -200
+    ],
+    "modeledMaxMm": [
+      122,
+      355,
+      200
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "26ed0eba12c194c7e4bbe043182ba3065451d0e960d8419807e3c2876878637a",
+        "bytes": 167268,
+        "pack": {
+          "sha256": "ff072a0916a8463b1c1f7ad5cfd6daef1287cf6f8f6755ec25a3d210c7400a64",
+          "bytes": 86916
+        }
+      },
+      "mid": {
+        "sha256": "bf4ecb7aad8a98a0863cecdeb80c86d3de9b6db8ab02e13a431fdad116eb5ffb",
+        "bytes": 116604,
+        "pack": {
+          "sha256": "ff072a0916a8463b1c1f7ad5cfd6daef1287cf6f8f6755ec25a3d210c7400a64",
+          "bytes": 86916
+        }
+      },
+      "far": {
+        "sha256": "0f5b66a15c421cc844d68a6a7634ceca7b670492d09f26aa1516c732138995b9",
+        "bytes": 85896,
+        "pack": {
+          "sha256": "ff072a0916a8463b1c1f7ad5cfd6daef1287cf6f8f6755ec25a3d210c7400a64",
+          "bytes": 86916
+        }
+      }
+    },
+    "warning": "卓上型、公称W220/D400/H200・頭部含H355、前後左右の操作包絡別。右持手12mm推定、参照外形W232。空停止。床置/自動支持禁止、開閉・熱・電源・排油・衛生・荷重・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
