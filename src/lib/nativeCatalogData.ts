@@ -12627,6 +12627,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "230×272×380、投入口φ100/カバーφ160、V2内面代理。卓上のみ床置/自動支持不可、空OFF、刃/食品/コードなし。処理/清掃/電気/支持・価格未確認。"
+  },
+  {
+    "id": "native-267-se-21",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "SE-21",
+    "label": "木製生花台3段平台",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -460,
+      0,
+      -390
+    ],
+    "modeledMaxMm": [
+      460,
+      800,
+      390
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "8caec0a115941384a73ce30115a32336246ebde7ac49911a2801e0d782a87ca9",
+        "bytes": 47936,
+        "pack": {
+          "sha256": "03d3dbad402412cf988e33a4659ca31b539c3ec4003f5822eae84f2b44118c70",
+          "bytes": 77723
+        }
+      },
+      "mid": {
+        "sha256": "27a928e060d7eb286f927a452e378a812f87fb4b155e58441c60147b9849a00a",
+        "bytes": 43120,
+        "pack": {
+          "sha256": "03d3dbad402412cf988e33a4659ca31b539c3ec4003f5822eae84f2b44118c70",
+          "bytes": 77723
+        }
+      },
+      "far": {
+        "sha256": "32986fdb0552f5db71437a2b5f455c1a2c23505477c5f023a32b0b5134b0d549",
+        "bytes": 40720,
+        "pack": {
+          "sha256": "03d3dbad402412cf988e33a4659ca31b539c3ec4003f5822eae84f2b44118c70",
+          "bytes": 77723
+        }
+      }
+    },
+    "warning": "920×780×800、3段空凹部、移動車輪・パイン色代理。花桶/花/蓋別、内寸/耐水/排水/荷重/移動・施工・価格未確認。"
+  },
+  {
+    "id": "native-268-bue01b",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション",
+    "model": "BUE01B",
+    "label": "バームクーヘン専用オーブン",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -439.5,
+      0,
+      -400.5
+    ],
+    "modeledMaxMm": [
+      439.5,
+      896,
+      400.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "1ad2bf4c5169a583c304f4cc52c05853860338aa66b73407fb73dab485e37dc6",
+        "bytes": 244096,
+        "pack": {
+          "sha256": "03d3dbad402412cf988e33a4659ca31b539c3ec4003f5822eae84f2b44118c70",
+          "bytes": 77723
+        }
+      },
+      "mid": {
+        "sha256": "0910e2ebc311448b2973f80d1422a04f6d1bf2b93d4fab2352b68cc53f24ed9c",
+        "bytes": 211036,
+        "pack": {
+          "sha256": "03d3dbad402412cf988e33a4659ca31b539c3ec4003f5822eae84f2b44118c70",
+          "bytes": 77723
+        }
+      },
+      "far": {
+        "sha256": "0e58834435c9f82622c12100424d6c30a100c8b986ee0c2ca0049b9960486d3b",
+        "bytes": 186412,
+        "pack": {
+          "sha256": "03d3dbad402412cf988e33a4659ca31b539c3ec4003f5822eae84f2b44118c70",
+          "bytes": 77723
+        }
+      }
+    },
+    "warning": "公称745(+135)×800×895、固定参考原図鎖879×801×896。120kg閉空OFF。卓上のみ床置/自動支持不可、めん棒/生地/回転機構なし。荷重/熱/配線/施工・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
