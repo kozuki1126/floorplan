@@ -194,3 +194,10 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - 60 fixed-size static floor reference types support numeric position and rotation, with model-specific conservative planning height checks retained and tabletop placement restrictions preserved.
 - Controlled local seating, checkout and material/noise comparisons continue. A crop-only paired 16/64-sample presentation test reduced flat-area spatial residual while preserving edge contrast; whole-store render quality and physical operational certification remain outstanding.
 - Detailed source records, native modeling originals, audit programs, private proposals and images remain private. This checkpoint updates only the public aggregate on the work branch; it does not initiate any additional hosting deployment.
+
+## 2027-01-02 17:15 JST aggregate checkpoint
+
+- Main now contains 238 product-equivalent model references and three component references (241 total), 721 LOD roles, 710 distinct GLB payloads and 42 content-addressed packs. Latest integration passed 464 local regression checks, TypeScript and a production build; six changed files were independently retrieved and matched exactly.
+- 64 explicitly qualified fixed-size static floor reference types support numeric position and rotation. Numeric entry now avoids unintentional rounding on unedited focus/blur and preserves cancellation and selection identity; locked deletion is guarded. Existing placement restrictions remain.
+- Controlled cart-storage and lighting comparisons distinguished static fit from operational clearance and rejected a lighting change that exceeded the predeclared local brightness limit; whole-store presentation quality remains outstanding. Additional authored models and placement candidates are in validation.
+- Detailed sources, native models, audit programs, private proposals and images remain privately retained. This checkpoint updates only this public aggregate on the work branch and does not initiate a separate hosting deployment.
