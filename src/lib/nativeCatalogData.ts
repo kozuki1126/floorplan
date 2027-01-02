@@ -13191,6 +13191,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "閉535×655×740、空OFF、72kg、脚最低60。開扉包絡・放熱・支持/冷媒/電気/排水/衛生/価格未確認、自動床配置不可。"
+  },
+  {
+    "id": "native-279-teramoto-ub2880000",
+    "revision": "1",
+    "manufacturer": "テラモト",
+    "model": "UB-288-000-0",
+    "label": "傘袋スタンド",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -140,
+      0,
+      -210
+    ],
+    "modeledMaxMm": [
+      140,
+      1100,
+      210
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b3908478e3143730f78aa758902d4768535e397057e230177daa35162afe38bd",
+        "bytes": 131168,
+        "pack": {
+          "sha256": "23456e26b28726daab9c507415f9ce4c765c97411d3d5ca7c77c83728e88c5a7",
+          "bytes": 136776
+        }
+      },
+      "mid": {
+        "sha256": "6b24bd0065633fb9789080acc505e7f383fad0bcadb122a80142ded32bac464c",
+        "bytes": 81708,
+        "pack": {
+          "sha256": "23456e26b28726daab9c507415f9ce4c765c97411d3d5ca7c77c83728e88c5a7",
+          "bytes": 136776
+        }
+      },
+      "far": {
+        "sha256": "ddbee099395fd9d2053a81c86fd7e2f469c74a43048f402758eba65cd21fdc22",
+        "bytes": 57944,
+        "pack": {
+          "sha256": "23456e26b28726daab9c507415f9ce4c765c97411d3d5ca7c77c83728e88c5a7",
+          "bytes": 136776
+        }
+      }
+    },
+    "warning": "280×420×1100、回収容器225×330×495、公称約25L、空・別売袋なし。転倒/容量/支持/衛生/価格未確認、自動床配置不可。"
+  },
+  {
+    "id": "native-280-tsbrass-b-2282-01",
+    "revision": "1",
+    "manufacturer": "T&S Brass",
+    "model": "B-2282-01",
+    "label": "埋込ディッパー洗浄器",
+    "physicalMode": "embedded",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -89,
+      -251,
+      -116
+    ],
+    "modeledMaxMm": [
+      89,
+      58,
+      116
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e763875f263240712b8f51f520c5b308e3610d9f095754d7479ac3d81a5de8dd",
+        "bytes": 129512,
+        "pack": {
+          "sha256": "23456e26b28726daab9c507415f9ce4c765c97411d3d5ca7c77c83728e88c5a7",
+          "bytes": 136776
+        }
+      },
+      "mid": {
+        "sha256": "b382250226c4f495bdaa538dfe4263991f4636d3ed714ea5c8ff89a5c5078d00",
+        "bytes": 81768,
+        "pack": {
+          "sha256": "23456e26b28726daab9c507415f9ce4c765c97411d3d5ca7c77c83728e88c5a7",
+          "bytes": 136776
+        }
+      },
+      "far": {
+        "sha256": "40064a16127cfcf0bd2ff88d0764fb590747616d965dcac5a9d0e12fd4f56c8b",
+        "bytes": 63428,
+        "pack": {
+          "sha256": "23456e26b28726daab9c507415f9ce4c765c97411d3d5ca7c77c83728e88c5a7",
+          "bytes": 136776
+        }
+      }
+    },
+    "warning": "静止参考178×232×309、天板−251/+58、φ146/φ22切欠参考。埋込専用、床置/自動支持/天板加工禁止。国内給排水/衛生/支持/価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
