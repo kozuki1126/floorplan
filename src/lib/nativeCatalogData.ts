@@ -11123,6 +11123,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "450×600×850mmの空停止参考、天板高750mm・槽・脚は写真推定。冷却・氷・排水・電源・保守余裕・施工・価格未確認。"
+  },
+  {
+    "id": "native-235-61-426-57-2",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-426-57-2",
+    "label": "樹脂製ラック角大 4段",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -208,
+      0,
+      -147
+    ],
+    "modeledMaxMm": [
+      208,
+      1050,
+      147
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "be1c22e91fd80d35479efa60d6790342a2c623f1e8abee506fec23a87446c01b",
+        "bytes": 118976,
+        "pack": {
+          "sha256": "35fde46f1520735c8a74b75d8c6d643bc193a39ee9109b3d5bc142ed0ece934a",
+          "bytes": 129116
+        }
+      },
+      "mid": {
+        "sha256": "390969375581f9d77526de129f779edd10863137c9dba57e8a4b383c59df8183",
+        "bytes": 77284,
+        "pack": {
+          "sha256": "35fde46f1520735c8a74b75d8c6d643bc193a39ee9109b3d5bc142ed0ece934a",
+          "bytes": 129116
+        }
+      },
+      "far": {
+        "sha256": "045685e0aec9f74527fa75b2ab1d235453e6fc4e22806ff756f378e014167b93",
+        "bytes": 59804,
+        "pack": {
+          "sha256": "35fde46f1520735c8a74b75d8c6d643bc193a39ee9109b3d5bc142ed0ece934a",
+          "bytes": 129116
+        }
+      }
+    },
+    "warning": "空の4段キャスター付き静止参考。棚高は図面解釈による推定、樹脂は不透明代理。固定床自動配置不可、光学・荷重・車輪・組立・価格未確認。"
+  },
+  {
+    "id": "native-236-rg200c",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション",
+    "model": "RG200C",
+    "label": "大根オロシ専用機",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -128.3,
+      0,
+      -182.3
+    ],
+    "modeledMaxMm": [
+      128.3,
+      402,
+      231.3
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "826ccb1fa34f43b6c400196671d9f0c659ce6d7408cb9d4a61ff1d3a58aa687b",
+        "bytes": 145564,
+        "pack": {
+          "sha256": "35fde46f1520735c8a74b75d8c6d643bc193a39ee9109b3d5bc142ed0ece934a",
+          "bytes": 129116
+        }
+      },
+      "mid": {
+        "sha256": "44d53787042c354f0744a6e84ef1803afc735120b0b11841f6b5fd5c94941a8f",
+        "bytes": 84316,
+        "pack": {
+          "sha256": "35fde46f1520735c8a74b75d8c6d643bc193a39ee9109b3d5bc142ed0ece934a",
+          "bytes": 129116
+        }
+      },
+      "far": {
+        "sha256": "e8ec108319deea06660cc8ecf84923ebaf304176b528d69659a9f746b871e45a",
+        "bytes": 48280,
+        "pack": {
+          "sha256": "35fde46f1520735c8a74b75d8c6d643bc193a39ee9109b3d5bc142ed0ece934a",
+          "bytes": 129116
+        }
+      }
+    },
+    "warning": "本体図256.5×364.5×402・押棒装着D413.5、入口図/web寸法差あり。卓上停止参考、刃・電源コード未制作。床置・自動支持不可、加工・洗浄・支持・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);

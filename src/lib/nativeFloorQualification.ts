@@ -67,6 +67,7 @@ const pins:readonly QualifiedPin[]=Object.freeze([
  {id:"native-223-rftrc-60oa", revision:"1", manufacturer:"RFヤマカワ", model:"RFTRC-60OA", label:"テンポ W600 レジカウンター", min:[-300,0,-309], max:[300,1000,309], sha:"354f47b622b93adeab4bf987ddc3c3d8a9d52eea0a40c16e2c36fa8898772e27", bytes:39280, warning:"空・閉引出・内向き小天板のW600単体のみ。客側+Z/スタッフ側−Z、本体D500/荷物台込D618。脚調整幅・連結/開引出・機器支持・配線・操作余裕・荷重/据付未認証。"},
  {id:"native-226-00000018270", revision:"1", manufacturer:"KANTEC", model:"00000018270", label:"袋スタンド H1100", min:[-217,0,-150], max:[217,1100,150], sha:"7ae78a18405219da8b6ca61054010a1125ed64c8310300a5db6b92b682312f5a", bytes:35064, warning:"H1100・空の2段4クリップ静止単体のみ。客側+Z、固定平板ベース参考。袋/POP/トレー別、クリップ移動・保持・取り出し余裕・転倒/固定・荷重未認証。"},
  {id:"native-227-megm-5ftb", revision:"1", manufacturer:"マルゼン", model:"MEGM-5FTB", label:"MEGM専用架台", min:[-270,0,-287.5], max:[270,515,287.5], sha:"4cf98365b6c8acc975ca37946c4a200da2cccf8f6a6d7ea7a1aa0ee99421e217", bytes:93712, warning:"空の専用架台・標準固定4脚のみ。天板FL500/ストッパー込H515、ロング脚+50別。機器自動支持/積載・ストッパー内部/接合・耐震/固定・荷重・据付未認証。"},
+ {id:"native-233-rfkd-9060whh", revision:"1", manufacturer:"アール・エフ・ヤマカワ", model:"RFKD-9060WHH", label:"記載台 ハイ ホワイト", min:[-450,0,-300], max:[450,1330,300], sha:"91b2d79723cc334694d0c59a8e5150942fc9b3233321b811e5a496e94fbf8a4f", bytes:56856, warning:"空・固定アジャスター脚のハイ記載台単体のみ、記載側+Z/背−Z、天板FL950・下棚FL750。脚調整幅・台上支持・記載/利用余裕・荷重・転倒/据付未認証。"},
 ]);
 const same=(a:AxisTuple,b:AxisTuple)=>a.every((v,i)=>v===b[i]);
 export const NATIVE_FLOOR_REFERENCE_WARNING='寸法計画用の静止床置参考。実据付・固定・耐荷重・転倒・作業・価格は未認証。';
