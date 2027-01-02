@@ -322,6 +322,44 @@ export function decideOwnedSceneSelection(
   });
 }
 
+/** Active-level target identity, including opening host ownership. */
+function activeDeleteTargetExists(state:HistoryState,selection:EntitySelection,levelId:string):boolean{
+ if(selection.type==='opening'){
+  const hosts=new Set(state.walls.filter(w=>w.levelId===levelId).map(w=>w.id));
+  return state.openings.some(o=>o.id===selection.id&&hosts.has(o.hostWallId));
+ }
+ const items=selection.type==='zone'?state.zones:selection.type==='fixture'?state.fixtures:selection.type==='obstacle'?state.obstacles:selection.type==='wall'?state.walls:state.ceilings;
+ return items.some(item=>item.id===selection.id&&item.levelId===levelId);
+}
+/** Preflight uses the same central guards as historyReducer. It never edits
+ * history or allocates a replacement selection, and never waives a lock. */
+export function canCommitSelectionDeletion(current:HistoryState,patch:Partial<HistoryState>,selections:readonly EntitySelection[],levelId:string):boolean{
+ const proposed={...current,...patch};
+ if(!legacyNativeFloorMutationAllowed(current,proposed))return false;
+ const guarded=protectLockedLevelEdits(current,proposed);
+ return selections.some(selection=>activeDeleteTargetExists(current,selection,levelId)&&!activeDeleteTargetExists(guarded,selection,levelId));
+}
+export function planSingleSelectionDeletion(current:HistoryState,selection:Selection,levelId:string):Partial<HistoryState>|null{
+ if(!selection||!activeDeleteTargetExists(current,selection,levelId))return null;
+ let patch:Partial<HistoryState>;
+ if(selection.type==='zone')patch={zones:current.zones.filter(zone=>zone.id!==selection.id||zone.levelId!==levelId)};
+ else if(selection.type==='fixture')patch={fixtures:detachChildren(current.fixtures.filter(fixture=>fixture.id!==selection.id||fixture.levelId!==levelId),selection.id,levelId)};
+ else if(selection.type==='obstacle')patch={obstacles:current.obstacles.filter(obstacle=>obstacle.id!==selection.id||obstacle.levelId!==levelId)};
+ else if(selection.type==='wall'){
+  const targetWall=current.walls.find(wall=>wall.id===selection.id&&wall.levelId===levelId);
+  const ambiguousHost=current.walls.some(wall=>wall.id===selection.id&&wall.levelId!==levelId);
+  patch={walls:current.walls.filter(wall=>wall.id!==selection.id||wall.levelId!==levelId),openings:targetWall&&!ambiguousHost?current.openings.filter(opening=>opening.hostWallId!==targetWall.id):current.openings};
+ }else if(selection.type==='opening'){
+  const activeHosts=new Set(current.walls.filter(wall=>wall.levelId===levelId).map(wall=>wall.id));
+  patch={openings:current.openings.filter(opening=>opening.id!==selection.id||!activeHosts.has(opening.hostWallId))};
+ }else patch={ceilings:current.ceilings.filter(ceiling=>ceiling.id!==selection.id||ceiling.levelId!==levelId)};
+ return canCommitSelectionDeletion(current,patch,[selection],levelId)?patch:null;
+}
+/** Do not consume an IME editing event or one already handled by a child control. */
+export function ignoreSelectionDeleteShortcut(event:Pick<KeyboardEvent,'defaultPrevented'|'isComposing'|'keyCode'>):boolean{
+ return event.defaultPrevented||event.isComposing||event.keyCode===229;
+}
+
 /** Keeps WebGL alive only for a visible 3D workspace or an in-flight export. */
 export function deriveThreePreviewMountPolicy(viewMode: ViewMode, pendingExports: number): ThreePreviewMountPolicy {
   const visible = viewMode !== 'plan';
@@ -1922,32 +1960,12 @@ export default function App() {
 
   const handleDelete = useCallback(() => {
     if (activeLevelIsLocked()) return;
-    const current = presentRef.current;
-    if (selection?.type === 'zone') {
-      commit({ zones: current.zones.filter((zone) => zone.id !== selection.id || zone.levelId !== resolvedActiveLevelId) });
-      setSelection(null);
-    } else if (selection?.type === 'fixture') {
-      commit({ fixtures: detachChildren(current.fixtures.filter((fixture) => fixture.id !== selection.id || fixture.levelId !== resolvedActiveLevelId), selection.id, resolvedActiveLevelId) });
-      setSelection(null);
-    } else if (selection?.type === 'obstacle') {
-      commit({ obstacles: current.obstacles.filter((obstacle) => obstacle.id !== selection.id || obstacle.levelId !== resolvedActiveLevelId) });
-      setSelection(null);
-    } else if (selection?.type === 'wall') {
-      const targetWall = current.walls.find((wall) => wall.id === selection.id && wall.levelId === resolvedActiveLevelId);
-      const ambiguousHost = current.walls.some((wall) => wall.id === selection.id && wall.levelId !== resolvedActiveLevelId);
-      commit({
-        walls: current.walls.filter((wall) => wall.id !== selection.id || wall.levelId !== resolvedActiveLevelId),
-        openings: targetWall && !ambiguousHost ? current.openings.filter((opening) => opening.hostWallId !== targetWall.id) : current.openings,
-      });
-      setSelection(null);
-    } else if (selection?.type === 'opening') {
-      const activeHosts = new Set(current.walls.filter((wall) => wall.levelId === resolvedActiveLevelId).map((wall) => wall.id));
-      commit({ openings: current.openings.filter((opening) => opening.id !== selection.id || !activeHosts.has(opening.hostWallId)) });
-      setSelection(null);
-    } else if (selection?.type === 'ceiling') {
-      commit({ ceilings: current.ceilings.filter((ceiling) => ceiling.id !== selection.id || ceiling.levelId !== resolvedActiveLevelId) });
-      setSelection(null);
-    }
+    const patch=planSingleSelectionDeletion(presentRef.current,selection,resolvedActiveLevelId);
+    if(!patch)return;
+    // Do not clear selection before a reducer commit (or a topology dialog).
+    // The existing activeSelectionKeys effect removes a selection only once
+    // its active-level target is actually absent.
+    void commit(patch);
   }, [activeLevelIsLocked, commit, resolvedActiveLevelId, selection]);
 
   const handleBulkDelete = useCallback(() => {
@@ -1960,14 +1978,16 @@ export default function App() {
     const ambiguousWallIds = new Set(current.walls.filter((wall) => wall.levelId !== resolvedActiveLevelId && activeHostIds.has(wall.id)).map((wall) => wall.id));
     let nextFixtures = current.fixtures.filter((item) => item.levelId !== resolvedActiveLevelId || !fixtureIds.has(item.id));
     fixtureIds.forEach((fixtureId) => { nextFixtures = detachChildren(nextFixtures, fixtureId, resolvedActiveLevelId); });
-    commit({
+    const patch:Partial<HistoryState>={
       zones: current.zones.filter((item) => item.levelId !== resolvedActiveLevelId || !ids('zone').has(item.id)),
       fixtures: nextFixtures,
       obstacles: current.obstacles.filter((item) => item.levelId !== resolvedActiveLevelId || !ids('obstacle').has(item.id)),
       walls: current.walls.filter((item) => item.levelId !== resolvedActiveLevelId || !wallIds.has(item.id)),
       openings: current.openings.filter((item) => !activeHostIds.has(item.hostWallId) || (!ids('opening').has(item.id) && (!wallIds.has(item.hostWallId) || ambiguousWallIds.has(item.hostWallId)))),
       ceilings: current.ceilings.filter((item) => item.levelId !== resolvedActiveLevelId || !ids('ceiling').has(item.id)),
-    });
+    };
+    if(!canCommitSelectionDeletion(current,patch,selections,resolvedActiveLevelId))return;
+    commit(patch);
     setSelection(null);
     setSelections([]);
   }, [activeLevelIsLocked, commit, resolvedActiveLevelId, selections]);
@@ -2200,6 +2220,7 @@ export default function App() {
         return;
       }
       if (event.key === 'Delete' || event.key === 'Backspace') {
+        if(ignoreSelectionDeleteShortcut(event))return;
         if (selection) {
           event.preventDefault();
           if (selections.length > 1) handleBulkDelete(); else handleDelete();
