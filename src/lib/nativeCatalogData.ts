@@ -4926,7 +4926,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "ストア・エキスプレス",
     "model": "61-801-71-1",
     "label": "ストア・エキスプレス 61-801-71-1 白 間仕切り鏡・ハンガーラック",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -300.0,
@@ -5302,7 +5302,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "テラモト",
     "model": "SWA-600",
     "label": "テラモト SWA-600（CE-497-060-0）清掃用具収納庫",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -300.0,
@@ -6712,7 +6712,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "A&D",
     "model": "HW-60KCWP",
     "label": "A&D HW-60KCWP 防塵防水台はかり",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -165.0,
@@ -9713,6 +9713,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称850×600×800mm、BG込み外形850×850×950mm・250mm面取り五角形。矩形寸法による自動配置不可。脚・スノコ穴一部推定、荷重・接続・衛生・価格未確認。"
+  },
+  {
+    "id": "native-205-rfdbc-1040nb-op",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFDBC-1040NB-OP",
+    "label": "Stazione オープン収納カウンター",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -500,
+      0,
+      -200
+    ],
+    "modeledMaxMm": [
+      500,
+      1000,
+      200
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "4acbc824e628296424cac2497b94bc2e90cb498e36e61a07f34727672befcc20",
+        "bytes": 32284,
+        "pack": {
+          "sha256": "42774d1555bffaaa9be4444c917023b15e4847ddcabae8b1033eb859741abf71",
+          "bytes": 45856
+        }
+      },
+      "mid": {
+        "sha256": "f67de7797804163f4e759de4cf56c45886a661e995ab7621d1796ab4420f7d3f",
+        "bytes": 29204,
+        "pack": {
+          "sha256": "42774d1555bffaaa9be4444c917023b15e4847ddcabae8b1033eb859741abf71",
+          "bytes": 45856
+        }
+      },
+      "far": {
+        "sha256": "8b4e84bbf8f0d8335ba43d9f46d842b8fbdb68610839bb6e01c821f67a36aa35",
+        "bytes": 26364,
+        "pack": {
+          "sha256": "42774d1555bffaaa9be4444c917023b15e4847ddcabae8b1033eb859741abf71",
+          "bytes": 45856
+        }
+      }
+    },
+    "warning": "空・静止外形参考。配線切欠と棚位置一部推定、配線・耐荷重・熱・衛生・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-206-bw-t096n",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BW-T096N",
+    "label": "三方枠調理台 BGなし",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      450,
+      800,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "1b8f19f672169c051c9f9437b630ad4da56f77f2768ea53526f12c5bd57e185a",
+        "bytes": 87212,
+        "pack": {
+          "sha256": "42774d1555bffaaa9be4444c917023b15e4847ddcabae8b1033eb859741abf71",
+          "bytes": 45856
+        }
+      },
+      "mid": {
+        "sha256": "49b1f9a2a9514bcfe15194bdc20c5fd02c0fec159c83564a808393c0e9861ec9",
+        "bytes": 51816,
+        "pack": {
+          "sha256": "42774d1555bffaaa9be4444c917023b15e4847ddcabae8b1033eb859741abf71",
+          "bytes": 45856
+        }
+      },
+      "far": {
+        "sha256": "dcecbee24f331b9d96ad0944aeed3d2e22263f9a5694f3025ebdec7d73f65351",
+        "bytes": 34120,
+        "pack": {
+          "sha256": "42774d1555bffaaa9be4444c917023b15e4847ddcabae8b1033eb859741abf71",
+          "bytes": 45856
+        }
+      }
+    },
+    "warning": "前梁と下棚なしの静止外形参考。差込機器・荷重・支持・衛生・設置・価格未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
