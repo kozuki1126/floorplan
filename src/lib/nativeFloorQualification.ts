@@ -9,6 +9,9 @@ const pins:readonly QualifiedPin[]=Object.freeze([
  {id:'native-173-61-834-90-1',revision:'1',manufacturer:'ストア・エキスプレス',model:'61-834-90-1',label:'ストア・エキスプレス 61-834-90-1 ラテラルロコ灰木天板3棚完成',min:[-402,0,-209.5],max:[402,1350,209.5],sha:'6f5055212db1f04742fa69f7b64020de9e026f89f2cec20ce9480dc11f100902',bytes:38068},
  {id:'native-020-tsu-790-n1wcf2',revision:'1',manufacturer:'東芝テック',model:'TSU-790-N1WCF2',label:'東芝テック TSU-790-N1WCF2 サッカー台',min:[-932.5,0,-225],max:[932.5,680,225],sha:'fa021e53529e56667ff7bb016a5c172cdf8a03a21feee3b21dbd7a8ebbf71134',bytes:44908,warning:'補助天板は左側の参考姿勢。奥行の内訳・接合部・引出し動作は未認証。'},
  {id:'native-132-bhd-126n',revision:'1',manufacturer:'マルゼン',model:'BHD-126N',label:'マルゼン BHD-126N 引出し引違戸付調理台 BGなし',min:[-600,0,-300],max:[600,800,300],sha:'e8913a9ffc9c42198fc8e5d48d7f817d0ffc6ea2b4ebe81dd05c4adeb9c029a4',bytes:151760,warning:'公称FL800・脚調整は未反映（−5〜+30mm）。階・天井の高さ検査は830mmを使用。閉状態のみ。台上支持・引出し動作・衛生は未認証。'},
+ {id:'native-185-rfmus-12bk',revision:'1',manufacturer:'RFヤマカワ',model:'RFMUS-12BK',label:'ミーツ傘立て 12本',min:[-210,0,-110],max:[210,550,110],sha:'48a0e2c9ef2fab08c1a249b4ca8bc32762894dcbfcb9165e342dcf5175c82be9',bytes:185088,warning:'空の固定静止参考。傘の突出・排水・受皿取外し・転倒は未認証。'},
+ {id:'native-187-rftc-5073na',revision:'1',manufacturer:'RFヤマカワ',model:'RFTC-5073NA',label:'コンパクト電話機台',min:[-250,0,-175],max:[250,730,175],sha:'022e5350c858df981e4a03a9f341bdbd6e3ac45d5d1e817a7f83ee8d0c152bf0',bytes:32764,warning:'空の固定脚参考。対称開放の前向き+Zは説明座標。台上支持・耐荷重・脚調整は未認証。'},
+ {id:'native-189-sy-45',revision:'1',manufacturer:'豊國工業',model:'SY-45',label:'掃除用具ロッカー',min:[-227.5,0,-257.5],max:[227.5,1790,257.5],sha:'da98a0d14d69f34200e35ec4e20e15bcb5af78e0713a34b57c2bd39439bfe670',bytes:54076,warning:'空・閉扉姿勢のみ。転倒防止固定・開扉/作業余裕・内部収納・換気は未認証。実設置使用不可。'},
 ]);
 const same=(a:AxisTuple,b:AxisTuple)=>a.every((v,i)=>v===b[i]);
 export const NATIVE_FLOOR_REFERENCE_WARNING='寸法計画用の静止床置参考。実据付・固定・耐荷重・転倒・作業・価格は未認証。';
