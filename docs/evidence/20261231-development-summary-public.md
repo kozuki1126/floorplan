@@ -180,3 +180,10 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 
 - Live browser interaction, native GPU/mobile verification, detailed whole-store visual acceptance, and operational placement qualification remain outstanding.
 - The model reference library is integrated into main; formal placement admission is separate. No additional hosting deployment is claimed.
+
+## 2027-01-02 15:15 JST aggregate checkpoint
+
+- Main now contains 208 product-equivalent model references and three component references (211 total), 631 LOD roles, 620 distinct GLB payloads and 27 content-addressed packs. The latest integration passed 241 local regression checks, TypeScript and a production build; five changed runtime files were independently retrieved and matched exactly.
+- 43 fixed-size static floor reference types now support numeric position and rotation editing without implying physical installation approval. New source-backed asset releases continue.
+- Controlled store-layout and presentation reviews identified remaining clearance, material, visual and operational limitations. An isolated cooperative save-lock investigation reproduced concurrent-write loss and verified exclusion between cooperating workers, while older noncooperating clients remain a limitation. No adoption or real-browser certification is claimed for that investigation.
+- Detailed source records, native modeling originals, verification and audit programs, private proposals and images remain private. This checkpoint changes only this aggregate on the work branch; main and hosting are unchanged by this work-branch commit.
