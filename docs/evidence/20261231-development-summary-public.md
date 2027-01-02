@@ -169,6 +169,13 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Native geometry equality, archive and application regression checks, TypeScript and production build checks passed. Real browser/device and installation operation remain unverified.
 - Detailed design, model authorship/source records, audit methods, and private reference materials remain separately retained.
 
+## Aggregate integration checkpoint (2027-01-02, 14:15 JST)
+
+- Main now contains 192 authored product references and three separately tracked components, 583 LOD references and 572 unique GLBs in 19 content-addressed archives. Eight explicitly qualified fixed-size floor reference types support numeric position and rotation changes; reference admission remains separate from installation and ordinary product placement approval.
+- Latest release checks covered exact archive contents, all precise Near geometries, individual LOD retrieval, model identity, angle persistence, legacy behavior, regression, TypeScript, and the built application. Saved native reference angles are retained and unreadable native saved data is protected from automatic overwrite.
+- New native reference candidates and isolated tabletop placement work continue. Controlled presentation comparisons investigated model orientation, visual detail and operating clearance independently from architectural and equipment acceptance.
+- Model sources, detailed verification records, design proposals, and images remain privately retained. This work-branch aggregate does not change main or initiate a separate hosting deployment.
+
 ## Current limits
 
 - Live browser interaction, native GPU/mobile verification, detailed whole-store visual acceptance, and operational placement qualification remain outstanding.
