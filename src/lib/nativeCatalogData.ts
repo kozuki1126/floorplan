@@ -4362,7 +4362,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "R.F.ヤマカワ",
     "model": "RFHC-1200NJ",
     "label": "R.F.ヤマカワ RFHC-1200NJ ハイカウンター",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -600.0,
@@ -5349,7 +5349,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "ストア・エキスプレス",
     "model": "61-801-80-2",
     "label": "ストア・エキスプレス 61-801-80-2 黒ロビーベンチ",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -600.0,
@@ -6853,7 +6853,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "三洋スーパースタンド",
     "model": "RSD-60NH",
     "label": "三洋スーパースタンド RSD-60NH くず入れ付レジ台",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -300.0,
@@ -9337,6 +9337,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "閉引出し・下棚外形参考。下棚開口配置は推定。引出し操作・脚調整・天板支持・荷重・衛生・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-197-ds-248-330-7",
+    "revision": "1",
+    "manufacturer": "テラモト",
+    "model": "DS-248-330-7",
+    "label": "SRダスティL 分別回収ボックス",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -340,
+      0,
+      -170
+    ],
+    "modeledMaxMm": [
+      340,
+      794,
+      170
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b46e9d89fefdb769084e0cb6b30c756b369a7206eab176e08d9bcae05639d7a7",
+        "bytes": 113372,
+        "pack": {
+          "sha256": "941aa2fdff5cea8f337511ee9ea91f660ec618babf9eb3d489dc874c145b2fb3",
+          "bytes": 101949
+        }
+      },
+      "mid": {
+        "sha256": "23aaaea27052e8b5cc067b51af46f79c058b98aea0cc94121e0468a3d0821d01",
+        "bytes": 97904,
+        "pack": {
+          "sha256": "941aa2fdff5cea8f337511ee9ea91f660ec618babf9eb3d489dc874c145b2fb3",
+          "bytes": 101949
+        }
+      },
+      "far": {
+        "sha256": "9be1ee913f623fbd5312427cb6aefedd4f9f2dcc7dd3be88fb587889b3f8c5a9",
+        "bytes": 73352,
+        "pack": {
+          "sha256": "941aa2fdff5cea8f337511ee9ea91f660ec618babf9eb3d489dc874c145b2fb3",
+          "bytes": 101949
+        }
+      }
+    },
+    "warning": "空・両側投入口の静止参考。中缶寸法は資料差あり、実容量・回収操作・衛生・設置・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-198-bpr-126",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BPR-126",
+    "label": "固定脚4段パンラック",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      600,
+      1800,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "6629c809f29a2ea0134085cbf5e12a2db51f942d52c6d8c79f1450da5b6a94f6",
+        "bytes": 311284,
+        "pack": {
+          "sha256": "941aa2fdff5cea8f337511ee9ea91f660ec618babf9eb3d489dc874c145b2fb3",
+          "bytes": 101949
+        }
+      },
+      "mid": {
+        "sha256": "a90486ce29b7b358fc6307edc166e461580a386c5c31e37bf5ad8576934bf27e",
+        "bytes": 280176,
+        "pack": {
+          "sha256": "941aa2fdff5cea8f337511ee9ea91f660ec618babf9eb3d489dc874c145b2fb3",
+          "bytes": 101949
+        }
+      },
+      "far": {
+        "sha256": "ec744645c73d5ab7854380ed54e1536541e56adbea199f6b588e062a0e8b111e",
+        "bytes": 249340,
+        "pack": {
+          "sha256": "941aa2fdff5cea8f337511ee9ea91f660ec618babf9eb3d489dc874c145b2fb3",
+          "bytes": 101949
+        }
+      }
+    },
+    "warning": "空・静止棚参考。スノコ幅・間隔は一部推定。棚荷重・器具互換・固定・脚調整・価格は未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
