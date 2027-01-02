@@ -8961,6 +8961,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "閉フード空ジャー・停止時の外形参考。床置/自動支持不可。開閉・電源・支持・衛生・透過材・価格は未確認。"
+  },
+  {
+    "id": "native-189-sy-45",
+    "revision": "1",
+    "manufacturer": "豊國工業",
+    "model": "SY-45",
+    "label": "掃除用具ロッカー",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -227.5,
+      0,
+      -257.5
+    ],
+    "modeledMaxMm": [
+      227.5,
+      1790,
+      257.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "da98a0d14d69f34200e35ec4e20e15bcb5af78e0713a34b57c2bd39439bfe670",
+        "bytes": 54076,
+        "pack": {
+          "sha256": "05912ff68924153cc984d72ffda322de9af1116e8dd60ed1c37a3298d00310db",
+          "bytes": 85250
+        }
+      },
+      "mid": {
+        "sha256": "b3a95be181785b1de04732987922a84722804cdd295ef619200ea9e2ae6d8982",
+        "bytes": 50768,
+        "pack": {
+          "sha256": "05912ff68924153cc984d72ffda322de9af1116e8dd60ed1c37a3298d00310db",
+          "bytes": 85250
+        }
+      },
+      "far": {
+        "sha256": "c3c444adfa6f7a73237a2174ee14d4e8c925adcebccfa67d086ba0c7a6423cdc",
+        "bytes": 41844,
+        "pack": {
+          "sha256": "05912ff68924153cc984d72ffda322de9af1116e8dd60ed1c37a3298d00310db",
+          "bytes": 85250
+        }
+      }
+    },
+    "warning": "閉状態外形参考。内部付属物・換気・開閉・転倒防止・据付・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-190-r-2d",
+    "revision": "1",
+    "manufacturer": "FMI / Robot Coupe",
+    "model": "R-2D",
+    "label": "卓上カッターミキサー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -123,
+      0,
+      -152.5
+    ],
+    "modeledMaxMm": [
+      112,
+      376,
+      152.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d33f50a517f0586d17bd1c15d7a818c7578d862ac31d7a8424fd28ef67983fb1",
+        "bytes": 136232,
+        "pack": {
+          "sha256": "05912ff68924153cc984d72ffda322de9af1116e8dd60ed1c37a3298d00310db",
+          "bytes": 85250
+        }
+      },
+      "mid": {
+        "sha256": "3cdee81819574cca3ff4f5f55385543ebe2f4e4aea0c345dbb8cadad6ced88a5",
+        "bytes": 83828,
+        "pack": {
+          "sha256": "05912ff68924153cc984d72ffda322de9af1116e8dd60ed1c37a3298d00310db",
+          "bytes": 85250
+        }
+      },
+      "far": {
+        "sha256": "f4a129dd83a905b18a4e91b043b98e85286b47dde8d4a23b34853c1a68ba0c1c",
+        "bytes": 57592,
+        "pack": {
+          "sha256": "05912ff68924153cc984d72ffda322de9af1116e8dd60ed1c37a3298d00310db",
+          "bytes": 85250
+        }
+      }
+    },
+    "warning": "空槽・閉蓋・停止時外形参考（コード根元を含む）。床置・自動支持不可。運転・電源・支持・衛生・安全機構・価格は未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
