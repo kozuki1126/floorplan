@@ -1,3 +1,4 @@
+import {planNativeFloorMove,prepareNativeFloorMove,runNativeFloorMove,type NativeFloorMoveDraft,type NativeFloorMoveInput} from './lib/nativeFloorMove';
 import {flushSync} from 'react-dom';
 import {legacyNativeFloorMutationAllowed,isNativeFloorFixture,reservedNativeFloorAsset,validateNativeFloorBindings} from './lib/nativeFloorRuntimeGuard';
 import {planNativeFloorCandidate,prepareNativeFloorCommit,type NativeFloorDraft} from './lib/nativeFloorPlacementCandidate';
@@ -143,6 +144,7 @@ interface AppHistory {
 }
 
 type HistoryAction =
+  | { type: 'nativeFloorMove'; expected: AppHistory; draft: NativeFloorMoveDraft }
   | { type: 'nativeFloorCommit'; expected: AppHistory; draft: NativeFloorDraft }
   | { type: 'commit'; next: HistoryState; key?: string }
   | { type: 'transient'; next: HistoryState }
@@ -160,6 +162,15 @@ const COALESCE_MS = 900;
 
 export function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
   switch (action.type) {
+    case 'nativeFloorMove': {
+      if(state!==action.expected)return state;
+      const d:FloorplanDocument={app:'floorplan',version:4,updatedAt:'',...state.present};
+      const fixtures=prepareNativeFloorMove(d,action.draft);
+      if(!fixtures)return state;
+      const next=protectLockedLevelEdits(state.present,{...state.present,fixtures});
+      if(next===state.present)return state;
+      return {past:[...state.past,state.present].slice(-HISTORY_LIMIT),present:next,future:[],lastKey:null,lastTime:0};
+    }
     case 'nativeFloorCommit': {
       if(state!==action.expected)return state;
       const d:FloorplanDocument={app:'floorplan',version:4,updatedAt:'',...state.present};
@@ -1673,6 +1684,33 @@ export default function App() {
     finally{if(timeout!==undefined)window.clearTimeout(timeout);nativeFloorBusyRef.current=false;assetImportInFlightRef.current=false;if(assetImportAbortRef.current===ctl)assetImportAbortRef.current=null;}
   },[activeLevelIsLocked,resolvedActiveLevelId,showAlert,showConfirm]);
 
+  const handleNativeFloorMove=useCallback(async(id:string,input:NativeFloorMoveInput):Promise<boolean>=>{
+    if(nativeFloorBusyRef.current||assetImportInFlightRef.current||activeLevelIsLocked()||gestureBaseRef.current)return false;
+    nativeFloorBusyRef.current=true;assetImportInFlightRef.current=true;
+    const ctl=new AbortController();assetImportAbortRef.current=ctl;
+    let timeout:number|undefined;const owner={};
+    try{
+      const h=nativeFloorHistoryRef.current,p=h.present;
+      const d:FloorplanDocument={app:'floorplan',version:4,updatedAt:'',...p};
+      const expected:NativeFloorPlacementLease={document:d,history:h,owner,levelId:resolvedActiveLevelId,levelEpoch:levelSelectionGenerationRef.current,modeEpoch:interactionModeTransitionGenerationRef.current,selectionEpoch:nativeFloorSelectionEpoch.current,replacementEpoch:0};
+      const selected=()=>nativeFloorSelectionRef.current?.type==='fixture'&&nativeFloorSelectionRef.current.id===id;
+      const canEdit=()=>selected()&&appMountedRef.current&&!nativeFloorTopologyRef.current&&!gestureBaseRef.current&&interactionModeRef.current!=='viewing'&&activeLevelIdRef.current===expected.levelId&&!presentRef.current.levels.some(l=>l.id===expected.levelId&&l.locked);
+      const current=():NativeFloorPlacementLease|null=>nativeFloorHistoryRef.current===h?{...expected,levelEpoch:levelSelectionGenerationRef.current,modeEpoch:interactionModeTransitionGenerationRef.current,selectionEpoch:nativeFloorSelectionEpoch.current}:null;
+      const draft=planNativeFloorMove(d,id,input);
+      if(!canEdit()||!draft||draft.original.levelId!==expected.levelId){await showAlert({title:'参考位置の変更保留',message:'原寸と450mm計画余裕などの条件を満たす位置がありません。図面は変更しません。'});return false;}
+      if(!await showConfirm({title:'参考位置を変更しますか？',message:draft.original.name,detail:'X '+input.xMm+' / Y '+input.yMm+' mm、回転 '+input.rotationDeg+'°。原寸・価格・設置状態は変更しません。',impact:'参考位置のみ変更。Undoで元に戻せます。',confirmLabel:'この位置に変更'}))return false;
+      timeout=window.setTimeout(()=>ctl.abort(),20000);
+      const ok=await runNativeFloorMove(expected,draft,ctl.signal,current,canEdit,async()=>{
+        flushSync(()=>{});const live=current();if(ctl.signal.aborted||!canEdit()||!live||!sameNativeFloorLease(expected,live))return false;
+        flushSync(()=>dispatch({type:'nativeFloorMove',expected:h,draft}));
+        const f=nativeFloorHistoryRef.current.present.fixtures.find(f=>f.id===id);
+        return !!f&&f!==draft.original&&f.x===input.xMm/1000&&f.y===input.yMm/1000&&f.rotation===input.rotationDeg;
+      });
+      if(!ok)throw Error('参考位置を確定できません。');return true;
+    }catch(err){if(appMountedRef.current)await showAlert({title:'参考位置の変更保留',message:err instanceof Error?err.message:'確認失敗',impact:'図面を変更しません。'});return false;}
+    finally{if(timeout!==undefined)window.clearTimeout(timeout);nativeFloorBusyRef.current=false;assetImportInFlightRef.current=false;if(assetImportAbortRef.current===ctl)assetImportAbortRef.current=null;}
+  },[activeLevelIsLocked,resolvedActiveLevelId,showAlert,showConfirm]);
+
   const handleImportAsset = useCallback(async (file: File, role: 'underlay' | 'model') => {
     if (interactionModeRef.current === 'viewing') throw new Error('閲覧モード中はアセットを読み込めません。編集モードへ切り替えてください');
     if (assetImportInFlightRef.current) throw new Error('別のアセットを読み込み中です。完了後にもう一度お試しください');
@@ -2693,6 +2731,7 @@ export default function App() {
                 onAddFixture={handleAddFixture}
                 onAddAssetPreset={handleAddAssetPreset}
                 onNativeFloorTrial={handleNativeFloorTrial}
+                onNativeFloorMove={handleNativeFloorMove}
                 onAddObstacle={handleAddObstacle}
                 onAddWall={handleAddWall}
                 onAddOpening={handleAddOpening}
