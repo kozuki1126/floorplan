@@ -13943,6 +13943,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "146×210×73、公称1.3L、家庭向け食品容器空・閉、業務適合/温度/衛生/積載/実嵌合/価格未確認、床自動配置・自動支持不可。"
+  },
+  {
+    "id": "native-295-storeexpress-61797662",
+    "revision": "1",
+    "manufacturer": "店研創意",
+    "model": "61-797-66-2",
+    "label": "傾斜ジャンブルバスケット4段12カゴ",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -465,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      465,
+      1260,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a62ded33007c5aa8ff384e35a0a17156aeb03d3f1e8f87c24d1f9a92d5eadf1d",
+        "bytes": 1373664,
+        "pack": {
+          "sha256": "4a729501cd40644ec1613a32ebcdc11780c9e2862966c74143ce018652c9b022",
+          "bytes": 446352
+        }
+      },
+      "mid": {
+        "sha256": "02681a2204c0423289f089a683925a1dd8575344e8d90cf0f2aacd06c9a66ad3",
+        "bytes": 412576,
+        "pack": {
+          "sha256": "4a729501cd40644ec1613a32ebcdc11780c9e2862966c74143ce018652c9b022",
+          "bytes": 446352
+        }
+      },
+      "far": {
+        "sha256": "1fd0be78bd5e6eebd6a89db2d74c6fae7185a58004b244bfec06f9b5a68b0861",
+        "bytes": 151648,
+        "pack": {
+          "sha256": "4a729501cd40644ec1613a32ebcdc11780c9e2862966c74143ce018652c9b022",
+          "bytes": 446352
+        }
+      }
+    },
+    "warning": "930×600×1260、4段12カゴ空、傾斜/取付/金属線形状代理、載荷/キャスター/実設置/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-296-hoshizaki-rt80dnj",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "RT-80DNJ",
+    "label": "業務用ドロワー冷蔵庫3段",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -400,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      400,
+      800,
+      325
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a2b5257daac56c782b2d82628c86e65941665c8e3f8f74ecd762741374e26079",
+        "bytes": 101344,
+        "pack": {
+          "sha256": "4a729501cd40644ec1613a32ebcdc11780c9e2862966c74143ce018652c9b022",
+          "bytes": 446352
+        }
+      },
+      "mid": {
+        "sha256": "f8eb86ee22a3d03b09ddb85a9aab60baa06dda5a5e390cc8cacb0e488c2574ba",
+        "bytes": 81828,
+        "pack": {
+          "sha256": "4a729501cd40644ec1613a32ebcdc11780c9e2862966c74143ce018652c9b022",
+          "bytes": 446352
+        }
+      },
+      "far": {
+        "sha256": "936bf22a09aa7c2651576c3ad3f569dba7dac1a2fe300482f5539ba0b42475de",
+        "bytes": 68732,
+        "pack": {
+          "sha256": "4a729501cd40644ec1613a32ebcdc11780c9e2862966c74143ce018652c9b022",
+          "bytes": 446352
+        }
+      }
+    },
+    "warning": "公称800×600×800、閉扉取手込D625、開包絡D995参考、3段空・別売ホテルパンなし、保冷/衛生/開放/換気/支持/価格未確認、床自動配置不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
