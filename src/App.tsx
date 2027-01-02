@@ -380,6 +380,24 @@ export function planKeyboardFixtureNudge(fixtures:readonly Fixture[],fixture:Fix
  return {x:round2(fixture.x+dx),y:round2(fixture.y+dy)};
 }
 
+/** Inspector numeric translation feedback: the rigid-support path may
+ * reject an entire movement to preserve its attached equipment. Do not
+ * reinterpret other existing mutations or no-op edits as a rejection. */
+export function planFixturePropertyEdit(fixtures: Fixture[], id: string, patch: Partial<Fixture>, levelId: string): { fixtures: Fixture[]; supportMoveRejected: boolean } {
+ const next=applyFixturePatch(fixtures,id,patch,levelId);
+ if(next!==fixtures)return {fixtures:next,supportMoveRejected:false};
+ const target=fixtures.filter(f=>f.id===id&&f.levelId===levelId);
+ const keys=Object.keys(patch);
+ const root=target.length===1?target[0]:undefined;
+ const supportMoveRejected=Boolean(root
+  && !root.supportFixtureId && fixturePlacementMode(root)==='floor' && isSupportFixture(root)
+  && fixtures.some(child=>child.supportFixtureId===root.id)
+  && keys.length>0 && keys.every(key=>key==='x'||key==='y')
+  && keys.every(key=>Number.isFinite(patch[key as 'x'|'y']))
+  && keys.some(key=>patch[key as 'x'|'y']!==root[key as 'x'|'y']));
+ return {fixtures:next,supportMoveRejected};
+}
+
 /** Keeps WebGL alive only for a visible 3D workspace or an in-flight export. */
 export function deriveThreePreviewMountPolicy(viewMode: ViewMode, pendingExports: number): ThreePreviewMountPolicy {
   const visible = viewMode !== 'plan';
@@ -1036,12 +1054,23 @@ export default function App() {
   const updateFixtureCommit = useCallback(
     (id: string, patch: Partial<Fixture>) => {
       if (activeLevelIsLocked()) return;
+      const planned=planFixturePropertyEdit(presentRef.current.fixtures,id,patch,resolvedActiveLevelId);
+      if(planned.supportMoveRejected){
+        void showAlert({
+          title: '支持什器の移動を保留しました',
+          message: '載置中の機器との支持関係やロック状態を維持した移動ができなかったため、変更を適用しませんでした。',
+          impact: '移動前の位置と支持関係を保持しています。',
+          recovery: '支持什器と載置中の機器のロック・配置を確認してから、再度操作してください。',
+          tone: 'warning',
+        });
+        return;
+      }
       commit(
-        { fixtures: applyFixturePatch(presentRef.current.fixtures, id, patch, resolvedActiveLevelId) },
+        { fixtures: planned.fixtures },
         `fixture:${id}:${Object.keys(patch).join(',')}`,
       );
     },
-    [activeLevelIsLocked, commit, resolvedActiveLevelId],
+    [activeLevelIsLocked, commit, resolvedActiveLevelId, showAlert],
   );
 
   const updateObstacleCommit = useCallback(
