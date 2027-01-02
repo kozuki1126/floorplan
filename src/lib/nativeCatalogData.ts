@@ -2858,7 +2858,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "マルゼン",
     "model": "MEF-18E",
     "label": "マルゼン MEF-18E 電気フライヤー",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -225.0,
@@ -5020,7 +5020,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "ストア・エキスプレス",
     "model": "61-427-35-1",
     "label": "ストア・エキスプレス 61-427-35-1 白木製試着室W1170",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -585.0,
@@ -9901,6 +9901,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称500×600×1730mm、上部ダンパー/取手含む参考外形500×615×1750mm・前突出一部推定。閉扉停止時。開閉・放熱・電源・排水・衛生・固定・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-209-rfdbc-1040nb-db",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFDBC-1040NB-DB",
+    "label": "ゴミ分別収納カウンター",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -500,
+      0,
+      -200
+    ],
+    "modeledMaxMm": [
+      500,
+      1000,
+      200
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "42dfe75748fadcb3342184ad290d93961c679b092eca306d7400daeb486c5b85",
+        "bytes": 54252,
+        "pack": {
+          "sha256": "bd026b0e718bdbdf3aea89a776a0acfd7d8adff05e3b69ceda94fc505b1a822d",
+          "bytes": 59928
+        }
+      },
+      "mid": {
+        "sha256": "9249abfb3105110875c2b9aabe5755ff01f145091b0b88af13276cb1bf85231b",
+        "bytes": 41540,
+        "pack": {
+          "sha256": "bd026b0e718bdbdf3aea89a776a0acfd7d8adff05e3b69ceda94fc505b1a822d",
+          "bytes": 59928
+        }
+      },
+      "far": {
+        "sha256": "12de5e2c22b8d2614fdb52693cfe51eee00ad12b40f4292ee3c7040b8454566b",
+        "bytes": 34224,
+        "pack": {
+          "sha256": "bd026b0e718bdbdf3aea89a776a0acfd7d8adff05e3b69ceda94fc505b1a822d",
+          "bytes": 59928
+        }
+      }
+    },
+    "warning": "2投入口貫通、扉閉の空状態。角/傾斜一部推定。ゴミ箱なし・収容適合/衛生/開閉/荷重/価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-210-pte-100h2wa1-bk",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "PTE-100H2WA1-BK",
+    "label": "卓上給茶機 粉末茶2系統",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -225,
+      0,
+      -263.5
+    ],
+    "modeledMaxMm": [
+      225,
+      750,
+      263.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "5aec1b0e2966df355f778cdd14ba6f6f060630d84bbbea6d50a7d3bcb2f7047f",
+        "bytes": 125268,
+        "pack": {
+          "sha256": "bd026b0e718bdbdf3aea89a776a0acfd7d8adff05e3b69ceda94fc505b1a822d",
+          "bytes": 59928
+        }
+      },
+      "mid": {
+        "sha256": "ffe536d03881c15a3a5315de40d74c4d84c021040cf89c79982db21d6827e647",
+        "bytes": 107904,
+        "pack": {
+          "sha256": "bd026b0e718bdbdf3aea89a776a0acfd7d8adff05e3b69ceda94fc505b1a822d",
+          "bytes": 59928
+        }
+      },
+      "far": {
+        "sha256": "ba2b5f3cac4c1263354ed78eea5d957a8b54d48c2ed400456668befd0be7f534",
+        "bytes": 99132,
+        "pack": {
+          "sha256": "bd026b0e718bdbdf3aea89a776a0acfd7d8adff05e3b69ceda94fc505b1a822d",
+          "bytes": 59928
+        }
+      }
+    },
+    "warning": "卓上型・閉扉停止時。床置き・自動支持禁止。脚最大高/開閉・給排水・電源・支持荷重・衛生・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
