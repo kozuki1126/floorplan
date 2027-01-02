@@ -145,6 +145,14 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Additional isolated interface and architectural opening candidates passed focused implementation checks. Real browser interaction, native GPU/mobile verification and production adoption have not been established.
 - Detailed manufacturer references, design records, implementation candidates, original modeling files, images and verification programs are retained privately. No formal registration, main-branch change or production deployment is claimed.
 
+## Aggregate native development checkpoint (2027-01-02, 09:15 JST)
+
+- Native production has reached 107 new product-equivalent reference candidates and 319 LOD files, plus one separately tracked component with three LODs. Thirty-seven isolated reference placements are scoped validation candidates. Formal catalog registration remains unchanged.
+- Further native GLB re-import, dimensional and geometry checks identified and corrected export and surface defects. Additional source-backed retail, food-service and furniture reference candidates remain isolated; detailed models and sources are retained privately.
+- Controlled presentation comparisons confirmed reproducible visualization-only corrections, improved route overlay clarity and camera framing, and separated material and exposure adjustments. Whole-scene rendering quality and actual installation conditions remain on hold.
+- Scoped interface candidates passed seventeen additional focused regression checks, application TypeScript validation and an isolated production build. Real interactive browser/device behavior, formal catalog admission, and production release remain unverified.
+- Private original modeling data, test programs, reference records, visual artifacts and implementation candidates have been separately preserved. This is a non-sensitive progress checkpoint only; it does not change the main branch or deploy the application.
+
 ## Current limits
 
 - Native development execution is available again, but live browser interaction, native GPU/mobile verification, detailed whole-store visual acceptance, and production release remain outstanding.
