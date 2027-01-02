@@ -8773,6 +8773,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "ベルト展開・ガード閉・停止時の外形参考。折畳・荷重・操作・安全機構・電源・衛生・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-185-rfmus-12bk",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFMUS-12BK",
+    "label": "ミーツ傘立て 12本",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -210,
+      0,
+      -110
+    ],
+    "modeledMaxMm": [
+      210,
+      550,
+      110
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "48a0e2c9ef2fab08c1a249b4ca8bc32762894dcbfcb9165e342dcf5175c82be9",
+        "bytes": 185088,
+        "pack": {
+          "sha256": "43558a72ae540633895a5d1746ac882baf1fbf5abe00ba71f45df717a846acc2",
+          "bytes": 179541
+        }
+      },
+      "mid": {
+        "sha256": "1a2a46ff4fa80a6414b0fda366a4b8873c92f04d3b78f2998493fbbb4b15acfa",
+        "bytes": 134040,
+        "pack": {
+          "sha256": "43558a72ae540633895a5d1746ac882baf1fbf5abe00ba71f45df717a846acc2",
+          "bytes": 179541
+        }
+      },
+      "far": {
+        "sha256": "30c8185144ed78c5ca0b7385a20f1066ed0d7b61b29a1059e4ecb850abe9897d",
+        "bytes": 88788,
+        "pack": {
+          "sha256": "43558a72ae540633895a5d1746ac882baf1fbf5abe00ba71f45df717a846acc2",
+          "bytes": 179541
+        }
+      }
+    },
+    "warning": "空・静止時の外形参考。傘支持・受皿取外・水密・転倒・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-186-st-30",
+    "revision": "1",
+    "manufacturer": "愛工舎製作所",
+    "model": "ST-30",
+    "label": "ステラ自動分割・まるめ機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -405,
+      0,
+      -360
+    ],
+    "modeledMaxMm": [
+      405,
+      1790,
+      360
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "22ac209b0c57e1fbc9888590e01b7143b03eb9a1e12d066c3ed721b7b0c95379",
+        "bytes": 314440,
+        "pack": {
+          "sha256": "43558a72ae540633895a5d1746ac882baf1fbf5abe00ba71f45df717a846acc2",
+          "bytes": 179541
+        }
+      },
+      "mid": {
+        "sha256": "63befa1a3a0cf320a701f044c5f40f0e88daf1755fbeab2e77513bf38d0c24d6",
+        "bytes": 211096,
+        "pack": {
+          "sha256": "43558a72ae540633895a5d1746ac882baf1fbf5abe00ba71f45df717a846acc2",
+          "bytes": 179541
+        }
+      },
+      "far": {
+        "sha256": "d20063f9574904e766df7629d906a2cd5d5e5312b25f5e72b86f972d6e8567c9",
+        "bytes": 162272,
+        "pack": {
+          "sha256": "43558a72ae540633895a5d1746ac882baf1fbf5abe00ba71f45df717a846acc2",
+          "bytes": 179541
+        }
+      }
+    },
+    "warning": "閉フード、停止時外形参考。分割動作・内部機構・荷重・保守・電源・衛生・価格は未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
