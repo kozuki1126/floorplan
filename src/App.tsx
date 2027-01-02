@@ -1,3 +1,8 @@
+import {flushSync} from 'react-dom';
+import {legacyNativeFloorMutationAllowed,isNativeFloorFixture,reservedNativeFloorAsset,validateNativeFloorBindings} from './lib/nativeFloorRuntimeGuard';
+import {planNativeFloorCandidate,prepareNativeFloorCommit,type NativeFloorDraft} from './lib/nativeFloorPlacementCandidate';
+import {runNativeFloorPlacement,sameNativeFloorLease,type NativeFloorPlacementLease} from './lib/nativeFloorPlacementTransaction';
+import type {CatalogEntry} from './lib/nativeCatalogRelease';
 import { startTransition, useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
@@ -138,6 +143,7 @@ interface AppHistory {
 }
 
 type HistoryAction =
+  | { type: 'nativeFloorCommit'; expected: AppHistory; draft: NativeFloorDraft }
   | { type: 'commit'; next: HistoryState; key?: string }
   | { type: 'transient'; next: HistoryState }
   | { type: 'commitFrom'; base: HistoryState; next: HistoryState }
@@ -152,9 +158,19 @@ type HistoryAction =
 const HISTORY_LIMIT = 100;
 const COALESCE_MS = 900;
 
-function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
+export function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
   switch (action.type) {
+    case 'nativeFloorCommit': {
+      if(state!==action.expected)return state;
+      const d:FloorplanDocument={app:'floorplan',version:4,updatedAt:'',...state.present};
+      const patch=prepareNativeFloorCommit(d,action.draft);
+      if(!patch||!validateNativeFloorBindings(patch))return state;
+      const next=protectLockedLevelEdits(state.present,{...state.present,...patch});
+      if(next===state.present)return state;
+      return {past:[...state.past,state.present].slice(-HISTORY_LIMIT),present:next,future:[],lastKey:null,lastTime:0};
+    }
     case 'commit': {
+      if(!legacyNativeFloorMutationAllowed(state.present,action.next))return state;
       const next = protectLockedLevelEdits(state.present, action.next);
       if (next === state.present) return state;
       const now = Date.now();
@@ -170,10 +186,12 @@ function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
       };
     }
     case 'transient': {
+      if(!legacyNativeFloorMutationAllowed(state.present,action.next))return state;
       const next = protectLockedLevelEdits(state.present, action.next);
       return next === state.present ? state : { ...state, present: next };
     }
     case 'commitFrom': {
+      if(!legacyNativeFloorMutationAllowed(state.present,action.next))return state;
       const next = protectLockedLevelEdits(action.base, action.next);
       if (next === action.base) return { ...state, present: action.base };
       return {
@@ -207,6 +225,7 @@ function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
       };
     }
     case 'purgeAsset':
+      if(reservedNativeFloorAsset(action.assetId))return state;
       return {
         past: state.past.map((item) => purgeAssetMetadata(item, action.assetId)),
         present: purgeAssetMetadata(state.present, action.assetId),
@@ -229,6 +248,7 @@ function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
     // ユーザーが明示選択したスナップショットはドキュメント単位で復元し、通常の階編集guardとは区別する。
     case 'restoreSnapshot':
     case 'replaceWithReference':
+      if(!validateNativeFloorBindings(action.next))return state;
       return {
         past: [...state.past, state.present].slice(-HISTORY_LIMIT),
         present: action.next,
@@ -238,6 +258,7 @@ function historyReducer(state: AppHistory, action: HistoryAction): AppHistory {
       };
     // JSON importだけが使う、ロックを含むドキュメント全体の明示的な置換経路。
     case 'reset':
+      if(!validateNativeFloorBindings(action.next))return state;
       return { past: [], present: action.next, future: [], lastKey: null, lastTime: 0 };
     default:
       return state;
@@ -504,7 +525,7 @@ export default function App() {
   const selectedFixture = selection?.type === 'fixture'
     ? activeFixtures.find((fixture) => fixture.id === selection.id)
     : undefined;
-  const selectedFixtureIsReadOnly = Boolean(selectedFixture && (workspaceReadOnly || selectedFixture.locked));
+  const selectedFixtureIsReadOnly = Boolean(selectedFixture && (workspaceReadOnly || selectedFixture.locked || isNativeFloorFixture(selectedFixture)));
   const selectedFixtureAssetId = selectedFixture?.fixtureTypeId
     ? fixtureTypes.find((type) => type.id === selectedFixture.fixtureTypeId)?.assetModelId
     : undefined;
@@ -540,6 +561,13 @@ export default function App() {
   const interactionModeTransitionGenerationRef = useRef(0);
   const activeLevelIdRef = useRef(activeLevelId);
   const levelSelectionGenerationRef = useRef(0);
+  const nativeFloorHistoryRef=useRef(history);nativeFloorHistoryRef.current=history;
+  const nativeFloorSelectionRef=useRef(selection);nativeFloorSelectionRef.current=selection;
+  const nativeFloorSelectionEpoch=useRef(0);
+  const nativeFloorPreviousSelection=useRef(selection);
+  if(nativeFloorPreviousSelection.current!==selection){nativeFloorPreviousSelection.current=selection;nativeFloorSelectionEpoch.current+=1;}
+  const nativeFloorBusyRef=useRef(false);
+  const nativeFloorTopologyRef=useRef(topologyPending);nativeFloorTopologyRef.current=topologyPending;
   const presentRef = useRef(history.present);
   presentRef.current = history.present;
   interactionModeRef.current = interactionMode;
@@ -1616,6 +1644,35 @@ export default function App() {
     setSelection({ type: 'ceiling', id: ceiling.id });
   }, [activeLevelId, activeLevelIsLocked, commit]);
 
+  const handleNativeFloorTrial=useCallback(async(entry:CatalogEntry)=>{
+    if(nativeFloorBusyRef.current||assetImportInFlightRef.current||activeLevelIsLocked()||gestureBaseRef.current)return;
+    nativeFloorBusyRef.current=true;assetImportInFlightRef.current=true;
+    const ctl=new AbortController();assetImportAbortRef.current=ctl;
+    let timeout:number|undefined;
+    const owner={};
+    try{
+      const h=nativeFloorHistoryRef.current,p=h.present;
+      const d:FloorplanDocument={app:'floorplan',version:4,updatedAt:'',...p};
+      const expected:NativeFloorPlacementLease={document:d,history:h,owner,levelId:resolvedActiveLevelId,levelEpoch:levelSelectionGenerationRef.current,modeEpoch:interactionModeTransitionGenerationRef.current,selectionEpoch:nativeFloorSelectionEpoch.current,replacementEpoch:0};
+      const canEdit=()=>appMountedRef.current&&!nativeFloorTopologyRef.current&&!gestureBaseRef.current&&interactionModeRef.current!=='viewing'&&activeLevelIdRef.current===expected.levelId&&!presentRef.current.levels.some(l=>l.id===expected.levelId&&l.locked);
+      const current=():NativeFloorPlacementLease|null=>nativeFloorHistoryRef.current===h?{...expected,levelEpoch:levelSelectionGenerationRef.current,modeEpoch:interactionModeTransitionGenerationRef.current,selectionEpoch:nativeFloorSelectionEpoch.current}:null;
+      const host=nativeFloorSelectionRef.current?.type==='zone'?nativeFloorSelectionRef.current.id:undefined;
+      const draft=planNativeFloorCandidate(d,entry,expected.levelId,uid('fix'),host);
+      if(!draft){await showAlert({title:'床置参考位置なし',message:'原寸と計画余裕の条件を満たす位置がありません。図面は変更しません。'});return;}
+      if(!await showConfirm({title:'床置参考を1台追加しますか？',message:draft.fixture.name,detail:'位置 '+Math.round(draft.fixture.x*1000)+' / '+Math.round(draft.fixture.y*1000)+' mm、回転 '+draft.fixture.rotation+'°。'+draft.warning,impact:'図面の参考什器のみ追加。見積・発注は未確認。',recovery:'Undoで元の図面へ戻せます。',confirmLabel:'この参考位置に1台追加'}))return;
+      timeout=window.setTimeout(()=>ctl.abort(),20000);
+      const ok=await runNativeFloorPlacement(expected,draft,document.baseURI,ctl.signal,current,canEdit,async()=>{
+        flushSync(()=>{});
+        const live=current();if(ctl.signal.aborted||!canEdit()||!live||!sameNativeFloorLease(expected,live))return false;
+        flushSync(()=>dispatch({type:'nativeFloorCommit',expected:h,draft}));
+        return nativeFloorHistoryRef.current.present.fixtures.some(f=>f.id===draft.fixture.id);
+      });
+      if(!ok)throw Error('参照位置を確定できません。');
+      setSelection({type:'fixture',id:draft.fixture.id});
+    }catch(err){if(appMountedRef.current)await showAlert({title:'床置参考の追加保留',message:err instanceof Error?err.message:'確認失敗',impact:'未確定の図面変更は行いません。'});}
+    finally{if(timeout!==undefined)window.clearTimeout(timeout);nativeFloorBusyRef.current=false;assetImportInFlightRef.current=false;if(assetImportAbortRef.current===ctl)assetImportAbortRef.current=null;}
+  },[activeLevelIsLocked,resolvedActiveLevelId,showAlert,showConfirm]);
+
   const handleImportAsset = useCallback(async (file: File, role: 'underlay' | 'model') => {
     if (interactionModeRef.current === 'viewing') throw new Error('閲覧モード中はアセットを読み込めません。編集モードへ切り替えてください');
     if (assetImportInFlightRef.current) throw new Error('別のアセットを読み込み中です。完了後にもう一度お試しください');
@@ -1740,6 +1797,7 @@ export default function App() {
     const asset = current.assets.find((item) => item.id === assetId && item.mimeType === 'model/gltf-binary');
     if (!asset) throw new Error('GLBアセットが見つかりません');
     if (selection?.type !== 'fixture') throw new Error('割り当て先の什器を選択してください');
+    if(reservedNativeFloorAsset(assetId)||current.fixtures.some(f=>f.id===selection.id&&isNativeFloorFixture(f)))throw Error('床置参考のモデル割当変更は未対応です');
     const assigned = assignModelAssetToFixture(current, selection.id, assetId, resolvedActiveLevelId);
     if (!assigned) throw new Error('ロック中または別階の什器には割り当てられません');
     if (assigned.fixtures === current.fixtures && assigned.fixtureTypes === current.fixtureTypes) return;
@@ -1747,6 +1805,7 @@ export default function App() {
   }, [commit, resolvedActiveLevelId, selection]);
 
   const handleDeleteModelAsset = useCallback(async (assetId: string): Promise<boolean> => {
+    if(reservedNativeFloorAsset(assetId))throw Error('床置参考の保管モデルは削除できません');
     if (interactionModeRef.current === 'viewing') throw new Error('閲覧モード中は3Dモデルを削除できません');
     const current = presentRef.current;
     const asset = current.assets.find((item) => item.id === assetId && item.mimeType === 'model/gltf-binary');
@@ -1803,7 +1862,7 @@ export default function App() {
       setSelection({ type: 'zone', id: copy.id });
     } else if (selection?.type === 'fixture') {
       const source = current.fixtures.find((fixture) => fixture.id === selection.id && fixture.levelId === resolvedActiveLevelId);
-      if (!source) return;
+      if (!source||isNativeFloorFixture(source)) return;
       const copy: Fixture = { ...source, id: uid('fix'), levelId: activeLevelId, x: source.x + 0.4, y: source.y + 0.4, supportFixtureId: undefined, locked: false };
       // Prefer the spot right next to the source rather than a half-overlapping +0.4 m offset.
       settleNewFixture(copy, { x: source.x + source.width / 2 + source.width + 0.1, y: source.y + source.depth / 2 });
@@ -1945,6 +2004,7 @@ export default function App() {
     if (interactionModeRef.current === 'viewing') return false;
     const doc = parseDocument(raw);
     if (!doc) throw new Error('対応していない形式です');
+    if(!validateNativeFloorBindings(doc))throw Error('床置参考のモデル情報不一致。図面を変更しません。');
     const lockedNotice = presentRef.current.levels.some((level) => level.locked) ? 'ロック中の階を含む' : '';
     if (!await showConfirm({
       title: 'JSONでドキュメント全体を置き換えますか？',
@@ -2006,6 +2066,7 @@ export default function App() {
     if (interactionModeRef.current === 'viewing') return;
     const snapshot = snapshots.find((item) => item.id === id);
     if (!snapshot) return;
+    if(!validateNativeFloorBindings(snapshot.document)){await showAlert({title:'復元保留',message:'床置参考のモデル情報が一致しません。既存図面は保持します。'});return;}
     const lockedNotice = presentRef.current.levels.some((level) => level.locked) ? 'ロック中の階を含む' : '';
     if (!await showConfirm({
       title: `「${snapshot.label}」を復元しますか？`,
@@ -2020,7 +2081,7 @@ export default function App() {
     claimActiveLevel(doc.levels[0]?.id ?? 'level_ground', doc.levels);
     setSelection(null);
     setSelections([]);
-  }, [claimActiveLevel, showConfirm, snapshots]);
+  }, [claimActiveLevel, showAlert, showConfirm, snapshots]);
 
   const handleDeleteSnapshot = useCallback(async (id: string) => {
     const target = snapshots.find((item) => item.id === id);
@@ -2631,6 +2692,7 @@ export default function App() {
                 onUpdateCeiling={updateCeilingCommit}
                 onAddFixture={handleAddFixture}
                 onAddAssetPreset={handleAddAssetPreset}
+                onNativeFloorTrial={handleNativeFloorTrial}
                 onAddObstacle={handleAddObstacle}
                 onAddWall={handleAddWall}
                 onAddOpening={handleAddOpening}

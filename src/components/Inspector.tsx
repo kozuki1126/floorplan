@@ -1,3 +1,5 @@
+import {isNativeFloorFixture} from '../lib/nativeFloorRuntimeGuard';
+import type {CatalogEntry} from '../lib/nativeCatalogRelease';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Copy, Lock, LockOpen, RotateCw, Search, Trash2, X } from 'lucide-react';
 import { ZONE_KINDS, zoneKindLabel } from '../data/templates';
@@ -48,6 +50,7 @@ interface InspectorProps {
   onUpdateCeiling: (id: string, patch: Partial<Ceiling>) => void;
   onAddFixture: (kind: FixtureKind) => void;
   onAddAssetPreset: (presetId: string) => void;
+  onNativeFloorTrial?: (entry:CatalogEntry)=>Promise<void>;
   onAddObstacle: (kind: ObstacleKind) => void;
   onAddWall: () => void;
   onAddOpening: (kind: OpeningKind) => void;
@@ -79,6 +82,7 @@ export function Inspector({
   onUpdateCeiling: commitCeilingUpdate,
   onAddFixture: commitAddFixture,
   onAddAssetPreset: commitAddAssetPreset,
+  onNativeFloorTrial,
   onAddObstacle: commitAddObstacle,
   onAddWall: commitAddWall,
   onAddOpening: commitAddOpening,
@@ -487,7 +491,8 @@ export function Inspector({
         </fieldset>
       )}
 
-      {fixture && (
+      {fixture&&isNativeFloorFixture(fixture)&&<section className="panel-block selected-properties"><h2>床置参考（寸法固定）</h2><strong>{fixture.manufacturer} {fixture.model}</strong><p>{mm(fixture.width)}×{mm(fixture.depth)}×{mm(fixture.height)}mm</p><small className="hint">実据付・固定・耐荷重・転倒・作業・価格未認証。見積集計外（無料ではない）。位置・寸法・割当変更や複製は未対応。軽量3Dは外形代理表示、詳細3Dは保管モデル照合が必要。JSONのみの移行ではモデル本体を含みません。</small><button type="button" className="secondary" style={{minHeight:44}} disabled={readOnly} onClick={onDelete}>参考什器を削除</button></section>}
+      {fixture && !isNativeFloorFixture(fixture) && (
         <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={fixture.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
           <div className="block-header">
             <h2>選択中アセット</h2>
@@ -872,7 +877,7 @@ export function Inspector({
           </div>
         </details>
 
-        <NativeReferenceCatalog />
+        <NativeReferenceCatalog onFloorTrial={readOnly?undefined:onNativeFloorTrial} />
 
         <details className="catalog-disclosure">
           <summary><span>柱・障害物</span><span className="catalog-count">{OBSTACLE_PALETTE.length}</span></summary>

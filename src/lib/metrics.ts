@@ -1,3 +1,4 @@
+import {isNativeFloorReferenceId} from './nativeFloorQualification';
 import { FIXTURE_KINDS, fixtureKindLabel } from '../data/fixtures';
 import type { Fixture, StoreProject, Zone, ZoneKind } from '../types';
 import { shellArea, zoneArea } from './geometry';
@@ -68,7 +69,7 @@ export function computeMetrics(
   const registers = fixtures.filter((fixture) => fixture.kind === 'register').length;
   const registerLoad = scopeKind === 'building' && registers > 0 ? Math.round(project.expectedCustomers / registers) : null;
 
-  const counts = fixtures.reduce<Record<string, number>>((acc, fixture) => {
+  const counts = fixtures.filter(f=>!isNativeFloorReferenceId(f.assetPresetId)).reduce<Record<string, number>>((acc, fixture) => {
     acc[fixture.kind] = (acc[fixture.kind] ?? 0) + 1;
     return acc;
   }, {});

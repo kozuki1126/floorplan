@@ -1,3 +1,4 @@
+import {resolveNativeFloorQualification} from '../lib/nativeFloorQualification';
 import {useEffect,useRef,useState} from 'react';
 import * as THREE from 'three';
 import {OrbitControls} from 'three/examples/jsm/controls/OrbitControls.js';
@@ -9,7 +10,7 @@ const control={minHeight:44,minWidth:0,overflowWrap:'anywhere'} as const;
 const formatDims=formatReferenceEnvelopeMm;
 type Ready={entry:CatalogEntry;root:THREE.Group;bytes:Uint8Array<ArrayBuffer>};
 /** Separate read-only model view. No App mutation callbacks, IndexedDB, fixture types, or ordinary output. */
-export function NativeReferenceCatalog(){
+export function NativeReferenceCatalog({onFloorTrial}:{onFloorTrial?:(entry:CatalogEntry)=>Promise<void>}={}){
  const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[selected,setSelected]=useState<string>(''),[page,setPage]=useState(0),[status,setStatus]=useState(''),[ready,setReady]=useState<Ready|null>(null),[busy,setBusy]=useState(false);
  const requestRef=useRef<AbortController|null>(null),sceneRef=useRef<THREE.Group|null>(null),mounted=useRef(false),canvasRef=useRef<HTMLCanvasElement>(null),rotateRef=useRef<((turn:number)=>void)|null>(null);
  const cleanup=()=>{
@@ -67,9 +68,9 @@ export function NativeReferenceCatalog(){
   finally{window.clearTimeout(timeout);if(requestRef.current===request){requestRef.current=null;if(mounted.current)setBusy(false);}}
  };
  return <details className="catalog-disclosure" data-role="native-reference-catalog" onToggle={event=>{const next=event.currentTarget.open;setOpen(next);if(!next)close();}}>
-  <summary style={control}><span>実モデル参照（配置不可）</span><span className="catalog-count">{NATIVE_REFERENCE_CATALOG.length}</span></summary>
+  <summary style={control}><span>{onFloorTrial?'実モデル参照・床置参考':'実モデル参照（配置不可）'}</span><span className="catalog-count">{NATIVE_REFERENCE_CATALOG.length}</span></summary>
   {open&&<div className="catalog-content" style={{display:'grid',gap:8}}>
-   <small className="hint">原寸GLBの閲覧・個別取得のみ。図面・数量・価格は変更しません。</small>
+   <small className="hint">{onFloorTrial?'原寸GLBの閲覧・個別取得。適合確認済みの3型式のみ図面へ床置参考追加を試せます。価格未確認。':'原寸GLBの閲覧・個別取得のみ。図面・数量・価格は変更しません。'}</small>
    <input type="search" aria-label="実モデル検索" value={query} style={control} placeholder="メーカー・型番・寸法" onChange={event=>{close();setQuery(event.target.value);setPage(0);}}/>
    <span role="status" aria-live="polite">{filtered.length}件</span>
    <div className="asset-preset-list" aria-label="参照モデル検索結果">{filtered.slice(page*12,page*12+12).map(e=><button key={e.id} type="button" className="asset-preset" style={control} aria-pressed={selected===e.id} onClick={()=>{close();setSelected(e.id);}}><span className="asset-preset-main"><span className="asset-preset-name">{e.model} {e.label}</span><small className="asset-preset-details">{formatDims(e)}・{modeLabels[e.physicalMode]}</small></span></button>)}</div>
@@ -84,6 +85,7 @@ export function NativeReferenceCatalog(){
     <div style={{display:'flex',gap:6}}><button type="button" style={control} onClick={()=>rotateRef.current?.(-Math.PI/6)}>左へ回転</button><button type="button" style={control} onClick={()=>rotateRef.current?.(Math.PI/6)}>右へ回転</button></div>
     </>}
     <div aria-label="公開用GLBの個別取得" style={{display:'grid',gap:4}}>{availableReferenceLods(entry).map(({lod,aliasOf})=><button key={lod} type="button" style={control} className="secondary" disabled={busy} onClick={()=>void download(entry,lod)}>公開用GLBを取得：{lod.toUpperCase()}{aliasOf?'（'+aliasOf.toUpperCase()+'と同一）':''}</button>)}</div>
+    {onFloorTrial&&resolveNativeFloorQualification(entry)&&<button type="button" style={control} className="secondary" disabled={busy} onClick={()=>void onFloorTrial(entry)}>床置参考配置（設置・価格未認証）</button>}
     <button type="button" style={control} onClick={close}>参照を閉じる</button>
    </section>}
   </div>}

@@ -1,3 +1,6 @@
+import {nativeFloorBindingForImport,nativeFloorCatalogEntryForAsset,reservedNativeFloorAsset,validateNativeFloorBindings} from '../lib/nativeFloorRuntimeGuard';
+import {decodeNativeReference,isVerifiedNativeReferenceScene} from '../lib/nativeCatalogAcquisition';
+import {nativeFloorFrontAlignmentRadians,nativeFloorAssetMetadata,sameNativeFloorAsset} from '../lib/nativeFloorQualification';
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { Box, Eye, EyeOff, Footprints, Layers3, Magnet, Move3D, Rotate3D, RotateCw, Scan, View } from 'lucide-react';
 import * as THREE from 'three';
@@ -15838,24 +15841,30 @@ export function createImportedFixtureRoot(
     floorElevation: fixtureLevelElevation,
     ceilingHeight: levelHeight(levels, fixture.levelId, project.ceilingHeight),
   };
+  const nativeEntry=nativeFloorBindingForImport(fixture,type,asset);
+  if(nativeEntry&&!isVerifiedNativeReferenceScene(nativeEntry,source))throw Error('床置参考モデル原本の照合未完了');
   const object = cloneSkinnedObject(source) as THREE.Group;
   const audit = inspectImportedAssetRenderability(object);
   if (!audit.valid) throw new Error(`GLB asset has no reproducible visible fixture geometry: ${audit.reason}`);
   const box = audit.bounds;
   const size = box.getSize(new THREE.Vector3());
   const targetHeight = fixture.height ?? type.height ?? 1;
-  const scale = Math.min(
+  const scale = nativeEntry ? 1 : Math.min(
     fixture.width / Math.max(size.x, 0.001),
     targetHeight / Math.max(size.y, 0.001),
     fixture.depth / Math.max(size.z, 0.001),
   );
-  object.scale.setScalar(scale);
+  if(nativeEntry){
+    const b=new THREE.Box3().setFromObject(object,true);
+    const actual=[...b.min.toArray(),...b.max.toArray()].map(v=>v*1000);
+    const expected=[...nativeEntry.modeledMinMm,...nativeEntry.modeledMaxMm];
+    if(actual.some((v,i)=>!Number.isFinite(v)||Math.abs(v-expected[i])>0.1))throw Error('床置参考GLB実外形不一致');
+    object.rotation.y+=nativeFloorFrontAlignmentRadians(nativeEntry)!;
+  }else object.scale.setScalar(scale);
   object.updateMatrixWorld(true);
   const scaledBox = new THREE.Box3().setFromObject(object);
   const center = scaledBox.getCenter(new THREE.Vector3());
-  object.position.x -= center.x;
-  object.position.y -= scaledBox.min.y;
-  object.position.z -= center.z;
+  if(!nativeEntry){object.position.x -= center.x;object.position.y -= scaledBox.min.y;object.position.z -= center.z;}
   object.traverse((child) => {
     child.userData = { ...child.userData, selectableType: 'fixture', selectableId: fixture.id };
     if (!(child instanceof THREE.Mesh)) return;
@@ -16037,6 +16046,13 @@ function getCachedGltfScene(cache: Map<string, GltfCacheEntry>, asset: AssetMode
     const blob = await getAssetBlob(asset.storageKey);
     if (!blob) throw new Error(`GLB asset is unavailable: ${asset.id}`);
     const buffer = await blob.arrayBuffer();
+    const nativeEntry=reservedNativeFloorAsset(asset.id)?nativeFloorCatalogEntryForAsset(asset):undefined;
+    if(reservedNativeFloorAsset(asset.id)){
+      const meta=nativeEntry&&nativeFloorAssetMetadata(nativeEntry);
+      if(!nativeEntry||!meta||!sameNativeFloorAsset(meta,asset))throw Error('床置参考モデル保管情報不一致');
+      const scene=await decodeNativeReference(nativeEntry,new Uint8Array(buffer),new AbortController().signal);
+      prepareSharedGltfResources(scene);return scene;
+    }
     const gltf = await new Promise<Awaited<ReturnType<GLTFLoader['loadAsync']>>>((resolve, reject) => loader.parse(buffer, '', resolve, reject));
     prepareSharedGltfResources(gltf.scene);
     return gltf.scene;
@@ -16145,6 +16161,7 @@ export interface DetailedExportScene {
 
 /** Builds an artifact-quality model independently from the viewport LOD. */
 export async function createDetailedExportScene(options: DetailedExportSceneOptions): Promise<DetailedExportScene> {
+  if(!validateNativeFloorBindings(options))throw Error('床置参考モデル情報不一致。代理形状への置換は不可');
   const root = new THREE.Group();
   root.name = 'Floorplan_DetailedExportModel';
   root.userData = { exportQuality: 'detailed', viewportIndependent: true };

@@ -8585,6 +8585,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "閉・停止状態の参考外形。引出し・放熱・支持・価格・施工は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-181-rfpfs-trbk",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFPFS-TRBK",
+    "label": "7段×3列パンフレットスタンド",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -371.5,
+      0,
+      -238.5
+    ],
+    "modeledMaxMm": [
+      371.5,
+      1419,
+      238.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e2e8d27c53731106a7c0c1644539b02247f589881b28f6b8ac07fe8be4a53d9d",
+        "bytes": 330300,
+        "pack": {
+          "sha256": "18c3ad8a772e2d3018947ec9d6732955b15d68bf6302d880f5bcbbcb7288c0a0",
+          "bytes": 142353
+        }
+      },
+      "mid": {
+        "sha256": "b2cfc8401fdd224d0626b14f5a3a2fc2e710362efc26f078f761189493cf8d65",
+        "bytes": 245820,
+        "pack": {
+          "sha256": "18c3ad8a772e2d3018947ec9d6732955b15d68bf6302d880f5bcbbcb7288c0a0",
+          "bytes": 142353
+        }
+      },
+      "far": {
+        "sha256": "537871b986ee46738256c1c49a01e09ee50764f8712b14f46c7bfb01eee95d03",
+        "bytes": 191216,
+        "pack": {
+          "sha256": "18c3ad8a772e2d3018947ec9d6732955b15d68bf6302d880f5bcbbcb7288c0a0",
+          "bytes": 142353
+        }
+      }
+    },
+    "warning": "空の静止外形参考。折畳・耐荷重・転倒・実収納・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-182-mesm-064",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MESM-064",
+    "label": "卓上電気サラマンダー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -227.5
+    ],
+    "modeledMaxMm": [
+      300,
+      530,
+      292.4
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c80e203190d4ccbcf2d33a820623ca8626afb4bc7acc9b3279cd1787a642fe14",
+        "bytes": 241408,
+        "pack": {
+          "sha256": "18c3ad8a772e2d3018947ec9d6732955b15d68bf6302d880f5bcbbcb7288c0a0",
+          "bytes": 142353
+        }
+      },
+      "mid": {
+        "sha256": "60c28228836f9a710c6b0051491e9bf28d2750b887bef4c5501e1f08c349ed77",
+        "bytes": 168236,
+        "pack": {
+          "sha256": "18c3ad8a772e2d3018947ec9d6732955b15d68bf6302d880f5bcbbcb7288c0a0",
+          "bytes": 142353
+        }
+      },
+      "far": {
+        "sha256": "0a014eb1f42783f58d94e8a37880044bfc537f9caf5d8d091e04819d53443d42",
+        "bytes": 125468,
+        "pack": {
+          "sha256": "18c3ad8a772e2d3018947ec9d6732955b15d68bf6302d880f5bcbbcb7288c0a0",
+          "bytes": 142353
+        }
+      }
+    },
+    "warning": "取手を含む静止外形参考。床置・自動支持不可。熱・電源・支持・清掃・価格は未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
