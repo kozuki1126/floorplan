@@ -10935,6 +10935,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称430×430×665、前取手70mm含むD500。閉停止時、石と曲面一部代理。卓上型・床置/自動支持禁止。開閉包絡・熱・電源・支持・衛生・価格未確認。"
+  },
+  {
+    "id": "native-231-61-654-6-11",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-654-6-11",
+    "label": "小型スキマ型ワゴン ブラック",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -222.5,
+      0,
+      -125
+    ],
+    "modeledMaxMm": [
+      222.5,
+      1350,
+      125
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "09c990757782713a10a03d93b7ecf359f1fdc8f0459446e09f119e64c8cad4fb",
+        "bytes": 173180,
+        "pack": {
+          "sha256": "22e164664410046a227935712b56fff52bb2f1365f101e3761b18d231f5b7df7",
+          "bytes": 118650
+        }
+      },
+      "mid": {
+        "sha256": "5198ed3d658ce9b57847f374d2ceae885d70662d3754b432991aaef43a7c03c8",
+        "bytes": 112136,
+        "pack": {
+          "sha256": "22e164664410046a227935712b56fff52bb2f1365f101e3761b18d231f5b7df7",
+          "bytes": 118650
+        }
+      },
+      "far": {
+        "sha256": "9bea1aafaccb6aa7a2cf52a15a402ab5c3eaea11d43d265683204b5cb19226b9",
+        "bytes": 70792,
+        "pack": {
+          "sha256": "22e164664410046a227935712b56fff52bb2f1365f101e3761b18d231f5b7df7",
+          "bytes": 118650
+        }
+      }
+    },
+    "warning": "空のキャスター付き網型静止外形、遠景は網間引き、別売バスケットなし。固定床自動配置不可、折畳み・荷重・車輪・取付・価格未確認。"
+  },
+  {
+    "id": "native-232-mrek-045t",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MREK-045T",
+    "label": "電気卓上ラーメン釜",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -225,
+      0,
+      -265
+    ],
+    "modeledMaxMm": [
+      225,
+      540,
+      265
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "0d2f4260ebee8f3bbaffc8db1d8edc115b14f6f4c756621c6a7c516dd64f7fe9",
+        "bytes": 195788,
+        "pack": {
+          "sha256": "22e164664410046a227935712b56fff52bb2f1365f101e3761b18d231f5b7df7",
+          "bytes": 118650
+        }
+      },
+      "mid": {
+        "sha256": "2e107fdd7488cad6e6da46797edec21ec09f98db71f76bf6a89640210cb683d0",
+        "bytes": 126108,
+        "pack": {
+          "sha256": "22e164664410046a227935712b56fff52bb2f1365f101e3761b18d231f5b7df7",
+          "bytes": 118650
+        }
+      },
+      "far": {
+        "sha256": "9c15f570a7a5bec47fb6de0d9bc31071e586fc4ace27a4cb145bea9b4d965f84",
+        "bytes": 91924,
+        "pack": {
+          "sha256": "22e164664410046a227935712b56fff52bb2f1365f101e3761b18d231f5b7df7",
+          "bytes": 118650
+        }
+      }
+    },
+    "warning": "公称450×530×300＋BG150、水栓頂H540推定の空停止参考。卓上型・床置/自動支持禁止。4付属籠未配置、実動作・熱・給排水・電源・支持・衛生・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
