@@ -8491,6 +8491,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "部品参考。単体の通常配置不可。対応製品・固定・荷重・価格は未確認。"
+  },
+  {
+    "id": "native-179-pn-st43l",
+    "revision": "1",
+    "manufacturer": "シャープ",
+    "model": "PN-ST43L",
+    "label": "卓上ディスプレイスタンド 2脚一組",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -243,
+      0,
+      -133.8
+    ],
+    "modeledMaxMm": [
+      243,
+      578,
+      133.8
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b559076bc8c003e31521cd15665c50cb004d57db2df3548ae34b17442d95569b",
+        "bytes": 36968,
+        "pack": {
+          "sha256": "dafa2619ba52c01ac894e264f0cc22636d8324454124da403d8488b77ab382f6",
+          "bytes": 51594
+        }
+      },
+      "mid": {
+        "sha256": "f70ad50382f9cc4840ca4b521acb80361573d59ff3121d7daa73435aeeafcad2",
+        "bytes": 30620,
+        "pack": {
+          "sha256": "dafa2619ba52c01ac894e264f0cc22636d8324454124da403d8488b77ab382f6",
+          "bytes": 51594
+        }
+      },
+      "far": {
+        "sha256": "c127e9992363ffb9827a84920d6a4829993a455141d078821fd0060efd7969dc",
+        "bytes": 27192,
+        "pack": {
+          "sha256": "dafa2619ba52c01ac894e264f0cc22636d8324454124da403d8488b77ab382f6",
+          "bytes": 51594
+        }
+      }
+    },
+    "warning": "卓上設置用の独立部品。床置・画面自動接合不可。取付・自立・荷重・価格は未確認。"
+  },
+  {
+    "id": "native-180-lbc-090rx",
+    "revision": "1",
+    "manufacturer": "フクシマガリレイ",
+    "model": "LBC-090RX",
+    "label": "2段引出し冷蔵機器",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      450,
+      550,
+      326.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "3cf6bd70efd8e745c84f7db83cf3c8075661c37062a17e01099023c8add74555",
+        "bytes": 139288,
+        "pack": {
+          "sha256": "dafa2619ba52c01ac894e264f0cc22636d8324454124da403d8488b77ab382f6",
+          "bytes": 51594
+        }
+      },
+      "mid": {
+        "sha256": "70628e37ff29df7d12b1963d3467af9452db225c1e4c8bedd5ec5b94a3329a87",
+        "bytes": 123104,
+        "pack": {
+          "sha256": "dafa2619ba52c01ac894e264f0cc22636d8324454124da403d8488b77ab382f6",
+          "bytes": 51594
+        }
+      },
+      "far": {
+        "sha256": "25bfa9dbb4c94c83e26979dd103732d53852866f22e56e31c411d2a4556ed1a2",
+        "bytes": 114976,
+        "pack": {
+          "sha256": "dafa2619ba52c01ac894e264f0cc22636d8324454124da403d8488b77ab382f6",
+          "bytes": 51594
+        }
+      }
+    },
+    "warning": "閉・停止状態の参考外形。引出し・放熱・支持・価格・施工は未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
