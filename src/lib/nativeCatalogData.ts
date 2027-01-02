@@ -12345,6 +12345,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称330×445×180、突起含むD460、開H535図/H530取説別、閉空OFF。卓上のみ床置/自動支持不可。熱・電源・衛生・支持/開閉・価格未確認。"
+  },
+  {
+    "id": "native-261-rsh-150nl",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "RSH-150NL",
+    "label": "H型対面サッカー台 W1500",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -750,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      750,
+      700,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "87d7b3459d6a3f74914fdff8b796831a94cd47c545e5108bbd9cb26d1ffbcf91",
+        "bytes": 39508,
+        "pack": {
+          "sha256": "2477762a4e2c482ace2f751f9953a12f1da5c652912696c37121ef61d0315a74",
+          "bytes": 56631
+        }
+      },
+      "mid": {
+        "sha256": "9dcb556b05c8ae8ad1655c1ca6edb3cf493b382c9d3b4330b2d28f023494cf1c",
+        "bytes": 25840,
+        "pack": {
+          "sha256": "2477762a4e2c482ace2f751f9953a12f1da5c652912696c37121ef61d0315a74",
+          "bytes": 56631
+        }
+      },
+      "far": {
+        "sha256": "d5ded7d52549c13e064e9c9d1329e9e39b536735e278fc905959914533605e7a",
+        "bytes": 19672,
+        "pack": {
+          "sha256": "2477762a4e2c482ace2f751f9953a12f1da5c652912696c37121ef61d0315a74",
+          "bytes": 56631
+        }
+      }
+    },
+    "warning": "1500×600×700、基部1460×410、独立SKU固定空静止。別売ゴミ箱/椅子なし。板厚/仕上げ代理、人体適合・耐荷重・施工・価格未確認。"
+  },
+  {
+    "id": "native-262-msd-l5151-g4",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MSD-L5151-G4",
+    "label": "リフト式ラック・グラス供給台 4オーガナイザー",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -265,
+      0,
+      -320
+    ],
+    "modeledMaxMm": [
+      265,
+      1360,
+      320
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f646b6e83e66b5c9f8b31f51abcd49e547f4f8e0a47cfbf4229877cad79b8f64",
+        "bytes": 177924,
+        "pack": {
+          "sha256": "2477762a4e2c482ace2f751f9953a12f1da5c652912696c37121ef61d0315a74",
+          "bytes": 56631
+        }
+      },
+      "mid": {
+        "sha256": "e5c3aa41a7bfb5c268ba1a92bab22bd7179f5b4ff73ede1bd8d80979f16c4b00",
+        "bytes": 141300,
+        "pack": {
+          "sha256": "2477762a4e2c482ace2f751f9953a12f1da5c652912696c37121ef61d0315a74",
+          "bytes": 56631
+        }
+      },
+      "far": {
+        "sha256": "a579f9c621b504206885096a9172a013808af7dddafcac3a8d0baa6076e03c5c",
+        "bytes": 109280,
+        "pack": {
+          "sha256": "2477762a4e2c482ace2f751f9953a12f1da5c652912696c37121ef61d0315a74",
+          "bytes": 56631
+        }
+      }
+    },
+    "warning": "530×640×1360、受台510×510、4空箱・4輪静止。リフト停止FL850代理、実荷重/昇降/走行/衛生・共用計上/価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
