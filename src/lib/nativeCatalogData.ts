@@ -15729,6 +15729,194 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "700×525×1200、開終端参考D864、閉OFF・通風孔/給排水外側参考、製氷・給排水・電源/排熱/衛生/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-327-maruzen-bsf1126",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BSF1-126",
+    "label": "独立舟形シンク1200",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      600,
+      950,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "5ab5ed5209c5f2e6bcfe2917e748c9100e30db10179e3df307bf8e89a66d8f9f",
+        "bytes": 274764,
+        "pack": {
+          "sha256": "7e52b70d7d0736950092c56cb1753f9c6508e2bd9edc3839c39140ad47e720bb",
+          "bytes": 236611
+        }
+      },
+      "mid": {
+        "sha256": "c42f7884a750bc6125a2773144f0857974a926441af17754aabf16c8cdc2066a",
+        "bytes": 227740,
+        "pack": {
+          "sha256": "7e52b70d7d0736950092c56cb1753f9c6508e2bd9edc3839c39140ad47e720bb",
+          "bytes": 236611
+        }
+      },
+      "far": {
+        "sha256": "94bc8cf732550e6b8cda0fc5ce44e1b8ded340547a6d30630a2d02424d88291e",
+        "bytes": 181428,
+        "pack": {
+          "sha256": "7e52b70d7d0736950092c56cb1753f9c6508e2bd9edc3839c39140ad47e720bb",
+          "bytes": 236611
+        }
+      }
+    },
+    "warning": "公称1200×600×800、BG込みH950、舟1120×460×200、中央下げ縁、排水/荷重・衛生/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-332-hoshizaki-rt120snj",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "RT-120SNJ",
+    "label": "標準2扉コールドテーブル",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      600,
+      800,
+      326
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "551e1f6e96b245071bd383145324804c9029b08097c5eedb39c13484f3d530e8",
+        "bytes": 122332,
+        "pack": {
+          "sha256": "7e52b70d7d0736950092c56cb1753f9c6508e2bd9edc3839c39140ad47e720bb",
+          "bytes": 236611
+        }
+      },
+      "mid": {
+        "sha256": "e43c5cb3518df5ade6ac41f17f2ed47af89912946bfb4a945cb86596e5378255",
+        "bytes": 84768,
+        "pack": {
+          "sha256": "7e52b70d7d0736950092c56cb1753f9c6508e2bd9edc3839c39140ad47e720bb",
+          "bytes": 236611
+        }
+      },
+      "far": {
+        "sha256": "014084950908a711f3a95dfe14fa3f733fcde6a36d09e6b0061c9365fc7e35ec",
+        "bytes": 63624,
+        "pack": {
+          "sha256": "7e52b70d7d0736950092c56cb1753f9c6508e2bd9edc3839c39140ad47e720bb",
+          "bytes": 236611
+        }
+      }
+    },
+    "warning": "公称1200×600×800／取手込参考D626、243L、閉、冷却/電源/排熱/扉/荷重/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-333-hoshizaki-cm100m",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "CM-100M",
+    "label": "チップアイス製氷機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      300,
+      800,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "bc22b3d12bebafa730ebc12f73e098d721207c201229dc4797326c801200cf5d",
+        "bytes": 152368,
+        "pack": {
+          "sha256": "7e52b70d7d0736950092c56cb1753f9c6508e2bd9edc3839c39140ad47e720bb",
+          "bytes": 236611
+        }
+      },
+      "mid": {
+        "sha256": "8b8c96be9f71850d6e4d9f54259a10a948c1ad53f8356c87f832dd030eec697d",
+        "bytes": 109400,
+        "pack": {
+          "sha256": "7e52b70d7d0736950092c56cb1753f9c6508e2bd9edc3839c39140ad47e720bb",
+          "bytes": 236611
+        }
+      },
+      "far": {
+        "sha256": "05da88c6bc85bfafc0f7aec7b35a15f5de84699393e5b70d5940df82cc676ded",
+        "bytes": 78872,
+        "pack": {
+          "sha256": "7e52b70d7d0736950092c56cb1753f9c6508e2bd9edc3839c39140ad47e720bb",
+          "bytes": 236611
+        }
+      }
+    },
+    "warning": "600×600×800、開終端参考D880、閉OFF、貯氷34kg参考、製氷/給排水/電源/排熱/衛生/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-330-hoshizaki-rft150sdj",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "RFT-150SDJ",
+    "label": "2扉冷凍冷蔵コールドテーブル",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -750,
+      0,
+      -388
+    ],
+    "modeledMaxMm": [
+      750,
+      800,
+      388
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e539a32e89b9ddbb7fb66f8cf29313f7e858a9d84c2cac3e9a8703863256ea55",
+        "bytes": 44644,
+        "pack": {
+          "sha256": "567af253ca40c6fa849c23c67fb6ad200c057163287b6ca41e680ea9cbde0ab2",
+          "bytes": 17362
+        }
+      },
+      "mid": {
+        "sha256": "65ea6be594b11270604617f18f79f3b5a94cc1e1ae7f04c91b05b17ffae857aa",
+        "bytes": 38596,
+        "pack": {
+          "sha256": "567af253ca40c6fa849c23c67fb6ad200c057163287b6ca41e680ea9cbde0ab2",
+          "bytes": 17362
+        }
+      },
+      "far": {
+        "sha256": "fabfaf9fe00723da9163a4264b5a1dd2f04e048af5ce3815384db0d1201e7999",
+        "bytes": 31000,
+        "pack": {
+          "sha256": "567af253ca40c6fa849c23c67fb6ad200c057163287b6ca41e680ea9cbde0ab2",
+          "bytes": 17362
+        }
+      }
+    },
+    "warning": "公称1500×750×800／取手込閉D776、左冷凍209L/右冷蔵197L、閉、開扉/冷却/排熱/電源/据付/価格未確認、床自動配置不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
