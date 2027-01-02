@@ -52,6 +52,8 @@ export function disposeNativeReference(root:THREE.Object3D):void{
  geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());bitmaps.forEach(b=>b.close());
 }
 /** Actual GLTF parse + independently specified signed source datum check. No rescaling/translation. */
+const verifiedNativeReferenceScenes=new WeakMap<THREE.Group,string>();
+export function isVerifiedNativeReferenceScene(e:CatalogEntry,scene:THREE.Group){return verifiedNativeReferenceScenes.get(scene)===e.lods.near.sha256;}
 export async function decodeNativeReference(e:CatalogEntry,bytes:Uint8Array<ArrayBuffer>,signal:AbortSignal):Promise<THREE.Group>{
  check(signal);
  // Caller must first authenticate bytes via acquisition. Reverify on direct call to prevent mistaken use.
@@ -64,6 +66,7 @@ export async function decodeNativeReference(e:CatalogEntry,bytes:Uint8Array<Arra
   if(!min.every((v,i)=>Number.isFinite(v)&&Math.abs(v*1000-e.modeledMinMm[i])<=.1)||!max.every((v,i)=>Number.isFinite(v)&&Math.abs(v*1000-e.modeledMaxMm[i])<=.1))throw Error('モデルの原点・外形寸法が一致しません');
   let triangles=0;scene.traverse(o=>{if(o instanceof THREE.Mesh&&o.visible)triangles+=(o.geometry.index?.count??o.geometry.attributes.position?.count??0)/3;});
   if(!Number.isFinite(triangles)||triangles<1)throw Error('表示可能な実モデル形状がありません');
+  verifiedNativeReferenceScenes.set(scene,e.lods.near.sha256);
   return scene;
  }catch(err){disposeNativeReference(scene);throw err;}
 }

@@ -1,3 +1,4 @@
+import {isNativeFloorReferenceId} from './nativeFloorQualification';
 import { FIXTURE_KINDS } from '../data/fixtures';
 import type { Ceiling, Fixture, FixtureTypeDefinition, Level, MaterialDefinition, Obstacle, Opening, Point, StoreProject, ValidationIssue, VerticalConnection, Wall, Zone } from '../types';
 import { fixturePolygon, pointInPolygon, pointInProjectFootprint, pointToPolygonBoundaryDistance, pointToPolygonDistance, polygonArea, projectFootprintBoundaryRings, shellPolygon, zoneCentroid, zonePolygon } from './geometry';
@@ -1154,7 +1155,7 @@ function wallBlocksRoute(point: Point, wall: Wall, openings: Opening[], clearanc
 }
 
 function buildCostLines(fixtures: Fixture[], fixtureTypes: FixtureTypeDefinition[], walls: Wall[], openings: Opening[], ceilings: Ceiling[], materials: MaterialDefinition[]): DesignCostLine[] {
-  const lines: DesignCostLine[] = fixtures.filter((fixture) => (fixture.phase ?? 'new') === 'new').map((fixture) => {
+  const lines: DesignCostLine[] = fixtures.filter((fixture) => !isNativeFloorReferenceId(fixture.assetPresetId) && (fixture.phase ?? 'new') === 'new').map((fixture) => {
     const type = fixtureTypes.find((item) => item.id === fixture.fixtureTypeId);
     const price = fixture.unitCostYen ?? type?.unitCostYen ?? FIXTURE_KINDS[fixture.kind].unitPriceYen;
     return { category: 'fixture', label: fixture.name, quantity: 1, unit: '台', unitPriceYen: price, subtotalYen: price };
