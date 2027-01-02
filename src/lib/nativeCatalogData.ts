@@ -12157,6 +12157,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "460×565×765、閉OFF、トレイFL83/開口185、開ファンネルH920別。卓上のみ床置/自動支持不可。通風代理、200V・給水/排水・支持/放熱/衛生・価格未確認。"
+  },
+  {
+    "id": "native-257-61-839-7-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-839-7-1",
+    "label": "手すり付き2段踏台",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -217.5,
+      0,
+      -225
+    ],
+    "modeledMaxMm": [
+      217.5,
+      965,
+      225
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "5b5cf6c39687d31272b887320fb802edabc2068fa61552e754479f37f6cb7505",
+        "bytes": 71052,
+        "pack": {
+          "sha256": "fbb4dedaed8eba57c19cfa8793fd9216967c600b72bbb07a679420b766bff000",
+          "bytes": 146059
+        }
+      },
+      "mid": {
+        "sha256": "ae4d8300cfe2fcc05acff5c09e7343ee7c57a11aa31ae7b41db96d1683c64554",
+        "bytes": 51188,
+        "pack": {
+          "sha256": "fbb4dedaed8eba57c19cfa8793fd9216967c600b72bbb07a679420b766bff000",
+          "bytes": 146059
+        }
+      },
+      "far": {
+        "sha256": "a215754e0d32d63afebda88951a9d8d85a604ed888a17d6ab2ba70d2a7ba9cda",
+        "bytes": 38452,
+        "pack": {
+          "sha256": "fbb4dedaed8eba57c19cfa8793fd9216967c600b72bbb07a679420b766bff000",
+          "bytes": 146059
+        }
+      }
+    },
+    "warning": "展開435×450×965、上段FL535/下段FL265。静止展開参考、折畳状態・実昇降・耐荷重・ロック・転倒防止・価格未確認。"
+  },
+  {
+    "id": "native-258-st070a",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション",
+    "model": "ST070A",
+    "label": "フルーツスライサー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -135.5,
+      0,
+      -166.5
+    ],
+    "modeledMaxMm": [
+      135.5,
+      382,
+      166.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "dfbcba81ece03d6a1f95ff94ca5a363aee74b619ee4b20a77bca9b91fd470b43",
+        "bytes": 276072,
+        "pack": {
+          "sha256": "fbb4dedaed8eba57c19cfa8793fd9216967c600b72bbb07a679420b766bff000",
+          "bytes": 146059
+        }
+      },
+      "mid": {
+        "sha256": "39848882843e14531edad3ff7fd9ac1a7aade6aa2b289d8eec2e3e820750a700",
+        "bytes": 136788,
+        "pack": {
+          "sha256": "fbb4dedaed8eba57c19cfa8793fd9216967c600b72bbb07a679420b766bff000",
+          "bytes": 146059
+        }
+      },
+      "far": {
+        "sha256": "8ae9c2205c7e1b06d8c4d76fe2d8cb8409b16cdb0247a4e6b1cc51c682677e30",
+        "bytes": 71860,
+        "pack": {
+          "sha256": "fbb4dedaed8eba57c19cfa8793fd9216967c600b72bbb07a679420b766bff000",
+          "bytes": 146059
+        }
+      }
+    },
+    "warning": "公称271×333×358、押し棒装着H382の静止原寸。卓上のみ床置/自動支持不可。刃/食品/コード未制作。清掃・支持・安全・運用・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
