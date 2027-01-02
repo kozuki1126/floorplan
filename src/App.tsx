@@ -43,7 +43,7 @@ import {
   purgeAssetMetadata,
 } from './lib/assetLibrary';
 import { validateAndStoreAssetFile } from './lib/assetValidation';
-import { applyFixturePatch, detachChildren, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from './lib/fixturePlacement';
+import { applyFixturePatch, detachChildren, fixturePlacementMode, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement } from './lib/fixtureAutoPlacement';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
@@ -358,6 +358,26 @@ export function planSingleSelectionDeletion(current:HistoryState,selection:Selec
 /** Do not consume an IME editing event or one already handled by a child control. */
 export function ignoreSelectionDeleteShortcut(event:Pick<KeyboardEvent,'defaultPrevented'|'isComposing'|'keyCode'>):boolean{
  return event.defaultPrevented||event.isComposing||event.keyCode===229;
+}
+
+/** Arrow nudge is relative movement, not coordinate-grid snapping.
+ * Only the requested axis receives a value; preserve the orthogonal source
+ * coordinate bit-for-bit and keep the existing step supplied by the caller. */
+export function preciseKeyboardAxisNudge(point:Readonly<{x:number;y:number}>,dx:number,dy:number):Partial<{x:number;y:number}>|null{
+ if(![point.x,point.y,dx,dy].every(Number.isFinite)||(dx===0)===(dy===0))return null;
+ const value=dx!==0?point.x+dx:point.y+dy;
+ if(!Number.isFinite(value))return null;
+ return dx!==0?{x:value}:{y:value};
+}
+/** Do not change the existing support/attachment transform contract in this
+ * precision-only correction. Native reference placement remains numeric-only. */
+export function planKeyboardFixtureNudge(fixtures:readonly Fixture[],fixture:Fixture,dx:number,dy:number):Partial<Fixture>|null{
+ const precise=preciseKeyboardAxisNudge(fixture,dx,dy);
+ if(!precise)return null;
+ if(!isNativeFloorFixture(fixture)&&fixturePlacementMode(fixture)==='floor'&&!fixture.supportFixtureId&&!fixtures.some(child=>child.supportFixtureId===fixture.id)){
+  return precise;
+ }
+ return {x:round2(fixture.x+dx),y:round2(fixture.y+dy)};
 }
 
 /** Keeps WebGL alive only for a visible 3D workspace or an in-flight export. */
@@ -2237,6 +2257,7 @@ export default function App() {
         return;
       }
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key) && selection) {
+        if(event.defaultPrevented||event.isComposing||event.keyCode===229)return;
         event.preventDefault();
         // historyReducerにも全操作共通のロック境界があるが、キーボード経路でも
         // 早期に遮断して不要なcommitを発行せず、読取専用の操作感を一貫させる。
@@ -2247,29 +2268,32 @@ export default function App() {
         const current = presentRef.current;
         if (selection.type === 'zone') {
           const zone = current.zones.find((item) => item.id === selection.id && item.levelId === resolvedActiveLevelId);
-          if (zone && !zone.locked) {
+          const position=zone&&!zone.locked?preciseKeyboardAxisNudge(zone,dx,dy):null;
+          if (zone && position) {
             commit(
-              { zones: current.zones.map((item) => (item.id === zone.id && item.levelId === resolvedActiveLevelId ? { ...item, x: round2(zone.x + dx), y: round2(zone.y + dy) } : item)) },
+              { zones: current.zones.map((item) => (item.id === zone.id && item.levelId === resolvedActiveLevelId ? { ...item, ...position } : item)) },
               `nudge:${zone.id}`,
             );
           }
         } else if (selection.type === 'fixture') {
           const fixture = current.fixtures.find((item) => item.id === selection.id && item.levelId === resolvedActiveLevelId);
-          if (fixture && !fixture.locked) {
+          const position=fixture&&!fixture.locked?planKeyboardFixtureNudge(current.fixtures,fixture,dx,dy):null;
+          if (fixture && position) {
             commit(
               {
-                fixtures: applyFixturePatch(current.fixtures, fixture.id, { x: round2(fixture.x + dx), y: round2(fixture.y + dy) }, resolvedActiveLevelId),
+                fixtures: applyFixturePatch(current.fixtures, fixture.id, position, resolvedActiveLevelId),
               },
               `nudge:${fixture.id}`,
             );
           }
         } else if (selection.type === 'obstacle') {
           const obstacle = current.obstacles.find((item) => item.id === selection.id && item.levelId === resolvedActiveLevelId);
-          if (obstacle && !obstacle.locked) {
+          const position=obstacle&&!obstacle.locked?preciseKeyboardAxisNudge(obstacle,dx,dy):null;
+          if (obstacle && position) {
             commit(
               {
                 obstacles: current.obstacles.map((item) =>
-                  item.id === obstacle.id && item.levelId === resolvedActiveLevelId ? { ...item, x: round2(obstacle.x + dx), y: round2(obstacle.y + dy) } : item,
+                  item.id === obstacle.id && item.levelId === resolvedActiveLevelId ? { ...item, ...position } : item,
                 ),
               },
               `nudge:${obstacle.id}`,
