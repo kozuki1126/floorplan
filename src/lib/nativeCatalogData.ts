@@ -11499,6 +11499,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称800×600×1000、取手D+45・蝶番H+12推定。停止閉・6固定穴、開扉H1625別包絡。ドラム未制作、アンカー・排水/電源・運転・保守・衛生・価格未確認。"
+  },
+  {
+    "id": "native-243-rs-ta1200",
+    "revision": "1",
+    "manufacturer": "山金工業",
+    "model": "RS-TA1200",
+    "label": "縦置きロール材スタンド",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -374,
+      0,
+      -290
+    ],
+    "modeledMaxMm": [
+      374,
+      1704.5,
+      290
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "2369907ebc1700440254689edfbb19928fc0fc318845c36c3116f1a12dce2bec",
+        "bytes": 58208,
+        "pack": {
+          "sha256": "7dec9a8068268dbb83cafd19d837d50e5a87d323ea86be6bbf084071df94e12d",
+          "bytes": 121361
+        }
+      },
+      "mid": {
+        "sha256": "64e8a62da6229b86ddbee8be4b757c3bdf8b86d54242276b7b1930ef818a5cc5",
+        "bytes": 34600,
+        "pack": {
+          "sha256": "7dec9a8068268dbb83cafd19d837d50e5a87d323ea86be6bbf084071df94e12d",
+          "bytes": 121361
+        }
+      },
+      "far": {
+        "sha256": "1ecc24445ce680a3e6a97c0762506641dc79dc281e8e036bf742912007f53fbe",
+        "bytes": 30644,
+        "pack": {
+          "sha256": "7dec9a8068268dbb83cafd19d837d50e5a87d323ea86be6bbf084071df94e12d",
+          "bytes": 121361
+        }
+      }
+    },
+    "warning": "通常748×580×1704.5mm、交換H1916.5別参考。空・刃なし・盤FL350、キャスター付き静止外形。固定床自動配置不可、交換/切断/芯棒/荷重/移動/価格未確認。"
+  },
+  {
+    "id": "native-244-ssn-uja",
+    "revision": "1",
+    "manufacturer": "鈴茂器工",
+    "model": "SSN-UJA",
+    "label": "上出し式シャリ玉ロボット",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -190,
+      0,
+      -291.5
+    ],
+    "modeledMaxMm": [
+      190,
+      1178,
+      291.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "7dade5b96c95e2d239d66279b3f5c5f9875308ea3f4badf368d919511a47d22e",
+        "bytes": 374792,
+        "pack": {
+          "sha256": "7dec9a8068268dbb83cafd19d837d50e5a87d323ea86be6bbf084071df94e12d",
+          "bytes": 121361
+        }
+      },
+      "mid": {
+        "sha256": "49ed4818bb4438615d1d47d2407ac6ef4c12de3d7d77d6e87a18f1016235e99a",
+        "bytes": 198624,
+        "pack": {
+          "sha256": "7dec9a8068268dbb83cafd19d837d50e5a87d323ea86be6bbf084071df94e12d",
+          "bytes": 121361
+        }
+      },
+      "far": {
+        "sha256": "8bc63200bc0e8029e9075f0c11b0d734521aa3ae0d97be0510ed29ad27d24b86",
+        "bytes": 125544,
+        "pack": {
+          "sha256": "7dec9a8068268dbb83cafd19d837d50e5a87d323ea86be6bbf084071df94e12d",
+          "bytes": 121361
+        }
+      }
+    },
+    "warning": "標準380×583×1178、受取FL750・ガードFL800、閉OFF・キャスター有。固定床自動配置不可、開扉/レーン接合/稼働/衛生/据付/価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
