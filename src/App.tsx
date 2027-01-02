@@ -26,7 +26,7 @@ import { autoGenerateFixtures, createFixture } from './data/fixtures';
 import { createFixtureFromPreset, findAssetPreset } from './data/fixtureAssets';
 import { createObstacle } from './data/obstacles';
 import { applyViewTemplate, createCeiling, createOpening, createWall, fixtureTypeFromFixture } from './data/architecture';
-import { loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots, createInitialDocument, createInitialDocumentRepairProposal } from './lib/storage';
+import { loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots, createInitialDocument, createInitialDocumentRepairProposal, nativeFloorStorageRecoveryHold } from './lib/storage';
 import { inspectInitialLayoutRepairEligibility } from './lib/initialLayout';
 import { useValidation } from './lib/useValidation';
 import { analyzeDesign, scopeAnalysisInput } from './lib/analysis';
@@ -1843,6 +1843,7 @@ export default function App() {
   }, [commit, resolvedActiveLevelId, selection]);
 
   const handleDeleteModelAsset = useCallback(async (assetId: string): Promise<boolean> => {
+    const hold=nativeFloorStorageRecoveryHold();if(hold.autosave||hold.snapshots)throw Error('未復元の床置参考データ保全中のためモデル本体の削除は保留です');
     if(reservedNativeFloorAsset(assetId))throw Error('床置参考の保管モデルは削除できません');
     if (interactionModeRef.current === 'viewing') throw new Error('閲覧モード中は3Dモデルを削除できません');
     const current = presentRef.current;
@@ -2814,6 +2815,7 @@ export default function App() {
         <span className={validationPending ? 'score fair' : validation.score >= 80 ? 'score good' : validation.score >= 55 ? 'score fair' : 'score poor'}>
           {validationPending ? '検証更新中…' : `検証スコア ${validation.score}`} · {scopedAnalysisInput.scope.kind === 'active-level' ? (activeLevel?.name ?? '現在階') : '全館'}
         </span>
+        {(nativeFloorStorageRecoveryHold().autosave||nativeFloorStorageRecoveryHold().snapshots)&&<span role="alert" className="autosave-status error">床置参考データの復元保留。元データを保全し、該当保存・モデル削除を停止中。{nativeFloorStorageRecoveryHold().autosave?'表示中の初期図面は復元結果ではありません。':''}</span>}
         <span className={`autosave-status${autosaveStatus === 'quota' || autosaveStatus === 'unavailable' ? ' error' : ' dim'}`}>{autosaveStatus === 'pending' ? '自動保存: 保存中…' : autosaveStatus === 'saved' ? '自動保存: 保存済み' : autosaveStatus === 'quota' ? '自動保存失敗: 容量不足' : autosaveStatus === 'unavailable' ? '自動保存失敗: ストレージ利用不可' : '自動保存: 待機中'}</span>
         {focusMode && <span className="workspace-state">集中表示</span>}
         {topologyPending && <span className="workspace-state"><span className="status-wide">壁・開口を再構築中…</span><span className="status-compact">再構築中…</span></span>}

@@ -1,14 +1,14 @@
 import type {CatalogEntry,AxisTuple} from './nativeCatalogRelease';
 import {floorNativeEnvelope} from './nativeCatalogRelease';
 import type {AssetModel,Fixture,FixtureTypeDefinition} from '../types';
-type QualifiedPin=Readonly<{id:string;revision:string;manufacturer:string;model:string;min:AxisTuple;max:AxisTuple;sha:string;bytes:number;warning?:string}>;
+type QualifiedPin=Readonly<{id:string;revision:string;manufacturer:string;model:string;label:string;min:AxisTuple;max:AxisTuple;sha:string;bytes:number;warning?:string}>;
 /** Isolated explicit first-three allowlist. Geometry-only reference, not real installation or load. */
 const pins:readonly QualifiedPin[]=Object.freeze([
- {id:'native-168-bka-bcy103s',revision:'1',manufacturer:'三洋スーパースタンド',model:'BKA-BCY103S',min:[-450,0,-335],max:[450,1500,335],sha:'f006f248f13342e4faa463ad0242425086083d84ac61b194eae20071b17dda14',bytes:32620},
- {id:'native-170-bkh-ns103',revision:'1',manufacturer:'三洋スーパースタンド',model:'BKH-NS103',min:[-450,0,-550],max:[450,470,550],sha:'9c88505f8019e019e9255385be83f5706005eb3a5b49b6a4d5116466bc32e471',bytes:14200},
- {id:'native-173-61-834-90-1',revision:'1',manufacturer:'ストア・エキスプレス',model:'61-834-90-1',min:[-402,0,-209.5],max:[402,1350,209.5],sha:'6f5055212db1f04742fa69f7b64020de9e026f89f2cec20ce9480dc11f100902',bytes:38068},
- {id:'native-020-tsu-790-n1wcf2',revision:'1',manufacturer:'東芝テック',model:'TSU-790-N1WCF2',min:[-932.5,0,-225],max:[932.5,680,225],sha:'fa021e53529e56667ff7bb016a5c172cdf8a03a21feee3b21dbd7a8ebbf71134',bytes:44908,warning:'補助天板は左側の参考姿勢。奥行の内訳・接合部・引出し動作は未認証。'},
- {id:'native-132-bhd-126n',revision:'1',manufacturer:'マルゼン',model:'BHD-126N',min:[-600,0,-300],max:[600,800,300],sha:'e8913a9ffc9c42198fc8e5d48d7f817d0ffc6ea2b4ebe81dd05c4adeb9c029a4',bytes:151760,warning:'公称FL800・脚調整は未反映（−5〜+30mm）。階・天井の高さ検査は830mmを使用。閉状態のみ。台上支持・引出し動作・衛生は未認証。'},
+ {id:'native-168-bka-bcy103s',revision:'1',manufacturer:'三洋スーパースタンド',model:'BKA-BCY103S',label:'三洋スーパースタンド BKA-BCY103S 書店中央両面斜面棚',min:[-450,0,-335],max:[450,1500,335],sha:'f006f248f13342e4faa463ad0242425086083d84ac61b194eae20071b17dda14',bytes:32620},
+ {id:'native-170-bkh-ns103',revision:'1',manufacturer:'三洋スーパースタンド',model:'BKH-NS103',label:'三洋スーパースタンド BKH-NS103 書店中置平台ストッカー',min:[-450,0,-550],max:[450,470,550],sha:'9c88505f8019e019e9255385be83f5706005eb3a5b49b6a4d5116466bc32e471',bytes:14200},
+ {id:'native-173-61-834-90-1',revision:'1',manufacturer:'ストア・エキスプレス',model:'61-834-90-1',label:'ストア・エキスプレス 61-834-90-1 ラテラルロコ灰木天板3棚完成',min:[-402,0,-209.5],max:[402,1350,209.5],sha:'6f5055212db1f04742fa69f7b64020de9e026f89f2cec20ce9480dc11f100902',bytes:38068},
+ {id:'native-020-tsu-790-n1wcf2',revision:'1',manufacturer:'東芝テック',model:'TSU-790-N1WCF2',label:'東芝テック TSU-790-N1WCF2 サッカー台',min:[-932.5,0,-225],max:[932.5,680,225],sha:'fa021e53529e56667ff7bb016a5c172cdf8a03a21feee3b21dbd7a8ebbf71134',bytes:44908,warning:'補助天板は左側の参考姿勢。奥行の内訳・接合部・引出し動作は未認証。'},
+ {id:'native-132-bhd-126n',revision:'1',manufacturer:'マルゼン',model:'BHD-126N',label:'マルゼン BHD-126N 引出し引違戸付調理台 BGなし',min:[-600,0,-300],max:[600,800,300],sha:'e8913a9ffc9c42198fc8e5d48d7f817d0ffc6ea2b4ebe81dd05c4adeb9c029a4',bytes:151760,warning:'公称FL800・脚調整は未反映（−5〜+30mm）。階・天井の高さ検査は830mmを使用。閉状態のみ。台上支持・引出し動作・衛生は未認証。'},
 ]);
 const same=(a:AxisTuple,b:AxisTuple)=>a.every((v,i)=>v===b[i]);
 export const NATIVE_FLOOR_REFERENCE_WARNING='寸法計画用の静止床置参考。実据付・固定・耐荷重・転倒・作業・価格は未認証。';
@@ -17,7 +17,7 @@ export const nativeFloorExtraWarning=(id:unknown)=>pins.find(p=>p.id===id)?.warn
 export const isNativeFloorReferenceId=(id:unknown)=>typeof id==='string'&&pins.some(p=>p.id===id);
 export function resolveNativeFloorQualification(entry:CatalogEntry):CatalogEntry|null{
  const p=pins.find(q=>q.id===entry.id);
- if(!p||entry.frontAxis==='negative-z'||entry.revision!==p.revision||entry.manufacturer!==p.manufacturer||entry.model!==p.model||entry.physicalMode!=='floor'||!same(entry.modeledMinMm,p.min)||!same(entry.modeledMaxMm,p.max)||entry.lods.near.sha256!==p.sha||entry.lods.near.bytes!==p.bytes)return null;
+ if(!p||entry.frontAxis==='negative-z'||entry.revision!==p.revision||entry.manufacturer!==p.manufacturer||entry.model!==p.model||entry.label!==p.label||entry.physicalMode!=='floor'||!same(entry.modeledMinMm,p.min)||!same(entry.modeledMaxMm,p.max)||entry.lods.near.sha256!==p.sha||entry.lods.near.bytes!==p.bytes)return null;
  // Canonical authored +Z model-facing side; BKA is symmetric two-sided,
  // this selects a plan datum only, not a manufacturer's unique front.
  const out={...entry,admission:'floor-static-reference' as const,floorDatum:'center-xz-base-y0' as const,frontAxis:'positive-z' as const,warning:NATIVE_FLOOR_REFERENCE_WARNING+(p.warning??'')};
@@ -34,10 +34,45 @@ export function sameNativeFloorAsset(a:AssetModel,b:AssetModel):boolean{
 }
 export function nativeFloorFixtureIdentity(entry:CatalogEntry,f:Fixture,type:FixtureTypeDefinition,asset:AssetModel):boolean{
  const e=resolveNativeFloorQualification(entry),a=nativeFloorAssetMetadata(entry);if(!e||!a)return false;const dims=floorNativeEnvelope(e);if(!dims)return false;
- return f.assetPresetId===e.id&&f.manufacturer===e.manufacturer&&f.model===e.model&&f.kind==='custom'&&f.shapeKey===undefined&&f.placementMode==='floor'&&f.supportFixtureId===undefined&&f.phase!=='demolish'&&f.width===dims.width&&f.depth===dims.depth&&f.height===dims.height&&Number.isFinite(f.x)&&Number.isFinite(f.y)&&Number.isFinite(f.rotation)&&f.unitCostYen===undefined&&f.fixtureTypeId===type.id&&type.manufacturer===f.manufacturer&&type.model===f.model&&type.width===f.width&&type.depth===f.depth&&type.height===f.height&&type.unitCostYen===undefined&&type.assetModelId===asset.id&&sameNativeFloorAsset(a,asset);
+ return f.assetPresetId===e.id&&f.manufacturer===e.manufacturer&&f.model===e.model&&f.kind==='custom'&&f.shapeKey===undefined&&f.placementMode==='floor'&&f.supportFixtureId===undefined&&f.phase!=='demolish'&&f.width===dims.width&&f.depth===dims.depth&&f.height===dims.height&&Number.isFinite(f.x)&&Number.isFinite(f.y)&&Number.isInteger(f.rotation)&&f.rotation>=0&&f.rotation<360&&f.unitCostYen===undefined&&f.fixtureTypeId===type.id&&type.manufacturer===f.manufacturer&&type.model===f.model&&type.width===f.width&&type.depth===f.depth&&type.height===f.height&&type.unitCostYen===undefined&&type.assetModelId===asset.id&&sameNativeFloorAsset(a,asset);
 }
 /** Main local plan forward is negative Y / world -Z. Source +Z requires half-turn,
  * never recenter or scale manufacturer envelope to a mismatched design box. */
 export function nativeFloorFrontAlignmentRadians(entry:CatalogEntry):number|null{
  const e=resolveNativeFloorQualification(entry);return e?.frontAxis==='positive-z'?Math.PI:null;
+}
+
+/** Lightweight exact persisted identity pins. Never import the entire catalog into storage workers. */
+function persistedEntry(p:QualifiedPin):CatalogEntry{
+ return {id:p.id,revision:p.revision,manufacturer:p.manufacturer,model:p.model,label:p.label,physicalMode:'floor',admission:'reference-only',modeledMinMm:p.min,modeledMaxMm:p.max,frontAxis:'unknown',lods:{near:{sha256:p.sha,bytes:p.bytes}},warning:NATIVE_FLOOR_REFERENCE_WARNING};
+}
+const reserved=(v:unknown)=>typeof v==='string'&&v.startsWith('native-floor-v1:');
+const objects=(v:unknown)=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)) as Record<string,unknown>[]:[];
+/** Check unsanitized native rows before ordinary coercion, which could turn malformed identity/angles into plausible data.
+ * Ordinary non-native rows retain the historical parser path. */
+export function hasPersistedNativeFloorRows(fixtures:unknown,types:unknown,assets:unknown):boolean{
+ return objects(fixtures).some(f=>isNativeFloorReferenceId(f.assetPresetId))||objects(types).some(t=>reserved(t.assetModelId))||objects(assets).some(a=>reserved(a.id)||reserved(a.storageKey));
+}
+export function containsNativeFloorStorageToken(raw:string):boolean{
+ return raw.includes('native-floor-v1:')||pins.some(p=>raw.includes(p.id));
+}
+export function validatePersistedNativeFloorRows(fixtures:unknown,types:unknown,assets:unknown,levels:unknown):boolean{
+ const fs=objects(fixtures),ts=objects(types),as=objects(assets),ls=objects(levels);
+ if(!fs.some(f=>isNativeFloorReferenceId(f.assetPresetId))&&!ts.some(t=>reserved(t.assetModelId))&&!as.some(a=>reserved(a.id)||reserved(a.storageKey)))return true;
+ const byKey=new Map(pins.map(p=>{const e=persistedEntry(p),m=nativeFloorAssetMetadata(e)!;return [m.id,{e,m}] as const}));
+ for(const a of as.filter(a=>reserved(a.id)||reserved(a.storageKey))){
+  const match=byKey.get(a.id as string);if(!match||!sameNativeFloorAsset(a as unknown as AssetModel,match.m)||as.filter(x=>x.id===a.id||x.storageKey===a.storageKey).length!==1)return false;
+ }
+ for(const t of ts.filter(t=>reserved(t.assetModelId))){
+  const match=byKey.get(t.assetModelId as string),dims=match&&floorNativeEnvelope(resolveNativeFloorQualification(match.e)!);
+  if(!match||!dims||typeof t.id!=='string'||!t.id.startsWith('type_')||t.manufacturer!==match.e.manufacturer||t.model!==match.e.model||t.width!==dims.width||t.depth!==dims.depth||t.height!==dims.height||t.unitCostYen!==undefined||as.filter(a=>a.id===t.assetModelId).length!==1)return false;
+ }
+ for(const f of fs){
+  const t=ts.find(t=>t.id===f.fixtureTypeId);
+  if(!isNativeFloorReferenceId(f.assetPresetId)&&!reserved(t?.assetModelId))continue;
+  const p=pins.find(p=>p.id===f.assetPresetId),a=as.find(a=>a.id===t?.assetModelId);
+  if(!p||!t||!a||typeof f.id!=='string'||!f.id||f.fixtureTypeId!=='type_'+f.id||typeof f.levelId!=='string'||!f.levelId||ls.filter(l=>l.id===f.levelId).length!==1||typeof f.locked!=='boolean'||!['new','existing'].includes(f.phase as string)||typeof f.x!=='number'||typeof f.y!=='number'||Math.abs(f.x)>500||Math.abs(f.y)>500||fs.filter(x=>x.id===f.id).length!==1||ts.filter(x=>x.id===t.id).length!==1||fs.some(x=>x.supportFixtureId===f.id))return false;
+  if(!nativeFloorFixtureIdentity(persistedEntry(p),f as unknown as Fixture,t as unknown as FixtureTypeDefinition,a as unknown as AssetModel))return false;
+ }
+ return true;
 }
