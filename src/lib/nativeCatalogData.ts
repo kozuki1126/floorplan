@@ -10653,6 +10653,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "卓上型、公称W220/D400/H200・頭部含H355、前後左右の操作包絡別。右持手12mm推定、参照外形W232。空停止。床置/自動支持禁止、開閉・熱・電源・排油・衛生・荷重・価格未確認。"
+  },
+  {
+    "id": "native-225-megm-h057c",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MEGM-H057C",
+    "label": "電気多目的焼物器",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -270,
+      0,
+      -350
+    ],
+    "modeledMaxMm": [
+      290,
+      450,
+      420
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "24dcac6f49714baee295032788e65e26863f8a78f795b346147ac4f5f67fc0fc",
+        "bytes": 208204,
+        "pack": {
+          "sha256": "2f7e947f39b3aa1d55a9b188db315f94f904f99a4e21d1fa27babb9160756d9e",
+          "bytes": 87757
+        }
+      },
+      "mid": {
+        "sha256": "87429b9c419211a97a884d669bef56af1b07088527a7e5a1761ec7294086496a",
+        "bytes": 157132,
+        "pack": {
+          "sha256": "2f7e947f39b3aa1d55a9b188db315f94f904f99a4e21d1fa27babb9160756d9e",
+          "bytes": 87757
+        }
+      },
+      "far": {
+        "sha256": "625f9ab4e0c7521bbd3932dda692142412255be42a0b0bcd5408fbe5d6869b48",
+        "bytes": 126316,
+        "pack": {
+          "sha256": "2f7e947f39b3aa1d55a9b188db315f94f904f99a4e21d1fa27babb9160756d9e",
+          "bytes": 87757
+        }
+      }
+    },
+    "warning": "公称540×700×300＋BG150、前ガード70/右ノブ20推定含む静止外形。卓上・専用架台別、床/自動支持禁止。熱・開蓋・配管・電源・支持・衛生・価格未確認。"
+  },
+  {
+    "id": "native-226-00000018270",
+    "revision": "1",
+    "manufacturer": "KANTEC",
+    "model": "00000018270",
+    "label": "袋スタンド H1100",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -217,
+      0,
+      -150
+    ],
+    "modeledMaxMm": [
+      217,
+      1100,
+      150
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "7ae78a18405219da8b6ca61054010a1125ed64c8310300a5db6b92b682312f5a",
+        "bytes": 35064,
+        "pack": {
+          "sha256": "2f7e947f39b3aa1d55a9b188db315f94f904f99a4e21d1fa27babb9160756d9e",
+          "bytes": 87757
+        }
+      },
+      "mid": {
+        "sha256": "1c682544f0f9c56ec9d638a890d15456898925136217349efa18fba4270b4c06",
+        "bytes": 24152,
+        "pack": {
+          "sha256": "2f7e947f39b3aa1d55a9b188db315f94f904f99a4e21d1fa27babb9160756d9e",
+          "bytes": 87757
+        }
+      },
+      "far": {
+        "sha256": "cb40764b0a5c9ab2e535dd82cb6b63b04cf568f167f5e3a74960af114a8cdfda",
+        "bytes": 23480,
+        "pack": {
+          "sha256": "2f7e947f39b3aa1d55a9b188db315f94f904f99a4e21d1fa27babb9160756d9e",
+          "bytes": 87757
+        }
+      }
+    },
+    "warning": "空の2段4クリップ固定参考形状、接合境界補正済。袋保持・スライド・取付・耐荷重・価格未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
