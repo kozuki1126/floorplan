@@ -13567,6 +13567,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "450×400×FL850＋BG400、全H1250、16.2kg、空OFF。給水15A、排水25A/50A資料差保留。支持/給排水/衛生/運用/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-287-rfy-shks2-001nw",
+    "revision": "1",
+    "manufacturer": "アール・エフ・ヤマカワ",
+    "model": "SHKS2-001NW",
+    "label": "木製カタログスタンド",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -140.5,
+      0,
+      -150
+    ],
+    "modeledMaxMm": [
+      140.5,
+      1210,
+      150
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "48bd1185e7a8cd0540d54590b50f7ea6a11374af121234f79d69970cefe664c2",
+        "bytes": 187768,
+        "pack": {
+          "sha256": "683c213c5b3eccff68dcfbc4ca64b2c3b60eb1cae367525d834f6e58839d8b67",
+          "bytes": 77354
+        }
+      },
+      "mid": {
+        "sha256": "bd1ed57b883aab092dcda939fa81c987df730cda2d7190f2e3b829618c6236a2",
+        "bytes": 155244,
+        "pack": {
+          "sha256": "683c213c5b3eccff68dcfbc4ca64b2c3b60eb1cae367525d834f6e58839d8b67",
+          "bytes": 77354
+        }
+      },
+      "far": {
+        "sha256": "e67da9c355cd98479ec668c57cf27684ff9409237da35c560dd178c7ada87f75",
+        "bytes": 71812,
+        "pack": {
+          "sha256": "683c213c5b3eccff68dcfbc4ca64b2c3b60eb1cae367525d834f6e58839d8b67",
+          "bytes": 77354
+        }
+      }
+    },
+    "warning": "281×300×1210、5段、空。載荷/収納適合/組立/固定/価格未確認、通常床自動配置不可。"
+  },
+  {
+    "id": "native-288-sugico-sh-1206",
+    "revision": "1",
+    "manufacturer": "スギコ",
+    "model": "SH-1206",
+    "label": "ホテルパン1200型",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -123,
+      0,
+      -104
+    ],
+    "modeledMaxMm": [
+      123,
+      150,
+      104
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f1eb38b813e0de5caeb4859f54315d18311659dc7278e25e25c8402cc48f8ceb",
+        "bytes": 12644,
+        "pack": {
+          "sha256": "683c213c5b3eccff68dcfbc4ca64b2c3b60eb1cae367525d834f6e58839d8b67",
+          "bytes": 77354
+        }
+      },
+      "mid": {
+        "sha256": "17f0e86c67643543036b9e286d41c3d4bcd70f303860f02e27e2b0c78a770a06",
+        "bytes": 8040,
+        "pack": {
+          "sha256": "683c213c5b3eccff68dcfbc4ca64b2c3b60eb1cae367525d834f6e58839d8b67",
+          "bytes": 77354
+        }
+      },
+      "far": {
+        "sha256": "5809831a2a9c18ffe2203b8b47d83421af0618bef6d73146892b1794fb7b159f",
+        "bytes": 8040,
+        "pack": {
+          "sha256": "683c213c5b3eccff68dcfbc4ca64b2c3b60eb1cae367525d834f6e58839d8b67",
+          "bytes": 77354
+        }
+      }
+    },
+    "warning": "246×208×150、t0.8、公称5.5L、空。容量6L機器の全量受け不可。支持/排出口適合/熱/衛生/価格未確認、床/自動支持不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
