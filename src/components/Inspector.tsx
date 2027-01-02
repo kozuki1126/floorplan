@@ -508,8 +508,16 @@ export function Inspector({
           <small className="hint">実据付・固定・耐荷重・転倒・作業・価格未認証。見積集計外（無料ではない）。</small>
           {nativeFloorExtraWarning(fixture.assetPresetId) && <small className="hint">{nativeFloorExtraWarning(fixture.assetPresetId)}</small>}
           <NativeFloorMovePanel key={fixture.id+':'+fixture.x+':'+fixture.y+':'+fixture.rotation} fixture={fixture} readOnly={readOnly} onMove={onNativeFloorMove}/>
-          <small className="hint">{readOnly || fixture.locked ? '位置の数値変更は現在利用できません。' : '位置は数値確認操作で変更できます。'}寸法・割当変更や複製、ドラッグは未対応。</small>
-          <small className="hint">軽量3Dは外形代理表示、詳細3Dは保管モデル照合が必要。JSONのみの移行ではモデル本体を含みません。</small>
+          <details data-role="native-floor-reference-limits">
+            <summary style={{minHeight:44,minWidth:0,overflowWrap:'anywhere',cursor:'pointer'}}>
+              <span>{readOnly || fixture.locked ? '移動不可' : '数値移動のみ'}・寸法/割当固定・複製/ドラッグ不可</span><br />
+              <span>軽量3Dは代理・詳細はモデル照合必要・JSONに本体なし</span>
+            </summary>
+            <div style={{display:'grid',gap:4,minWidth:0}}>
+              <small className="hint">{readOnly || fixture.locked ? '位置の数値変更は現在利用できません。' : '位置は数値確認操作で変更できます。'}寸法・割当変更や複製、ドラッグは未対応。</small>
+              <small className="hint">軽量3Dは外形代理表示、詳細3Dは保管モデル照合が必要。JSONのみの移行ではモデル本体を含みません。</small>
+            </div>
+          </details>
           <button type="button" className="secondary" style={{minHeight:44}} disabled={readOnly || fixture.locked} aria-describedby={fixture.locked ? 'selected-element-lock-hint' : undefined} onClick={onDelete}>参考什器を削除</button>
         </fieldset>
       )}
