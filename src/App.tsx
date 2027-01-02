@@ -26,7 +26,7 @@ import { autoGenerateFixtures, createFixture } from './data/fixtures';
 import { createFixtureFromPreset, findAssetPreset } from './data/fixtureAssets';
 import { createObstacle } from './data/obstacles';
 import { applyViewTemplate, createCeiling, createOpening, createWall, fixtureTypeFromFixture } from './data/architecture';
-import { loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots, createInitialDocument, createInitialDocumentRepairProposal, nativeFloorStorageRecoveryHold } from './lib/storage';
+import { loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots, createInitialDocument, createInitialDocumentRepairProposal, nativeFloorStorageRecoveryHold, nativeStorageConflictHold } from './lib/storage';
 import { inspectInitialLayoutRepairEligibility } from './lib/initialLayout';
 import { useValidation } from './lib/useValidation';
 import { analyzeDesign, scopeAnalysisInput } from './lib/analysis';
@@ -510,7 +510,9 @@ export default function App() {
   ));
   const [snapEnabled, setSnapEnabled] = useState(true);
   const [showGrid, setShowGrid] = useState(true);
-  const [snapshots, setSnapshots] = useState<Snapshot[]>(() => loadSnapshots());
+  const [snapshots, setSnapshotState] = useState<Snapshot[]>(() => loadSnapshots());
+  const snapshotsRef=useRef(snapshots);
+  const setSnapshots=useCallback((next:Snapshot[])=>{snapshotsRef.current=next;setSnapshotState(next);},[]);
   const [autosaveStatus, setAutosaveStatus] = useState<'idle' | 'pending' | 'saved' | 'quota' | 'unavailable'>('idle');
   const [analysisScopeMode, setAnalysisScopeMode] = useState<'active-level' | 'building'>('active-level');
   const [validationFocus, setValidationFocus] = useState<ValidationFocus | null>(null);
@@ -1842,42 +1844,9 @@ export default function App() {
     commit({ fixtures: assigned.fixtures, fixtureTypes: assigned.fixtureTypes });
   }, [commit, resolvedActiveLevelId, selection]);
 
-  const handleDeleteModelAsset = useCallback(async (assetId: string): Promise<boolean> => {
-    const hold=nativeFloorStorageRecoveryHold();if(hold.autosave||hold.snapshots)throw Error('未復元の床置参考データ保全中のためモデル本体の削除は保留です');
-    if(reservedNativeFloorAsset(assetId))throw Error('床置参考の保管モデルは削除できません');
-    if (interactionModeRef.current === 'viewing') throw new Error('閲覧モード中は3Dモデルを削除できません');
-    const current = presentRef.current;
-    const asset = current.assets.find((item) => item.id === assetId && item.mimeType === 'model/gltf-binary');
-    if (!asset) throw new Error('GLBアセットが見つかりません');
-    const currentReferences = countAssetReferences(current, assetId);
-    const recoveryReferences = history.past.reduce((sum, item) => sum + countAssetReferences(item, assetId), 0)
-      + history.future.reduce((sum, item) => sum + countAssetReferences(item, assetId), 0)
-      + snapshots.reduce((sum, snapshot) => sum + countAssetReferences(snapshot.document, assetId), 0);
-    if (currentReferences + recoveryReferences > 0) {
-      throw new Error('現在の配置・Undo履歴・スナップショットで使用中のため削除できません');
-    }
-    if (!await showConfirm({
-      title: 'GLBアセットを完全に削除しますか？',
-      message: `未使用のGLB「${asset.name}」をアセット保管領域から削除します。`,
-      impact: 'GLB本体・メタデータ・履歴参照を完全に削除します。',
-      recovery: 'この操作はUndoできません。再利用するには元のGLBファイルを読み込み直してください。',
-      tone: 'danger',
-      confirmLabel: '完全に削除',
-    })) return false;
-
-    await deleteAssetBlob(asset.storageKey);
-    const purgedSnapshots = snapshots.map((snapshot) => ({
-      ...snapshot,
-      document: purgeAssetMetadata(snapshot.document, assetId),
-    }));
-    const snapshotResult = saveSnapshots(purgedSnapshots);
-    setSnapshots(snapshotResult.ok ? snapshotResult.snapshots : purgedSnapshots);
-    dispatch({ type: 'purgeAsset', assetId });
-    if (!snapshotResult.ok) {
-      throw new Error('GLB本体は削除しましたが、スナップショット索引をストレージへ保存できませんでした');
-    }
-    return true;
-  }, [history.future, history.past, showConfirm, snapshots]);
+  const handleDeleteModelAsset = useCallback(async (_assetId: string): Promise<boolean> => {
+    throw Error('他のタブや復元履歴の参照を保全するため、GLB本体の完全削除を一時停止しています。読み込み・割当は引き続き利用できます。');
+  }, []);
 
   const updateUnderlay = useCallback((id: string, patch: Partial<Underlay>) => {
     if (activeLevelIsLocked()) return;
@@ -2080,7 +2049,7 @@ export default function App() {
       savedAt: new Date().toISOString(),
       document: makeDocument(current.project, current.zones, current.fixtures, current.obstacles, documentExtras(current)),
     };
-    const result = saveSnapshots([snapshot, ...snapshots]);
+    const result = saveSnapshots([snapshot, ...snapshotsRef.current]);
     if (result.ok) {
       setSnapshots(result.snapshots);
       if (result.truncated) await showAlert({
@@ -2123,7 +2092,8 @@ export default function App() {
   }, [claimActiveLevel, showAlert, showConfirm, snapshots]);
 
   const handleDeleteSnapshot = useCallback(async (id: string) => {
-    const target = snapshots.find((item) => item.id === id);
+    const confirmedList=snapshotsRef.current;
+    const target = confirmedList.find((item) => item.id === id);
     if (!target) return;
     if (!await showConfirm({
       title: 'スナップショットを削除しますか？',
@@ -2133,7 +2103,10 @@ export default function App() {
       tone: 'danger',
       confirmLabel: '削除',
     })) return;
-    const result = saveSnapshots(snapshots.filter((item) => item.id !== id));
+    if(snapshotsRef.current!==confirmedList){
+      await showAlert({title:'削除を保留しました',message:'確認中に履歴が変更されました。最新履歴を確認してください。',tone:'warning'});return;
+    }
+    const result = saveSnapshots(confirmedList.filter((item) => item.id !== id),false);
     if (result.ok) setSnapshots(result.snapshots);
     else await showAlert({
       title: '削除を確定できません',
@@ -2453,6 +2426,8 @@ export default function App() {
       });
       return;
     }
+    const confirmedPresent=presentRef.current;
+    const confirmedList=snapshotsRef.current;
     const replacingAuthored = goldenRepairMode === 'reference-replacement';
     if (!await showConfirm({
       title: replacingAuthored ? '現在案を保存してAAA基準案へ置き換えますか？' : '旧初期案をAAA基準案へ更新しますか？',
@@ -2464,13 +2439,16 @@ export default function App() {
       tone: 'warning',
       confirmLabel: replacingAuthored ? '保存して基準案を適用' : '基準案へ安全更新',
     })) return;
+    if(presentRef.current!==confirmedPresent||snapshotsRef.current!==confirmedList){
+      await showAlert({title:'基準案を保留しました',message:'確認中に図面または履歴が変更されました。現在の状態は保持します。',tone:'warning'});return;
+    }
     const recoverySnapshot: Snapshot = {
       id: uid('snap'),
       label: `AAA基準案適用前 ${new Date().toLocaleString('ja-JP')}`,
       savedAt: new Date().toISOString(),
       document: documentValue,
     };
-    const snapshotResult = saveSnapshots([recoverySnapshot, ...snapshots]);
+    const snapshotResult = saveSnapshots([recoverySnapshot, ...confirmedList],false);
     if (!snapshotResult.ok) {
       await showAlert({
         title: '復元ポイントを保存できません',
@@ -2816,6 +2794,7 @@ export default function App() {
           {validationPending ? '検証更新中…' : `検証スコア ${validation.score}`} · {scopedAnalysisInput.scope.kind === 'active-level' ? (activeLevel?.name ?? '現在階') : '全館'}
         </span>
         {(nativeFloorStorageRecoveryHold().autosave||nativeFloorStorageRecoveryHold().snapshots)&&<span role="alert" className="autosave-status error">床置参考データの復元保留。元データを保全し、該当保存・モデル削除を停止中。{nativeFloorStorageRecoveryHold().autosave?'表示中の初期図面は復元結果ではありません。':''}</span>}
+        {(nativeStorageConflictHold().autosave||nativeStorageConflictHold().snapshots)&&<span role="alert" className="autosave-status error">別の画面で保存内容が変わりました。上書きを停止中です。現在の図面をJSONとして保存し、再読み込みしてください。</span>}
         <span className={`autosave-status${autosaveStatus === 'quota' || autosaveStatus === 'unavailable' ? ' error' : ' dim'}`}>{autosaveStatus === 'pending' ? '自動保存: 保存中…' : autosaveStatus === 'saved' ? '自動保存: 保存済み' : autosaveStatus === 'quota' ? '自動保存失敗: 容量不足' : autosaveStatus === 'unavailable' ? '自動保存失敗: ストレージ利用不可' : '自動保存: 待機中'}</span>
         {focusMode && <span className="workspace-state">集中表示</span>}
         {topologyPending && <span className="workspace-state"><span className="status-wide">壁・開口を再構築中…</span><span className="status-compact">再構築中…</span></span>}

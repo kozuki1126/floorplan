@@ -1965,7 +1965,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "ストア・エキスプレス",
     "model": "61-828-52-1",
     "label": "ストア・エキスプレス 61-828-52-1 低型ショーテーブル",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -540.0,
@@ -2059,7 +2059,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "ストア・エキスプレス",
     "model": "61-656-85-1",
     "label": "ストア・エキスプレス 61-656-85-1 A4両面サインスタンド",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -135.0,
@@ -2294,7 +2294,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "友屋",
     "model": "64098-06",
     "label": "友屋 64098-06 レジ袋什器",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -200.0,
@@ -2623,7 +2623,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "タニコー",
     "model": "TRE-WT-120",
     "label": "タニコー TRE-WT-120 BG付き作業台",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -600.0,
@@ -6383,7 +6383,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "ストア・エキスプレス",
     "model": "61-797-72-12",
     "label": "ストア・エキスプレス 61-797-72-12 レジ袋スタンド",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -200.0,
@@ -9431,6 +9431,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "空・静止棚参考。スノコ幅・間隔は一部推定。棚荷重・器具互換・固定・脚調整・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-199-bwg-126n",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BWG-126N",
+    "label": "低位固定脚ガスコンロ台 BGなし",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      600,
+      650,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "6c591482ae3b659dbad8ac8e861af549cab18a48d9f652588434a5db8c69096c",
+        "bytes": 122180,
+        "pack": {
+          "sha256": "31e65e3281d20c514232adece2648d536529a91ac4d008b8721a22c4b8626ab8",
+          "bytes": 66167
+        }
+      },
+      "mid": {
+        "sha256": "0efc27b483a05be3b4e3d6ac6f46b3dc25265453d1f847ca2fecfa11c75e40bb",
+        "bytes": 92156,
+        "pack": {
+          "sha256": "31e65e3281d20c514232adece2648d536529a91ac4d008b8721a22c4b8626ab8",
+          "bytes": 66167
+        }
+      },
+      "far": {
+        "sha256": "6cded2a6068be28cd4313fcdb2a79010f30a503d831c914879179f63dad761f7",
+        "bytes": 77152,
+        "pack": {
+          "sha256": "31e65e3281d20c514232adece2648d536529a91ac4d008b8721a22c4b8626ab8",
+          "bytes": 66167
+        }
+      }
+    },
+    "warning": "低位静止台単体。コンロ本体は含まない。荷重・上置き支持・ガス・熱・排気・衛生・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-200-chxz20rf0022",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "CHXZ20RF0022",
+    "label": "BARSTOOL PLUS ライトグレー",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -227,
+      0,
+      -240.5
+    ],
+    "modeledMaxMm": [
+      227,
+      1005,
+      240.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "987f3c84bcbb2e2c25748c0b7afd8b2065c912b03f66a51b4037b28e78ad6c33",
+        "bytes": 50680,
+        "pack": {
+          "sha256": "31e65e3281d20c514232adece2648d536529a91ac4d008b8721a22c4b8626ab8",
+          "bytes": 66167
+        }
+      },
+      "mid": {
+        "sha256": "38360584de8f4029236cda791a15dd4fa535b6fdf5e64a873056e4c5db2ec37d",
+        "bytes": 36864,
+        "pack": {
+          "sha256": "31e65e3281d20c514232adece2648d536529a91ac4d008b8721a22c4b8626ab8",
+          "bytes": 66167
+        }
+      },
+      "far": {
+        "sha256": "04a7f1914f32f8f898e0332ef8da3cc396a304f16c0f958cd85b4e82ef35058b",
+        "bytes": 26856,
+        "pack": {
+          "sha256": "31e65e3281d20c514232adece2648d536529a91ac4d008b8721a22c4b8626ab8",
+          "bytes": 66167
+        }
+      }
+    },
+    "warning": "空・静止外形参考。着座・荷重・転倒・防炎・布色・価格未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
