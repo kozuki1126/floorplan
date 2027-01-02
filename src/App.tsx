@@ -26,6 +26,8 @@ import { useValidation } from './lib/useValidation';
 import { analyzeDesign, scopeAnalysisInput } from './lib/analysis';
 import { clamp, pointInPolygon, projectFootprintRegions, shellArea, shellPolygon, zoneArea, zonePolygon } from './lib/geometry';
 import { deleteAssetBlob, putAssetBlob } from './lib/assetStore';
+import {NATIVE_REFERENCE_CATALOG} from './lib/nativeCatalogData';
+import {validateCatalogAwareImport} from './lib/nativeCatalogRelease';
 import {
   assignModelAssetToFixture,
   collectFixtureTypeReferences,
@@ -1635,10 +1637,14 @@ export default function App() {
       if (selectedLockedFixture) {
         throw new Error('選択中の什器はロック中です。ロックを解除してから割り当ててください');
       }
+      // Exact released reference GLBs may be viewed/downloaded, not silently converted into ordinary placement.
       const storageKey = uid('blob');
-      const mimeType = await validateAndStoreAssetFile(file, role, storageKey, putAssetBlob, {
+      const mimeType = await validateCatalogAwareImport(file,role,NATIVE_REFERENCE_CATALOG,async bytes=>{
+        if(!globalThis.crypto?.subtle)throw Error('公開用モデルの照合に対応していない環境です');
+        return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+      },()=>validateAndStoreAssetFile(file, role, storageKey, putAssetBlob, {
         signal: importAbortController.signal,
-      });
+      }));
       let adopted = false;
       try {
         if (!appMountedRef.current) throw new Error('画面が閉じられたため読み込みを中止しました');
