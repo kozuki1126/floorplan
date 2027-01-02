@@ -12815,6 +12815,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "776×473×790、後設置20別、閉二枚スライド、5L収納枠代理、97L/-20℃は資料条件。実バット/商品なし、冷却/通風/動作/電気/据付・価格未確認。"
+  },
+  {
+    "id": "native-271-ms-15s",
+    "revision": "1",
+    "manufacturer": "愛工舎製作所",
+    "model": "MS-15S",
+    "label": "卓上ミキサー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -246.5,
+      0,
+      -327.5
+    ],
+    "modeledMaxMm": [
+      246.5,
+      874,
+      327.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "40408b88796cf455fa8d00cd2f961241befcce1161293cf808e5c8bba6890008",
+        "bytes": 374580,
+        "pack": {
+          "sha256": "c07b413b1b4929e503ba56c6cfedefb241b24032e3b34c1e19680731800cdef8",
+          "bytes": 169750
+        }
+      },
+      "mid": {
+        "sha256": "55d2d2d72f96aa2b96f225f79e4a53164657b52790a50b16eadc5585c3b203ae",
+        "bytes": 184548,
+        "pack": {
+          "sha256": "c07b413b1b4929e503ba56c6cfedefb241b24032e3b34c1e19680731800cdef8",
+          "bytes": 169750
+        }
+      },
+      "far": {
+        "sha256": "c4aeac3da37b713ce47d729fc20b458657cfa6615cc6a58e3003c885960db830",
+        "bytes": 106428,
+        "pack": {
+          "sha256": "c07b413b1b4929e503ba56c6cfedefb241b24032e3b34c1e19680731800cdef8",
+          "bytes": 169750
+        }
+      }
+    },
+    "warning": "493×655×874、ボウル12L満容量、80kg空OFF。卓上のみ床置/自動支持不可、別売架台/撹拌具/原料なし。混合能力/支持/清掃/安全・電気・価格未確認。"
+  },
+  {
+    "id": "native-272-yamato-f-1",
+    "revision": "1",
+    "manufacturer": "大和プラスチック",
+    "model": "F-1",
+    "label": "花桶 黒",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -90,
+      0,
+      -90
+    ],
+    "modeledMaxMm": [
+      90,
+      280,
+      90
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "01955286cf1d76ddc7d6e7f6b8ade46b4cd8040fbb3ab674633d8ce0813e4a1f",
+        "bytes": 31128,
+        "pack": {
+          "sha256": "c07b413b1b4929e503ba56c6cfedefb241b24032e3b34c1e19680731800cdef8",
+          "bytes": 169750
+        }
+      },
+      "mid": {
+        "sha256": "90a5c02df4cef5c3c80d437809080771cc39969156cfe85ba3fd687ae0fafccc",
+        "bytes": 11540,
+        "pack": {
+          "sha256": "c07b413b1b4929e503ba56c6cfedefb241b24032e3b34c1e19680731800cdef8",
+          "bytes": 169750
+        }
+      },
+      "far": {
+        "sha256": "b11ff40f931571054e9ea32853601c253473c391c1418dcc671f808ca7aad8ea",
+        "bytes": 5200,
+        "pack": {
+          "sha256": "c07b413b1b4929e503ba56c6cfedefb241b24032e3b34c1e19680731800cdef8",
+          "bytes": 169750
+        }
+      }
+    },
+    "warning": "JAN4903266691196、φ180×H280（内高275）、空、4Lはメーカー公称、SE21等自動支持/床置不可。容量/水密/荷重/花台適合・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
