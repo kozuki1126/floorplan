@@ -12063,6 +12063,100 @@ const rows:readonly CatalogEntry[]=[
     }
   },
   "warning": "262×566×628、投入φ79、短い注出口FL270、空OFF。卓上のみ床置/自動支持不可。別注出口・刃・果実・配線なし。支持・清掃・安全・排液・価格未確認。"
-}
+},
+  {
+    "id": "native-255-p-200",
+    "revision": "1",
+    "manufacturer": "富士インパルス",
+    "model": "P-200",
+    "label": "卓上ポリシーラー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -36,
+      0,
+      -155
+    ],
+    "modeledMaxMm": [
+      36,
+      180,
+      155
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a88dedfa5e90fe102564897faa9709445c03963c79c67a478b5eb346448d374f",
+        "bytes": 45076,
+        "pack": {
+          "sha256": "aee892eebff53055f9feef0290abbf1c2e84abe8c407bd97762f7a5a4ac29dff",
+          "bytes": 315217
+        }
+      },
+      "mid": {
+        "sha256": "7988794aa9b041ae3c557a03ac00c43dbeb0ac5513d8a78951e8c1f060aae27e",
+        "bytes": 37196,
+        "pack": {
+          "sha256": "aee892eebff53055f9feef0290abbf1c2e84abe8c407bd97762f7a5a4ac29dff",
+          "bytes": 315217
+        }
+      },
+      "far": {
+        "sha256": "2ca8c9bc1e1d03ed2d6456287b966f43555c4f25c45deab7662dcbef23987d7e",
+        "bytes": 28968,
+        "pack": {
+          "sha256": "aee892eebff53055f9feef0290abbf1c2e84abe8c407bd97762f7a5a4ac29dff",
+          "bytes": 315217
+        }
+      }
+    },
+    "warning": "72×310×180、静止開姿勢、シール200×2。卓上のみ床置/自動支持不可、電源線/操作機構未再現。加熱・圧着・電気・支持・価格未確認。"
+  },
+  {
+    "id": "native-256-ct-1005c",
+    "revision": "1",
+    "manufacturer": "FMI",
+    "model": "CT-1005C",
+    "label": "カフェトロン アイスコーヒー抽出機",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -230,
+      0,
+      -282.5
+    ],
+    "modeledMaxMm": [
+      230,
+      765,
+      282.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d722861dc3fcde7a989fba308225c45211680780a6b3bb0907ca0a76cae117bc",
+        "bytes": 852040,
+        "pack": {
+          "sha256": "aee892eebff53055f9feef0290abbf1c2e84abe8c407bd97762f7a5a4ac29dff",
+          "bytes": 315217
+        }
+      },
+      "mid": {
+        "sha256": "29c47aeaf34a194301bd03e0bd2652f1a2cb609d3b9d1f067e1a9dc11e536fae",
+        "bytes": 807548,
+        "pack": {
+          "sha256": "aee892eebff53055f9feef0290abbf1c2e84abe8c407bd97762f7a5a4ac29dff",
+          "bytes": 315217
+        }
+      },
+      "far": {
+        "sha256": "7be731c12b031845cd25674a3516bbe3c9cd8e0e3730cf6f086eabcfd88069a9",
+        "bytes": 779848,
+        "pack": {
+          "sha256": "aee892eebff53055f9feef0290abbf1c2e84abe8c407bd97762f7a5a4ac29dff",
+          "bytes": 315217
+        }
+      }
+    },
+    "warning": "460×565×765、閉OFF、トレイFL83/開口185、開ファンネルH920別。卓上のみ床置/自動支持不可。通風代理、200V・給水/排水・支持/放熱/衛生・価格未確認。"
+  }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);

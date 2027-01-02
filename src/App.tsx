@@ -45,6 +45,7 @@ import {
 import { validateAndStoreAssetFile } from './lib/assetValidation';
 import { applyFixturePatch, detachChildren, fixturePlacementMode, isSupportFixture, isSurfacePlaceable, placeFixtureOnSupport } from './lib/fixturePlacement';
 import { findFreeFixturePlacement } from './lib/fixtureAutoPlacement';
+import {placeOpeningOnWall} from './lib/openingGeometry2D';
 import { normalizeLevelPatch, selectionLevelId, type LevelEntityCollections } from './lib/levels';
 import {
   resolveValidationFocus,
@@ -452,6 +453,63 @@ export function planOpeningPropertyEdit(walls:Wall[],openings:Opening[],id:strin
  return {openings:openings.map(o=>o===old?next:o)};
 }
 
+/** Addition/duplication uses the old requested center when valid. Otherwise
+ * return a same-wall proposal for explicit confirmation, never a hidden clamp.
+ * Reserve both authored and visually clipped peer intervals. */
+export function planNewHostedOpening(walls:Wall[],openings:Opening[],requested:Opening,levelId:string,duplicateSourceId?:string):
+ {kind:'exact'|'proposal'; opening:Opening;touching?:boolean}|{kind:'hold';reason:'host'|'dimensions'|'space'} {
+ const eps=1e-7;
+ const hosts=walls.filter(w=>w.id===requested.hostWallId);
+ const host=hosts.length===1?hosts[0]:undefined;
+ if(!host||host.levelId!==levelId||host.locked||!requested.id||openings.some(o=>o.id===requested.id))return {kind:'hold',reason:'host'};
+ if(duplicateSourceId){
+  const sources=openings.filter(o=>o.id===duplicateSourceId);
+  if(sources.length!==1||sources[0].locked||sources[0].hostWallId!==host.id)return {kind:'hold',reason:'host'};
+ }
+ const validNumbers=(o:Opening)=>[o.offset,o.width,o.height,o.sillHeight].every(Number.isFinite)&&o.width>eps&&o.height>eps;
+ const L=Math.hypot(host.end.x-host.start.x,host.end.y-host.start.y);
+ const low=requested.sillHeight,high=low+requested.height;
+ if(!validNumbers(requested)||!Number.isFinite(L)||L<=eps||!Number.isFinite(host.height)||!Number.isFinite(high)
+  ||requested.width>L+eps||low<-eps||high>host.height+eps||host.height<=eps)return {kind:'hold',reason:'dimensions'};
+ const occupied:Array<[number,number]>=[];
+ const peers=openings.filter(o=>o.hostWallId===host.id);
+ const reserve=(a:number,b:number)=>{const from=Math.max(0,a),to=Math.min(L,b);if(to-from>eps)occupied.push([from,to]);};
+ for(const other of peers){
+  if(!other.id||openings.filter(o=>o.id===other.id).length!==1)return {kind:'hold',reason:'host'};
+  const a=other.offset-other.width/2,b=other.offset+other.width/2,top=other.sillHeight+other.height;
+  if(!validNumbers(other)||![a,b,top].every(Number.isFinite))return {kind:'hold',reason:'dimensions'};
+  // An invalid vertical peer is conservatively reserved at all heights,
+  // rather than inferring an unverified rendered vertical aperture.
+  const knownVertical=other.sillHeight>=-eps&&top<=host.height+eps;
+  if(knownVertical&&Math.min(high,top)-Math.max(low,other.sillHeight)<=eps)continue;
+  reserve(a,b);
+  const placed=placeOpeningOnWall(host,other);
+  if(!placed)return {kind:'hold',reason:'dimensions'};
+  reserve(placed.startOffsetM,placed.endOffsetM);
+ }
+ const half=requested.width/2;
+ const fits=(offset:number)=>{
+  const a=offset-half,b=offset+half;
+  return Number.isFinite(offset)&&a>=-eps&&b<=L+eps&&occupied.every(([x,y])=>Math.min(b,y)-Math.max(a,x)<=eps);
+ };
+ if(fits(requested.offset))return {kind:'exact',opening:requested};
+ const sorted=occupied.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const gaps:Array<[number,number]>=[];
+ let end=0;
+ for(const [a,b] of sorted){if(a-end>eps)gaps.push([end,a]);end=Math.max(end,b);}
+ if(L-end>eps)gaps.push([end,L]);
+ const candidates=gaps.flatMap(([a,b])=>{
+  const min=a+half,max=b-half;
+  if(min>max+eps)return [];
+  const center=Math.max(min,Math.min(max,requested.offset));
+  return fits(center)?[center]:[];
+ }).sort((a,b)=>{const delta=Math.abs(a-requested.offset)-Math.abs(b-requested.offset);return Math.abs(delta)>eps?delta:a-b;});
+ if(!candidates.length)return {kind:'hold',reason:'space'};
+ const offset=candidates[0],from=offset-half,to=offset+half;
+ const touching=Math.abs(from)<=eps||Math.abs(to-L)<=eps||occupied.some(([a,b])=>Math.abs(from-b)<=eps||Math.abs(to-a)<=eps);
+ return {kind:'proposal',opening:{...requested,offset},touching};
+}
+
 /** Keeps WebGL alive only for a visible 3D workspace or an in-flight export. */
 export function deriveThreePreviewMountPolicy(viewMode: ViewMode, pendingExports: number): ThreePreviewMountPolicy {
   const visible = viewMode !== 'plan';
@@ -711,6 +769,7 @@ export default function App() {
   const nativeFloorPreviousSelection=useRef(selection);
   if(nativeFloorPreviousSelection.current!==selection){nativeFloorPreviousSelection.current=selection;nativeFloorSelectionEpoch.current+=1;}
   const nativeFloorBusyRef=useRef(false);
+  const openingInsertBusyRef=useRef(false);
   const nativeFloorTopologyRef=useRef(topologyPending);nativeFloorTopologyRef.current=topologyPending;
   const presentRef = useRef(history.present);
   presentRef.current = history.present;
@@ -1785,6 +1844,47 @@ export default function App() {
     setSelection({ type: 'wall', id: wall.id });
   }, [activeLevelId, activeLevelIsLocked, commit]);
 
+  const commitNewHostedOpening=useCallback(async(requested:Opening,levelId:string,duplicateSourceId?:string)=>{
+    if(openingInsertBusyRef.current||activeLevelIsLocked())return;
+    openingInsertBusyRef.current=true;
+    try{
+      const h=nativeFloorHistoryRef.current,current=h.present;
+      const levelEpoch=levelSelectionGenerationRef.current,modeEpoch=interactionModeTransitionGenerationRef.current,selectionEpoch=nativeFloorSelectionEpoch.current;
+      const live=()=>appMountedRef.current&&nativeFloorHistoryRef.current===h&&presentRef.current===current
+        && activeLevelIdRef.current===levelId&&levelSelectionGenerationRef.current===levelEpoch
+        && interactionModeRef.current!=='viewing'&&interactionModeTransitionGenerationRef.current===modeEpoch
+        && nativeFloorSelectionEpoch.current===selectionEpoch&&!nativeFloorTopologyRef.current&&!gestureBaseRef.current
+        && !current.levels.some(l=>l.id===levelId&&l.locked);
+      const title=duplicateSourceId?'開口の複製を保留しました':'開口の追加を保留しました';
+      if(!live())return;
+      const planned=planNewHostedOpening(current.walls,current.openings,requested,levelId,duplicateSourceId);
+      if(planned.kind==='hold'){
+        await showAlert({title,message:planned.reason==='space'?'この壁には指定寸法の開口を重なりなく配置できる空きがありません。':planned.reason==='host'?'ホスト壁・開口の参照先またはロックを確認してください。':'ホスト壁・開口の寸法を確認してください。',impact:'元の図面と選択を保持しています。',recovery:'対象壁の空き・寸法・ロックを確認してください。',tone:'warning'});
+        return;
+      }
+      const approved=planned.opening;
+      if(planned.kind==='proposal'){
+        const mm=(m:number)=>((m*1000).toFixed(3).replace(/\.?0+$/,''));
+        if(!await showConfirm({title:'別の位置に開口を配置しますか？',
+          message:'元の位置では同一壁の範囲または既存開口と競合します。',detail:'壁始点から中心：'+mm(requested.offset)+' → '+mm(approved.offset)+' mm。幅 '+mm(approved.width)+' mm、その他の寸法は変更しません（表示は0.001mm丸め）。',
+          impact:planned.touching?'提案の開口端は既存開口端または壁端に接します。既存開口は変更しません。取付・施工に必要な離隔は未確認です。':'既存開口は変更しません。取付・施工に必要な離隔は未確認です。',recovery:'取消で元の図面に戻り、確定後はUndoで取り消せます。',confirmLabel:'提案位置に配置',tone:'warning'}))return;
+      }
+      flushSync(()=>{});
+      if(!live()){
+        if(appMountedRef.current)await showAlert({title,message:'確認中に図面・階または選択状態が変わりました。再度操作してください。',impact:'開口は追加していません。',tone:'warning'});
+        return;
+      }
+      const checked=planNewHostedOpening(current.walls,current.openings,approved,levelId,duplicateSourceId);
+      if(checked.kind!=='exact'){await showAlert({title,message:'提案位置を再確認できませんでした。',impact:'開口は追加していません。',tone:'warning'});return;}
+      flushSync(()=>{void commit({openings:[...current.openings,approved]});});
+      if(!nativeFloorHistoryRef.current.present.openings.some(o=>o===approved)){
+        if(appMountedRef.current)await showAlert({title,message:'図面へ反映できませんでした。',impact:'選択は変更していません。',tone:'warning'});
+        return;
+      }
+      setSelection({type:'opening',id:approved.id});
+    }finally{openingInsertBusyRef.current=false;}
+  },[activeLevelIsLocked,commit,showAlert,showConfirm]);
+
   const handleAddOpening = useCallback(async (kind: OpeningKind) => {
     if (activeLevelIsLocked()) return;
     const current = presentRef.current;
@@ -1810,9 +1910,8 @@ export default function App() {
       return;
     }
     const opening = createOpening(host, kind);
-    await commit({ openings: [...current.openings, opening] });
-    setSelection({ type: 'opening', id: opening.id });
-  }, [activeLevelId, activeLevelIsLocked, commit, selection, showAlert]);
+    await commitNewHostedOpening(opening,activeLevelId);
+  }, [activeLevelId, activeLevelIsLocked, commitNewHostedOpening, selection, showAlert]);
 
   const handleAddCeiling = useCallback(() => {
     if (activeLevelIsLocked()) return;
@@ -2065,8 +2164,7 @@ export default function App() {
       const source = current.openings.find((opening) => opening.id === selection.id && activeHosts.has(opening.hostWallId));
       if (!source) return;
       const copy: Opening = { ...source, id: uid('opening'), name: `${source.name}のコピー`, offset: source.offset + source.width + 0.2, locked: false };
-      commit({ openings: [...current.openings, copy] });
-      setSelection({ type: 'opening', id: copy.id });
+      void commitNewHostedOpening(copy,resolvedActiveLevelId,source.id);
     } else if (selection?.type === 'ceiling') {
       const source = current.ceilings.find((ceiling) => ceiling.id === selection.id && ceiling.levelId === resolvedActiveLevelId);
       if (!source) return;
@@ -2074,7 +2172,7 @@ export default function App() {
       commit({ ceilings: [...current.ceilings, copy] });
       setSelection({ type: 'ceiling', id: copy.id });
     }
-  }, [activeLevelId, activeLevelIsLocked, commit, resolvedActiveLevelId, selection, settleNewFixture]);
+  }, [activeLevelId, activeLevelIsLocked, commit, commitNewHostedOpening, resolvedActiveLevelId, selection, settleNewFixture]);
 
   const handleDelete = useCallback(() => {
     if (activeLevelIsLocked()) return;
