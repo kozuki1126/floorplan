@@ -5,6 +5,7 @@ interface LengthInputProps {
   value: number;
   onCommit: (value: number) => void;
   min?: number;
+  rejectBelowMin?: boolean;
   title?: string;
 }
 type LengthEditSession = {
@@ -18,9 +19,10 @@ function freshSession(value: number, active = false): LengthEditSession {
   return { baseValue: value, text: formatLengthInput(value), active, composing: false, cancelBlur: false };
 }
 
-export function LengthInput({ value, onCommit, min, title = 'm・cm・mmと四則演算に対応' }: LengthInputProps) {
+export function LengthInput({ value, onCommit, min, rejectBelowMin = false, title = 'm・cm・mmと四則演算に対応' }: LengthInputProps) {
   const [text, setText] = useState(() => formatLengthInput(value));
-  const [invalid, setInvalid] = useState(false);
+  const [error, setError] = useState<'format' | 'minimum' | null>(null);
+  const invalid = error !== null;
   const session = useRef(freshSession(value));
   const errorId = useId();
   // A parent update supersedes the current draft. Never apply a draft against
@@ -28,7 +30,7 @@ export function LengthInput({ value, onCommit, min, title = 'm・cm・mmと四�
   useEffect(() => {
     session.current = freshSession(value, session.current.active);
     setText(session.current.text);
-    setInvalid(false);
+    setError(null);
   }, [value]);
   const reset = () => {
     session.current = freshSession(value);
@@ -37,7 +39,7 @@ export function LengthInput({ value, onCommit, min, title = 'm・cm・mmと四�
   const change = (next: string) => {
     if (!session.current.active) return;
     session.current.text = next;
-    setInvalid(false);
+    setError(null);
     setText(next);
   };
   const commit = () => {
@@ -56,16 +58,22 @@ export function LengthInput({ value, onCommit, min, title = 'm・cm・mmと四�
     if (unchanged) return;
     const parsed = parseLengthExpression(proposedText);
     if (parsed === null) {
-      setInvalid(true);
+      setError('format');
       return;
     }
-    setInvalid(false);
-    const next = min === undefined ? parsed : Math.max(min, parsed);
+    if (rejectBelowMin && min !== undefined && parsed < min) {
+      setError('minimum');
+      return;
+    }
+    setError(null);
+    const next = min === undefined || rejectBelowMin ? parsed : Math.max(min, parsed);
     if (next !== value) onCommit(next);
   };
 
-  return <>
-    <input
+  const errorMessage = error === 'minimum'
+    ? `${(min ?? 0) * 1000}mm以上。元の値を保持しました。`
+    : '長さの入力形式が正しくありません。元の値へ戻しました。';
+  const input = <input
       className={invalid ? 'invalid' : undefined}
       value={text}
       title={title}
@@ -92,12 +100,21 @@ export function LengthInput({ value, onCommit, min, title = 'm・cm・mmと四�
         } else if (event.key === 'Escape') {
           event.preventDefault();
           session.current.cancelBlur = true;
-          setInvalid(false);
+          setError(null);
           setText(formatLengthInput(value));
           event.currentTarget.blur();
         }
       }}
-    />
-    {invalid && <span id={errorId} className="sr-only" role="alert">長さの入力形式が正しくありません。元の値へ戻しました。</span>}
+    />;
+  // Opening fields opt into a visible minimum-error receipt instead of
+  // silently replacing the typed value with a different valid dimension.
+  // Keep the wrapper mounted across error changes so retry focus is stable.
+  if (rejectBelowMin) return <span style={{ display: 'flex', flexDirection: 'column', flex: '1 1 0', minWidth: 0 }}>
+    {input}
+    {invalid && <span id={errorId} role="alert" style={{ fontSize: 11, lineHeight: 1.3, color: 'var(--danger)', overflowWrap: 'anywhere' }}>{errorMessage}</span>}
+  </span>;
+  return <>
+    {input}
+    {invalid && <span id={errorId} className="sr-only" role="alert">{errorMessage}</span>}
   </>;
 }

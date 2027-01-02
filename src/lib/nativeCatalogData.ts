@@ -12533,6 +12533,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称600×600×440、突起込参考D613、空OFF、羽釜/木蓋別売なし。卓上のみ床置/自動支持不可。燃焼機構なし、配管・ガス接続・台支持/施工・価格未確認。"
+  },
+  {
+    "id": "native-265-ja-r750",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "JA-R750",
+    "label": "円形販売棚台",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -375,
+      0,
+      -375
+    ],
+    "modeledMaxMm": [
+      375,
+      650,
+      375
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c984502e29f46096b1b6ad7e505833da8febc82583ffff3d4ac77ed156f51175",
+        "bytes": 135640,
+        "pack": {
+          "sha256": "0d7aeed95873b69952ddfb342aaa338fb44a62c2de7327667ac5507e981ed61b",
+          "bytes": 89952
+        }
+      },
+      "mid": {
+        "sha256": "ec9d069fc2344bf189d29f750177c25e8d86e21e8bfe4a06aa77a46e8312b2bd",
+        "bytes": 96732,
+        "pack": {
+          "sha256": "0d7aeed95873b69952ddfb342aaa338fb44a62c2de7327667ac5507e981ed61b",
+          "bytes": 89952
+        }
+      },
+      "far": {
+        "sha256": "4ba5e96907bab52e261fd2571b6a40ad71b42bdf893e75f0aa57b19cd5bc4ce0",
+        "bytes": 34440,
+        "pack": {
+          "sha256": "0d7aeed95873b69952ddfb342aaa338fb44a62c2de7327667ac5507e981ed61b",
+          "bytes": 89952
+        }
+      }
+    },
+    "warning": "φ750×H650、陳列深100・FL550、空静止キャスター付。板目地/底材/車輪代理、荷重・移動・清掃・価格未確認。"
+  },
+  {
+    "id": "native-266-cv-150b",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション",
+    "model": "CV-150B",
+    "label": "バーチカルフードカッター",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -115,
+      0,
+      -136
+    ],
+    "modeledMaxMm": [
+      115,
+      380,
+      136
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "35003b032d2199de971f60f696f032f0b2500a4e74fde6ce24da6204a18c08f9",
+        "bytes": 84264,
+        "pack": {
+          "sha256": "0d7aeed95873b69952ddfb342aaa338fb44a62c2de7327667ac5507e981ed61b",
+          "bytes": 89952
+        }
+      },
+      "mid": {
+        "sha256": "1a30f54d40eb567ff402ad7c1ff7a8348a9eb452dbd159b5050c0b17d944da10",
+        "bytes": 56648,
+        "pack": {
+          "sha256": "0d7aeed95873b69952ddfb342aaa338fb44a62c2de7327667ac5507e981ed61b",
+          "bytes": 89952
+        }
+      },
+      "far": {
+        "sha256": "4d4dd60f8648a9d2b18aefa880e1b84a2c751b8695f078c0edb509bbc762aa50",
+        "bytes": 38292,
+        "pack": {
+          "sha256": "0d7aeed95873b69952ddfb342aaa338fb44a62c2de7327667ac5507e981ed61b",
+          "bytes": 89952
+        }
+      }
+    },
+    "warning": "230×272×380、投入口φ100/カバーφ160、V2内面代理。卓上のみ床置/自動支持不可、空OFF、刃/食品/コードなし。処理/清掃/電気/支持・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);

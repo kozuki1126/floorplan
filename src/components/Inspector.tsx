@@ -356,7 +356,7 @@ export function Inspector({
           <div className="field-grid">
             {([['壁始点から', 'offset'], ['幅', 'width'], ['高さ', 'height'], ['下端', 'sillHeight']] as const).map(([label, key]) => (
               <label className="field" key={key}><span>{label}</span><div className="field-input">
-                <LengthInput key={JSON.stringify(['opening',openingHostWall?.levelId??'',opening.hostWallId,opening.id,key])} value={opening[key]} min={key === 'sillHeight' ? 0 : 0.01} onCommit={(value) => onUpdateOpening(opening.id, { [key]: value })} /><span className="unit">m</span>
+                <LengthInput key={JSON.stringify(['opening',openingHostWall?.levelId??'',opening.hostWallId,opening.id,key])} value={opening[key]} min={key === 'sillHeight' ? 0 : 0.01} rejectBelowMin onCommit={(value) => onUpdateOpening(opening.id, { [key]: value })} /><span className="unit">m</span>
               </div></label>
             ))}
           </div>
