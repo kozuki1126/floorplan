@@ -11781,6 +11781,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "700×850×1270、空6バット（付属参考・別在庫なし）、停止閉、R500前二重ガラス参考。冷却・庫温・光学・排熱・電源・清掃・据付・価格未確認。"
+  },
+  {
+    "id": "native-249-rfsgd-1275",
+    "revision": "1",
+    "manufacturer": "アール・エフ・ヤマカワ",
+    "model": "RFSGD-1275",
+    "label": "乾式作業台 W1200",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -375
+    ],
+    "modeledMaxMm": [
+      600,
+      740,
+      375
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "866a6bd829a4a01635cd6f2e3424ee06b55ebab2b539a6925d3ad74a84959b91",
+        "bytes": 44056,
+        "pack": {
+          "sha256": "d9b674e8b34399decb3905dbaa188bc27f6bec7f19221a4a9c008bf33b767477",
+          "bytes": 82748
+        }
+      },
+      "mid": {
+        "sha256": "b4b5e72b160c015c0e0713f06119ff5a6e8040afa7c9e4ad1703242c496643e3",
+        "bytes": 28124,
+        "pack": {
+          "sha256": "d9b674e8b34399decb3905dbaa188bc27f6bec7f19221a4a9c008bf33b767477",
+          "bytes": 82748
+        }
+      },
+      "far": {
+        "sha256": "c4728b243461dd852d6eade953f7c231974745ce82f4899fb776844e1ffde7d4",
+        "bytes": 22248,
+        "pack": {
+          "sha256": "d9b674e8b34399decb3905dbaa188bc27f6bec7f19221a4a9c008bf33b767477",
+          "bytes": 82748
+        }
+      }
+    },
+    "warning": "空乾式作業台1200×750×740、T25・4脚40角・H型補強、別売棚なし。荷重・組立・湿潤/熱作業・据付・価格未確認。"
+  },
+  {
+    "id": "native-250-mof-20b",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MOF-20B",
+    "label": "油ろ過機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -165,
+      0,
+      -297.5
+    ],
+    "modeledMaxMm": [
+      165,
+      315,
+      297.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "149c1cbee13306555d57db249095eead3f5fd80baf9079f579be486c3c69f200",
+        "bytes": 286884,
+        "pack": {
+          "sha256": "d9b674e8b34399decb3905dbaa188bc27f6bec7f19221a4a9c008bf33b767477",
+          "bytes": 82748
+        }
+      },
+      "mid": {
+        "sha256": "3479e64916d585886adb747bc89c85bd62428fbc580fb949e971ed48efc71172",
+        "bytes": 165020,
+        "pack": {
+          "sha256": "d9b674e8b34399decb3905dbaa188bc27f6bec7f19221a4a9c008bf33b767477",
+          "bytes": 82748
+        }
+      },
+      "far": {
+        "sha256": "523abeab2b85526aaf6916c1a19be664bdec11dfb842a890da0c25d2f52f8d98",
+        "bytes": 111772,
+        "pack": {
+          "sha256": "d9b674e8b34399decb3905dbaa188bc27f6bec7f19221a4a9c008bf33b767477",
+          "bytes": 82748
+        }
+      }
+    },
+    "warning": "公称330×550×315、カプラ含D595、20L、空OFF・ホース未接続。内部ろ過代理/カプラ形状推定。キャスター付固定床自動配置不可、熱/性能/支持/衛生/電源・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
