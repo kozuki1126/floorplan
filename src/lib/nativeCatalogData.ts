@@ -2153,7 +2153,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "テラモト",
     "model": "SU-660-510-7",
     "label": "テラモト SU-660-510-7 ベルトパーテーション",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -180.0,
@@ -3422,7 +3422,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "マルゼン",
     "model": "BDW-096",
     "label": "マルゼン BDW-096 ダストテーブル",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -450.0,
@@ -6947,7 +6947,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "三洋スーパースタンド",
     "model": "CVP-B90",
     "label": "三洋スーパースタンド CVP-B90 CVSポイント台",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -462.5,
@@ -7276,7 +7276,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "三洋スーパースタンド",
     "model": "AOL1844-4",
     "label": "三洋スーパースタンド AOL1844-4 軽量ボルト式バックヤードラック",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -600.0,
@@ -9619,6 +9619,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "天板FL800・BG含H950の静止参考。排水勾配・穴径一部推定。ホース・配管施工・衛生・荷重・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-203-rfpsh-1240dm-bl",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFPSH-1240DM-BL",
+    "label": "プラン棚付きサイドハイテーブル",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -200
+    ],
+    "modeledMaxMm": [
+      600,
+      1085,
+      200
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "88fe1ab628b666c3446a74e3e09444affdbfd31c5b345af1e5b5a360b6c6e3ee",
+        "bytes": 20500,
+        "pack": {
+          "sha256": "e91ea6264314501c40ac813bc802074e8032c5ae7662a133168992849c99e31e",
+          "bytes": 47723
+        }
+      },
+      "mid": {
+        "sha256": "1e9e778cdffb5e83fa230d36b532c266b98423f862fb70b175c0432ece8fa733",
+        "bytes": 18088,
+        "pack": {
+          "sha256": "e91ea6264314501c40ac813bc802074e8032c5ae7662a133168992849c99e31e",
+          "bytes": 47723
+        }
+      },
+      "far": {
+        "sha256": "3f72f28b420e8f8dec304d37ca40221ca299219757cfbbca54870896a4a910ce",
+        "bytes": 15688,
+        "pack": {
+          "sha256": "e91ea6264314501c40ac813bc802074e8032c5ae7662a133168992849c99e31e",
+          "bytes": 47723
+        }
+      }
+    },
+    "warning": "固定棚・右フック付き静止外形参考。荷重・固定・フック安全・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-204-bwc-60",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BWC-60",
+    "label": "五角形コーナー作業台 スノコ板付き",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -425,
+      0,
+      -425
+    ],
+    "modeledMaxMm": [
+      425,
+      950,
+      425
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "1a356aff33c8fa29d41ee160b9f30ed6a99ea67824d00b8ba00bbb477cd9e99a",
+        "bytes": 109724,
+        "pack": {
+          "sha256": "e91ea6264314501c40ac813bc802074e8032c5ae7662a133168992849c99e31e",
+          "bytes": 47723
+        }
+      },
+      "mid": {
+        "sha256": "110817c2c849957565c3836d54cac00840f056b4aab8050fcaec84df23cf7c4b",
+        "bytes": 72532,
+        "pack": {
+          "sha256": "e91ea6264314501c40ac813bc802074e8032c5ae7662a133168992849c99e31e",
+          "bytes": 47723
+        }
+      },
+      "far": {
+        "sha256": "f2e30e805920846568fa40686a497ce3bb0986e5f0ecb818b1cb503f4c9ace8d",
+        "bytes": 53848,
+        "pack": {
+          "sha256": "e91ea6264314501c40ac813bc802074e8032c5ae7662a133168992849c99e31e",
+          "bytes": 47723
+        }
+      }
+    },
+    "warning": "公称850×600×800mm、BG込み外形850×850×950mm・250mm面取り五角形。矩形寸法による自動配置不可。脚・スノコ穴一部推定、荷重・接続・衛生・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
