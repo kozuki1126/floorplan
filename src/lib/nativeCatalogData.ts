@@ -978,7 +978,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "東芝テック",
     "model": "SS-N1C",
     "label": "東芝テック SS-N1C キャッシュレスセルフレジ",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -517.5,
@@ -1119,7 +1119,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "東芝テック",
     "model": "SS-N1G",
     "label": "東芝テック SS-N1G 現金対応セルフレジ",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -649.0,
@@ -10089,6 +10089,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "卓上型・停止時の公称外形参考、キャリア/巻径等写真推定。床置/自動支持禁止。実型適合・ストローク・熱・安全・電源・衛生・価格未確認。"
+  },
+  {
+    "id": "native-213-rfrct-1575oa",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFRCT-1575OA",
+    "label": "リスタ2本脚カフェテーブル",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -750,
+      0,
+      -375
+    ],
+    "modeledMaxMm": [
+      750,
+      720,
+      375
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "097f05047920f7229b80eca21897ae85f53bb1bbf4ec5c73d4c7d52d713a05c4",
+        "bytes": 66808,
+        "pack": {
+          "sha256": "3f2ae2d6e84e8710a6ef8b1be0142116dca7b02887deb1fd13b852929a260113",
+          "bytes": 109689
+        }
+      },
+      "mid": {
+        "sha256": "84e8c6f11e791879d328ca51fb893e7c0df54a84c5ca95e9269005f6a1a03d30",
+        "bytes": 34852,
+        "pack": {
+          "sha256": "3f2ae2d6e84e8710a6ef8b1be0142116dca7b02887deb1fd13b852929a260113",
+          "bytes": 109689
+        }
+      },
+      "far": {
+        "sha256": "4e3e6dbac46e69689ee562f782940c86fab18ab5f34179c010a6537822494ab0",
+        "bytes": 20516,
+        "pack": {
+          "sha256": "3f2ae2d6e84e8710a6ef8b1be0142116dca7b02887deb1fd13b852929a260113",
+          "bytes": 109689
+        }
+      }
+    },
+    "warning": "丸角天板と2本固定脚の静止外形参考。着席人数・椅子干渉・耐荷重・安定性・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-214-ci-1712at",
+    "revision": "1",
+    "manufacturer": "日世",
+    "model": "CI-1712AT",
+    "label": "卓上ソフトクリームサーバー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -187.5,
+      0,
+      -310.5
+    ],
+    "modeledMaxMm": [
+      187.5,
+      913,
+      310.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c01a051d7263c17c7817d1a2bd04e8ea9066d1650f61c367643311ca2afc1e64",
+        "bytes": 214880,
+        "pack": {
+          "sha256": "3f2ae2d6e84e8710a6ef8b1be0142116dca7b02887deb1fd13b852929a260113",
+          "bytes": 109689
+        }
+      },
+      "mid": {
+        "sha256": "a8b84efa06fe2d40cb4f9729997db119c2731c7989867defc654679a7d739786",
+        "bytes": 161548,
+        "pack": {
+          "sha256": "3f2ae2d6e84e8710a6ef8b1be0142116dca7b02887deb1fd13b852929a260113",
+          "bytes": 109689
+        }
+      },
+      "far": {
+        "sha256": "daafc3ac599c5bd16d0052602abe184f590cc83bd1fd072115be0a3ac20ec2ca",
+        "bytes": 128460,
+        "pack": {
+          "sha256": "3f2ae2d6e84e8710a6ef8b1be0142116dca7b02887deb1fd13b852929a260113",
+          "bytes": 109689
+        }
+      }
+    },
+    "warning": "卓上型・前受皿含む外形375×621×913。閉静止、脚位置・曲管等は一部推定。床置/自動支持禁止。放熱・排水・電源・衛生・支持荷重・実操作・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
