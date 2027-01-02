@@ -14601,6 +14601,147 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "500×500×130、25仕切/排水、空、実グラス・洗浄機適合/積層/支持/耐熱/衛生/価格未確認、床自動配置・自動支持不可。"
+  },
+  {
+    "id": "native-312-tanico-tdw4rc",
+    "revision": "1",
+    "manufacturer": "タニコー",
+    "model": "TDW-4RC",
+    "label": "食器洗浄機専用架台",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      300,
+      495,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "ebeeac4a9481162bba2cb73ca77c7766000a01b07ed5ccb879ac3b5c74ed0e9f",
+        "bytes": 65040,
+        "pack": {
+          "sha256": "097afde000ad3d82245584929d309d20ca9026069981af9c78c7e25d15173ce2",
+          "bytes": 58463
+        }
+      },
+      "mid": {
+        "sha256": "77c84f61149a0f2c06a98d0dcbbc103345ae6fdfd957fbb0fca19c275f3945dd",
+        "bytes": 51624,
+        "pack": {
+          "sha256": "097afde000ad3d82245584929d309d20ca9026069981af9c78c7e25d15173ce2",
+          "bytes": 58463
+        }
+      },
+      "far": {
+        "sha256": "de8d280599b90127594777ab0f8c0cd0a844383cd8e85d51473abf8b19eb2279",
+        "bytes": 44880,
+        "pack": {
+          "sha256": "097afde000ad3d82245584929d309d20ca9026069981af9c78c7e25d15173ce2",
+          "bytes": 58463
+        }
+      }
+    },
+    "warning": "600×600×495、2段空ラック収納、天板・位置決め形状は参考。耐荷重・固定・食器洗浄機/ラック実適合・衛生/価格未確認、床自動配置・自動支持不可。"
+  },
+  {
+    "id": "native-313-tanico-tdwe4c1",
+    "revision": "1",
+    "manufacturer": "タニコー",
+    "model": "TDWE-4C1",
+    "label": "アンダーカウンター食器洗浄機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      300,
+      850,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f04b73498cfb9258b4284e68491838705b987724adac6e8f2da5a1f19571fa7d",
+        "bytes": 53832,
+        "pack": {
+          "sha256": "097afde000ad3d82245584929d309d20ca9026069981af9c78c7e25d15173ce2",
+          "bytes": 58463
+        }
+      },
+      "mid": {
+        "sha256": "6b0d8368fc9a2ca0c39206aae5d91e2ab2e17b6f014d8cb9a8e342ecc1834756",
+        "bytes": 42172,
+        "pack": {
+          "sha256": "097afde000ad3d82245584929d309d20ca9026069981af9c78c7e25d15173ce2",
+          "bytes": 58463
+        }
+      },
+      "far": {
+        "sha256": "1464f661ed9d06024f2c136fd76b8c6b8b6f7afbd28741abc05f7a1ffbeb6e42",
+        "bytes": 36300,
+        "pack": {
+          "sha256": "097afde000ad3d82245584929d309d20ca9026069981af9c78c7e25d15173ce2",
+          "bytes": 58463
+        }
+      }
+    },
+    "warning": "600×600×850、閉停止姿勢、給排水・電源・開扉・専用架台/ラック実適合・衛生/価格未確認、床自動配置・自動支持不可。"
+  },
+  {
+    "id": "native-314-daiwa-lnxa1261cd",
+    "revision": "1",
+    "manufacturer": "大和冷機",
+    "model": "LNXA-1261CD",
+    "label": "4ドア業務用縦型冷蔵庫",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -342.5
+    ],
+    "modeledMaxMm": [
+      600,
+      1905,
+      342.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "fdff7980f42dca1647da309d2abecb159ba85b85dba9f8710220b4fe8a802c86",
+        "bytes": 46504,
+        "pack": {
+          "sha256": "097afde000ad3d82245584929d309d20ca9026069981af9c78c7e25d15173ce2",
+          "bytes": 58463
+        }
+      },
+      "mid": {
+        "sha256": "ef024393961a6a20d1ea5a6e6e01f7db455066df71824815c8077bc902e840ea",
+        "bytes": 38724,
+        "pack": {
+          "sha256": "097afde000ad3d82245584929d309d20ca9026069981af9c78c7e25d15173ce2",
+          "bytes": 58463
+        }
+      },
+      "far": {
+        "sha256": "2c36e8ae522b05cb94dcf2364109c8f3f01688b5e714e18b07f20a444c719bfb",
+        "bytes": 36128,
+        "pack": {
+          "sha256": "097afde000ad3d82245584929d309d20ca9026069981af9c78c7e25d15173ce2",
+          "bytes": 58463
+        }
+      }
+    },
+    "warning": "公称1200×650×1905、取手込参考D685、冷蔵専用846L、閉姿勢・背面詳細代理、開扉・冷却・電源・荷重・施工/衛生/価格未確認、床自動配置不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
