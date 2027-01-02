@@ -16058,6 +16058,147 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称640×655×1432、右操作盤と取手含む閉参考723×735×1469。外部ブースター別、開扉/熱/給排水/電源/洗浄/支持/衛生/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-337-hoshizaki-im25p",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "IM-25P",
+    "label": "小型キューブアイス製氷機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -197.5,
+      0,
+      -225
+    ],
+    "modeledMaxMm": [
+      197.5,
+      770,
+      225
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "090645b17c9eeba6c19f5cf8de38b105d96c6cef0b76040892ce64c4292dc5c8",
+        "bytes": 276696,
+        "pack": {
+          "sha256": "97afe51919d69a9efe51c30284510e3de4d311b5e10fe576fc9b9b62ffa68c3a",
+          "bytes": 120260
+        }
+      },
+      "mid": {
+        "sha256": "0129b009c33bccfab50f74251a78de7ffcff94285dc44f5638d28bdb2415a0fc",
+        "bytes": 182848,
+        "pack": {
+          "sha256": "97afe51919d69a9efe51c30284510e3de4d311b5e10fe576fc9b9b62ffa68c3a",
+          "bytes": 120260
+        }
+      },
+      "far": {
+        "sha256": "6ed309fff3d1dffbd3a5a56e2ce466acaf3737bc3c00b49df8e389448e549058",
+        "bytes": 121500,
+        "pack": {
+          "sha256": "97afe51919d69a9efe51c30284510e3de4d311b5e10fe576fc9b9b62ffa68c3a",
+          "bytes": 120260
+        }
+      }
+    },
+    "warning": "現行IM-25P、公称395×450×770、旧IM-25M-2とは別型式。静止閉状態、開D738参考、給排水/排熱/衛生/電源/製氷/支持/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-338-hoshizaki-hr63bt",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "HR-63BT",
+    "label": "小型縦型冷蔵庫",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -312.5,
+      0,
+      -341.5
+    ],
+    "modeledMaxMm": [
+      312.5,
+      1910,
+      341.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "82c41a7ac2dfc23908b003ac471de0e09887c325aa20373a56e7fbb7eb5e209c",
+        "bytes": 39072,
+        "pack": {
+          "sha256": "97afe51919d69a9efe51c30284510e3de4d311b5e10fe576fc9b9b62ffa68c3a",
+          "bytes": 120260
+        }
+      },
+      "mid": {
+        "sha256": "012eff5d65374c264f96ab750de8f270f0b50f58d2bf23c55e82fff8b98f88eb",
+        "bytes": 33020,
+        "pack": {
+          "sha256": "97afe51919d69a9efe51c30284510e3de4d311b5e10fe576fc9b9b62ffa68c3a",
+          "bytes": 120260
+        }
+      },
+      "far": {
+        "sha256": "0bb54bdd312781eaee4277cf624ac933f354e0119d85dd8ca67cd8be3f2c65d7",
+        "bytes": 31000,
+        "pack": {
+          "sha256": "97afe51919d69a9efe51c30284510e3de4d311b5e10fe576fc9b9b62ffa68c3a",
+          "bytes": 120260
+        }
+      }
+    },
+    "warning": "公称625×650×1910、取手含む静止閉参考D683。冷蔵専用、仕様差/開扉/排熱/給排水/電源/冷却/支持/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-339-hoshizaki-dcm70m",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "DCM-70M",
+    "label": "卓上チップアイス・水ディスペンサー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -175,
+      0,
+      -262.5
+    ],
+    "modeledMaxMm": [
+      175,
+      695,
+      262.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "44860bcd21cfcf29b7f2e4dcefcc19de4820fa566ab8ecb8a65c31c0f6aa323c",
+        "bytes": 110196,
+        "pack": {
+          "sha256": "9a85c4c3eeb4194c16b32eab3a109e36a63df7ae131ba751aea111b53694c549",
+          "bytes": 38857
+        }
+      },
+      "mid": {
+        "sha256": "a4d3edd44a99bc6d791342de712101c4cd4fab2d7fe3582fc1c87864a3483441",
+        "bytes": 88648,
+        "pack": {
+          "sha256": "9a85c4c3eeb4194c16b32eab3a109e36a63df7ae131ba751aea111b53694c549",
+          "bytes": 38857
+        }
+      },
+      "far": {
+        "sha256": "9c9ab4b8aaa3650ca46822079cc73e93cfa2e5b5a710b9209b019285b1adfd4d",
+        "bytes": 75244,
+        "pack": {
+          "sha256": "9a85c4c3eeb4194c16b32eab3a109e36a63df7ae131ba751aea111b53694c549",
+          "bytes": 38857
+        }
+      }
+    },
+    "warning": "公称350×525×695、卓上datum・閉乾燥OFF。給排水/電源/製氷・注水/排熱/衛生/荷重/支持/施工/価格未確認。通常床置き・自動支持不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
