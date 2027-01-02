@@ -12251,6 +12251,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称271×333×358、押し棒装着H382の静止原寸。卓上のみ床置/自動支持不可。刃/食品/コード未制作。清掃・支持・安全・運用・価格未確認。"
+  },
+  {
+    "id": "native-259-rsh-180nl",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "RSH-180NL",
+    "label": "H型対面サッカー台",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -900,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      900,
+      700,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b56a58a27fb8af64df4ac8ac6ecefd177b6ef3cbae4c9c359d2b008e450d4d1f",
+        "bytes": 39948,
+        "pack": {
+          "sha256": "fbd6496a62b1e332f1f118bb0c2bae698fb673d850d93d89d0883abdd9e5baae",
+          "bytes": 76303
+        }
+      },
+      "mid": {
+        "sha256": "052e1275a4d4abfd4dbff154faff852ea0c50b31e5668eec4d4d127b5d3762a4",
+        "bytes": 25896,
+        "pack": {
+          "sha256": "fbd6496a62b1e332f1f118bb0c2bae698fb673d850d93d89d0883abdd9e5baae",
+          "bytes": 76303
+        }
+      },
+      "far": {
+        "sha256": "f784c972a436f448a94e2a8934e683f02d0ac96f556dd69a3a7d3dc38f0c77e6",
+        "bytes": 19728,
+        "pack": {
+          "sha256": "fbd6496a62b1e332f1f118bb0c2bae698fb673d850d93d89d0883abdd9e5baae",
+          "bytes": 76303
+        }
+      }
+    },
+    "warning": "1800×600×700、基部1760×410、H型固定空静止参考。別売ゴミ箱/椅子なし。板厚/仕上げ代理、人体適合・耐荷重・施工・価格未確認。"
+  },
+  {
+    "id": "native-260-pgs-1-100",
+    "revision": "1",
+    "manufacturer": "FMI UNOX",
+    "model": "PGS-1(100)",
+    "label": "パニーニグリラー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -165,
+      0,
+      -230
+    ],
+    "modeledMaxMm": [
+      165,
+      180,
+      230
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "5b2381f7553372abb5c2edccfb2011ae3bd00b8eefbd52c99a0f061c6bea7811",
+        "bytes": 160384,
+        "pack": {
+          "sha256": "fbd6496a62b1e332f1f118bb0c2bae698fb673d850d93d89d0883abdd9e5baae",
+          "bytes": 76303
+        }
+      },
+      "mid": {
+        "sha256": "d81789d5ae9518769be851949bf2a962e9418d54949a5f5546a8781adea6a25c",
+        "bytes": 104912,
+        "pack": {
+          "sha256": "fbd6496a62b1e332f1f118bb0c2bae698fb673d850d93d89d0883abdd9e5baae",
+          "bytes": 76303
+        }
+      },
+      "far": {
+        "sha256": "b61c3d9883593f03795c8a6de2030d236b3a173f0e11b04d98833abbfa6d5251",
+        "bytes": 69176,
+        "pack": {
+          "sha256": "fbd6496a62b1e332f1f118bb0c2bae698fb673d850d93d89d0883abdd9e5baae",
+          "bytes": 76303
+        }
+      }
+    },
+    "warning": "公称330×445×180、突起含むD460、開H535図/H530取説別、閉空OFF。卓上のみ床置/自動支持不可。熱・電源・衛生・支持/開閉・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
