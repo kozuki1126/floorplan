@@ -1,0 +1,8496 @@
+import {validateReleaseCatalog,type CatalogEntry} from './nativeCatalogRelease';
+// Authored model reference catalog, same-origin packed distribution. All entries reference-only.
+const rows:readonly CatalogEntry[]=[
+  {
+    "id": "native-001-hrc-2a",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "HRC-2A",
+    "label": "HRC-2A 急速冷却機",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      0.0,
+      0.0,
+      -500.0
+    ],
+    "modeledMaxMm": [
+      500.0,
+      520.0,
+      0.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "47640bc5c8c16b4c8f711420c1262a6c724634162ae3c5fe55929b1c57d351d4",
+        "bytes": 362804,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-002-860132",
+    "revision": "1",
+    "manufacturer": "三甲",
+    "model": "860132",
+    "label": "菓子トレー 860132",
+    "physicalMode": "component",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -160.0,
+      0.0,
+      -65.5
+    ],
+    "modeledMaxMm": [
+      160.0,
+      15.0,
+      65.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "8703bed85fbee13fcca1d1a49f8f8b6dd7628dfc7674008d85bbd3661453065c",
+        "bytes": 21504,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "049e677ca7bcab69a7d0ab3fd0b553ff42d49f6e309a68f7b0a42f91ca3a8f02",
+        "bytes": 12672,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "f2df8c6b49fa46e9e49360de02e2ebee5a62a80fd07acaefdbfee7924e0dc9a6",
+        "bytes": 5564,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "部品参考。単体の通常配置不可。対応製品・固定・荷重・価格は未確認。"
+  },
+  {
+    "id": "native-003-860133",
+    "revision": "1",
+    "manufacturer": "三甲",
+    "model": "860133",
+    "label": "菓子トレー 860133",
+    "physicalMode": "component",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -85.0,
+      0.0,
+      -63.5
+    ],
+    "modeledMaxMm": [
+      85.0,
+      17.0,
+      63.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "8aa3aea03d61bed8b3bee3446e412208a81273381ac2aa023ee15990b7a685d7",
+        "bytes": 21604,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "2ea044af06ad90c691fd5611939e49586525fb1718cb65b3cefb66e9fc259edd",
+        "bytes": 12192,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "7d8d8515f4f0770cb4ce3cb6725c837c3aa8e45083c85376def9dc867f925ea5",
+        "bytes": 5564,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "部品参考。単体の通常配置不可。対応製品・固定・荷重・価格は未確認。"
+  },
+  {
+    "id": "native-004-jhs-150r",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "JHS-150R",
+    "label": "JHS-150R 青果棚",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -750.0,
+      0.0,
+      -390.0
+    ],
+    "modeledMaxMm": [
+      750.0,
+      1500.0,
+      390.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "ea2cbb5c470cdbedaed8f4f9effd58278bb3c096cf20a6e1bc71e355e36e995c",
+        "bytes": 141144,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "64866794149a0fc087f639d3e9191f923429086d0219f76dadce286094e3236a",
+        "bytes": 103856,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "23a02d9d20f7b58efce12565950f4d417aa183dc89ea9275a78f2d7f457ea326",
+        "bytes": 85192,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-005-hmhs-054",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "HMHS-054",
+    "label": "HMHS-054 壁掛け手洗い器",
+    "physicalMode": "wall",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      0.0,
+      0.0,
+      -470.0
+    ],
+    "modeledMaxMm": [
+      500.0,
+      550.0,
+      0.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c2ac76fd7c92e781587e6cb0d68613245422f1686b192297e122a34598f650bc",
+        "bytes": 135128,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "e2c25fe50033a906facbf5687909c5894c6cab9fae27682e9a6768b47bb24a44",
+        "bytes": 75520,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "d7fe995c5a54bd800510256575e182d643b2dcc82d233942e9a2f439693393c5",
+        "bytes": 45604,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "壁付参考。通常床置不可。取付・壁強度・施工・価格は未確認。"
+  },
+  {
+    "id": "native-006-blwg-186ln",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BLWG-186LN",
+    "label": "BLWG-186LN 下膳台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      0.0,
+      0.0,
+      -600.0
+    ],
+    "modeledMaxMm": [
+      1800.0,
+      850.0,
+      0.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "531811f1dacf5c8868ea79b107468ff090be69bdce6ba67c895f2d5dac7a606c",
+        "bytes": 430492,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      },
+      "mid": {
+        "sha256": "fa6734d336b81259e284bd65e69b21ec98a6a380740bd18233e665714742a1d4",
+        "bytes": 245188,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "far": {
+        "sha256": "f204f8353e44b95440a774dba16a353e252cdcc4f9610f015a2f3db8c6dea6cf",
+        "bytes": 156444,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-007-jcmcs-180l",
+    "revision": "1",
+    "manufacturer": "JCM",
+    "model": "JCMCS-180L",
+    "label": "JCMCS-180L 冷凍陳列ケース",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -501.0,
+      0.0,
+      -347.0
+    ],
+    "modeledMaxMm": [
+      501.0,
+      850.0,
+      347.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e11db0c2ba8dafc63e53eeb6d246d8cc1fff5e208d240898395081cbd7e70815",
+        "bytes": 530020,
+        "pack": {
+          "sha256": "d6d8630f9b1aaac577b096c1d5430ba2535437bf496bfa796aea0dd160efa973",
+          "bytes": 786128
+        }
+      },
+      "mid": {
+        "sha256": "35fd61cf5f0ff2952197ee25420e8e458a1047e40a999c3c39bd6991e586bcfe",
+        "bytes": 304052,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "far": {
+        "sha256": "bcb24e1bfadbb2d16e68385763f245710863b777f3119fbae8a3b4823613f329",
+        "bytes": 137580,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-008-10700001010",
+    "revision": "1",
+    "manufacturer": "Kantec",
+    "model": "10700001010",
+    "label": "Kantec 10700001010 トレーカート",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      0.0,
+      0.0,
+      -451.0
+    ],
+    "modeledMaxMm": [
+      496.0,
+      980.0,
+      0.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "71ba2f1299cd4bf1c0156a11de030a26c95f8ccfd3799f691c5f08d2245136f3",
+        "bytes": 283120,
+        "pack": {
+          "sha256": "d6d8630f9b1aaac577b096c1d5430ba2535437bf496bfa796aea0dd160efa973",
+          "bytes": 786128
+        }
+      },
+      "mid": {
+        "sha256": "5c6585261f5a8239d690a824e78338399da05353706f71fa3b18b05bc1e3e220",
+        "bytes": 174240,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "far": {
+        "sha256": "9f7bac15d2154ad338deb12a81aed27e7c9d0969405d4b8b69ea2c763e673b38",
+        "bytes": 120992,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-009-rcd-d120nh",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "RCD-D120NH",
+    "label": "三洋 RCD-D120NH 袋詰台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      800.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "99c27a5ddb41196132fbc39028efd96b370dddc1909639740493c858f8939c13",
+        "bytes": 55084,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "e570bf2a8457c566d6be556b154646317e8024004f761bccdef0abeb7e59c4a2",
+        "bytes": 39332,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "64c47195cbca9f4d90524d754b735c2ac7fb802c5ce4304c5581a68360a139eb",
+        "bytes": 30088,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-010-emw-914-b6",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "EMW-914-B6",
+    "label": "愛知ディスプレイ EMW-914-B6 両面完成棚",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -450.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      1400.0,
+      450.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e6cf0edec4c102f66e62399fc346e5d504a02a7c50b065d12b0eb8db166358fb",
+        "bytes": 57200,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "93a90bb1f2b5275477f8c641274973a862e843f0ea4076596eba8b2a55664bbf",
+        "bytes": 47588,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "8e09d84cf99a8328414b7b872af7571e715637a4dd2c05fbf8f7c85f8d3422fb",
+        "bytes": 42768,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-011-mwhb-084",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MWHB-084",
+    "label": "マルゼン MWHB-084 配膳下膳ワゴン",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -500.0,
+      0.0,
+      -245.0
+    ],
+    "modeledMaxMm": [
+      500.0,
+      1000.0,
+      245.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f0422815844a1c73c276e508d05bd203912a870f18d47792cf1eabd199f6d395",
+        "bytes": 289644,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "6eb53a52b030e41a80ccc7e55555c87cff9c417667fb92f6a2610980df6b92c6",
+        "bytes": 190420,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "d3ea6f2ffdb43fcb09cf68909137a7a1f491e6d89fbf394c4d515d5de0e2a453",
+        "bytes": 129100,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-012-srm-rvz319s",
+    "revision": "1",
+    "manufacturer": "Panasonic",
+    "model": "SRM-RVZ319S",
+    "label": "Panasonic SRM-RVZ319S 薄型冷蔵ケース",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -225.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      1900.0,
+      225.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "75e1fdf1ef6bc174cd651293195e9d0b2484bc9cbbce8e06c2e34061366fcc83",
+        "bytes": 253484,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "9cf9ab6ade504ffcb97be581614ba61ed71f6a9395db649ba06b9bef525486a7",
+        "bytes": 186732,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "537989ae49c3cfb976adea25a34fa2b38d5479f120abbac1109b063ed81981e4",
+        "bytes": 138112,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-013-mlwt-py",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MLWT-PY",
+    "label": "マルゼン MLWT-PY 卓上ヒートランプ",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -285.0,
+      0.0,
+      -175.0
+    ],
+    "modeledMaxMm": [
+      285.0,
+      385.0,
+      175.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f917991108948c63b3bd954b9ae1b607455c07981995df735ce390cb7738bed5",
+        "bytes": 149200,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "0c18ac2a7ae5bb6be4e981ad60ce5e88f03172a0926df07661b25e9ccbeb3a98",
+        "bytes": 127504,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "2215af6cbbd87fd507307aa94b948b63fd19cdaedf109f8e693743043fe210ef",
+        "bytes": 117804,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-014-cvr-60",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "CVR-60",
+    "label": "三洋 CVR-60 コンパクトレジ台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -275.0
+    ],
+    "modeledMaxMm": [
+      300.0,
+      820.0,
+      275.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f98bc288d615dea966b26fc4cd5d5931fedb273907bb53bcda15774116ea5eb3",
+        "bytes": 32368,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "86ab4615374cc9622a8b12e5a9a50145731b97837334ebe137a63ec23d718c23",
+        "bytes": 27368,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "5b0ddc686ef72885555d42a991e9dd148d290305e4dae7acec9244190b2cae24",
+        "bytes": 24288,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-015-mj45b",
+    "revision": "1",
+    "manufacturer": "日本ヒーター機器",
+    "model": "MJ45B",
+    "label": "日本ヒーター機器 MJ45B スチーマー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -200.0,
+      0.0,
+      -250.0
+    ],
+    "modeledMaxMm": [
+      200.0,
+      743.0,
+      250.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e296050c1a6eb49cd95204647bbaf03bb200082f414699277aff471af4fda833",
+        "bytes": 112164,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "68940b03bb84a3c9010895179e45447a4c6ad9bc883b2a21267290730dbd3523",
+        "bytes": 82600,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "1bfc106d2814fa3b01cdda66bf4e213e666ac39cce94523e458a5fcf8653336c",
+        "bytes": 61488,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-016-ewct-720",
+    "revision": "1",
+    "manufacturer": "ニチワ電機",
+    "model": "EWCT-720",
+    "label": "ニチワ電機 EWCT-720 保温カート",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -275.0,
+      0.0,
+      -410.0
+    ],
+    "modeledMaxMm": [
+      275.0,
+      850.0,
+      410.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "84725d94c6e329cf4efd11f7f27e560f4f3c153fc89078fb76b876848ba4ccf3",
+        "bytes": 213456,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "8d8702e53d29906bcb9d85d63f101c38dc3eea212a5fcbf1d05638132d3d5366",
+        "bytes": 133252,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "9ff754b067ed6541be9dcb81eea3e57fa77f9d751d2dc712b730713fa0ef58b9",
+        "bytes": 98648,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-017-cw36t-r2",
+    "revision": "1",
+    "manufacturer": "日本ヒーター機器",
+    "model": "CW36T-R2",
+    "label": "日本ヒーター機器 CW36T-R2 卓上飲料ウォーマー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -102.5,
+      0.0,
+      -217.5
+    ],
+    "modeledMaxMm": [
+      102.5,
+      490.0,
+      217.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f3af8061ae58ba6fe16bde9e6509e569e7201a91f61322714a31c865b6d2b47e",
+        "bytes": 69276,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "c33711b8039ac135ff1d0c7f6e7d95983fbd2488bf2f4c2e3646858e21a0485d",
+        "bytes": 65668,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "e3cad3654ee38d6279373f30b4290e77f3f7d0fc21d0b8a47bd72903a828f702",
+        "bytes": 63264,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-018-ud-5000pg-lt-b",
+    "revision": "1",
+    "manufacturer": "SARAYA",
+    "model": "UD-5000PG-LT-B",
+    "label": "SARAYA UD-5000PG-LT-B（41714）",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -172.0,
+      0.0,
+      -187.5
+    ],
+    "modeledMaxMm": [
+      172.0,
+      1171.0,
+      187.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b0de594e9507f02efac0f66af1ebe6349487916058ec6649048a48fc92b50005",
+        "bytes": 148432,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "e3fdf183872094772b0c97823badb34adb5aaaea0c229aee1d686be79a0d77a7",
+        "bytes": 88320,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "4feae449707db3ec238f0ee039660dfba95ba813f2ae36a9af03d42e62146585",
+        "bytes": 57404,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-019-is-921-t2t7-u-s",
+    "revision": "1",
+    "manufacturer": "東芝テック",
+    "model": "IS-921-T2T7-U-S",
+    "label": "東芝テック IS-921-T2T7-U-S 縦型画像認識スキャナ",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -221.5,
+      0.0,
+      -90.5
+    ],
+    "modeledMaxMm": [
+      221.5,
+      702.0,
+      90.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d3ed38dda6c8dcb9824afa1e4c769ecc4068c63de8d6365ad57ca63a0f93b35a",
+        "bytes": 70612,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "a5d6072adeaec41a632af2aa0c0f9014b062dd8e9d8ab83a33af21cb26be467e",
+        "bytes": 57028,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "0e9924e29be422c61381cb7640823a536a99331b25f9448f9e1af529ba9ba53e",
+        "bytes": 38048,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-020-tsu-790-n1wcf2",
+    "revision": "1",
+    "manufacturer": "東芝テック",
+    "model": "TSU-790-N1WCF2",
+    "label": "東芝テック TSU-790-N1WCF2 サッカー台",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -932.5,
+      0.0,
+      -225.0
+    ],
+    "modeledMaxMm": [
+      932.5,
+      680.0,
+      225.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "fa021e53529e56667ff7bb016a5c172cdf8a03a21feee3b21dbd7a8ebbf71134",
+        "bytes": 44908,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "e6b74bd0a6c63beb680ad34b071c02ac689e341e002afe5b5afd0088e3b25cf2",
+        "bytes": 39220,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "5ad400731397bbca587855bc127363c2d6d2ac846791e4e70400b7d6e486803c",
+        "bytes": 35576,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "床置参考。実据付・固定・耐荷重・安全・価格は未確認。通常配置は別の原寸・設置検証後。"
+  },
+  {
+    "id": "native-021-mrs-060fwsr2",
+    "revision": "1",
+    "manufacturer": "フクシマガリレイ",
+    "model": "MRS-060FWSR2",
+    "label": "フクシマガリレイ MRS-060FWSR2 高背冷凍",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -371.7
+    ],
+    "modeledMaxMm": [
+      300.0,
+      1900.0,
+      371.8
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "848f36cacfb2a967dc68f2832d33c4ec66a26ec495fc46421a428ce764a7f6f4",
+        "bytes": 68740,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "283115f7b2fae2cd4219ac9c6228c9ab3e72e62dc247ffad695ca51cc462068e",
+        "bytes": 56832,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "909cba85381519757bc986eb7400105ee0fe0d6b995cd0914415e2f0e737a37f",
+        "bytes": 47496,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-022-ss-n1c",
+    "revision": "1",
+    "manufacturer": "東芝テック",
+    "model": "SS-N1C",
+    "label": "東芝テック SS-N1C キャッシュレスセルフレジ",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -517.5,
+      0.0,
+      -345.0
+    ],
+    "modeledMaxMm": [
+      517.5,
+      2137.0,
+      345.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "7e4a5ff08dd772cf83db0a8b9cdaaf88eddce778f041447915d93de2d2cc3aca",
+        "bytes": 62592,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "b30f64c7ab5f0ef21faf987058fb30463ec3d55d9db75b55d10addd4f634f904",
+        "bytes": 52044,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "462772f7b547cd72b8c904b55092e77b2e23edd4bc4107434017b5d1a2add860",
+        "bytes": 49200,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-023-rd-5151",
+    "revision": "1",
+    "manufacturer": "ニチワ電機",
+    "model": "RD-5151",
+    "label": "ニチワ電機 RD-5151 ラックディスペンサー",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -280.0,
+      0.0,
+      -347.5
+    ],
+    "modeledMaxMm": [
+      280.0,
+      910.0,
+      347.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "7f089d6a605287d8a630332b28f204fa833d50675cad41db7ef0bee1b9e3a6f1",
+        "bytes": 142272,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "f37901383cbc687daf1adda9cf252c8c461fb9ff8711afcc41dd749266b431bd",
+        "bytes": 72632,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "88443098d18c7affbe7385f87eb6a64423d5c0c040233eea630299da2bcd10e8",
+        "bytes": 52408,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-024-meu-43gksa5l",
+    "revision": "1",
+    "manufacturer": "フクシマガリレイ",
+    "model": "MEU-43GKSA5L",
+    "label": "フクシマガリレイ MEU-43GKSA5L 高背5段冷蔵",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      1900.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b76dcdd796f5e81a21c1086a69c9b9ba64fc7dc1cfc6b7eac5d1924902c3ac96",
+        "bytes": 79716,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "572e824bba6a6d51faedfd79b17519a08c313c2a898038d7d4d072381898e3ac",
+        "bytes": 50140,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "41aee6818a309773b1e386ed9bcee75fb5d7bd3d448cf9b19815779daec00533",
+        "bytes": 33268,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-025-ss-n1g",
+    "revision": "1",
+    "manufacturer": "東芝テック",
+    "model": "SS-N1G",
+    "label": "東芝テック SS-N1G 現金対応セルフレジ",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -649.0,
+      0.0,
+      -396.0
+    ],
+    "modeledMaxMm": [
+      649.0,
+      2137.0,
+      396.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "ee7e5b9bc27be0b08736d369227dbec0b20f2b963ce6b4ebe0d474cd78886fd2",
+        "bytes": 80780,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "eb9a14932fe04bf27c53eb02f25f790349fa20c268c891d8194c549844d8b1c9",
+        "bytes": 70132,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "b77bc120465b70cebb2c3bec6b9d8b133c489a790739e534f4aadcaa286d3e1d",
+        "bytes": 67284,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-026-td-7246",
+    "revision": "1",
+    "manufacturer": "ニチワ電機",
+    "model": "TD-7246",
+    "label": "ニチワ電機 TD-7246 清潔トレー供給器",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -395.0,
+      0.0,
+      -320.0
+    ],
+    "modeledMaxMm": [
+      395.0,
+      910.0,
+      320.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "6a6268a040eb7d2d86395ddb6114b86322d0cc1e1cc9c032373e853a3407c934",
+        "bytes": 136876,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "ce773bc2e151c3a9f66b7c9ced6285bc4c53dec47be1b1c69c28eef01e8f5301",
+        "bytes": 66456,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "1850c17a6118418abd8e3ab0d832124daa2d30a8c5a3fe51d230accab18d5302",
+        "bytes": 46032,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-027-sc-84shd",
+    "revision": "1",
+    "manufacturer": "ニチワ電機",
+    "model": "SC-84SHD",
+    "label": "ニチワ電機 SC-84SHD 包丁・まな板殺菌庫",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -150.0,
+      0.0,
+      -240.0
+    ],
+    "modeledMaxMm": [
+      150.0,
+      1550.0,
+      240.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a05743dbf0bf3bb662eb5f28db6ffb3a4d780eb74a1d20429208c1e78d98465e",
+        "bytes": 97096,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "c41388a80779eff42722f40d0afdf14cc9e7d3ca07feceb7d3b1c1a62799c00a",
+        "bytes": 57512,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "2cb094d94943840536d5da65b4094f83940b769370008f4037f2cdfc4430fe96",
+        "bytes": 39612,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-028-dsf-g375",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "DSF-G375",
+    "label": "三洋 DSF-G375 ガード付き2段陳列台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -375.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      950.0,
+      375.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "7cf824e5c859acdbdf6fe5fcf1890d81a2e81d1294935c91634b4fe31cb3f0ab",
+        "bytes": 723272,
+        "pack": {
+          "sha256": "d6d8630f9b1aaac577b096c1d5430ba2535437bf496bfa796aea0dd160efa973",
+          "bytes": 786128
+        }
+      },
+      "mid": {
+        "sha256": "9ba1224c8b10d17247ce77653617fc11596fe2f0bea77455e960495d0a710435",
+        "bytes": 313512,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "far": {
+        "sha256": "cc930d0449fd84f1f8101454da72d029cbefb13b0173319ce161236ec318ef7e",
+        "bytes": 60152,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-029-ldc-080rx",
+    "revision": "1",
+    "manufacturer": "フクシマガリレイ",
+    "model": "LDC-080RX",
+    "label": "フクシマガリレイ LDC-080RX 3段ドロワー冷蔵庫",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -377.5,
+      0.0,
+      -313.3
+    ],
+    "modeledMaxMm": [
+      377.5,
+      800.0,
+      313.3
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "ad83ed9556a3cdc008f278570b981ecfc7f4d7e72c8f8d6bf3a029b7a68a2bdd",
+        "bytes": 66264,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "dbe056f2f23df2e8dba2fcb81069ce562f972d4ebbb3a5467e7fa8568aab9980",
+        "bytes": 52992,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "8b3e0169e6ccd715311403f48a20ae62dafe90d169973b06e537e5eb3ee5bfbb",
+        "bytes": 38876,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-030-sar-365ch",
+    "revision": "1",
+    "manufacturer": "Panasonic",
+    "model": "SAR-365CH",
+    "label": "Panasonic SAR-365CH 薄型HOT＆COLD5段",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -260.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      1650.0,
+      260.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "cebcb6340db8a439183b1ba01730777adcb4b7f4ef837377d82dba86e941b224",
+        "bytes": 376516,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "mid": {
+        "sha256": "511ad11e3d8dd07b3fbac4b8749940bba0ceb41ab96e3921459ca5eba4e4360f",
+        "bytes": 142592,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "f6df4e39df11a37bffb4b29766297fcce481a8df4993090b117bb90bef0f5282",
+        "bytes": 62112,
+        "pack": {
+          "sha256": "a8fdab5e7d1465ed673c3b04e552ef722a92e668477dbb5976ce5e995df21d99",
+          "bytes": 786247
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-031-gst-fbb",
+    "revision": "1",
+    "manufacturer": "鈴茂器工",
+    "model": "GST-FBB",
+    "label": "鈴茂器工 GST-FBB ごはん盛付ロボット",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -197.0,
+      0.0,
+      -263.0
+    ],
+    "modeledMaxMm": [
+      197.0,
+      609.5,
+      263.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c507aff9e6ba99c98cfabd9d3b55b7bce816cb6fc6803e756b4a243a9fe0d249",
+        "bytes": 263964,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "da8e8c3fce96fdef7e20196cdf01e193c58df4ccef5a54e22e61303c07ea243c",
+        "bytes": 210328,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "far": {
+        "sha256": "cb6cb2be9067847bbc33ae425476905c818dadfbedd0511040ef05f242929363",
+        "bytes": 53100,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-032-hn-6r",
+    "revision": "1",
+    "manufacturer": "本宏製作所",
+    "model": "HN-6R",
+    "label": "本宏製作所 HN-6R 6輪ネスティングカート",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -642.5,
+      0.0,
+      -212.5
+    ],
+    "modeledMaxMm": [
+      642.5,
+      1585.0,
+      212.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "09ac73e29f4d8b84ebd980633857a76e905ec4f6cce135b3f4336febf6f4c131",
+        "bytes": 71028,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "c481365a2346eb1b23c44f6d7fed53160a75a2cac67061d0f09f0aa352649e1e",
+        "bytes": 63912,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "8df526e4b5891b3ce32020d1f5cb37efbd0de7ed7a8924e5aa11ef1da37a8ee7",
+        "bytes": 56808,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-033-mbct-r34",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MBCT-R34",
+    "label": "マルゼン MBCT-R34 リターン式コンベアトースター",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -185.0,
+      0.0,
+      -275.0
+    ],
+    "modeledMaxMm": [
+      185.0,
+      405.0,
+      275.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "9fee2958b8b264305138ebafcad018d2a1b1f941b12c88020e5eda79e4bf19ba",
+        "bytes": 258604,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "6b77dcdcaa996c799c026e59ef85e3bc973f3f03d94397e0d3bd9721180556c4",
+        "bytes": 101608,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "9b21fa017de71b5109dd08b375f5e7bf94dc32bd3f0107e4ee82a0173a18aeb5",
+        "bytes": 66560,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-034-jwe-580uc",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "JWE-580UC",
+    "label": "ホシザキ JWE-580UC ドア型食洗機",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -320.0,
+      0.0,
+      -327.5
+    ],
+    "modeledMaxMm": [
+      320.0,
+      1432.0,
+      327.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c996fa39e6913ae21d080859fd6bb94440cc7284044045becd1b3ac9c4346118",
+        "bytes": 211224,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "90bfd04a453cb2e297ac0d779ca9871651e19062a538d435d0b502637f3582c3",
+        "bytes": 67312,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "b43163ff19ef339e3db97971f2d4569a57621318b5d80406ec17087e27382d23",
+        "bytes": 49512,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-035-61-669-17-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-669-17-1",
+    "label": "ストア・エキスプレス 61-669-17-1 Rエンド完成棚",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -834.0,
+      0.0,
+      -380.0
+    ],
+    "modeledMaxMm": [
+      834.0,
+      1350.0,
+      380.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "237d94a2c6cec0ffbaa5fae0eb45f58acc0a5925b7df28c6e7b09fb7db668698",
+        "bytes": 796796,
+        "pack": {
+          "sha256": "d6d8630f9b1aaac577b096c1d5430ba2535437bf496bfa796aea0dd160efa973",
+          "bytes": 786128
+        }
+      },
+      "mid": {
+        "sha256": "8179c258f04223b908c86ebab345bdaa35f13c9ad74cc6842ac6741520fcfdf6",
+        "bytes": 613072,
+        "pack": {
+          "sha256": "d6d8630f9b1aaac577b096c1d5430ba2535437bf496bfa796aea0dd160efa973",
+          "bytes": 786128
+        }
+      },
+      "far": {
+        "sha256": "458e4389ca1311dd8a11dfe2f50cb4139319a27328b8ac4fb8ae0f8af9ec64e8",
+        "bytes": 210656,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-036-dtw-120",
+    "revision": "1",
+    "manufacturer": "サンワ通商",
+    "model": "DTW-120",
+    "label": "サンワ通商 DTW-120 青果・特売平台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -412.5
+    ],
+    "modeledMaxMm": [
+      600.0,
+      697.0,
+      412.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "3ec30b1ffd2a4713143cbcda9fcf282660dc5e87491564d976ef446e904bffe3",
+        "bytes": 49168,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "b66aa65d55bf88aca6903935ea0b32132ce01dfa4f75314c23efcd0d47f4c640",
+        "bytes": 42108,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "1556b9a76ecbcaff1b24a269ec63170a57180d07ea54e80b08bf049a35dc2e85",
+        "bytes": 37304,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-037-bdds-126l",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BDDS-126L",
+    "label": "マルゼン BDDS-126L ソイルドテーブル",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -612.5,
+      0.0,
+      -335.0
+    ],
+    "modeledMaxMm": [
+      612.5,
+      970.0,
+      335.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f310f6eddc0340fcfd583dcf4be090ed0b5fac92b2286a2d0b628532f6e32ff5",
+        "bytes": 140104,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "1c24c33b0c4b24f8856092b28cdf1c172d137eaf2da310da654c75fb5a0caaf0",
+        "bytes": 85652,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "c06befcb7befe6907aaa67810be2fd770b9ae1bc7d08a06559dc282703fa248f",
+        "bytes": 60028,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-038-bddc-076r",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BDDC-076R",
+    "label": "マルゼン BDDC-076R クリーンテーブル",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -362.5,
+      0.0,
+      -335.0
+    ],
+    "modeledMaxMm": [
+      362.5,
+      970.0,
+      335.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "77335913eba02fb71b5c73b798301d4afd58598803d83d6ef5fd1a6b3965606a",
+        "bytes": 65804,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "a042d7cb530ae1fe7892340c5781348d23633667c4cbe52d0c4ba41b02fe42f5",
+        "bytes": 47788,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "7dcd7cb14c9817046ed78c38115e4f86b347d096e6060bb9880d331cce2ede35",
+        "bytes": 40764,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-039-61-819-24-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-819-24-1",
+    "label": "ストア・エキスプレス 61-819-24-1 帽子5点掛け卓上",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -200.0,
+      0.0,
+      -87.5
+    ],
+    "modeledMaxMm": [
+      200.0,
+      540.0,
+      87.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f00962bdc748fe410ae3c5496d8cbe9ddcf1b482a7d9eab461876cb4ea6b8baf",
+        "bytes": 294868,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      },
+      "mid": {
+        "sha256": "3d0d445e71d08b7c7411fda0b98e8471011baf0b022537c0a76b55d1a38c4863",
+        "bytes": 136344,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "far": {
+        "sha256": "4f634df46d5508515518f586c4fe4bab98f238a7511ff949d36212f2846c480c",
+        "bytes": 54552,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-040-61-818-73-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-818-73-1",
+    "label": "ストア・エキスプレス 61-818-73-1 浅箱3段",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -223.0,
+      0.0,
+      -170.0
+    ],
+    "modeledMaxMm": [
+      223.0,
+      1350.0,
+      170.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "7244640c430b31b54a0d781aa499f568390d5868f708aceca1581ed32faa1bdb",
+        "bytes": 153736,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "8df671d092ac835fbd256f2896ec99c09d203d17421b99bb33d33234d33a8d5b",
+        "bytes": 103756,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "45f0f72df32f82fca270b4452985a522164311ea877cd0dd13229dd4bc34f392",
+        "bytes": 49116,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-041-mddtb8e",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MDDTB8E",
+    "label": "マルゼン MDDTB8E ドア食洗機（旧8E）",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -328.0,
+      0.0,
+      -356.0
+    ],
+    "modeledMaxMm": [
+      328.0,
+      1445.0,
+      356.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "8bf1f978066187de229fea1c635e121d3068df409d6d5d7c8e2431dfc282a24a",
+        "bytes": 251864,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "8782a032c420907391c23c73eb1fbd8c224d52a053d35eea822ce21a66ef4335",
+        "bytes": 122320,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "a826ff20a64c7fb40f33e6eb1beef907b9fc14539c958ac8a9d15339ebf2befc",
+        "bytes": 51652,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-042-61-819-26-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-819-26-1",
+    "label": "ストア・エキスプレス 61-819-26-1 バッグホルダー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -125.0,
+      0.0,
+      -125.0
+    ],
+    "modeledMaxMm": [
+      125.0,
+      505.0,
+      125.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "313246372d51538c707320891f2526539bc496f2ea21ae126b5f7d961501b122",
+        "bytes": 31772,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "69d6bf8934228d0b560feb6c4ce6910e7349d4444e48645c666e3b539ef713bf",
+        "bytes": 25896,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "c3ee75b1c8df48d0900a11690b2bb4bf06b212e30c7142c211778555bb8df8de",
+        "bytes": 20788,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-043-61-828-52-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-828-52-1",
+    "label": "ストア・エキスプレス 61-828-52-1 低型ショーテーブル",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -540.0,
+      0.0,
+      -225.0
+    ],
+    "modeledMaxMm": [
+      540.0,
+      574.0,
+      225.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "686cb9ebfd56c3700b11e15701839d42c2d69d9a9b8b169b03fc105f6320b288",
+        "bytes": 25124,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "d6dd5d866deaa7bfa526a69f175fb1eb52cb68ef26a471dd0606a0ecd399c673",
+        "bytes": 22712,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "e4bfda566af696eccacb5821ba56e959c757569679ab7fe6437be94316f614d2",
+        "bytes": 20304,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-044-cd-7db",
+    "revision": "1",
+    "manufacturer": "サンナップ",
+    "model": "CD-7DB",
+    "label": "サンナップ CD-7DB 紙コップディスペンサー",
+    "physicalMode": "wall",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -71.5,
+      0.0,
+      -80.0
+    ],
+    "modeledMaxMm": [
+      71.5,
+      430.0,
+      80.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "9bd69af426065f671622917afa7b7c468fbe872a4299e0de615074e2056b2478",
+        "bytes": 179012,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "56ae1fbe65eda46295cbfe1a504187299b317abfc2306c4ce81da038603ea331",
+        "bytes": 66928,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "04b392e2a940926f85c2ee4a9f56b63f5ed03a8c5c499ad1d684aa6c1e3fdf51",
+        "bytes": 33236,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "壁付参考。通常床置不可。取付・壁強度・施工・価格は未確認。"
+  },
+  {
+    "id": "native-045-61-656-85-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-656-85-1",
+    "label": "ストア・エキスプレス 61-656-85-1 A4両面サインスタンド",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -135.0,
+      0.0,
+      -135.0
+    ],
+    "modeledMaxMm": [
+      135.0,
+      1350.0,
+      135.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "78f1d694614f754f2a8a050c7971c3fa8ec3b6d685027cc5e6bb4df278ed3b40",
+        "bytes": 28672,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "79505391ef1da369e646cc2105470e76d09dc9157f560fa86ef44bad5784454e",
+        "bytes": 25916,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "b4b0319d02abf20cd45ebc36b7f0520503f03b6de4d749805c4ce0e22a0da27d",
+        "bytes": 24040,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-046-wms-imbf",
+    "revision": "1",
+    "manufacturer": "西山工業",
+    "model": "WMS-IMBF",
+    "label": "西山工業 WMS-IMBF ボトルフィラー",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -180.0,
+      0.0,
+      -162.5
+    ],
+    "modeledMaxMm": [
+      180.0,
+      1280.0,
+      162.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "24ca0716c1710cf96f8fcb24c6a0f3b6c3089e3b2ca86deba88164eb66d77521",
+        "bytes": 138652,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "fbbbc8c1260678b1b81480d2d580e5bc177ca755ea0cae2f8e033ba4c580f3e3",
+        "bytes": 71376,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "84332bd4d1d1bef6f5e3bb1122c7c5bb0ed3bb223853e01d10025a768f6a7935",
+        "bytes": 35456,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-047-su-660-510-7",
+    "revision": "1",
+    "manufacturer": "テラモト",
+    "model": "SU-660-510-7",
+    "label": "テラモト SU-660-510-7 ベルトパーテーション",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -180.0,
+      0.0,
+      -180.0
+    ],
+    "modeledMaxMm": [
+      180.0,
+      906.0,
+      180.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f3d8dbbe0f3716b180ae7f45bdbb4186f0fb77fe06b7bd882be73a14f7e42731",
+        "bytes": 32516,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "9fa6973416ed49763cecf64c00659ccbaea2b0179707001c82da9d06e041cb3b",
+        "bytes": 23228,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "a77516636f184cddff8461c3b4a9a2b0e25828e5ba05e5a7ae4f4c20f8c8dfe5",
+        "bytes": 15716,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-048-ds-10wcf",
+    "revision": "1",
+    "manufacturer": "FMI",
+    "model": "DS-10WCF",
+    "label": "FMI DS-10WCF 2連コールドディスペンサー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -128.5,
+      0.0,
+      -264.0
+    ],
+    "modeledMaxMm": [
+      128.5,
+      580.0,
+      264.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "fd13b54c37b6cfb9b6eaca2c3b48cf2131c5c4313cb0a2d93fa0430d2254d13a",
+        "bytes": 216476,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "17715a20e24157fe28e171c9096fbb86049286986e37ed6de2e5996f7285dd58",
+        "bytes": 112672,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "7ee463d89fa7fcfff919abfee46741f0c1bc71bfef8bf00dbe1e55b4cea05bf2",
+        "bytes": 67432,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-049-csd-1",
+    "revision": "1",
+    "manufacturer": "サンナップ",
+    "model": "CSD-1",
+    "label": "サンナップ CSD-1 卓上カップ/リッドスタンド",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -52.0,
+      0.0,
+      -52.0
+    ],
+    "modeledMaxMm": [
+      52.0,
+      245.0,
+      52.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "47800d781d0392d1362cabf277ae6d16bda24d046d2db23d855c141c9d6a35b2",
+        "bytes": 56196,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "4d0fec38cdb4e7b1a37d024f4ee0aa42c54ebdcb15399df1ad2d11803b43c5f5",
+        "bytes": 26672,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "39eba62312ced67437605fcffbe1a8d5a849166fbaf82b5517f354661ec0ac90",
+        "bytes": 13276,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-050-64098-06",
+    "revision": "1",
+    "manufacturer": "友屋",
+    "model": "64098-06",
+    "label": "友屋 64098-06 レジ袋什器",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -200.0,
+      0.0,
+      -165.0
+    ],
+    "modeledMaxMm": [
+      200.0,
+      1350.0,
+      165.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d382206155add8dd77a66b35920c2bdc136fd537fa42d1e15859c77426ce5191",
+        "bytes": 74176,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "0e0172c109e662bd7709e6502b7fc7daa3188868d66885578edfe311db783891",
+        "bytes": 57468,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "edddc3769cc56dd559d3c61574e690b704206bf381b9e4d0c1c41658f7be832c",
+        "bytes": 34268,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-051-eoc-15",
+    "revision": "1",
+    "manufacturer": "TKG",
+    "model": "EOC-15",
+    "label": "TKG EOC-15 ホワイト（EOC155）卓上収納",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -215.0,
+      0.0,
+      -200.0
+    ],
+    "modeledMaxMm": [
+      215.0,
+      375.0,
+      200.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "2743ebc555f8f32972a3afec6024315d66701c7d042088f099f79e6bb66067ec",
+        "bytes": 205120,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "4cc72e2f242cda0c7832a9a2c21c8bd86ba994f1bc446fbf720ef0724cd95588",
+        "bytes": 57476,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "fdb4df99a5771c79736e2b2a87996f1a88e0b297d74fb5b7455eeedcbccd0dcd",
+        "bytes": 21684,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-052-rfno-t5025na",
+    "revision": "1",
+    "manufacturer": "アール・エフ・ヤマカワ",
+    "model": "RFNO-T5025NA",
+    "label": "アール・エフ・ヤマカワ RFNO-T5025NA 杖置付き手荷物台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -220.0,
+      0.0,
+      -125.0
+    ],
+    "modeledMaxMm": [
+      220.0,
+      560.0,
+      125.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f3a92b6f19f188fc9d8d0e4491c91d1816361fdb0eaa8f5cc167d4e836416805",
+        "bytes": 60000,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "5afa58db405235a56143074260bb351ac4e0c0842e50947559bd1aed1be7a162",
+        "bytes": 46312,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "26d387a3d769a5f2b7e9e2d38fe210ea4c6765cdf60cbf9fc21bbc04029f5637",
+        "bytes": 34752,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-053-th-cv080-xa",
+    "revision": "1",
+    "manufacturer": "象印",
+    "model": "TH-CV080-XA",
+    "label": "象印 TH-CV080-XA 8Lスープジャー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -182.5,
+      0.0,
+      -157.5
+    ],
+    "modeledMaxMm": [
+      182.5,
+      375.0,
+      157.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "49a47a16284ea3a327eb5fa1067761be5665a8deaa4992060f8f4a6e496eca59",
+        "bytes": 199488,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "mid": {
+        "sha256": "9d07b136b56463dda4c51585201fbd9dde98e49d0b1aa12578b4df20dc308e8a",
+        "bytes": 94540,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "b58229d1be87e52a3c9794b1c4617e0467b1ecd2042c2c6e452ed2fa06e4c7f2",
+        "bytes": 67324,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-054-m-212c",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "M-212C",
+    "label": "マルゼン M-212C 2口コンロ",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -297.5,
+      0.0,
+      -210.0
+    ],
+    "modeledMaxMm": [
+      297.5,
+      191.0,
+      237.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "7ee215d3281ceae448f5fcdb46e89f148cc198e542770a233a5814cd384a4275",
+        "bytes": 286444,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "6dbfcf1a8a3e912ac8f5c06c1281be36e02857c825f75823a08d7f6ae071c952",
+        "bytes": 206900,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "df56f66a7ccd749ff07a0c90086326b739bd0f279eca6c2a747219213827deab",
+        "bytes": 85268,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-055-rfkcd-a3bk",
+    "revision": "1",
+    "manufacturer": "アール・エフ・ヤマカワ",
+    "model": "RFKCD-A3BK",
+    "label": "アール・エフ・ヤマカワ RFKCD-A3BK A3記帳台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -280.0,
+      0.0,
+      -175.0
+    ],
+    "modeledMaxMm": [
+      280.0,
+      1082.0,
+      178.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "555de50b3b0e561a41f6ee6ae560ae0c23b543615cb9ab7296c3d48102312e78",
+        "bytes": 88576,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "3820a7f16c5ff9e2d44327dcddc6c779d698123451fae3dc5feaf33d2eb6dc54",
+        "bytes": 69124,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "928e5acc211781a0e4480632420eb35d8720ecd40ca07c19e22aec5bd5327c6f",
+        "bytes": 50352,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-056-os-600n",
+    "revision": "1",
+    "manufacturer": "タイジ",
+    "model": "OS-600N",
+    "label": "タイジ OS-600N 温蔵ケース",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -193.0
+    ],
+    "modeledMaxMm": [
+      300.0,
+      465.0,
+      175.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "25347cfac33a0830b939c30191ef615e0071088689820bbd91845c7bc8c0ac2a",
+        "bytes": 185072,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "ae1f07ec4d13d54a8de216e89935518e246fa56cd8ea498d08650e2daa039d2c",
+        "bytes": 159768,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "60b344ecae9db3b79b1ba92dc3bf12a3e102492bc749dbafc4ae350f3049e395",
+        "bytes": 134996,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-057-tre-wt-120",
+    "revision": "1",
+    "manufacturer": "タニコー",
+    "model": "TRE-WT-120",
+    "label": "タニコー TRE-WT-120 BG付き作業台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      1000.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "ef4806befdce104c84aa309a642cbc08676382ab6fcc049584687c2b4cc7f8e9",
+        "bytes": 85268,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "d26edb08346f9d7b06c9151c7b0687224b56d7e3ab53a80ed867bf79b4ffeeea",
+        "bytes": 62600,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "e12225553552b34bfb510f21f837a38f5bbf416ff4a85108b7e52ecea9682af5",
+        "bytes": 39176,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-058-bds-126g",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BDS-126G",
+    "label": "マルゼン BDS-126G 食器戸棚",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      1800.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a53feaff9c540d31a85983ea8292e74fcf896496cde5cd1e55aa4c5fde38a539",
+        "bytes": 75780,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "ca0c2813595e892b87970f2effff36ff13f68edc1688f7cd71c775665f01949e",
+        "bytes": 67392,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "6c9db61479206c2e3b9aed1bf6fc80d9e9862588a18ddd8398c2ba74903ac004",
+        "bytes": 60428,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-059-m-9000",
+    "revision": "1",
+    "manufacturer": "東芝テック",
+    "model": "M-9000",
+    "label": "東芝テック M-9000 70キー本体",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -247.5,
+      0.0,
+      -244.5
+    ],
+    "modeledMaxMm": [
+      247.5,
+      379.0,
+      244.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "195e868caddb66811b25cc6c90fb47f910f39e35752bce31712ad70c42fe07fc",
+        "bytes": 588464,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "d9917973af0b95f7a8a5c08598e6d1bff63f55c4d0af1f65f68a77825b49534e",
+        "bytes": 134984,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "5c8d756112449f77d32e5795e6219de22cec7fa39ad280b5174579f6f2c388ff",
+        "bytes": 45004,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-060-eok-6",
+    "revision": "1",
+    "manufacturer": "ニチワ",
+    "model": "EOK-6",
+    "label": "ニチワ EOK-6 おでん保温器",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -248.5,
+      0.0,
+      -167.5
+    ],
+    "modeledMaxMm": [
+      248.5,
+      280.0,
+      182.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "0043e748885037d333727d57a318bbf3dec8ab3c082021ed7f98a50302495c09",
+        "bytes": 544908,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      },
+      "mid": {
+        "sha256": "6aa9aaa1f86a5a34eaffbf42c16f862cfec09eadc80b03ce05ab7f28fa37e793",
+        "bytes": 306412,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "far": {
+        "sha256": "82f06c4b851b65e1c2d5633587cc690817252cf2a4fa6f840a231558c2573d58",
+        "bytes": 77524,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-061-bak-123p",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "BAK-123P",
+    "label": "愛知ディスプレイ BAK-123P 低型パン陳列什器",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -350.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      1200.0,
+      350.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c89fc58b54c5b00b522b280f916afcfd78ce6e2484ba37198d45bf3dfef27778",
+        "bytes": 97780,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "dfb88de82cf6fe819794815ed195d4bcdc114490d7d96cce50c59c6e43d8c3e9",
+        "bytes": 79372,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "231989ecec0af829cab0f77d80c94a3a5d0714df1c3d684aa0503647467bb5da",
+        "bytes": 60968,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-062-mef-18e",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MEF-18E",
+    "label": "マルゼン MEF-18E 電気フライヤー",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -225.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      225.0,
+      910.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a0bb6345fef409edc0927ca8e85554513ddfde7fcc0208f371b11d72205bb914",
+        "bytes": 277548,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "def1bb4e3616fdf9bffbfac19e32e80cee2a010b34f1f85eed0bcb099428020f",
+        "bytes": 166412,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "66fb96409fe4180bd78e3f2eb6335a01fbffeb9a211423409b4c818940bd9531",
+        "bytes": 136844,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-063-nkb-90",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "NKB-90",
+    "label": "愛知ディスプレイ NKB-90 パン陳列箱棚",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      1500.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e90f56a3d360bc1e0f97428dd2c97b710a4d5a78f16f8f4881a9fa42a622749c",
+        "bytes": 59116,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "611a7fff517f15773f292eba1d4c113b61550dffe15270b8cf73bf9acba8bc33",
+        "bytes": 54300,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "5ac5b6121a4523b889e327696a31f7b932eea11df44564fad0b9e7969eaf529f",
+        "bytes": 47444,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-064-rft-120mncj",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "RFT-120MNCJ",
+    "label": "ホシザキ RFT-120MNCJ 台下冷凍冷蔵庫",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -313.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      800.0,
+      313.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "afbec4c514538d641f949c5ae8b0515df18d2bdee415e4de4882dcf5d923d803",
+        "bytes": 85216,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "3829e225444278510f99d09766beacccdc28f3c17edd46546c037907100c43fd",
+        "bytes": 65852,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "6e4518f87ee2b18173227d6f32eca7cfcddac618dfae09389691e8ea452aed9e",
+        "bytes": 51276,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-065-hs-750lag2",
+    "revision": "1",
+    "manufacturer": "ニチワ",
+    "model": "HS-750LAG2",
+    "label": "ニチワ HS-750LAG2 床置温蔵庫",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -375.0,
+      0.0,
+      -375.0
+    ],
+    "modeledMaxMm": [
+      375.0,
+      1945.0,
+      420.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e248e8c7debc981c97532dccc53fd3cd8d877a8d9f097ba873dfcbac6a8ab34f",
+        "bytes": 1057576,
+        "pack": {
+          "sha256": "a8fdab5e7d1465ed673c3b04e552ef722a92e668477dbb5976ce5e995df21d99",
+          "bytes": 786247
+        }
+      },
+      "mid": {
+        "sha256": "b58796d2d3c1b42cd61f90d57593f7c9b39b1764281c95400ce436c6ca3bada3",
+        "bytes": 440928,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "far": {
+        "sha256": "a414862f40a601d30f7bb9b2caa58803643aeae650430f234781168ee8894f75",
+        "bytes": 117496,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "床置参考。実据付・固定・耐荷重・安全・価格は未確認。通常配置は別の原寸・設置検証後。"
+  },
+  {
+    "id": "native-066-pl-zrp63ea7",
+    "revision": "1",
+    "manufacturer": "三菱電機",
+    "model": "PL-ZRP63EA7",
+    "label": "三菱電機 PL-ZRP63EA7＋PLP-P160EWF3 天井カセット空調",
+    "physicalMode": "ceiling",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -475.0,
+      -58.0,
+      -475.0
+    ],
+    "modeledMaxMm": [
+      475.0,
+      241.0,
+      475.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "328eae26ff95917387e58c71b95578137243f7a33a9c883a25e96b8684e0a2c2",
+        "bytes": 248568,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "0970ce5b99dd11a4e22519bfbaea498e85a382d20628002077e33475f3bb1deb",
+        "bytes": 171248,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "5d58f9d85ea6e89a4d38804ddbe0a2b625f8a2af96555472074254f3fdd2a7fc",
+        "bytes": 132740,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "天井取付参考。通常床置不可。固定・設備接続・施工・価格は未確認。"
+  },
+  {
+    "id": "native-067-efc-30fsb2",
+    "revision": "1",
+    "manufacturer": "三菱電機",
+    "model": "EFC-30FSB2",
+    "label": "三菱 EFC-30FSB2 厨房用有圧換気扇",
+    "physicalMode": "wall",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -214.5,
+      -246.0,
+      -155.0
+    ],
+    "modeledMaxMm": [
+      214.5,
+      220.0,
+      117.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "fc744d496b401ca7b8d0c08cc89f80a9df1c209a2fa4341c08d1c266023cdc4d",
+        "bytes": 884556,
+        "pack": {
+          "sha256": "a8fdab5e7d1465ed673c3b04e552ef722a92e668477dbb5976ce5e995df21d99",
+          "bytes": 786247
+        }
+      },
+      "mid": {
+        "sha256": "8a79f72773f35304f6a0136e5322a2929e4e523e63e652cad245d970928889a2",
+        "bytes": 245240,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "far": {
+        "sha256": "3deab67ed51fc9c06dcd87c084c0725ca706ac37f922d991369b6476cc176e78",
+        "bytes": 103088,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      }
+    },
+    "warning": "壁付参考。通常床置不可。取付・壁強度・施工・価格は未確認。"
+  },
+  {
+    "id": "native-068-mgtx-126e",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MGTX-126E",
+    "label": "マルゼン MGTX-126E 旧型ガステーブル",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -310.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      1000.0,
+      310.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "0ae2ddfcb7f751abf0f80c997232d4e29c854ffb6fc1698dc676a5960e4d1b11",
+        "bytes": 158960,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "9b1a81fb9b4dfc13710006d55e33d50eb1c04ddff3f1f5b481c8c0f9d61eb285",
+        "bytes": 126056,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "1286b4fd09c8fe2200d5ed75e9c9a6a4c44791983fe2b29db4566216cd3d5c11",
+        "bytes": 71824,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-069-cs-568cg2e",
+    "revision": "1",
+    "manufacturer": "Panasonic",
+    "model": "CS-568CG2E",
+    "label": "Panasonic CS-568CG2E 壁掛け空調室内機",
+    "physicalMode": "wall",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -395.0,
+      0.0,
+      -170.0
+    ],
+    "modeledMaxMm": [
+      395.0,
+      249.0,
+      170.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d3052b3db732660f0c1efc6af22bcd7a03ab5ab53f5f053372e62923ed073f7b",
+        "bytes": 61248,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "f736301000572f719106d3d2fe72c700dea63067da273c798d57ebb4ecf912b0",
+        "bytes": 45408,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "b395dc0cd2723c2755aa7fdb184cccfecb77a57a5830604d3580b093fa19d01e",
+        "bytes": 36388,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "壁付参考。通常床置不可。取付・壁強度・施工・価格は未確認。"
+  },
+  {
+    "id": "native-070-mrey-03",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MREY-03",
+    "label": "マルゼン MREY-03 省スペース電気ゆで麺機",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -127.5,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      127.5,
+      1040.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "0e6b409b248462e054d0e90bbe20d3159c78f3ab8cba3e69be5557dfa3040ffd",
+        "bytes": 272372,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "mid": {
+        "sha256": "b43ed08bf67fdcdadacb79da6217eddd2737a695df78a96e3ed393e82faa7f35",
+        "bytes": 166624,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "b22efaf91f677f18f61df0be7e70dc7b89153458d0d844f33ec40bc00dc7d548",
+        "bytes": 110804,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-071-tic-2cpi",
+    "revision": "1",
+    "manufacturer": "タニコー",
+    "model": "TIC-2CPI",
+    "label": "タニコー TIC-2CPI 卓上電磁調理器",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -150.0,
+      0.0,
+      -225.0
+    ],
+    "modeledMaxMm": [
+      150.0,
+      125.0,
+      225.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d802426996bf10510e786083bb55fd2d5db3d0f10fef3e01e1d4e6a7f43557a9",
+        "bytes": 104644,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "970ec799bcb4da65fe1011a45de51adbe2e05636c83983cfa57a7c9639be0d3f",
+        "bytes": 75484,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "3cfdd55942b1d1857e741c0a10f098b487380c8ae54de29e118a41f36dd70617",
+        "bytes": 53288,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-072-blt30-09",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BLT30-09",
+    "label": "マルゼン BLT30-09 狭小下膳棚",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -150.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      800.0,
+      150.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "fe2c92760b73270508e9f2a98e8d492e7d8967bbcd24bd96bdb4a074f7d19df9",
+        "bytes": 344492,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "1939265433ed9c30f0adde7d26008ad7b23a0c4e68cf9ba0719ea9c70b35d65e",
+        "bytes": 132480,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "9b0afff519044a73d15a58963100eb1c67fe015913bad26bb0946897e2fbf619",
+        "bytes": 43588,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-073-pl-zrp80ea",
+    "revision": "1",
+    "manufacturer": "三菱",
+    "model": "PL-ZRP80EA",
+    "label": "三菱 PL-ZRP80EA 天井カセット本体",
+    "physicalMode": "ceiling",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -420.0,
+      0.0,
+      -420.0
+    ],
+    "modeledMaxMm": [
+      420.0,
+      298.0,
+      420.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "91491d4f4e12aca7444961d304dc7c7d5bf0d2d9c7f14fe0e5075fa723b0e3a6",
+        "bytes": 58508,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "4fd19cf80d323a0ffccf3c7798c57dab5dc6cc9ddd06f125bb741b02f8438add",
+        "bytes": 44256,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "4f678a246083ac04b58e7d0c6cbfb8ca5956d2155681912d5c922f006e5a2484",
+        "bytes": 29096,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "天井取付参考。通常床置不可。固定・設備接続・施工・価格は未確認。"
+  },
+  {
+    "id": "native-074-bdw-096",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BDW-096",
+    "label": "マルゼン BDW-096 ダストテーブル",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      950.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "8208067ee253f9a6a7223e8c415e606910966f3b1f05198580b2637d14381582",
+        "bytes": 384552,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      },
+      "mid": {
+        "sha256": "ecce0131a30b1799257a683727e8e89b5c6a4ce07acbc3cc0fec37cb2aebe480",
+        "bytes": 215580,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "far": {
+        "sha256": "7a8499a01e3747b49bdb8b7fa0d87a568bf0e9f799032ed5b02aea4ff8cc0cca",
+        "bytes": 130996,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-075-e7w-913",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "E7W-913",
+    "label": "愛知ディスプレイ E7W-913 両面完成陳列棚",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -462.5,
+      0.0,
+      -415.0
+    ],
+    "modeledMaxMm": [
+      462.5,
+      1350.0,
+      415.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "5311aae44d921a40493c9d3efe0de9dfd999e1867a56a3a3958d684a917f9717",
+        "bytes": 103360,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "02422a08a1ee205b91667ef4775f4dacc3acd7d4ab2d946e6984bba6890c2ef3",
+        "bytes": 87344,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "c08e73f4700da0678044dee59ca00a66fb4c9d95148c62b92c21a61dbdfd08e1",
+        "bytes": 45016,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-076-rc-1d-15l",
+    "revision": "1",
+    "manufacturer": "テックサス",
+    "model": "RC-1D-15L",
+    "label": "テックサス RC-1D-15L トレーラックカート",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -233.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      233.0,
+      1750.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "0d92de181c226f5ffc09db990c54616e19d5b32ea20fcc59fa66afa5c0468ffa",
+        "bytes": 332200,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "mid": {
+        "sha256": "0e0a010b460be354774398680e0d40895d7414b197374608a8c203879d0300ac",
+        "bytes": 218608,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "c783e5127cb98f5307a5a84f6271d3a9e97d990ec5f40757677bb6b035a21d54",
+        "bytes": 173328,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-077-ykk-94sr",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "YKK-94SR",
+    "label": "愛知ディスプレイ YKK-94SR 木製片面完成棚",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      1800.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "ef6574f31658133ca9d3f71d88b85201981cca2c49b8f4da496f5cfca7495fd1",
+        "bytes": 84768,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "0b4895a9eb92a99d0c5b6b0006af9e57a705d50382b9a8c2fc9b08ca810ace7e",
+        "bytes": 80048,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "121f356ba8f9c701790d623f2a056bf87781026beef5c25673dd84ea2fbe7343",
+        "bytes": 66416,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-078-hsr-127",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "HSR-127",
+    "label": "愛知ディスプレイ HSR-127 青果用2段平台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -390.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      1110.0,
+      390.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "451438a490aa06d3ac20d69e705fabf62b3c9109dd7844853d6e7b8ef521740d",
+        "bytes": 43200,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "a7cd84030468c3c17a32f87adb091618b4f83b859a085b662631659045d335f3",
+        "bytes": 40788,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "f9f990a2c0e85299e9a89c365d2092e5d87a61d26201793e92e745eaad3ca277",
+        "bytes": 38388,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-079-bsg2-126r",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BSG2-126R",
+    "label": "マルゼン BSG2-126R 右残渣受け付き二槽シンク",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      950.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "17c0618d7c0a42ed001335c3fd3f7dbf42f239a2b9e2851aa4d81d83d0afb59c",
+        "bytes": 1145032,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      },
+      "mid": {
+        "sha256": "1d279828de2046eb0a5762ba6e8ef8c0bcf491bc09ff01b5743541b6d7624bed",
+        "bytes": 471264,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "far": {
+        "sha256": "57e580d3b8be66abb8a0b62576025a69c7eea31d4eee61d81d1a6fd589848555",
+        "bytes": 169200,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-080-e7-913",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "E7-913",
+    "label": "愛知ディスプレイ E7-913 片面完成棚",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -462.5,
+      0.0,
+      -275.0
+    ],
+    "modeledMaxMm": [
+      462.5,
+      1350.0,
+      275.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "191bbbc34689d6ca284ee19c9abeceb6607391558a3853730ef3dfe45a25db26",
+        "bytes": 87208,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "ae8d06cb03eb4dda639af2a3617e30caec324ced12d1911ea0ff39b980b18f5f",
+        "bytes": 62764,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "6de2a44a975137d9246269ee1fd125dff66b5ccb4272d6259e168a3a0583df05",
+        "bytes": 26772,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-081-mdps2",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MDPS2",
+    "label": "マルゼン MDPS2 器具洗浄機",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -370.0
+    ],
+    "modeledMaxMm": [
+      300.0,
+      1300.0,
+      370.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d2b78364b40e0bb35f8b87fae70788accddfb741caa7326fe0af937fa98d1fa9",
+        "bytes": 154712,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "ad142416850b5ea295351f6d49ecc6c51f448410b6287b13a899101e65cd87e3",
+        "bytes": 142932,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "3bc21588c25b4dcb0b030ef931f11a1449bc8b4bb3b632f67fde119aca0b4cf9",
+        "bytes": 43872,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-082-vs-250n",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション",
+    "model": "VS-250N",
+    "label": "中部コーポレーション VS-250N 葉野菜脱水機",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -215.0,
+      0.0,
+      -201.0
+    ],
+    "modeledMaxMm": [
+      215.0,
+      457.0,
+      201.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "3f9e7bf89dacb79ac2f0417380e1949b32b6850541763313b9b438cfa1e75d03",
+        "bytes": 227236,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "bf8364143074008d0d422eb4a1abd383c0f2cb619d068a10c85a035351fc99e9",
+        "bytes": 87880,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "7a26ff7ccfb7c4b4eb0eb50e297530e782812ee8056443a747ad11d4506264a3",
+        "bytes": 55328,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-083-sar-cdz246ch",
+    "revision": "1",
+    "manufacturer": "Panasonic",
+    "model": "SAR-CDZ246CH",
+    "label": "Panasonic SAR-CDZ246CH 小型冷陳列ケース",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      300.0,
+      1495.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "8227e99272dcd66380514d91a3558a8e850cc78ef4b766a93b5f61dd70dfe420",
+        "bytes": 241064,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "9c82a6b7880dab16b3b7ba5b49cfc7168cbfa65f739d33abbbd595b0fd23fe56",
+        "bytes": 128244,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "14c885c70636b12e49c520ac7ddbd2e7f463cacdb47cf09c186bdd7ef2b9a6b1",
+        "bytes": 61864,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-084-sar-sfv490flu",
+    "revision": "1",
+    "manufacturer": "Panasonic",
+    "model": "SAR-SFV490FLU",
+    "label": "Panasonic SAR-SFV490FLU 日配用大型冷陳列ケース",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -595.0,
+      0.0,
+      -330.0
+    ],
+    "modeledMaxMm": [
+      595.0,
+      1900.0,
+      330.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "4552908da79067f27a3baaf54e20669fd8adc841f28752a1652398def5ea3189",
+        "bytes": 185156,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "f9cc700e00cb626af52038f5bb1f966017121ef5da758a53918e9b20b9d33ecb",
+        "bytes": 112732,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "b04a8f51ab15366b4e2f0c888a99d96797e5cf476e501da84f4a4fce4bca4aff",
+        "bytes": 61192,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-085-ss-250f",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション",
+    "model": "SS-250F",
+    "label": "中部コーポレーション SS-250F ミニ野菜スライサー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -158.0,
+      0.0,
+      -148.4
+    ],
+    "modeledMaxMm": [
+      158.0,
+      515.0,
+      148.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "9ba963217b0267e238f00d5d2adb26edecca83cd68e61692607a3b6724c84bef",
+        "bytes": 136564,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "297d3f649fee542db6c667113f3a95141efc122a6816a412ac2223b51cf12110",
+        "bytes": 74160,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "6da85dc3101aa2566c25f947ef684ca123cc7ab14bd8a297dc4090d22d11991a",
+        "bytes": 45980,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-086-scr-z090",
+    "revision": "1",
+    "manufacturer": "Panasonic",
+    "model": "SCR-Z090",
+    "label": "Panasonic SCR-Z090 平型冷凍陳列ケース",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -452.0,
+      0.0,
+      -357.0
+    ],
+    "modeledMaxMm": [
+      452.0,
+      920.0,
+      357.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "5eb92e8dc4749a46c1621fc6f3fdf9c6102893c78d03eef8f4c58089b8fd61ca",
+        "bytes": 47020,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "4eb7ead35a0e6f489dc01decbc7c858c6c029d13cf9cc77863e59e29eb9b72e9",
+        "bytes": 44612,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "a5d99e5fa9369630e7e1badfa28528bf656674855adbfe8440b5d3040c0d46ae",
+        "bytes": 42212,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-087-gpd-060rx-g",
+    "revision": "1",
+    "manufacturer": "フクシマガリレイ",
+    "model": "GPD-060RX-G",
+    "label": "フクシマガリレイ GPD-060RX-G 両面冷蔵庫",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -305.0,
+      0.0,
+      -450.5
+    ],
+    "modeledMaxMm": [
+      305.0,
+      1950.0,
+      450.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c79d824445810635563fb4b14800d393233a1e7aeecb7dd92fa778efabe09f61",
+        "bytes": 778792,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "79dfd5042697d752195e6dd40bc923c6a2db32ac036375fc8e024cbf0cc099b8",
+        "bytes": 365332,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "f872b2897e45f8837162e46bd6f57195b50448418bbc8f321d39df69e21c5a21",
+        "bytes": 244248,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-088-qxf-005sclt",
+    "revision": "1",
+    "manufacturer": "フクシマガリレイ",
+    "model": "QXF-005SCLT",
+    "label": "フクシマガリレイ QXF-005SCLT 小型ブラストチラー",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -375.0,
+      0.0,
+      -330.0
+    ],
+    "modeledMaxMm": [
+      375.0,
+      850.0,
+      330.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b516f049c2c68696f0c03c4adc92d8703b28d4b3db6c5bcb63dc53dbe697ebd0",
+        "bytes": 209692,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "7470e0fff0e4a0dec86c07c065859a15cea2fa3f40a68525578bc601969312ec",
+        "bytes": 129512,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "c581817d885e66250305742c9a0f4d3bdc84cdfc7d55df436e9cd491320f24c7",
+        "bytes": 104156,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-089-smr-hz180",
+    "revision": "1",
+    "manufacturer": "Panasonic",
+    "model": "SMR-HZ180",
+    "label": "Panasonic SMR-HZ180 冷蔵ケース",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -375.0,
+      0.0,
+      -275.0
+    ],
+    "modeledMaxMm": [
+      375.0,
+      1395.0,
+      275.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "22c7a2351535dc743d7bd16e1f822d64466e138cab24e04ec018b4be34a6732f",
+        "bytes": 188480,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "bd64fe8cd8d0fa4f12be9f4ee6d4a4f97fe43508236715f4c250e06e337fe93d",
+        "bytes": 131140,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "0c80012c35ba843fed5635e8a254d5c53aeb3541f7c9a0dbf18997b475e62610",
+        "bytes": 74132,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-090-v-280a",
+    "revision": "1",
+    "manufacturer": "TOSEI",
+    "model": "V-280A",
+    "label": "TOSEI V-280A 卓上真空包装機",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -159.0,
+      0.0,
+      -228.0
+    ],
+    "modeledMaxMm": [
+      159.0,
+      375.0,
+      228.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "94c193a0b2258d975646b3e66b961d81ccec91644924ff8e38061a3bfcfb2545",
+        "bytes": 205900,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "50fdd3f3750dcf47657e9ecce0a53cf42f43dd25fdc2cd45afd98d5d7c7f0afb",
+        "bytes": 120756,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "24e7742f41c20fdb6d2d0a2c60ea6be7c5fd9ffda022ab2c394b8dc8e84ee240",
+        "bytes": 65932,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-091-rch-120",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "RCH-120",
+    "label": "愛知ディスプレイ RCH-120 袋詰め作業台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -250.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      750.0,
+      250.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "bd59aee671209d9930cb29560e7ebd1883c43f66edbb5d2945365bb9a27134a8",
+        "bytes": 62448,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "532c06b16f6371ee20b837e5c9e01755a6ef0eaa963efc5942d086a3d0d61d94",
+        "bytes": 60040,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "4d69ebdfb79bb940fc6b80e321c653111e2bf7917289b956efa7bb69bbe14ca5",
+        "bytes": 42020,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-092-lnc-120rx-sc",
+    "revision": "1",
+    "manufacturer": "フクシマガリレイ",
+    "model": "LNC-120RX-SC",
+    "label": "フクシマガリレイ LNC-120RX-SC 舟形シンク一体型冷蔵台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -313.3
+    ],
+    "modeledMaxMm": [
+      600.0,
+      800.0,
+      313.2
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "91b3c1ae558fb9ed9f0a2da36a432b3adbd4072f493b82e1b4b71cbe73c02c72",
+        "bytes": 184508,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "8b098d28573f60fc36e1f7e835afb068f78c4fa9ea70e0cda465b09966bfa6d3",
+        "bytes": 105804,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "2880ad331b2bed2f48b8e1dc4e75bbb686dc9e91d9202bd0692d03da585a2ca6",
+        "bytes": 74484,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-093-mch-100",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MCH-100",
+    "label": "マルゼン MCH-100 箸殺菌庫",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -155.0,
+      0.0,
+      -270.0
+    ],
+    "modeledMaxMm": [
+      155.0,
+      580.0,
+      270.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d799e996ed0d4cc531dab48a0f32731260a417ed1144c2273cd251dbfbaad5aa",
+        "bytes": 149392,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "7b16f26240c76d8f55f22e3011f913cea943976f0d9e9871315d1e8989a6c65e",
+        "bytes": 89832,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "438f28d96c8247ad46dde087b97a9ac6784410fc58154fa3a2695e85436e1cff",
+        "bytes": 70460,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-094-rfhc-1200nj",
+    "revision": "1",
+    "manufacturer": "R.F.ヤマカワ",
+    "model": "RFHC-1200NJ",
+    "label": "R.F.ヤマカワ RFHC-1200NJ ハイカウンター",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -225.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      1000.0,
+      225.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d5c81f50ec8c8e04dce3ed7f3545afb4267b03e8032dc311cbd39ceacff95e7f",
+        "bytes": 41408,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "f3e0bf7da92f1de817c94b54007f98a59138cf2f9b8ee9168c47b226edc187b1",
+        "bytes": 31564,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "e978e4827b36333cb1d1ef3a61b186cc2b2eac3d6f30bb763542ecf8e492b152",
+        "bytes": 12344,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-095-hp-10n",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション",
+    "model": "HP-10N",
+    "label": "中部コーポレーション HP-10N 球根皮むき機",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -250.0,
+      0.0,
+      -242.5
+    ],
+    "modeledMaxMm": [
+      250.0,
+      622.0,
+      242.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "75d82b847b7273155e78724d30ccc2d6b6cf99e80e0b258984f318f5e2d986a3",
+        "bytes": 223684,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      },
+      "mid": {
+        "sha256": "b0fd9bebda85b4e14673ed2af7684fdfbbd2558c10247bb16946acab05bbe37d",
+        "bytes": 102988,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "far": {
+        "sha256": "2d35c03a5718b48de8cbe7b8bae6ba25befeec87abffc73495e6978b6a716fa6",
+        "bytes": 59932,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-096-square",
+    "revision": "1",
+    "manufacturer": "Square",
+    "model": "Square",
+    "label": "Square ターミナル（日本販売機種）",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -43.2,
+      0.0,
+      -71.1
+    ],
+    "modeledMaxMm": [
+      43.2,
+      63.5,
+      71.1
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "3774bfd33e13fd4e7ce65f92a682b1eea52d0988dc4fab94e8103fd58516669b",
+        "bytes": 27112,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "db40005d843ba9f4c122e5fe34cfcb4baa182d5929cb626545d1cd55aecdb5c2",
+        "bytes": 20864,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "7e63b774d37b7525936008f373ea1d6a3b0b0003864b76709d050dc92dda5650",
+        "bytes": 12164,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-097-hj-3a",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション",
+    "model": "HJ-3A",
+    "label": "中部コーポレーション HJ-3A 手動柑橘ジューサー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -100.5,
+      0.0,
+      -107.5
+    ],
+    "modeledMaxMm": [
+      100.5,
+      500.0,
+      107.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b469636ca58e689956a683f0519ced37e9c657a0cd68bd18826f01933a82e625",
+        "bytes": 131560,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "10a418ee2ce80b7c52ac16c6eb8fe802e8cb22714267f616b24c782b2f77eb74",
+        "bytes": 68972,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "955aa2db10efb09dfd44a58cb062fb8f11ad751a6566c818f5871a406c6d3524",
+        "bytes": 37740,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-098-dm-d30b212",
+    "revision": "1",
+    "manufacturer": "EPSON",
+    "model": "DM-D30B212",
+    "label": "EPSON DM-D30B212 顧客用表示器",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -65.0,
+      0.0,
+      -50.0
+    ],
+    "modeledMaxMm": [
+      65.0,
+      68.0,
+      50.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "3c3f52f1de34a304cf2c8bcc9d8e5617cd274b34c2393f485d5ac532c3340f5d",
+        "bytes": 44124,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "86b25dc4d11b2e63931b9ba4688f8606187d9392d2734964ddf4d7622b16a87b",
+        "bytes": 32780,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "7ae9385f68851ad72a80acfd7d3acd0806d8f2d6a5b2f2df4d1eb109665d20a4",
+        "bytes": 20584,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-099-ci-7548ae",
+    "revision": "1",
+    "manufacturer": "日世",
+    "model": "CI-7548AE",
+    "label": "日世 CI-7548AE ソフトクリームサーバー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -240.0,
+      0.0,
+      -402.0
+    ],
+    "modeledMaxMm": [
+      240.0,
+      908.0,
+      402.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "92fb7201932ad157c8754581c66d79f2460dbc55501a5e72cd6670b792327b8c",
+        "bytes": 303368,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "df7f09fcb06ebe8e06b9c09cf80a943c2324ee18c71a0884b44384b0fac5b51c",
+        "bytes": 141152,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "3c52307d122a0418dee0e9d637e63adab5cb3c2ae751e6f79a737792fc9f4dc8",
+        "bytes": 104880,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-100-td-2320d",
+    "revision": "1",
+    "manufacturer": "ブラザー",
+    "model": "TD-2320D",
+    "label": "ブラザー TD-2320D 感熱ラベルプリンター",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -59.5,
+      0.0,
+      -112.0
+    ],
+    "modeledMaxMm": [
+      59.5,
+      158.0,
+      112.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "0663577d89bcbd331e2e70cdb63475b1829730096a8697c81bf736068fe94a90",
+        "bytes": 64556,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "54531adc80705b725cbb0e89fe1ec7879569d52bb18b9b99b5a608a4f6da90f5",
+        "bytes": 41604,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "c549d1ccbe43fc463f5048bb180f24d7555a121b1d1ae788bee0f5b285832b52",
+        "bytes": 22016,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-101-dic-10a-p",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "DIC-10A-P",
+    "label": "ホシザキ DIC-10A-P アイスコーヒー二口機",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -200.0,
+      0.0,
+      -290.0
+    ],
+    "modeledMaxMm": [
+      200.0,
+      670.0,
+      290.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "15b817cfb5b7097f91b8728b4f4114ad42a3efef590b16b7e71482a9f19e1b7c",
+        "bytes": 189824,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "f3db5dc50f543184314ab115be93da11dc7ef524fe2b4acc8be3e535ed264c41",
+        "bytes": 137388,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "009e0fe0354b8eeef2200c2b7df915f74cf025f71842b2e38679f1c8e11af2a5",
+        "bytes": 107568,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-102-dl-1htf",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "DL-1HTF",
+    "label": "ホシザキ DL-1HTF みそ汁専用ディスペンサー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -150.5,
+      0.0,
+      -250.5
+    ],
+    "modeledMaxMm": [
+      150.5,
+      662.0,
+      250.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "9210ab59bc1516e5689289308d4c53759ffcd576e5f4c849870c76b8bb717a71",
+        "bytes": 165060,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "e72cd43d8570c467b020397756f87b9195a0d9ceab19d6c64b5f93a1dced97d9",
+        "bytes": 104632,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "e82619a8cfa5ec7ef5eba312534be74bf5fdb65a946d43a4ab5e1541a21a5cf7",
+        "bytes": 88224,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-103-mews-ca600",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MEWS-CA600",
+    "label": "マルゼン MEWS-CA600 45L電気スープウォーマーカート",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -315.0,
+      0.0,
+      -323.0
+    ],
+    "modeledMaxMm": [
+      315.0,
+      835.0,
+      323.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "aadc04cb6fc9cf506a2de13a34586b87b5c009e8532333209c40f54e424f5113",
+        "bytes": 317416,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "dff9374d27b8f55932ac1007c139a8cda9018d77e3e651fe19daebc6fd13bef6",
+        "bytes": 161372,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "36ce18b501d4e48befb37f5a7d3309920cb44b4f64388fdf1d17c14412ffc1be",
+        "bytes": 112320,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-104-mjd36m",
+    "revision": "1",
+    "manufacturer": "スター精密 mJ-Drawer",
+    "model": "MJD36M",
+    "label": "スター精密 mJ-Drawer MJD36M BK キャッシュドロア",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -165.0,
+      0.0,
+      -177.5
+    ],
+    "modeledMaxMm": [
+      165.0,
+      104.0,
+      177.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d4a5f72a4e07e66000e81b816901277e8e592cb466fd2c96ad25cec43dc8c6da",
+        "bytes": 44876,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "9ef467b434f83b41ea3537b66d5532fc07551caf37bf626ecf017feec19e6575",
+        "bytes": 32456,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "e23ef7c9eb0fc1dbd8aa2aea43e6890ebd5812d9f8c1fba3ec26a93e97320853",
+        "bytes": 24364,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-105-msd-k4838h",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MSD-K4838H",
+    "label": "マルゼン MSD-K4838H 埋込型トレー保温ディスペンサー",
+    "physicalMode": "embedded",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -285.0,
+      -645.0,
+      -215.0
+    ],
+    "modeledMaxMm": [
+      285.0,
+      35.0,
+      215.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "0371d6bc8e7f6a4fbd7e4c89e366981c1cbdc7ac8be945d468f376211b742a65",
+        "bytes": 375620,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "mid": {
+        "sha256": "cc55991fe3b71c4ff41e8d21e645c6f824cb2360badb0171a987ef52d7a9ab7b",
+        "bytes": 194272,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "e0197cbbd30bbffb0b1b066ae9128f7c22004059695fae205af72e5c5252b607",
+        "bytes": 160048,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "埋込取付参考。通常床置不可。開口・支持・施工・安全・価格は未確認。"
+  },
+  {
+    "id": "native-106-61-801-71-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-801-71-1",
+    "label": "ストア・エキスプレス 61-801-71-1 白 間仕切り鏡・ハンガーラック",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -235.0
+    ],
+    "modeledMaxMm": [
+      300.0,
+      1810.0,
+      235.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "059b9351409aa4de1c0a46d4628eb3d572a5cf49184db745fb74ab0e41d1c1cf",
+        "bytes": 122580,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "a7d4660bfa53fd758bf4ace29ac48a063a4be72b7cb2177d3ed50f1708724358",
+        "bytes": 90196,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "f6c61dfafe4742bad856a2f65a3a22b680d8ae023ca67b38027bde9049df461d",
+        "bytes": 62144,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-107-ds-189-700-7",
+    "revision": "1",
+    "manufacturer": "テラモト",
+    "model": "DS-189-700-7",
+    "label": "テラモト DS-189-700-7 飲み残し回収FT",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -160.0,
+      0.0,
+      -230.0
+    ],
+    "modeledMaxMm": [
+      160.0,
+      950.0,
+      230.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "47a3199b391d61820ff354200c563c8286099fc56caee18aa2034961dc47b360",
+        "bytes": 199496,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "258ff16c585c8deea4478f33591c9e15727f89303715d9320d03db711bf2d177",
+        "bytes": 141728,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "9967e0123034c2daf8174ba12124a430729ce32d40c7a1942a65734a53c86ae1",
+        "bytes": 107176,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-108-61-427-35-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-427-35-1",
+    "label": "ストア・エキスプレス 61-427-35-1 白木製試着室W1170",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -585.0,
+      0.0,
+      -450.0
+    ],
+    "modeledMaxMm": [
+      585.0,
+      2100.0,
+      450.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "5401a533925e66510a907a2b462e5c0fde1381563d24652fbe1e44434e4a2a5b",
+        "bytes": 28640,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "d246e61f827fc5abd0a3a93e49da7c50e47c45bb73b92ebfeae6dcf8c49df3ec",
+        "bytes": 26808,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "33d1b0ae42a940e3ec91cc24a5529174a653478a286b6189f935d14ac6f668df",
+        "bytes": 20884,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-109-mcf-075tb",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MCF-075TB",
+    "label": "マルゼン MCF-075TB 卓上包丁まな板殺菌乾燥庫",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -365.0,
+      0.0,
+      -250.0
+    ],
+    "modeledMaxMm": [
+      365.0,
+      580.0,
+      250.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "7c8d55e41216eb5308a4c859b3ad438e056331e11162a37cb1938066a43570f5",
+        "bytes": 193008,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "322262c7c11b18b7843caeda95300d44bb59240b63886de04677a8b5a8b33810",
+        "bytes": 128180,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "5143d9395ecad4f1f288b4508bf2015fa0087b5a604cd9ca746ba16f6f8ea6e0",
+        "bytes": 92672,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-110-mwdz-066",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MWDZ-066",
+    "label": "マルゼン MWDZ-066 ドライざる受カート",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -325.5
+    ],
+    "modeledMaxMm": [
+      300.0,
+      600.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "2775b9ef8539c7ee6c22675dde4e507e6ee0bef07f867396cd7f84604ace8eb7",
+        "bytes": 452228,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      },
+      "mid": {
+        "sha256": "cefb938940464ff7792d4a256037f4fe4f35ca1014df90fc2b27947885c043a2",
+        "bytes": 229076,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "445c4502c7c346bedc5965c8d5db4b7ffd92af3053b4dc5afb155532d4cc29d5",
+        "bytes": 132704,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-111-61-819-15-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-819-15-1",
+    "label": "ストア・エキスプレス 61-819-15-1 黒スクエアスチール試着室本体",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -450.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      2100.0,
+      450.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e39adbc78d474230d96499ce85533f31b07d766c022f46324b6ad79fe4c3f109",
+        "bytes": 51696,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "a4b96dce31daba24153fbcf627624ab2f9a31c13e61098dc65ebebfa4010bff0",
+        "bytes": 44480,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "02e51b26aa709c5c35aa7f9fb147c159b4d1747eb3380b9bc66cad4eab76a614",
+        "bytes": 32976,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-112-10700002010",
+    "revision": "1",
+    "manufacturer": "カンテック",
+    "model": "10700002010",
+    "label": "カンテック 10700002010 トレーカート専用ゲート",
+    "physicalMode": "component",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -200.0
+    ],
+    "modeledMaxMm": [
+      300.0,
+      1500.0,
+      200.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "bd807680d334598ae7c737be31fc6a12b29313ba25db4555c30e4b91ff395037",
+        "bytes": 93444,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "c3897285ec33ba62dd589e3d97a7c541d98a18c98981e89cf8931ea033e1370c",
+        "bytes": 80956,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "b6fff464e44d250b89bfad02184ab02b9c9e3523b1fa5f712b56305fc3b539ee",
+        "bytes": 68460,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "部品参考。単体の通常配置不可。対応製品・固定・荷重・価格は未確認。"
+  },
+  {
+    "id": "native-113-61-779-26-2",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-779-26-2",
+    "label": "ストア・エキスプレス 61-779-26-2 黒4WAY角パイプラック",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -404.0,
+      0.0,
+      -404.0
+    ],
+    "modeledMaxMm": [
+      404.0,
+      1540.0,
+      404.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "41933f116897b034dbbe3f59f428466eb80655aa1047f225f5b3dab93abb3a1a",
+        "bytes": 72700,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "8f302c1bca2b6f560cf9c4bec170e189b34f4caaa00457a846f52e0a8b8f807a",
+        "bytes": 58732,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "15143dfde96fef7568504d84152f8ef386bd15d9a6e0f626e66fc1b4edf908c7",
+        "bytes": 51996,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-114-swa-600",
+    "revision": "1",
+    "manufacturer": "テラモト",
+    "model": "SWA-600",
+    "label": "テラモト SWA-600（CE-497-060-0）清掃用具収納庫",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -200.0
+    ],
+    "modeledMaxMm": [
+      300.0,
+      1790.0,
+      200.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "7d652339b0eb060729f074fcc76edfadbd514158adbd18824cd229d88982990c",
+        "bytes": 180908,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "cfe73b201c3dd445a885db88c3a2f695ac997f1a0b4820085ebfb4a819611598",
+        "bytes": 148384,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "efef7793060fec37bf14d0d5eff594177f11ff52228edbb8d4b11584ffb55c59",
+        "bytes": 115880,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-115-61-801-80-2",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-801-80-2",
+    "label": "ストア・エキスプレス 61-801-80-2 黒ロビーベンチ",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -200.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      400.0,
+      200.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "53419fa71a3d2d601292ce6e27cb8e3594281abcbdd06e4d1b88522fa683c999",
+        "bytes": 34976,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "df376c2d38abecaf92a7864d3759e1d44e0ce7d9b77b21af694ec8f88380be45",
+        "bytes": 22588,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "e0e3e818befb0b0181d97a45988487def11e29768ad031eb5b8fed8452e9d2e8",
+        "bytes": 15312,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-116-ph-400nrc-w",
+    "revision": "1",
+    "manufacturer": "サラヤ",
+    "model": "PH-400NRC-W",
+    "label": "サラヤ PH-400NRC-W（52116）壁付ペーパータオルホルダー",
+    "physicalMode": "wall",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -127.5,
+      0.0,
+      0.0
+    ],
+    "modeledMaxMm": [
+      127.5,
+      180.0,
+      110.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "9fe06eb9d8f7efebc6bf6e3c43d873da7841c9e8c15c87644cb9aa8751ec3054",
+        "bytes": 88992,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "36d8c1d81c7c6260563c943eca7dfb6cddff309414aa9053a517588a2e29cd41",
+        "bytes": 60520,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "0132134aa344e5fd56842186243899ffc7c34166af8d1d99277efa85773ad958",
+        "bytes": 41304,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "壁付参考。通常床置不可。取付・壁強度・施工・価格は未確認。"
+  },
+  {
+    "id": "native-117-md-8600s-phj",
+    "revision": "1",
+    "manufacturer": "サラヤ",
+    "model": "MD-8600S-PHJ",
+    "label": "サラヤ MD-8600S-PHJ（41934）壁付石けん液ディスペンサー",
+    "physicalMode": "wall",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -61.5,
+      0.0,
+      0.0
+    ],
+    "modeledMaxMm": [
+      61.5,
+      266.0,
+      100.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "4e36af58886fa165b9478bd8fd8cf0bf81e95f96a32a339b10549f01bddcf8f8",
+        "bytes": 93996,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "3b13ddedc7ce0196f98c13762757b4fd502bad0ef518c27c59b0a64673f64566",
+        "bytes": 65324,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "c839f76823956ffdf3a683a25b3a3d56a0272a92fde5cd87731073946311bd1d",
+        "bytes": 48136,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "壁付参考。通常床置不可。取付・壁強度・施工・価格は未確認。"
+  },
+  {
+    "id": "native-118-sk22a",
+    "revision": "1",
+    "manufacturer": "TOTO",
+    "model": "SK22A",
+    "label": "TOTO SK22A 壁掛け掃除用流し（陶器本体）",
+    "physicalMode": "wall",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -280.0,
+      0.0,
+      0.0
+    ],
+    "modeledMaxMm": [
+      280.0,
+      635.0,
+      456.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "1eaea8036462bb1d879f5cda62cee4f2c5f06f58ff7725ac83ef29807a40836b",
+        "bytes": 48932,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "613ce1101e8160dfb0036ec1edd557055df6e08a21e49ea8370a28fa4eecc1d2",
+        "bytes": 34224,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "d1accd6ec8ea4c12556641a76eb2a74dc151d2ab0b0e7ac3956e0cac64d26beb",
+        "bytes": 21228,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "壁付参考。通常床置不可。取付・壁強度・施工・価格は未確認。"
+  },
+  {
+    "id": "native-119-61-124-3-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-124-3-1",
+    "label": "ストア・エキスプレス 61-124-3-1 白両面角バーパネルスタンド",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -225.0,
+      0.0,
+      -225.0
+    ],
+    "modeledMaxMm": [
+      225.0,
+      1500.0,
+      225.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "3a10552c64fa55da7204d71412b6c09d3ddbffe9b51caf8692206d8ff2f52acc",
+        "bytes": 58596,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "892b35bf6179da3bcb412707399c67cd4c6f63ddffed9b7187131786f3fb3899",
+        "bytes": 54464,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "9657eb042bb5b387e9e2088b39e683941d9a59d5714edfedacc14b2cf098ccdf",
+        "bytes": 47116,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-120-bs-sbk",
+    "revision": "1",
+    "manufacturer": "ぶんぶく",
+    "model": "BS-SBK",
+    "label": "ぶんぶく BS-SBK バッシングステーション",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -482.0,
+      0.0,
+      -210.5
+    ],
+    "modeledMaxMm": [
+      482.0,
+      1300.0,
+      210.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a037b7cc4194b9e232ca1a665232c85abaf40b5c436af04b93ad3df26088cf5d",
+        "bytes": 259336,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "66cb9bf36786108deeafcf9019f30d9d8ca1850212143d89077293a19bd10970",
+        "bytes": 182096,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "5b34fe0d82d29128e47e290888b0931441d1105a317ba65ccd138703d876f207",
+        "bytes": 156268,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      }
+    },
+    "warning": "床置参考。実据付・固定・耐荷重・安全・価格は未確認。通常配置は別の原寸・設置検証後。"
+  },
+  {
+    "id": "native-121-61-842-17-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-842-17-1",
+    "label": "ストア・エキスプレス 61-842-17-1 ライトブラウン両面ネックレススタンド",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -100.0,
+      0.0,
+      -25.0
+    ],
+    "modeledMaxMm": [
+      100.0,
+      335.0,
+      25.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "0e75fa6d87bf6299025e4d8a286971e7527e032203fdc1a48beb782b6c3356e3",
+        "bytes": 111176,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "d8ffcc39945480ca96f7451517575caaa64954fab353415226cb2b5b280672d9",
+        "bytes": 74184,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "b4250b71a3fe9df302d1f1f1a4768607463a8a874887bde6ff67d70fdc52998b",
+        "bytes": 33372,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-122-gs3-nx15h",
+    "revision": "1",
+    "manufacturer": "ホーコス",
+    "model": "GS3-NX15H",
+    "label": "ホーコス GS3-NX15H シンク下床置グリース阻集器",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -235.5,
+      0.0,
+      -150.0
+    ],
+    "modeledMaxMm": [
+      263.5,
+      207.5,
+      150.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "2c1becef6f47f226ea92e1fc7667ef65cacaeb1cf149ead5eaeed438247f8d2a",
+        "bytes": 375472,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "f3a182dabe6368196e51ba452cca51a79e61268e31344326c03afad2101a9001",
+        "bytes": 195260,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "63f2c287d1a86e3621115f8898f83b11a5ae3b16f72faf38e41a522a1f00e98c",
+        "bytes": 82848,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-123-61-162-6-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-162-6-1",
+    "label": "ストア・エキスプレス 61-162-6-1 卓上アクリルメガネディスプレイ",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -75.0,
+      0.0,
+      -75.0
+    ],
+    "modeledMaxMm": [
+      75.0,
+      360.0,
+      75.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f6c9d5f99555cc91046f1b37c7a15e9c39a62eabfab371ab0ba66e93ea0597fc",
+        "bytes": 28616,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "08cd1a5c5b494273ba3648433c2874b18e32fbb382255a2bceab5a81d86f03ce",
+        "bytes": 21260,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "a58bc139a5c1021beac97a1f20d38d7dc718550fd80ad825a426ab8437f091b7",
+        "bytes": 18184,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-124-ehpn-ca6s7",
+    "revision": "1",
+    "manufacturer": "LIXIL",
+    "model": "EHPN-CA6S7",
+    "label": "LIXIL EHPN-CA6S7 小型電気温水器6L",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -87.5,
+      0.0,
+      -145.0
+    ],
+    "modeledMaxMm": [
+      87.5,
+      447.0,
+      145.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "424e3fdb295835c182d834eb1b6433d220886132cf30bb4b3243e643ae16b73e",
+        "bytes": 115800,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "eeb20182bb1fb38dbc36e203246234a99ff02281cdd9f197a117f5a511420ff0",
+        "bytes": 86304,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "0d190ffb1a0e78369ca3c3b719184062798b9137cdb28f44db264c11faa9dece",
+        "bytes": 68532,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-125-61-427-65-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-427-65-1",
+    "label": "ストア・エキスプレス 61-427-65-1 オフホワイトリング差し付き接客トレー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -132.5,
+      0.0,
+      -95.0
+    ],
+    "modeledMaxMm": [
+      132.5,
+      20.0,
+      95.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "571a392d0385485fa1e6113c89b5c6ebe8ed0a147ab54f7299fd8c6c775a0034",
+        "bytes": 40264,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "356fb5249a96dbcd17a43e4d4643417749131c0bc8cf8e318d8f6212c6d9317a",
+        "bytes": 22832,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "d311843f3dbee2c88e5f7c5b8e8b0cdb3ac62b1e31f09ad423d4bba547a9c8a9",
+        "bytes": 13980,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-126-61-810-2-2",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-810-2-2",
+    "label": "ストア・エキスプレス 61-810-2-2 白木製卓上ミラー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -100.0,
+      0.0,
+      -45.0
+    ],
+    "modeledMaxMm": [
+      100.0,
+      320.0,
+      45.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "8dac8307cf20b5985e0a2ae51080c25d56a8ee3625cfadd9af66dde9c57d6870",
+        "bytes": 34596,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "be8a6c2171420bde4c3a29f3af29bd5045da19190e24e0b10fb87f8800404753",
+        "bytes": 29492,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "5ead2936002e1accde5f8527590b9f84faa4f65fd8bb9d3e05c935b7084051fe",
+        "bytes": 25160,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-127-nfx-lc",
+    "revision": "1",
+    "manufacturer": "メイスイ",
+    "model": "NFX-LC",
+    "label": "メイスイ NFX-LC 業務用活性炭浄水器",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -55.0,
+      0.0,
+      -55.0
+    ],
+    "modeledMaxMm": [
+      70.0,
+      303.0,
+      55.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "3e9f933825ee81d01aed57371c381e4a79c95b8a9fa9f5a1bd8d2d4f224707d0",
+        "bytes": 148356,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "cb8be870ad1d5ab545499a8f9e771b165b80da1d721756345fe2de0996193a56",
+        "bytes": 53304,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "dc2414e0272644503676359b353cb98de6994b7a812f71b089aa8868411620b5",
+        "bytes": 31764,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-128-ct-90a",
+    "revision": "1",
+    "manufacturer": "ホーコス",
+    "model": "CT-90A",
+    "label": "ホーコス CT-90A グリスフィルター洗浄槽",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -312.0,
+      0.0,
+      -150.0
+    ],
+    "modeledMaxMm": [
+      429.9,
+      805.0,
+      150.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "35d1120efc4d02d1f434a4955bb48e7fa56ea0f80ab1ff83fc3657cc15f5bbcf",
+        "bytes": 142268,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "mid": {
+        "sha256": "41c8a78743633e27e5839274193ca0513f7ccce95788ec0022e6f93950f4652b",
+        "bytes": 82588,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "69c6d6e80d21280d409ca61bbb255392c2a67a3893d1bf077e257ba9df4cbaa0",
+        "bytes": 52688,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-129-61-780-2-2",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-780-2-2",
+    "label": "ストア・エキスプレス 61-780-2-2 アイボリーアクリル3段卓上陳列台",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -200.0,
+      0.0,
+      -175.0
+    ],
+    "modeledMaxMm": [
+      200.0,
+      330.0,
+      175.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "9b86d89eeda980b19aca92619a491e2da739116bf0f34493f8695b026617b294",
+        "bytes": 19824,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "9b86d89eeda980b19aca92619a491e2da739116bf0f34493f8695b026617b294",
+        "bytes": 19824,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "9b86d89eeda980b19aca92619a491e2da739116bf0f34493f8695b026617b294",
+        "bytes": 19824,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-130-bcs6-1235s",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BCS6-1235S",
+    "label": "マルゼン BCS6-1235S ステンレス引違戸吊戸棚",
+    "physicalMode": "wall",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      0.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      600.0,
+      350.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f4cc84463d4a269179631a391af741254b7982cb396758563a3f7fba3776e8c3",
+        "bytes": 62712,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "8baea55aab9ccc5db18cb66f248b963c5aa54a7f3b8f8cd0fba0a1926d8775f6",
+        "bytes": 56676,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "cff9d8e8263300dc913bddae9e48eb7acc7d97c3fe86344fc7f289de381426c2",
+        "bytes": 44316,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "壁付参考。通常床置不可。取付・壁強度・施工・価格は未確認。"
+  },
+  {
+    "id": "native-131-61-797-42-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-797-42-1",
+    "label": "ストア・エキスプレス 61-797-42-1 木製トレー付き白ワゴン",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -470.0,
+      0.0,
+      -200.0
+    ],
+    "modeledMaxMm": [
+      470.0,
+      905.0,
+      200.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "9bd005badd8bd744c1b75b2a50a8abdb254fbd8acd91dd779f42d7ea30dc0866",
+        "bytes": 81652,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "faeb718909a8f129cc47784db8779a83e4a341cf91af96a3545f517ef8e569c1",
+        "bytes": 76080,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "d633f8b414480409a8f0655a20edd37a9e04291be26cd473cbe1a427a79dcfbe",
+        "bytes": 50568,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "床置参考。実据付・固定・耐荷重・安全・価格は未確認。通常配置は別の原寸・設置検証後。"
+  },
+  {
+    "id": "native-132-bhd-126n",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BHD-126N",
+    "label": "マルゼン BHD-126N 引出し引違戸付調理台 BGなし",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      800.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e8913a9ffc9c42198fc8e5d48d7f817d0ffc6ea2b4ebe81dd05c4adeb9c029a4",
+        "bytes": 151760,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "0e403156502afbd031e8f33e9809eb0f91e218aac882fa155cd6f4335ad7d58b",
+        "bytes": 133676,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "85c8be2f3c92f49382508e0238a02ff7a505c12aa2694b6d314d0d376d65bdd3",
+        "bytes": 97036,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "床置参考。実据付・固定・耐荷重・安全・価格は未確認。通常配置は別の原寸・設置検証後。"
+  },
+  {
+    "id": "native-133-61-838-9-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-838-9-1",
+    "label": "ストア・エキスプレス 61-838-9-1 黒三方枠付オープンレジ台",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      1100.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "4b0dce904272961128b42f8d1baf042193767a0699ca99426421053d3ddc5aae",
+        "bytes": 128864,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "38bfe9eb387fd273aa63e728053826e3a4c69b2bb2813bf257938a3a6b820826",
+        "bytes": 102756,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "f21191d701959060dc4105e5750218daa338e55802455caa82c60919e150e42a",
+        "bytes": 43648,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "床置参考。実据付・固定・耐荷重・安全・価格は未確認。通常配置は別の原寸・設置検証後。"
+  },
+  {
+    "id": "native-134-mj-1003",
+    "revision": "1",
+    "manufacturer": "メリタ",
+    "model": "MJ-1003",
+    "label": "メリタ MJ-1003 コーヒーノックボックス",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -88.0,
+      0.0,
+      -94.0
+    ],
+    "modeledMaxMm": [
+      88.0,
+      120.0,
+      94.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "dc5281aa72887e74bacaf0fa563073e3e1a82fd45a136efc1e49e9a619eddf2e",
+        "bytes": 144164,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "a3993f522b788d5c31d5d4e8a87576f1881b2ad667bb58cd8227056bc4258361",
+        "bytes": 82920,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "2b9dbb81a71dcdd8f4764af05628324c1769360d4654e82093be45cf374266be",
+        "bytes": 52276,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-135-61-63-5-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-63-5-1",
+    "label": "ストア・エキスプレス 61-63-5-1 クロームシェルフワゴン",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -453.5,
+      0.0,
+      -228.5
+    ],
+    "modeledMaxMm": [
+      453.5,
+      1281.0,
+      228.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "64ce7f689b81eaf773d574d6f391484277bdc4a9d46e4fa26c0bdcac95e46d0f",
+        "bytes": 648056,
+        "pack": {
+          "sha256": "a8fdab5e7d1465ed673c3b04e552ef722a92e668477dbb5976ce5e995df21d99",
+          "bytes": 786247
+        }
+      },
+      "mid": {
+        "sha256": "5b5976e2eb59a5d68a29ddb1f629099e267ba397122638e946247f2d7f145fb3",
+        "bytes": 367292,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      },
+      "far": {
+        "sha256": "cbd1d1804f8bf584d05ecf7ad54e65c004c3c60a02872d8d11bca23b4e3d913e",
+        "bytes": 114440,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-136-to-692",
+    "revision": "1",
+    "manufacturer": "スギコ産業",
+    "model": "TO-692",
+    "label": "スギコ産業 TO-692 / TA2460 壁掛角盆ラック",
+    "physicalMode": "wall",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -200.0,
+      0.0,
+      0.0
+    ],
+    "modeledMaxMm": [
+      200.0,
+      300.0,
+      82.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b44f491cad5c8c3b654d93b41a904a35fcbd4a27537135d8ba23042632134a11",
+        "bytes": 234392,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "e6a1004f838f5d6925103d10b7864cbaa6db27405703b6f714d83012cb8690b2",
+        "bytes": 87156,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "91e218cb1e538e343d59c40361b37d4c95469ba9d7b3ede307322753ce256e11",
+        "bytes": 35792,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "壁付参考。通常床置不可。取付・壁強度・施工・価格は未確認。"
+  },
+  {
+    "id": "native-137-61-797-72-12",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-797-72-12",
+    "label": "ストア・エキスプレス 61-797-72-12 レジ袋スタンド",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -200.0,
+      0.0,
+      -165.0
+    ],
+    "modeledMaxMm": [
+      200.0,
+      1350.0,
+      165.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "6ca0dd57e8e18a0a46ce04e7b46af4ca02bbcfbadc81840d89b51cb3f7ff912c",
+        "bytes": 121920,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "5eaab2cb6beb6cd9e4dc8964ae8de3ae188d269a3f8cf3c093d69e91b85ccd55",
+        "bytes": 86228,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "fdf07b14ad0bb2bf53376b2c9759b08845f8cc82a8dd8675a4f7c854726a9973",
+        "bytes": 82380,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-138-jre-613",
+    "revision": "1",
+    "manufacturer": "FMI/Blendtec",
+    "model": "JRE-613",
+    "label": "FMI/Blendtec JRE-613 ラピッドリンスステーション",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -105.0,
+      0.0,
+      -267.0
+    ],
+    "modeledMaxMm": [
+      105.0,
+      200.0,
+      246.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "21a7ea87096f8c7a66e9b0f89d43744deecbc6048eec98d08d18c2b4b5b41835",
+        "bytes": 111880,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "6fffd1522eba02a2ee2e6ede68262f56886c931fe8f81a97330d979e82e041c1",
+        "bytes": 65644,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "634d4ea1457398c93707d4c342b6c2528d69833bcb54146f3f5d7aca0780688d",
+        "bytes": 34424,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-139-tcd-60w",
+    "revision": "1",
+    "manufacturer": "太陽ビルメン",
+    "model": "TCD-60W",
+    "label": "太陽ビルメン TCD-60W 33L脚長カゴ置き台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -250.0,
+      0.0,
+      -182.5
+    ],
+    "modeledMaxMm": [
+      250.0,
+      485.0,
+      182.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "421e6d9c9f37f3e90b91e00e4d083c6f832653ec475742ab6f93e795cb84c9b8",
+        "bytes": 151064,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "fc544e208b013e2902c68599db1240bc9af9b12a6cbca9ae45019ee19ed661b9",
+        "bytes": 78908,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "5598a71ec075aa648d5300e45f89f7e205a7d16ffb05ddd600219e43adb8c0b5",
+        "bytes": 67568,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-140-ibs37148",
+    "revision": "1",
+    "manufacturer": "Cambro",
+    "model": "IBS37148",
+    "label": "Cambro IBS37148 可搬原料保管容器 140L",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -275.0,
+      0.0,
+      -375.0
+    ],
+    "modeledMaxMm": [
+      275.0,
+      710.0,
+      375.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "29df4426e9d33a16112a91ecbe4cf2d891dd896bf2c652ffcd3f46f74bd9286d",
+        "bytes": 255532,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "5e1b7908704d49f3c2d659ea6992e89583618519fbdc6a3eb4a77aaac3ab9b86",
+        "bytes": 155680,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "181ccb6203585c7a6851a4ef53e74186e13fafac6a7f7f255f7a9ee2d3172f27",
+        "bytes": 100976,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-141-swd-35",
+    "revision": "1",
+    "manufacturer": "太陽ビルメン",
+    "model": "SWD-35",
+    "label": "太陽ビルメン SWD-35 ベージュ33L買物カゴ",
+    "physicalMode": "component",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -255.0,
+      0.0,
+      -182.5
+    ],
+    "modeledMaxMm": [
+      255.0,
+      245.0,
+      182.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f754e29390f3cd70ce70a4691963ed28426b55838727c3a87d9d8db94c21ed17",
+        "bytes": 284124,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      },
+      "mid": {
+        "sha256": "12200e2129bcfafb2b30c5df07e18f770660b74afe1f4e03a99168493c5c62f8",
+        "bytes": 156372,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "far": {
+        "sha256": "4bfc66ff85efc77373e081714bacc6857937fe41cd9283d887822d4a9dd699db",
+        "bytes": 85032,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      }
+    },
+    "warning": "部品参考。単体の通常配置不可。対応製品・固定・荷重・価格は未確認。"
+  },
+  {
+    "id": "native-142-mrw-d7",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MRW-D7",
+    "label": "マルゼン MRW-D7 ドラフト式水圧洗米機",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -200.0,
+      0.0,
+      -217.5
+    ],
+    "modeledMaxMm": [
+      200.0,
+      1010.0,
+      217.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c965955d9097a3486572638630e720fa4df146fe033a36f5952a16cd2da370f7",
+        "bytes": 305104,
+        "pack": {
+          "sha256": "a8fdab5e7d1465ed673c3b04e552ef722a92e668477dbb5976ce5e995df21d99",
+          "bytes": 786247
+        }
+      },
+      "mid": {
+        "sha256": "6d083ac37af9b0921deaf253beec61aa211d29773f279f2cb08cf5058e37b19e",
+        "bytes": 144164,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "far": {
+        "sha256": "ce8885a429fb0476b9717e465aa6e221cc72d7048da3bc9ad1c2c5907406d1b9",
+        "bytes": 75704,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-143-61-817-34-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-817-34-1",
+    "label": "ストア・エキスプレス 61-817-34-1 深型ショッピングカート",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -271.0,
+      0.0,
+      -423.0
+    ],
+    "modeledMaxMm": [
+      271.0,
+      930.0,
+      423.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a83785930400f2f761aeec8149db7e748b3493441c1fa09e9c7633742a545848",
+        "bytes": 676180,
+        "pack": {
+          "sha256": "a8fdab5e7d1465ed673c3b04e552ef722a92e668477dbb5976ce5e995df21d99",
+          "bytes": 786247
+        }
+      },
+      "mid": {
+        "sha256": "df9b81b5a61fccce815554a417194d720ba12eb876ce8a2e45e1941649087110",
+        "bytes": 341264,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      },
+      "far": {
+        "sha256": "1ecfe46b760ffdaeee05bbf090a2e35cb4d75735b60f3c6b01121cf65d3d7cba",
+        "bytes": 206812,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-144-hw-60kcwp",
+    "revision": "1",
+    "manufacturer": "A&D",
+    "model": "HW-60KCWP",
+    "label": "A&D HW-60KCWP 防塵防水台はかり",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -165.0,
+      0.0,
+      -308.0
+    ],
+    "modeledMaxMm": [
+      165.0,
+      752.0,
+      308.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "48778a4bd25626a6f7b4c077e7494184c79dadad4ad25643e998f5bad58cc74a",
+        "bytes": 197028,
+        "pack": {
+          "sha256": "d6d8630f9b1aaac577b096c1d5430ba2535437bf496bfa796aea0dd160efa973",
+          "bytes": 786128
+        }
+      },
+      "mid": {
+        "sha256": "3773e3e5ac9f983f31b0bf577c8fdffd377d6061322fbcc0b5be7acb5cd6ff14",
+        "bytes": 133616,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "5407f7babdc0fc02c677b4cd735adb2621e1602ec7936510df5773ff61d23823",
+        "bytes": 95740,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-145-61-813-48-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-813-48-1",
+    "label": "ストア・エキスプレス 61-813-48-1 カート収納庫D1200",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -360.0,
+      0.0,
+      -600.0
+    ],
+    "modeledMaxMm": [
+      360.0,
+      570.0,
+      600.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "08a5a7a61a982ea062e48ab5809d0dd42603bee5de1334d2c418840895c5fd13",
+        "bytes": 96272,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "0fd6a5095ecbbd2d1c93e9606a716cbe3a5d7d1d6be57b2b6e18d20eef2f06c3",
+        "bytes": 59196,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "80af0227ac9afd5a096d901a731c6c436a68f687b1b28a90fcc5fcbe2a4911e4",
+        "bytes": 51936,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-146-adcsc480",
+    "revision": "1",
+    "manufacturer": "Cambro",
+    "model": "ADCSC480",
+    "label": "Cambro ADCSC480 可変式食器保管カート",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -343.0,
+      0.0,
+      -343.0
+    ],
+    "modeledMaxMm": [
+      343.0,
+      807.0,
+      343.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "3d7636cf433a6dd8ba76786f47d2cb37d2344496294204ef57ac679e4664918f",
+        "bytes": 394624,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "8fb30139ac496652578f94b55bc52db061559f10808085f83073704e0a662470",
+        "bytes": 256272,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "5b06bf82a5878ececa2779350bccb9e860f450cf7bf6463f9b3b5fc68f728ad3",
+        "bytes": 180444,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-147-rsd-60nh",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "RSD-60NH",
+    "label": "三洋スーパースタンド RSD-60NH くず入れ付レジ台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      300.0,
+      800.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "26d6f56168beaab51d965243ca0a5095cc981038ff121769ad6fda945d4eebbd",
+        "bytes": 60056,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "mid": {
+        "sha256": "6bcbedbc3c8352e9f59b2d419b8f62d0614422a4e202c0fe30e16bd63b5fe921",
+        "bytes": 50928,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "3555fd53817fcfc9a453c8cbf28c1af77f50494439f4a55561a04458bdf8f29f",
+        "bytes": 45480,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-148-ics100l110",
+    "revision": "1",
+    "manufacturer": "Cambro",
+    "model": "ICS100L110",
+    "label": "Cambro ICS100L110 黒 可搬保冷氷容器",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -285.0,
+      0.0,
+      -385.0
+    ],
+    "modeledMaxMm": [
+      285.0,
+      730.0,
+      385.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "94eb5ea741a4d6c792fb92e683acab77261d24c6eacde5063d81416ef88134fb",
+        "bytes": 439748,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "2c92f5725f5ecaa329a1a91df9435b6638f575a7583e46c3dc7a892895a59859",
+        "bytes": 268896,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "90e3d40dee72c02e50a1ede252a3902d87ceb31c6f8fab1fe6644bc4ec37bc09",
+        "bytes": 183220,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-149-cvp-b90",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "CVP-B90",
+    "label": "三洋スーパースタンド CVP-B90 CVSポイント台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -462.5,
+      0.0,
+      -275.0
+    ],
+    "modeledMaxMm": [
+      462.5,
+      820.0,
+      275.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c5615d187a6242a9378d132deb38a010726f00d0e955c5af139c9e9b067a2c7c",
+        "bytes": 651216,
+        "pack": {
+          "sha256": "d6d8630f9b1aaac577b096c1d5430ba2535437bf496bfa796aea0dd160efa973",
+          "bytes": 786128
+        }
+      },
+      "mid": {
+        "sha256": "4c779993a55b5f781a5b7f63c26474ccd71d50e9078cbebdb1a17ef1970c15cc",
+        "bytes": 241544,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "far": {
+        "sha256": "1216b23b225b42bbc87004ad7d2d31c31495e4190b247c6d55a8638ca397022a",
+        "bytes": 114800,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-150-cvp-cb55",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "CVP-CB55",
+    "label": "三洋スーパースタンド CVP-CB55 コーナー型ポイント台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -275.0,
+      0.0,
+      -275.0
+    ],
+    "modeledMaxMm": [
+      275.0,
+      820.0,
+      275.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "23859d3ba7de676e4b57296aa71b74ecfecb1184ba54ae7519994257ab75b465",
+        "bytes": 732484,
+        "pack": {
+          "sha256": "d6d8630f9b1aaac577b096c1d5430ba2535437bf496bfa796aea0dd160efa973",
+          "bytes": 786128
+        }
+      },
+      "mid": {
+        "sha256": "7087ef99fd7b289391a23671dbbb26659d2b6dd4ab25fb415a0b0522a2fe1576",
+        "bytes": 326608,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "far": {
+        "sha256": "e358af649f56df004abaad447939452b6cd80a0d715cfd65e6a4805282fdc5d2",
+        "bytes": 162500,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-151-mm120a",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション",
+    "model": "MM120A",
+    "label": "中部コーポレーション MM120A ミートミンサー",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -110.0,
+      0.0,
+      -262.5
+    ],
+    "modeledMaxMm": [
+      110.0,
+      418.0,
+      262.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "adf42b76202247c167bab693f846d07e1edc8f0065cfec6eb3d9af17accacc9a",
+        "bytes": 390360,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "mid": {
+        "sha256": "39de587aa354ddc654d310c7c783b172372e4860ebe11c6a139e50a5fa235837",
+        "bytes": 278372,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "9cfe3a67f7e4a61d581d722d9662f0326886a388a3cccc7e11f21103188f6084",
+        "bytes": 66012,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-152-rfmr2-nh",
+    "revision": "1",
+    "manufacturer": "アール・エフ・ヤマカワ",
+    "model": "RFMR2-NH",
+    "label": "アール・エフ・ヤマカワ RFMR2-NH 木製マガジンラックII ハイ",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -275.0,
+      0.0,
+      -145.2
+    ],
+    "modeledMaxMm": [
+      275.0,
+      948.0,
+      145.2
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "2e55467b835f7291bf5028372cbcc1c1dfac02002980e48a3ac0a813e2244c64",
+        "bytes": 99764,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "edb74f71e4058ab4d4ec3b6ca18fa4c777a75baee9dd6f26972def89f9c291c3",
+        "bytes": 60908,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "85bff19a75e28b760d086129a99803874fcebb63b6a7125f871ccca3459c0b93",
+        "bytes": 52900,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-153-6056610",
+    "revision": "1",
+    "manufacturer": "EBM",
+    "model": "6056610",
+    "label": "EBM 6056610 18-8まな板立ドーリー",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -287.5,
+      0.0,
+      -257.5
+    ],
+    "modeledMaxMm": [
+      287.5,
+      700.0,
+      257.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d16a58cbea47f317d8c667204309cffd223380b1a714debb030c6b065bfc4c88",
+        "bytes": 200792,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "d39f852ba87efdef0f1f5339f92a51712eb27028e1af3960d0a820ebe2aaf18d",
+        "bytes": 151152,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "2cb294735ba0ab2ab480635547b25e8750cc38eaa985c9c47736bdf81d83c7cd",
+        "bytes": 96172,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-154-wkp-8565",
+    "revision": "1",
+    "manufacturer": "ワコーパレット",
+    "model": "WKP-8565",
+    "label": "ワコーパレット WKP-8565 カーゴプレスタ標準L型",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -425.0,
+      0.0,
+      -325.0
+    ],
+    "modeledMaxMm": [
+      425.0,
+      1700.0,
+      325.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "faa1acbd899d0333579bda839d54d41b2cae7cad1cab4dbc6b0226009bcb6055",
+        "bytes": 205032,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "fa7a1bea928d577837a67549f1fcbfda7fa9902549f2cede75bfea7c4a34a36b",
+        "bytes": 138344,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "f4e63fba53cde17d4f77472c4d82bbbe1b963d1a265b73344c3c30cb2a3ecc7e",
+        "bytes": 113156,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-155-mekn-2t",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MEKN-2T",
+    "label": "マルゼン MEKN-2T 二連電気たい焼器",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -355.0,
+      0.0,
+      -290.0
+    ],
+    "modeledMaxMm": [
+      355.0,
+      355.0,
+      416.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "5f5e9c51c7e45a53fdd4bc3328799414fbd968adf8317d01a0f3b7338143d92c",
+        "bytes": 477412,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      },
+      "mid": {
+        "sha256": "e23129bef8b95fdb9f71b46a4528c581a487837d4451f6b737cfb2b6a77dc984",
+        "bytes": 294836,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "far": {
+        "sha256": "bc6b80d7a63413a4fe0910844f5e78a853c4ad40896cec54bf4c2c0be45fec12",
+        "bytes": 212112,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-156-aol1844-4",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "AOL1844-4",
+    "label": "三洋スーパースタンド AOL1844-4 軽量ボルト式バックヤードラック",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600.0,
+      0.0,
+      -225.0
+    ],
+    "modeledMaxMm": [
+      600.0,
+      1800.0,
+      225.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "bf1653c6f0b3bbba72cf2b06b598d91ad6b81b840b575bc53ada96bffa2b3d1c",
+        "bytes": 375984,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "mid": {
+        "sha256": "f40ea634d94e439b107b14bd7d9e4b33cd55413deeccbffb77415dcc7779a00d",
+        "bytes": 217492,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "far": {
+        "sha256": "33c7daf795a2fbe6fdf43f081b6a2a82aee73f38c438088c5152330b8da5dbcd",
+        "bytes": 59260,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-157-cm-360",
+    "revision": "1",
+    "manufacturer": "ニチワ",
+    "model": "CM-360",
+    "label": "ニチワ CM-360 電気クレープ焼器",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -205.0,
+      0.0,
+      -205.0
+    ],
+    "modeledMaxMm": [
+      205.0,
+      145.0,
+      245.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c25b41c3788c77a02cb403c317cc88a88136fd0762dc319fae77545ee91bce38",
+        "bytes": 268752,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "5b13547bbe2bacf87c3b173da66c73ba9a9417626cea3d1d6bf1be4ede9f920b",
+        "bytes": 211984,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "836001c9f5950f4a5540077c77f35be0b66527dc3266d995ee0a702ae7968413",
+        "bytes": 118820,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-158-61-784-16-2",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-784-16-2",
+    "label": "ストア・エキスプレス 61-784-16-2 2段足ブレーキ付運搬台車",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -380.0,
+      0.0,
+      -240.0
+    ],
+    "modeledMaxMm": [
+      380.0,
+      850.0,
+      240.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d4bb32bb8ad4c2f148bd05c3de709ee64950fe0854483aa534e138637dd9642d",
+        "bytes": 162792,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "f2e548c7eba480a8285326fa30bfcedc2e0f081011f9c2353f945c118372e77d",
+        "bytes": 107352,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "1cd0463b356067b8216db42e068d39f8eb849c6aba8cd45b39a6e7e3af2ef74c",
+        "bytes": 83752,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-159-hc-18c",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション 初雪",
+    "model": "HC-18C",
+    "label": "中部コーポレーション 初雪 HC-18C(BK) キューブアイススライサー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -115.0,
+      0.0,
+      -133.0
+    ],
+    "modeledMaxMm": [
+      115.0,
+      392.0,
+      142.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "917e7a324c216328cba7d718ed258ac6f3864639c470be2703b61f1b092a0ed4",
+        "bytes": 69308,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "d7f9399ec736ce4a175e1f7ce8c990d1815213682382e7d1cb1ccb67328282d6",
+        "bytes": 49568,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "d14af1a1697f9cb0f80204c6f3f449460391e58aff9a1290c7844519a8623ab0",
+        "bytes": 36616,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-160-61-779-63-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-779-63-1",
+    "label": "ストア・エキスプレス 61-779-63-1 木製簡易作業台",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -225.0
+    ],
+    "modeledMaxMm": [
+      335.0,
+      900.0,
+      225.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "563fbb86b879aabfa8f5d458c35b61f6cf6f4ee01073bc2dd9a4ed640a1930c1",
+        "bytes": 85344,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "4927c39f839beee0b350f67748231b981602d0f65b45815fe6ebf284111095af",
+        "bytes": 69620,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "88941fd75f72c5adab1d520c189fdfeea7251d8d3aa35d690b768ee1a781e194",
+        "bytes": 61736,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-161-rs-1200n",
+    "revision": "1",
+    "manufacturer": "山金工業",
+    "model": "RS-1200N",
+    "label": "山金工業 RS-1200N 包装ロール材スタンド",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -685.0,
+      0.0,
+      -283.0
+    ],
+    "modeledMaxMm": [
+      685.0,
+      1548.0,
+      283.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "cbf2d25e5704938c828d4198bbd34527ea3cef7b5240c952a4d1161b3f68798e",
+        "bytes": 187892,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "010f7448726723262b1dbdb55bb13aa5bf1c9bf0a75abfd0e7eaeb2561af47ba",
+        "bytes": 124164,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "6df9ed9d278179ec891fe60e0fac6cefb218fc500359d5d99906a2b85217c45f",
+        "bytes": 63008,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-162-bw-076c",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BW-076C",
+    "label": "マルゼン BW-076C 炊飯器台 BG付",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -375.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      375.0,
+      950.0,
+      327.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "340abdb81946acf1efd22f0d2ba6ceaaecadf2f81f14a865cc779e1c7ae9821a",
+        "bytes": 149604,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "f8a2fca7fdea219c04b37db3c7e1cd6c6aff89aba87b6b4909bf9f74c273698c",
+        "bytes": 95532,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "2a8d00f3653423f3db8f33728421a395f0f57169a5ce1b2d301a408717e09bde",
+        "bytes": 59196,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-163-cld-23",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "CLD-23",
+    "label": "三洋スーパースタンド CLD-23 検品・チェックリスト台車",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -197.5,
+      0.0,
+      -275.0
+    ],
+    "modeledMaxMm": [
+      197.5,
+      1000.0,
+      275.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e09d2cb6a6a32b4ac03c22851cba162427cc596d946934f62d45fc6d230a7a74",
+        "bytes": 53092,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "0bc57ed9884e563876964e3d73d9ad476b0b123ba4f7eb3703bec073b9eb7d79",
+        "bytes": 50684,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "9eadbbe30fc271b570452a934e1056a42a1b6d2294211164bf1818c69cd19b5d",
+        "bytes": 48284,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-164-muse-044t4",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MUSE-044T4",
+    "label": "マルゼン MUSE-044T4 卓上ミニセイロ4口電気蒸し器",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -195.0,
+      0.0,
+      -200.0
+    ],
+    "modeledMaxMm": [
+      195.0,
+      283.0,
+      240.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "db689265ed8338857bb203eb6c0b6657bd4fbf1f1ec388033694dde7b8b1c06d",
+        "bytes": 160244,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "bcb52f76497d5394295ac1b58c266f7eedb504748e26a6039da6bdcb68bfdfcd",
+        "bytes": 111496,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "far": {
+        "sha256": "9c7117e408f3f3fb094735cca4fe70723aa9fc774c1bfbda878d495488e4b2b0",
+        "bytes": 82464,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-165-lc-6001",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "LC-6001",
+    "label": "三洋スーパースタンド LC-6001 ランバーカート",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -500.0
+    ],
+    "modeledMaxMm": [
+      300.0,
+      875.0,
+      500.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "7f3b87f3d5398586635edd524405f69aee966d230f524b683193043d8647b291",
+        "bytes": 162092,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "596218d3c5606cdd00a4d716420ebe00ee49460ee3f264090482dc6dce2e320a",
+        "bytes": 109464,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "f4e2276ae658f92fdd03529dacc04c4b0da9b21303d8c0d3ab53e4e118024350",
+        "bytes": 102972,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-166-mpo-b066t",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MPO-B066T",
+    "label": "マルゼン MPO-B066T 電気卓上ピザオーブン",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -280.0,
+      0.0,
+      -292.5
+    ],
+    "modeledMaxMm": [
+      280.0,
+      450.0,
+      367.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "0296a856c462b3b67822a64fcde272ce7d9c70c82a132ddf4ff01e53436a8767",
+        "bytes": 207020,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      },
+      "mid": {
+        "sha256": "69c5237a4da391b21f95f1d90066b4350aebd036ae373c811841ae39cfc11da8",
+        "bytes": 176696,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "51ea3342f6e46aaa8744e88d0223ad47a748f2c5dcb4f5ff59b5647aa311e4e5",
+        "bytes": 142928,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-167-61-837-76-3",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-837-76-3",
+    "label": "ストア・エキスプレス 61-837-76-3 脚付ガラスショーケース黒",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -200.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      1100.0,
+      232.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "0949b48d128b754d2943fc6fe6dda7f477ecd8cdec560516f152606c9ba7fa1f",
+        "bytes": 73752,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "mid": {
+        "sha256": "d23fbf505b9ada99e9bf7a91afe2705e051a3475f0dd62b08cb80990a4a5d5bc",
+        "bytes": 58428,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "f2987b6d2f8c0db581d2cfcbf0c222715ed7b86b85884e1c3aebbeda3d3eac5b",
+        "bytes": 55440,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-168-bka-bcy103s",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "BKA-BCY103S",
+    "label": "三洋スーパースタンド BKA-BCY103S 書店中央両面斜面棚",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -335.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      1500.0,
+      335.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f006f248f13342e4faa463ad0242425086083d84ac61b194eae20071b17dda14",
+        "bytes": 32620,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "f006f248f13342e4faa463ad0242425086083d84ac61b194eae20071b17dda14",
+        "bytes": 32620,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "f006f248f13342e4faa463ad0242425086083d84ac61b194eae20071b17dda14",
+        "bytes": 32620,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "床置参考。実据付・固定・耐荷重・安全・価格は未確認。通常配置は別の原寸・設置検証後。"
+  },
+  {
+    "id": "native-169-mrep-h056",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MREP-H056",
+    "label": "マルゼン MREP-H056 電気スパゲティ釜",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -275.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      275.0,
+      1080.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "db8beeb53174c5ca185a0ffe282c5518b34360097c70b6798465da986ea8a318",
+        "bytes": 1152116,
+        "pack": {
+          "sha256": "d6d8630f9b1aaac577b096c1d5430ba2535437bf496bfa796aea0dd160efa973",
+          "bytes": 786128
+        }
+      },
+      "mid": {
+        "sha256": "74126f7b8459cedbe77dad36f521c534fc5a01653964907ac5dfe0fb0c352917",
+        "bytes": 666984,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "far": {
+        "sha256": "a11bb8edb728ad22de6182a590cb8de9b094d531204a15eb9a37e116d6aed033",
+        "bytes": 415500,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-170-bkh-ns103",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "BKH-NS103",
+    "label": "三洋スーパースタンド BKH-NS103 書店中置平台ストッカー",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -550.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      470.0,
+      550.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "9c88505f8019e019e9255385be83f5706005eb3a5b49b6a4d5116466bc32e471",
+        "bytes": 14200,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "9c88505f8019e019e9255385be83f5706005eb3a5b49b6a4d5116466bc32e471",
+        "bytes": 14200,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "9c88505f8019e019e9255385be83f5706005eb3a5b49b6a4d5116466bc32e471",
+        "bytes": 14200,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "床置参考。実据付・固定・耐荷重・安全・価格は未確認。通常配置は別の原寸・設置検証後。"
+  },
+  {
+    "id": "native-171-bkb-bhn420s",
+    "revision": "1",
+    "manufacturer": "三洋スーパースタンド",
+    "model": "BKB-BHN420S",
+    "label": "三洋スーパースタンド BKB-BHN420S 書店壁面ストッカー付き独立棚",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -462.5,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      462.5,
+      2150.0,
+      300.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a496d06ef203af37e8db9cd14b8e6f4e7f346e8e3845d2207161b9b165bc33ed",
+        "bytes": 23064,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "a496d06ef203af37e8db9cd14b8e6f4e7f346e8e3845d2207161b9b165bc33ed",
+        "bytes": 23064,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "a496d06ef203af37e8db9cd14b8e6f4e7f346e8e3845d2207161b9b165bc33ed",
+        "bytes": 23064,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "床置参考。実据付・固定・耐荷重・安全・価格は未確認。通常配置は別の原寸・設置検証後。"
+  },
+  {
+    "id": "native-172-mgzs-057b",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MGZS-057B",
+    "label": "マルゼン MGZS-057B ガス餃子焼器タイマーなし",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -275.0,
+      0.0,
+      -415.0
+    ],
+    "modeledMaxMm": [
+      275.0,
+      1050.0,
+      505.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "841ddaf25190c6844a145ebf3738a58a4498d707b192db2b6828efc377e19512",
+        "bytes": 206252,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "8f156dab9abbce1a9d50b2e6ff5bb1a43c3b72c0e215ddf2e7eb010c6edea61c",
+        "bytes": 146672,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "bb9943d95e39409e749170d01a1b5b19a2ae5b350430a6d89bbc415d3181bb07",
+        "bytes": 119564,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-173-61-834-90-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-834-90-1",
+    "label": "ストア・エキスプレス 61-834-90-1 ラテラルロコ灰木天板3棚完成",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -402.0,
+      0.0,
+      -209.5
+    ],
+    "modeledMaxMm": [
+      402.0,
+      1350.0,
+      209.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "6f5055212db1f04742fa69f7b64020de9e026f89f2cec20ce9480dc11f100902",
+        "bytes": 38068,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "6f5055212db1f04742fa69f7b64020de9e026f89f2cec20ce9480dc11f100902",
+        "bytes": 38068,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "6f5055212db1f04742fa69f7b64020de9e026f89f2cec20ce9480dc11f100902",
+        "bytes": 38068,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "床置参考。実据付・固定・耐荷重・安全・価格は未確認。通常配置は別の原寸・設置検証後。"
+  },
+  {
+    "id": "native-174-61-126-6-2",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-126-6-2",
+    "label": "ストア・エキスプレス 61-126-6-2 黒4面回転ネット",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -274.2,
+      0.0,
+      -236.9
+    ],
+    "modeledMaxMm": [
+      274.2,
+      1650.0,
+      284.8
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "5d4de30a5532f2034d7ee7e92646a5e468603f2d08240ebcacf24cf11b5e778c",
+        "bytes": 245936,
+        "pack": {
+          "sha256": "563accce4f299eef5a2cea777c7225228c945f3df5c313e3dec2438c5854f6e1",
+          "bytes": 785894
+        }
+      },
+      "mid": {
+        "sha256": "14548203d2009916d4adf1bd2905880162a9e6ca4967ae184d16f396df840668",
+        "bytes": 170344,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "far": {
+        "sha256": "ed216429afb1bfc83502f9bd3217848b7c89b6563dd4321853cef5eeb3dc56f8",
+        "bytes": 117472,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-175-nt-84",
+    "revision": "1",
+    "manufacturer": "ニチワ",
+    "model": "NT-84",
+    "label": "ニチワ NT-84 電気たこ焼器84個",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -350.0,
+      0.0,
+      -215.0
+    ],
+    "modeledMaxMm": [
+      350.0,
+      400.0,
+      218.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "12a15765e485945c05e9fa9b8068ad06d2058bacbcecb3b6605fe9cb34e2f4f4",
+        "bytes": 1043200,
+        "pack": {
+          "sha256": "a8fdab5e7d1465ed673c3b04e552ef722a92e668477dbb5976ce5e995df21d99",
+          "bytes": 786247
+        }
+      },
+      "mid": {
+        "sha256": "2ea87b72314cb198a3a64a72cedc3d68c7a8f14f53c3b62bca4203d878e6ba81",
+        "bytes": 597628,
+        "pack": {
+          "sha256": "bbf72307bdd8a6a6cbe6d2047798eb99e829763a5832bade242383a9f5038862",
+          "bytes": 786034
+        }
+      },
+      "far": {
+        "sha256": "6e8cf7125fb345667e5dc046ece8744c21740615a1b0e697eb357bfb180a7e79",
+        "bytes": 388360,
+        "pack": {
+          "sha256": "0f97ed837ed25b8ff41d41cd0487c655ded1f155be6880bb3196682a5e2bef77",
+          "bytes": 785722
+        }
+      }
+    },
+    "warning": "支持面設置参考。床置不可。取付・支持荷重・電源・安全・価格は未確認。"
+  },
+  {
+    "id": "native-176-ph-725",
+    "revision": "1",
+    "manufacturer": "ハヤミ工産 HAMILeX",
+    "model": "PH-725",
+    "label": "ハヤミ工産 HAMILeX PH-725 ディスプレイスタンド",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -400.0,
+      0.0,
+      -340.0
+    ],
+    "modeledMaxMm": [
+      400.0,
+      1704.0,
+      340.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "76bbfeb7ed67a18acda7d9793cd5c1be50bb68fa2cc1edc79e1f320481aad8c3",
+        "bytes": 131172,
+        "pack": {
+          "sha256": "1aab49590123152a1f4d93c6884118281b47f1d033c45bf20aee5ba394be1c16",
+          "bytes": 785619
+        }
+      },
+      "mid": {
+        "sha256": "493d4bb6c1c23f55992f381311983d95790d384386fd3944d90a666adb864fa3",
+        "bytes": 91092,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "d6949c4b8ea139158f2673983bea0f396593c8f353bff82901a27d0120bc922c",
+        "bytes": 60888,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "床置参考。実据付・固定・耐荷重・安全・価格は未確認。通常配置は別の原寸・設置検証後。"
+  },
+  {
+    "id": "native-177-cdwa-604",
+    "revision": "1",
+    "manufacturer": "ニチワ",
+    "model": "CDWA-604",
+    "label": "ニチワ CDWA-604 電気カップ・ディッシュウォーマー台下4引出型",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300.0,
+      0.0,
+      -300.0
+    ],
+    "modeledMaxMm": [
+      300.0,
+      800.0,
+      320.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "37c9c9df99966a7d6198b4c556800dc8e9b41d10dd2746e332501501a642d947",
+        "bytes": 164960,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "75065f7fe084373710c72e56b846431912c31788e91667fe78a2c29b773287e5",
+        "bytes": 142724,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "62577fa55cee9c33df8cf004f9ef7a2b8bd2d3f15e12defdff7c9210bec0eeea",
+        "bytes": 111476,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-178-pn-me432",
+    "revision": "1",
+    "manufacturer": "シャープ",
+    "model": "PN-ME432",
+    "label": "シャープ PN-ME432 43型サイネージ",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -482.3,
+      0.0,
+      -40.4
+    ],
+    "modeledMaxMm": [
+      482.3,
+      552.5,
+      31.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "068653221219e24156d473f070b1894f0239c3ddccb6d0ea4d3614a2ff8efbe6",
+        "bytes": 133848,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "mid": {
+        "sha256": "69ed33403b0c64e958f58571f0e78d3502e28d48e409cfcef7739cf60b12315a",
+        "bytes": 93324,
+        "pack": {
+          "sha256": "183d05b282982ea84a1ae722b9d5240a64d4a3071d21f43fc6e7fd723f8b4c9b",
+          "bytes": 784661
+        }
+      },
+      "far": {
+        "sha256": "f4e8401d2fc6126ec8391dd4c55ecf1b9be7b13a2724e064d085fd6745b2cc9a",
+        "bytes": 70560,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "原寸静止外形の参考。設置基準・支持・機能・価格は未確認、通常配置不可。"
+  },
+  {
+    "id": "native-part-1-suga5a-z269",
+    "revision": "1",
+    "manufacturer": "オカムラ",
+    "model": "SUGA5A Z269",
+    "label": "オカムラ SUGA5A Z269 棚板部品",
+    "physicalMode": "component",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450.0,
+      0.0,
+      -200.0
+    ],
+    "modeledMaxMm": [
+      450.0,
+      28.0,
+      200.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "713ca0ad7fa1f83db2741d61033358f3b374efe2976672c8427e5d2fcdaa629a",
+        "bytes": 8400,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "mid": {
+        "sha256": "713ca0ad7fa1f83db2741d61033358f3b374efe2976672c8427e5d2fcdaa629a",
+        "bytes": 8400,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      },
+      "far": {
+        "sha256": "0e0025fb73ed1c3900d116e2a7133a7d1e3bef4f8f5df780e1edbf87ea3bec36",
+        "bytes": 6136,
+        "pack": {
+          "sha256": "cf97e971fec276c51629c2625b86cf0463c2e668e1119d40ea61f5be8b8c1229",
+          "bytes": 561835
+        }
+      }
+    },
+    "warning": "部品参考。単体の通常配置不可。対応製品・固定・荷重・価格は未確認。"
+  },
+  {
+    "id": "native-part-2-61-819-16-1",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-819-16-1",
+    "label": "61-819-16-1 ベージュハトメ式カーテン",
+    "physicalMode": "component",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -1080.0,
+      0.0,
+      -1.8
+    ],
+    "modeledMaxMm": [
+      1080.0,
+      1900.0,
+      1.8
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "1afbcef85540a2f9a62ed1f5316b50dced092cc8dbfc5339b7c1d23aca9b1ecb",
+        "bytes": 226228,
+        "pack": {
+          "sha256": "2763cd9896d6dcfd4c535c88833ee3a5faa22fdcac4c7159fc8b6f76d8fa6819",
+          "bytes": 785571
+        }
+      },
+      "mid": {
+        "sha256": "2ca69f34f993c1d9a4d796889991ab57545ce3cfe63044ded84cf89a705516f3",
+        "bytes": 132372,
+        "pack": {
+          "sha256": "875dab425cb1f857f776a71256fc1edaf1df55f8cf7b75f7f5ef7d9617bf5ad3",
+          "bytes": 785064
+        }
+      },
+      "far": {
+        "sha256": "04a96cf3f0c991e58f05e70deba604df8f3ff427723c2011c8a10cb753f45d0d",
+        "bytes": 70508,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "部品参考。単体の通常配置不可。対応製品・固定・荷重・価格は未確認。"
+  },
+  {
+    "id": "native-part-3-61-45-19-2",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-45-19-2",
+    "label": "61-45-19-2 角バー用2段シューズフック",
+    "physicalMode": "component",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -72.5,
+      0.0,
+      -120.0
+    ],
+    "modeledMaxMm": [
+      72.5,
+      158.0,
+      120.0
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "cbbc383803dd1f535984594817913eaccb96d928369d000235a22d3cb8f9665a",
+        "bytes": 39772,
+        "pack": {
+          "sha256": "1d46733d30ed3e8504734b5c25ffca5f397babe28f253e966bfa97ab651885f0",
+          "bytes": 785376
+        }
+      },
+      "mid": {
+        "sha256": "03159fd0f83d183e80580cde2d9cc3b257f17aa573894a3c90c6389b0ec29f81",
+        "bytes": 19036,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      },
+      "far": {
+        "sha256": "7e8aceed58cf18798aa02234b913daa00bcf43e3c55e2637f1a2d0b56d1b3f64",
+        "bytes": 11684,
+        "pack": {
+          "sha256": "d834e2058629d70fc77c0e97059dba2cdb5cb17485eabc005fc7421a7c2616a3",
+          "bytes": 783970
+        }
+      }
+    },
+    "warning": "部品参考。単体の通常配置不可。対応製品・固定・荷重・価格は未確認。"
+  }
+];
+export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);

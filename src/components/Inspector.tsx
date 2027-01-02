@@ -4,6 +4,7 @@ import { ZONE_KINDS, zoneKindLabel } from '../data/templates';
 import { FIXTURE_PALETTE, fixtureKindLabel } from '../data/fixtures';
 import { ASSET_CATEGORY_LABELS, ASSET_CATEGORY_ORDER, FIXTURE_ASSET_PRESETS, mm } from '../data/fixtureAssets';
 import type { AssetCategory } from '../data/fixtureAssets';
+import {NativeReferenceCatalog} from './NativeReferenceCatalog';
 import { OBSTACLE_KINDS, OBSTACLE_PALETTE, obstacleKindLabel } from '../data/obstacles';
 import type {
   Ceiling,
@@ -870,6 +871,8 @@ export function Inspector({
             </div>
           </div>
         </details>
+
+        <NativeReferenceCatalog />
 
         <details className="catalog-disclosure">
           <summary><span>柱・障害物</span><span className="catalog-count">{OBSTACLE_PALETTE.length}</span></summary>
