@@ -14037,6 +14037,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称800×600×800、閉扉取手込D625、開包絡D995参考、3段空・別売ホテルパンなし、保冷/衛生/開放/換気/支持/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-297-storeexpress-61798902",
+    "revision": "1",
+    "manufacturer": "店研創意",
+    "model": "61-798-90-2",
+    "label": "PP角型バスケット付き3段スタンド",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -200,
+      0,
+      -290
+    ],
+    "modeledMaxMm": [
+      200,
+      1040,
+      290
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "686880cb919e7d5202404ae46431e15b52d72e338e1c5f41dc307d488bd9ddc4",
+        "bytes": 459272,
+        "pack": {
+          "sha256": "0c3b8548a6614d1bd4aa7c37ac1b1d4cdf2f6ffede7adb4c3cd37d5e3c19a19e",
+          "bytes": 136876
+        }
+      },
+      "mid": {
+        "sha256": "2f08196dc250e4297e1063a59944a7a3c7825840f67e11978609e730e4569ec7",
+        "bytes": 189168,
+        "pack": {
+          "sha256": "0c3b8548a6614d1bd4aa7c37ac1b1d4cdf2f6ffede7adb4c3cd37d5e3c19a19e",
+          "bytes": 136876
+        }
+      },
+      "far": {
+        "sha256": "b1ac78351146350cc91ed4bc3f1006b70cbe5a864b00fa987eb0bb13d5127499",
+        "bytes": 90112,
+        "pack": {
+          "sha256": "0c3b8548a6614d1bd4aa7c37ac1b1d4cdf2f6ffede7adb4c3cd37d5e3c19a19e",
+          "bytes": 136876
+        }
+      }
+    },
+    "warning": "400×580×1040、3カゴ空、背面ガイド・色は参考、編み/実保持/食品直載/載荷/キャスター/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-298-maruzen-bw044n",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BW-044N",
+    "label": "小型業務用作業台",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -225,
+      0,
+      -225
+    ],
+    "modeledMaxMm": [
+      225,
+      800,
+      225
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e02a79039ac75c7a976e251a09f9c8a30b2e539654ddf0c09458a96ddda504c5",
+        "bytes": 56892,
+        "pack": {
+          "sha256": "0c3b8548a6614d1bd4aa7c37ac1b1d4cdf2f6ffede7adb4c3cd37d5e3c19a19e",
+          "bytes": 136876
+        }
+      },
+      "mid": {
+        "sha256": "bda8abead5b31d211635ae4eda898c967e0763de5890c0279a35b0f6b2f36175",
+        "bytes": 36284,
+        "pack": {
+          "sha256": "0c3b8548a6614d1bd4aa7c37ac1b1d4cdf2f6ffede7adb4c3cd37d5e3c19a19e",
+          "bytes": 136876
+        }
+      },
+      "far": {
+        "sha256": "ea1610d6277216be14fc23bbf88e8785eaf0fca0be503331fcc1d91b48f30a64",
+        "bytes": 25940,
+        "pack": {
+          "sha256": "0c3b8548a6614d1bd4aa7c37ac1b1d4cdf2f6ffede7adb4c3cd37d5e3c19a19e",
+          "bytes": 136876
+        }
+      }
+    },
+    "warning": "450×450×800、天板40、下棚FL200、空、支持/載荷/清掃衛生/施工/価格未確認、床自動配置・自動支持不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
