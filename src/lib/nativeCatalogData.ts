@@ -8679,6 +8679,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "取手を含む静止外形参考。床置・自動支持不可。熱・電源・支持・清掃・価格は未確認。"
+  },
+  {
+    "id": "native-183-rfsr-7535dm2",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFSR-7535DM2",
+    "label": "ワイド6段シューズラック",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -375,
+      0,
+      -175
+    ],
+    "modeledMaxMm": [
+      375,
+      930,
+      175
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a0cedf317dd337cfe51a7fddf08593018fbb2387b0a9d440763a61f03fe464d8",
+        "bytes": 210916,
+        "pack": {
+          "sha256": "a90bcc6f48ce94323c51642412abf3708ae4e3db1a356a44993816a1ab1e8332",
+          "bytes": 137876
+        }
+      },
+      "mid": {
+        "sha256": "b129f22e97eb3b57541708126012b4460ce79797fd08b0ccc83606bbf7325194",
+        "bytes": 103816,
+        "pack": {
+          "sha256": "a90bcc6f48ce94323c51642412abf3708ae4e3db1a356a44993816a1ab1e8332",
+          "bytes": 137876
+        }
+      },
+      "far": {
+        "sha256": "35d21d257c481e1ab2eacedbbf9f74eb1bb46299c19ac4500c1ea07194e3fae6",
+        "bytes": 26528,
+        "pack": {
+          "sha256": "a90bcc6f48ce94323c51642412abf3708ae4e3db1a356a44993816a1ab1e8332",
+          "bytes": 137876
+        }
+      }
+    },
+    "warning": "壁面設置限定・上下積み禁止の静止参考。固定・荷重・棚支持・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-184-sf500x950",
+    "revision": "1",
+    "manufacturer": "愛工舎製作所",
+    "model": "SF500×950",
+    "label": "スーパーシーター 生地伸展機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -1175,
+      0,
+      -457.5
+    ],
+    "modeledMaxMm": [
+      1175,
+      1160,
+      457.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "21d66680cc7dc50cb33d95dcd6dfe6d20dbd65601650ace58fbf4a8ec946211a",
+        "bytes": 347008,
+        "pack": {
+          "sha256": "a90bcc6f48ce94323c51642412abf3708ae4e3db1a356a44993816a1ab1e8332",
+          "bytes": 137876
+        }
+      },
+      "mid": {
+        "sha256": "cd784316e0058ec2808247897e80b3b3e7f60289dcdc5614884ea8d1c577ddcc",
+        "bytes": 212976,
+        "pack": {
+          "sha256": "a90bcc6f48ce94323c51642412abf3708ae4e3db1a356a44993816a1ab1e8332",
+          "bytes": 137876
+        }
+      },
+      "far": {
+        "sha256": "61f98bbf825f882ab118e59e2092e2433aef6be670905e74fefc7a24b20548fe",
+        "bytes": 145836,
+        "pack": {
+          "sha256": "a90bcc6f48ce94323c51642412abf3708ae4e3db1a356a44993816a1ab1e8332",
+          "bytes": 137876
+        }
+      }
+    },
+    "warning": "ベルト展開・ガード閉・停止時の外形参考。折畳・荷重・操作・安全機構・電源・衛生・価格は未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
