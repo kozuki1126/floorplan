@@ -13285,6 +13285,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "静止参考178×232×309、天板−251/+58、φ146/φ22切欠参考。埋込専用、床置/自動支持/天板加工禁止。国内給排水/衛生/支持/価格未確認。"
+  },
+  {
+    "id": "native-281-teramoto-ot5684200",
+    "revision": "1",
+    "manufacturer": "テラモト",
+    "model": "OT-568-420-0",
+    "label": "卓上ペーパータオルスタンド",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -132,
+      0,
+      -98.5
+    ],
+    "modeledMaxMm": [
+      132,
+      295,
+      98.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "6cb6a35289814f8f300ba0d33375e7cc7b01b29cf78720a9c17373d6fc3fd878",
+        "bytes": 27824,
+        "pack": {
+          "sha256": "03846bb2cafbdcf9a6cb575fc2754806e6286cba9917bb7a78a2ca1be1c40d5b",
+          "bytes": 94644
+        }
+      },
+      "mid": {
+        "sha256": "3e5dd2f5b14a06eb08e91f7533dcd10c9b649b3a1b92cb951834169a91f05ee2",
+        "bytes": 21608,
+        "pack": {
+          "sha256": "03846bb2cafbdcf9a6cb575fc2754806e6286cba9917bb7a78a2ca1be1c40d5b",
+          "bytes": 94644
+        }
+      },
+      "far": {
+        "sha256": "d995e50a46c7e3b9b03ea2e627f12585465ddb47b7a36c26b946277626a72e12",
+        "bytes": 19092,
+        "pack": {
+          "sha256": "03846bb2cafbdcf9a6cb575fc2754806e6286cba9917bb7a78a2ca1be1c40d5b",
+          "bytes": 94644
+        }
+      }
+    },
+    "warning": "264×197×295、ステンレス/ABS、紙別売、空。卓上専用、自動支持/床置不可。荷重/清掃/取出し機能/価格未確認。"
+  },
+  {
+    "id": "native-282-sanei-k21-w-13",
+    "revision": "1",
+    "manufacturer": "SANEI",
+    "model": "K21-W-13",
+    "label": "壁付ツーバルブ混合栓",
+    "physicalMode": "wall",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -125,
+      -25,
+      -14
+    ],
+    "modeledMaxMm": [
+      125,
+      99,
+      253
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "ecdcc4d2d06bf48c08dda9eb612aa2f62af77a1d5a7eb3b4008d5581c21f707f",
+        "bytes": 129800,
+        "pack": {
+          "sha256": "03846bb2cafbdcf9a6cb575fc2754806e6286cba9917bb7a78a2ca1be1c40d5b",
+          "bytes": 94644
+        }
+      },
+      "mid": {
+        "sha256": "8ee10450f6d3309a06ea5d8bbf2912bc6cbbab2161647e24ac280fc931c1cead",
+        "bytes": 74548,
+        "pack": {
+          "sha256": "03846bb2cafbdcf9a6cb575fc2754806e6286cba9917bb7a78a2ca1be1c40d5b",
+          "bytes": 94644
+        }
+      },
+      "far": {
+        "sha256": "c981386789893672d6caac57ccc37a0b109992531ecd8ff7d3cdba7e7b57f20a",
+        "bytes": 50040,
+        "pack": {
+          "sha256": "03846bb2cafbdcf9a6cb575fc2754806e6286cba9917bb7a78a2ca1be1c40d5b",
+          "bytes": 94644
+        }
+      }
+    },
+    "warning": "固定参考250×267×124、取付ピッチ120–220、図示200、供給中心壁datum。壁付専用、床置/自動壁穴不可。接続/止水/衛生/施工/価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
