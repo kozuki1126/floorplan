@@ -11593,6 +11593,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "標準380×583×1178、受取FL750・ガードFL800、閉OFF・キャスター有。固定床自動配置不可、開扉/レーン接合/稼働/衛生/据付/価格未確認。"
+  },
+  {
+    "id": "native-245-nels-1",
+    "revision": "1",
+    "manufacturer": "本宏製作所",
+    "model": "NELS-1",
+    "label": "搬入カゴ車 グリーン鋼床板",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -400,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      400,
+      1700,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "8f3658a9f6eb17ca6fcd5dae606f0f7575ce016d9de1c39ec2dccc4baafd12ff",
+        "bytes": 100040,
+        "pack": {
+          "sha256": "30f951fcdd92eecdd81895ca7001e93845160b2a2b946140d220b6d4ff296233",
+          "bytes": 109787
+        }
+      },
+      "mid": {
+        "sha256": "caea78c4cfbf4e6fa584eca2b4507e3bcab0102ed2eadf27e88272500077864b",
+        "bytes": 63364,
+        "pack": {
+          "sha256": "30f951fcdd92eecdd81895ca7001e93845160b2a2b946140d220b6d4ff296233",
+          "bytes": 109787
+        }
+      },
+      "far": {
+        "sha256": "4ead315b67b1a57db510f57b97d214846e9c0ca6154507805f5e73614c419e01",
+        "bytes": 55264,
+        "pack": {
+          "sha256": "30f951fcdd92eecdd81895ca7001e93845160b2a2b946140d220b6d4ff296233",
+          "bytes": 109787
+        }
+      }
+    },
+    "warning": "800×600×1700、内730×540×1470、空・前バー閉・キャスター付き、棚板等オプション無し。固定床自動配置不可、積載/折畳/移動/荷重/価格未確認。"
+  },
+  {
+    "id": "native-246-ct-mill",
+    "revision": "1",
+    "manufacturer": "FMI",
+    "model": "CT-Mill",
+    "label": "計量式ドリップコーヒーミル",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -112.5,
+      0,
+      -217.5
+    ],
+    "modeledMaxMm": [
+      112.5,
+      710,
+      217.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a6dc64f3cdf5cdda391cc9571772f04bf93cd8e485ba991f0808f79501d88965",
+        "bytes": 206620,
+        "pack": {
+          "sha256": "30f951fcdd92eecdd81895ca7001e93845160b2a2b946140d220b6d4ff296233",
+          "bytes": 109787
+        }
+      },
+      "mid": {
+        "sha256": "64863d48b9c355260ea861d1c299612980978600c32d6bd0d2079017d46fd282",
+        "bytes": 150964,
+        "pack": {
+          "sha256": "30f951fcdd92eecdd81895ca7001e93845160b2a2b946140d220b6d4ff296233",
+          "bytes": 109787
+        }
+      },
+      "far": {
+        "sha256": "f762509c0ed099c22ebaf91d3548357da95d9492171ad6741e93f071b7f3479b",
+        "bytes": 117788,
+        "pack": {
+          "sha256": "30f951fcdd92eecdd81895ca7001e93845160b2a2b946140d220b6d4ff296233",
+          "bytes": 109787
+        }
+      }
+    },
+    "warning": "225×435×710、計量台FL110・出口FL230、空ホッパーOFF。卓上専用、床置/自動支持不可。計量・光学・刃/清掃・電源・支持・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
