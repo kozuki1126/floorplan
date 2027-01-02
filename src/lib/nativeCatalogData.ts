@@ -3657,7 +3657,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "マルゼン",
     "model": "BSG2-126R",
     "label": "マルゼン BSG2-126R 右残渣受け付き二槽シンク",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -600.0,
@@ -3704,7 +3704,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "愛知ディスプレイ",
     "model": "E7-913",
     "label": "愛知ディスプレイ E7-913 片面完成棚",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -462.5,
@@ -9807,6 +9807,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "前梁と下棚なしの静止外形参考。差込機器・荷重・支持・衛生・設置・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-207-rfcfc-1155na",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFCFC-1155NA",
+    "label": "カフェステーションカウンター",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -550,
+      0,
+      -278
+    ],
+    "modeledMaxMm": [
+      550,
+      1000,
+      278
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "170ae0cfa85154c2dbb33aeb08c0dd660ccb842da74515cfe676ee3105ee435d",
+        "bytes": 30432,
+        "pack": {
+          "sha256": "abaac44be2a59971333e950d109b97ceca91d1e8cfb426a73630b2dacfd7f7ff",
+          "bytes": 110178
+        }
+      },
+      "mid": {
+        "sha256": "29e67df8a0ce0d69ce286f38251d5bc2b955e1cd5ad104c376928866b7e58961",
+        "bytes": 28028,
+        "pack": {
+          "sha256": "abaac44be2a59971333e950d109b97ceca91d1e8cfb426a73630b2dacfd7f7ff",
+          "bytes": 110178
+        }
+      },
+      "far": {
+        "sha256": "bd65829c72cfd7763bc89f6ad863b7a6c2863a0ac485cb8e4ab9e28bcb4176bd",
+        "bytes": 25620,
+        "pack": {
+          "sha256": "abaac44be2a59971333e950d109b97ceca91d1e8cfb426a73630b2dacfd7f7ff",
+          "bytes": 110178
+        }
+      }
+    },
+    "warning": "客側幕板・浅棚付き静止外形参考。棚/機器支持・荷重・接合・熱・衛生・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-208-msh-5se",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MSH-5SE",
+    "label": "食器消毒保管庫",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -250,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      250,
+      1750,
+      315
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "76643bdd8c4469b807313cae126cc0320ae7aec43ed45d9a9a7efcb578c7a023",
+        "bytes": 409260,
+        "pack": {
+          "sha256": "abaac44be2a59971333e950d109b97ceca91d1e8cfb426a73630b2dacfd7f7ff",
+          "bytes": 110178
+        }
+      },
+      "mid": {
+        "sha256": "fd14faaf4e0b3ad0a517016f21d8c2499b036deb894555ac3c3cd506540c5859",
+        "bytes": 388808,
+        "pack": {
+          "sha256": "abaac44be2a59971333e950d109b97ceca91d1e8cfb426a73630b2dacfd7f7ff",
+          "bytes": 110178
+        }
+      },
+      "far": {
+        "sha256": "aa380ed9f9d20ab2aeb3ca1a15eabdfa4a3ea7d2d8599d7ba46dfae571d16106",
+        "bytes": 372108,
+        "pack": {
+          "sha256": "abaac44be2a59971333e950d109b97ceca91d1e8cfb426a73630b2dacfd7f7ff",
+          "bytes": 110178
+        }
+      }
+    },
+    "warning": "公称500×600×1730mm、上部ダンパー/取手含む参考外形500×615×1750mm・前突出一部推定。閉扉停止時。開閉・放熱・電源・排水・衛生・固定・価格未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
