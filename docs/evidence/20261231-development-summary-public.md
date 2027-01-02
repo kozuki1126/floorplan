@@ -153,6 +153,14 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Scoped interface candidates passed seventeen additional focused regression checks, application TypeScript validation and an isolated production build. Real interactive browser/device behavior, formal catalog admission, and production release remain unverified.
 - Private original modeling data, test programs, reference records, visual artifacts and implementation candidates have been separately preserved. This is a non-sensitive progress checkpoint only; it does not change the main branch or deploy the application.
 
+## Aggregate native development checkpoint (2027-01-02, 11:15 JST)
+
+- Native production has reached 147 new product-equivalent reference candidates and 439 LOD files, plus three separately tracked components with nine LODs. Formal catalog registration remains unchanged.
+- Actual native re-import, dimensional, geometry and presentation checks continued across retail and food-service equipment. Static reference geometry is kept distinct from operational, installation and compatibility acceptance.
+- Controlled presentation comparisons assessed architectural openings, ceiling appearance and lighting, with source geometry preserved. Whole-scene visual quality and real lighting behavior remain under review.
+- Additional isolated implementation checks, application TypeScript validation and production build checks succeeded. Reference catalog candidates and explicit placement constraints are being tested separately from actual layout approval, real interactive behavior and release.
+- Detailed modeling files, references, design records, images, audit programs and implementation candidates remain privately retained. This is a non-sensitive progress checkpoint only; no main-branch change, formal catalog admission or production deployment is claimed.
+
 ## Current limits
 
 - Native development execution is available again, but live browser interaction, native GPU/mobile verification, detailed whole-store visual acceptance, and production release remain outstanding.
