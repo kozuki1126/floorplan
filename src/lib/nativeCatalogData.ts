@@ -1542,7 +1542,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "ホシザキ",
     "model": "JWE-580UC",
     "label": "ホシザキ JWE-580UC ドア型食洗機",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -320.0,
@@ -4080,7 +4080,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "フクシマガリレイ",
     "model": "QXF-005SCLT",
     "label": "フクシマガリレイ QXF-005SCLT 小型ブラストチラー",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -375.0,
@@ -10183,6 +10183,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "卓上型・前受皿含む外形375×621×913。閉静止、脚位置・曲管等は一部推定。床置/自動支持禁止。放熱・排水・電源・衛生・支持荷重・実操作・価格未確認。"
+  },
+  {
+    "id": "native-215-rfc-fobk",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFC-FOBK",
+    "label": "フォリオループ脚チェア 黒",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -267.5,
+      0,
+      -280
+    ],
+    "modeledMaxMm": [
+      267.5,
+      750,
+      280
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b366409160b31df05ff43143e921df74dca27c2a21caae56c7ab35304565a0c0",
+        "bytes": 36916,
+        "pack": {
+          "sha256": "79e2ed004dbdba635a8c486f234c26fd1af4064b03f1209f2736886272ebbe3c",
+          "bytes": 80370
+        }
+      },
+      "mid": {
+        "sha256": "bae7e51b8c64024ccb0335c5327ac51b591d7f5108063562a30a42c2c137ecee",
+        "bytes": 21200,
+        "pack": {
+          "sha256": "79e2ed004dbdba635a8c486f234c26fd1af4064b03f1209f2736886272ebbe3c",
+          "bytes": 80370
+        }
+      },
+      "far": {
+        "sha256": "22629fb051818122394ff15ba9c98bb00e4822d2ab0b51d547efa96e363c8d06",
+        "bytes": 15128,
+        "pack": {
+          "sha256": "79e2ed004dbdba635a8c486f234c26fd1af4064b03f1209f2736886272ebbe3c",
+          "bytes": 80370
+        }
+      }
+    },
+    "warning": "座高450mm、固定ループ脚・背座分離の静止外形参考。支持/曲面一部簡略。積重ね/耐荷重/転倒・衛生・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-216-lsc-120rx-b",
+    "revision": "1",
+    "manufacturer": "フクシマガリレイ",
+    "model": "LSC-120RX-B",
+    "label": "サンドイッチテーブル冷蔵庫 B型",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      600,
+      810,
+      326.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d81c110e6ccc97607872659d085fbd3723ee4adcc8f4fa8c18eef8c78c7ab851",
+        "bytes": 155636,
+        "pack": {
+          "sha256": "79e2ed004dbdba635a8c486f234c26fd1af4064b03f1209f2736886272ebbe3c",
+          "bytes": 80370
+        }
+      },
+      "mid": {
+        "sha256": "7f88643bb981d7ba69af24f920c21ddbdff6e3401bef9978862a76dcccac5581",
+        "bytes": 135516,
+        "pack": {
+          "sha256": "79e2ed004dbdba635a8c486f234c26fd1af4064b03f1209f2736886272ebbe3c",
+          "bytes": 80370
+        }
+      },
+      "far": {
+        "sha256": "3ec816249c6faf5e5b8b16ee535bcd4da58950d9e439b9429c63c13d458be6a5",
+        "bytes": 125400,
+        "pack": {
+          "sha256": "79e2ed004dbdba635a8c486f234c26fd1af4064b03f1209f2736886272ebbe3c",
+          "bytes": 80370
+        }
+      }
+    },
+    "warning": "公称1200×600×810、前取手込み参考D626.5。B専用開口、空閉停止時。脚位置/開口区切り一部推定、蓋/パン・温度・荷重・接続・衛生・価格未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);

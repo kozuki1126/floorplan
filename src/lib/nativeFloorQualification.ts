@@ -1,7 +1,7 @@
 import type {CatalogEntry,AxisTuple} from './nativeCatalogRelease';
 import {floorNativeEnvelope} from './nativeCatalogRelease';
 import type {AssetModel,Fixture,FixtureTypeDefinition} from '../types';
-type QualifiedPin=Readonly<{id:string;revision:string;manufacturer:string;model:string;label:string;min:AxisTuple;max:AxisTuple;sha:string;bytes:number;warning?:string}>;
+type QualifiedPin=Readonly<{id:string;revision:string;manufacturer:string;model:string;label:string;min:AxisTuple;max:AxisTuple;sha:string;bytes:number;warning?:string;planningMaxHeightMm?:number}>;
 /** Isolated explicit first-three allowlist. Geometry-only reference, not real installation or load. */
 const pins:readonly QualifiedPin[]=Object.freeze([
  {id:'native-168-bka-bcy103s',revision:'1',manufacturer:'三洋スーパースタンド',model:'BKA-BCY103S',label:'三洋スーパースタンド BKA-BCY103S 書店中央両面斜面棚',min:[-450,0,-335],max:[450,1500,335],sha:'f006f248f13342e4faa463ad0242425086083d84ac61b194eae20071b17dda14',bytes:32620},
@@ -56,10 +56,22 @@ const pins:readonly QualifiedPin[]=Object.freeze([
  {id:"native-022-ss-n1c",revision:"1",manufacturer:"東芝テック",model:"SS-N1C",label:"東芝テック SS-N1C キャッシュレスセルフレジ",min:[-517.5,0.0,-345.0],max:[517.5,2137.0,345.0],sha:"7e4a5ff08dd772cf83db0a8b9cdaaf88eddce778f041447915d93de2d2cc3aca",bytes:62592,warning:"カゴ台/プリンタ/灯含むキャッシュレス専用、閉カバー・電源OFF静止のみ。台座は参考形状、実固定/支持・配線通信・会計・操作余裕未認証。"},
  {id:"native-025-ss-n1g",revision:"1",manufacturer:"東芝テック",model:"SS-N1G",label:"東芝テック SS-N1G 現金対応セルフレジ",min:[-649.0,0.0,-396.0],max:[649.0,2137.0,396.0],sha:"ee7e5b9bc27be0b08736d369227dbec0b20f2b963ce6b4ebe0d474cd78886fd2",bytes:80780,warning:"カゴ台/硬貨出金口突起/灯込み、現金対応の閉カバー・OFF静止のみ。D690本体別。固定/支持・電源通信・会計補充・操作余裕未認証。"},
  {id:"native-211-ds-194-445-0",revision:"1",manufacturer:"テラモト",model:"DS-194-445-0",label:"エコ分別カラーペールW45本体",min:[-144,0,-212.5],max:[144,520,212.5],sha:"e0664f927b454d6dbbd1491b7cf52bef3a23accc7334be390729665309ac5de0",bytes:26424,warning:"本体のみW288/D425/H520・蓋/袋なし空状態。セットH686別。キャビネット内自動嵌め込み/容量実測・袋保持・回収/衛生未認証。"},
+ {id:"native-034-jwe-580uc",revision:"1",manufacturer:"ホシザキ",model:"JWE-580UC",label:"ホシザキ JWE-580UC ドア型食洗機",min:[-320.0,0.0,-327.5],max:[320.0,1432.0,327.5],sha:"c996fa39e6913ae21d080859fd6bb94440cc7284044045becd1b3ac9c4346118",bytes:211224,warning:"公称H1432、脚調整1422–1462mm。高さ計画のみ上限1462mmを検査、GLB原寸不変。空・閉フードOFF。開閉軌跡/熱・給排水/電源・支持未認証。",planningMaxHeightMm:1462},
+ {id:"native-088-qxf-005sclt",revision:"1",manufacturer:"フクシマガリレイ",model:"QXF-005SCLT",label:"フクシマガリレイ QXF-005SCLT 小型ブラストチラー",min:[-375.0,0.0,-330.0],max:[375.0,850.0,330.0],sha:"b516f049c2c68696f0c03c4adc92d8703b28d4b3db6c5bcb63dc53dbe697ebd0",bytes:209692,warning:"公称D600＋取手60、脚66mm基準H850・上限脚80→計画H864。空・閉扉OFF。扉95°/作業・放熱/電源・排水・上載せ支持禁止、未認証。",planningMaxHeightMm:864},
+ {id:"native-213-rfrct-1575oa",revision:"1",manufacturer:"RFヤマカワ",model:"RFRCT-1575OA",label:"リスタ2本脚カフェテーブル",min:[-750,0,-375],max:[750,720,375],sha:"097f05047920f7229b80eca21897ae85f53bb1bbf4ec5c73d4c7d52d713a05c4",bytes:66808,warning:"空の丸角天板R50・固定2本脚、+Zは対称長辺の説明向き。着席人数/椅子引き・荷重・転倒・台上機器支持は未認証。"},
 ]);
 const same=(a:AxisTuple,b:AxisTuple)=>a.every((v,i)=>v===b[i]);
 export const NATIVE_FLOOR_REFERENCE_WARNING='寸法計画用の静止床置参考。実据付・固定・耐荷重・転倒・作業・価格は未認証。';
-export const nativeFloorPlanningHeight=(f:Fixture)=>f.assetPresetId==='native-132-bhd-126n'?Math.max(f.height??0,.83):f.height;
+/** Exact source-qualified maximum adjusted height is only a conservative geometry screening value.
+ * It never changes authored nominal dimensions, its model transform, or the source asset identity. */
+export const nativeFloorPlanningHeight=(f:Fixture)=>{
+ if(f.assetPresetId==='native-132-bhd-126n')return Math.max(f.height??0,.83);
+ const p=pins.find(q=>q.id===f.assetPresetId);
+ if(p?.planningMaxHeightMm===undefined)return f.height;
+ // Candidate and move commit independently require the exact immutable Near SHA/type/asset identity.
+ if(f.manufacturer!==p.manufacturer||f.model!==p.model||f.height!==p.max[1]/1000||f.width!==(p.max[0]-p.min[0])/1000||f.depth!==(p.max[2]-p.min[2])/1000)return Infinity;
+ return Math.max(f.height,p.planningMaxHeightMm/1000);
+};
 export const nativeFloorExtraWarning=(id:unknown)=>pins.find(p=>p.id===id)?.warning;
 export const isNativeFloorReferenceId=(id:unknown)=>typeof id==='string'&&pins.some(p=>p.id===id);
 export function resolveNativeFloorQualification(entry:CatalogEntry):CatalogEntry|null{
