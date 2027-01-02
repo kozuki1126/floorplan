@@ -13755,6 +13755,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "開状態外形参考215×215×230、PC、公称7.6L、蓋なし。インチ/丸め資料差あり、HTP支持/温度/容量実測/食品衛生/価格未確認、自動支持/床置不可。"
+  },
+  {
+    "id": "native-291-rfy-rfrcb-6047wh",
+    "revision": "1",
+    "manufacturer": "アール・エフ・ヤマカワ",
+    "model": "RFRCB-6047WH",
+    "label": "無人受付カウンター",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -236
+    ],
+    "modeledMaxMm": [
+      300,
+      1005,
+      236
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c84e820dd8e1223e23ae3eb882d0a3e25253e452b8d5d5fc2c93bcdb853cb8d7",
+        "bytes": 34192,
+        "pack": {
+          "sha256": "30425ccae5326b8c74bcb1b881d95f3c37ec5892eaf9b0dea9d6bdba9f112e01",
+          "bytes": 78130
+        }
+      },
+      "mid": {
+        "sha256": "91cece0b79ebe52117a321f1edefde0a93e57ff587711a44f0b9036d50fbc718",
+        "bytes": 28076,
+        "pack": {
+          "sha256": "30425ccae5326b8c74bcb1b881d95f3c37ec5892eaf9b0dea9d6bdba9f112e01",
+          "bytes": 78130
+        }
+      },
+      "far": {
+        "sha256": "b74b1434e886acff0ec9ac8e84d68bce304bba8921c76dde4182519983e278da",
+        "bytes": 23600,
+        "pack": {
+          "sha256": "30425ccae5326b8c74bcb1b881d95f3c37ec5892eaf9b0dea9d6bdba9f112e01",
+          "bytes": 78130
+        }
+      }
+    },
+    "warning": "600×472×1005、荷物台FL712、天板D250、配線切欠R50/R55、空、タブレット別。収納/配線/載荷/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-292-hoshizaki-rt63pte1",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "RT-63PTE1",
+    "label": "小型テーブル冷蔵庫",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -315,
+      0,
+      -225
+    ],
+    "modeledMaxMm": [
+      315,
+      800,
+      240
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "76c99173b16bd7b428f4d6777003dbd81dfae68abfe61d4379dc7102af118e93",
+        "bytes": 170664,
+        "pack": {
+          "sha256": "30425ccae5326b8c74bcb1b881d95f3c37ec5892eaf9b0dea9d6bdba9f112e01",
+          "bytes": 78130
+        }
+      },
+      "mid": {
+        "sha256": "a99167b6a8456485d7405818c9b6ccdc895c446e8183af6519de5ff0600f66fb",
+        "bytes": 154988,
+        "pack": {
+          "sha256": "30425ccae5326b8c74bcb1b881d95f3c37ec5892eaf9b0dea9d6bdba9f112e01",
+          "bytes": 78130
+        }
+      },
+      "far": {
+        "sha256": "2a04ab29efd25b43d3e0afca70e21fb270a742727377cd1a79d82b405ecaef59",
+        "bytes": 147100,
+        "pack": {
+          "sha256": "30425ccae5326b8c74bcb1b881d95f3c37ec5892eaf9b0dea9d6bdba9f112e01",
+          "bytes": 78130
+        }
+      }
+    },
+    "warning": "公称630×450×800、閉状態突起込D465、72L、空OFF、冷蔵保持/実温度/開扉/支持/換気/排水/価格未確認、床自動配置不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
