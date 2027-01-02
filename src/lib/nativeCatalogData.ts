@@ -13849,6 +13849,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称630×450×800、閉状態突起込D465、72L、空OFF、冷蔵保持/実温度/開扉/支持/換気/排水/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-293-rfy-rfts-twh",
+    "revision": "1",
+    "manufacturer": "アール・エフ・ヤマカワ",
+    "model": "RFTS-TWH",
+    "label": "卓上タブレットスタンド",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -80,
+      0,
+      -115
+    ],
+    "modeledMaxMm": [
+      80,
+      415,
+      115
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "8eee9f1840a9e46009584e35da4f05c7d52bb64b774e52ec939b070c67595755",
+        "bytes": 127340,
+        "pack": {
+          "sha256": "c512b41ce3501373e1c0c9772a485353d1453d2de03f967333860ba64b9b09d8",
+          "bytes": 76210
+        }
+      },
+      "mid": {
+        "sha256": "0a55463195c671527eb795be9e4006fe150f087d3a3ea2945c4860f9d8ee2dc4",
+        "bytes": 89300,
+        "pack": {
+          "sha256": "c512b41ce3501373e1c0c9772a485353d1453d2de03f967333860ba64b9b09d8",
+          "bytes": 76210
+        }
+      },
+      "far": {
+        "sha256": "0ef93e8adff09281fad91536936a4898ac3409f6648e8d25441fae9b71957ed0",
+        "bytes": 56912,
+        "pack": {
+          "sha256": "c512b41ce3501373e1c0c9772a485353d1453d2de03f967333860ba64b9b09d8",
+          "bytes": 76210
+        }
+      }
+    },
+    "warning": "160×230×415、縦静止姿勢、端末別、床自動配置・自動支持不可。固定/回転/配線/適合/価格未確認。"
+  },
+  {
+    "id": "native-294-asvel-a4513-wlo40ag",
+    "revision": "1",
+    "manufacturer": "アスベル",
+    "model": "A4513-WLO40AG",
+    "label": "タイトロック WLO-40 Ag 食品保存容器",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -73,
+      0,
+      -105
+    ],
+    "modeledMaxMm": [
+      73,
+      73,
+      105
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "946e6f4d9d8e4934e19147ea560c0fd7bc5e7b18ea159c15551560101c0e26e4",
+        "bytes": 52900,
+        "pack": {
+          "sha256": "c512b41ce3501373e1c0c9772a485353d1453d2de03f967333860ba64b9b09d8",
+          "bytes": 76210
+        }
+      },
+      "mid": {
+        "sha256": "e3d18064d3e16ae521355c9250d3100cf4486c175b55f3d263222cf2000369ee",
+        "bytes": 34104,
+        "pack": {
+          "sha256": "c512b41ce3501373e1c0c9772a485353d1453d2de03f967333860ba64b9b09d8",
+          "bytes": 76210
+        }
+      },
+      "far": {
+        "sha256": "6caba9dc8403608f9049c2900a8ae64196e569fe71f67cc0e1e74544cf52a83b",
+        "bytes": 34104,
+        "pack": {
+          "sha256": "c512b41ce3501373e1c0c9772a485353d1453d2de03f967333860ba64b9b09d8",
+          "bytes": 76210
+        }
+      }
+    },
+    "warning": "146×210×73、公称1.3L、家庭向け食品容器空・閉、業務適合/温度/衛生/積載/実嵌合/価格未確認、床自動配置・自動支持不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
