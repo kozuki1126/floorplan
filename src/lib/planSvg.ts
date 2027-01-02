@@ -2055,7 +2055,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
     `</g>`,
     `<text data-role="frontage-dimension" data-dimension-unit="mm" data-dimension-value-mm="${footprintWidthMm}" x="${(footprintLeft + footprintRight) / 2}" y="${footprintBottom + OVERALL_DIMENSION_TEXT_OFFSET_PX}" text-anchor="middle" font-size="16" fill="#3a444a">外形幅 ${footprintWidthMm}</text>`,
     `<text data-role="depth-dimension" data-dimension-unit="mm" data-dimension-value-mm="${footprintDepthMm}" x="${dimX - 14}" y="${(footprintTop + footprintBottom) / 2}" text-anchor="middle" font-size="16" fill="#3a444a" transform="rotate(-90 ${dimX - 14} ${(footprintTop + footprintBottom) / 2})">外形奥行 ${footprintDepthMm}</text>`,
-    `<text data-role="street-label" data-annotation-rail="bottom-exterior" data-annotation-outward-offset-px="${streetLabelOffsetPx.toFixed(2)}" x="${(footprintLeft + footprintRight) / 2}" y="${footprintBottom + streetLabelOffsetPx}" text-anchor="middle" font-size="14" fill="#66747a">▼ 道路・入口側</text>`,
+    `<text data-role="street-label" data-annotation-rail="bottom-exterior" data-annotation-outward-offset-px="${streetLabelOffsetPx.toFixed(2)}" x="${(footprintLeft + footprintRight) / 2}" y="${footprintBottom + streetLabelOffsetPx}" text-anchor="middle" font-size="14" fill="#66747a">▼ 図面下側（+Y）</text>`,
   );
 
   // 寸法線と誤認しない、交互塗りの独立した縮尺バー。
@@ -2274,7 +2274,7 @@ export function buildPlanSvg(document: FloorplanDocument, options: PlanSvgOption
         `<g data-role="retired-footprint-legend"><rect x="${panelX + 326}" y="${panelY + panelH - 51}" width="28" height="11" fill="url(#plan-retired-footprint-hatch)" stroke="#758680"/><text x="${panelX + 361}" y="${panelY + panelH - 38}" stroke="none">下階屋根</text></g>`,
       ] : []),
       `</g>`,
-      `<text x="${panelX + 20}" y="${panelY + panelH - 14}" font-size="${MIN_PRINT_TEXT}" fill="#697670">尺度 ${drawingScale.label}${drawingScale.mode === 'jis' ? '（A3 100%）' : '（縮尺バー参照）'} · 入口側を下 · ${activeLevel ? `対象階 ${esc(activeLevel.name)}` : '既定階'} · ${scheduleColumns > 1 ? `${scheduleColumns}列継続` : '全ゾーン'}</text>`,
+      `<text x="${panelX + 20}" y="${panelY + panelH - 14}" font-size="${MIN_PRINT_TEXT}" fill="#697670">尺度 ${drawingScale.label}${drawingScale.mode === 'jis' ? '（A3 100%）' : '（縮尺バー参照）'} · 図面下側 +Y · ${activeLevel ? `対象階 ${esc(activeLevel.name)}` : '既定階'} · ${scheduleColumns > 1 ? `${scheduleColumns}列継続` : '全ゾーン'}</text>`,
       `</g>`,
     );
   }
