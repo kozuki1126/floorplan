@@ -398,6 +398,60 @@ export function planFixturePropertyEdit(fixtures: Fixture[], id: string, patch: 
  return {fixtures:next,supportMoveRejected};
 }
 
+/** Numeric hosted-opening edits use authored intervals, not the renderer's
+ * clipped geometry. Existing imperfect drawings remain editable: a same-wall
+ * correction may reduce a prior conflict, but cannot add or worsen another. */
+export function planOpeningPropertyEdit(walls:Wall[],openings:Opening[],id:string,patch:Partial<Opening>,levelId:string): {openings:Opening[]; hold?:'host'|'dimensions'|'geometry'} {
+ const activeHosts=new Set(walls.filter(w=>w.levelId===levelId).map(w=>w.id));
+ const legacy=()=>openings.map(o=>o.id===id&&activeHosts.has(o.hostWallId)?{...o,...patch}:o);
+ const geometryKeys=['hostWallId','offset','width','height','sillHeight'] as const;
+ if(!geometryKeys.some(key=>Object.prototype.hasOwnProperty.call(patch,key)))return {openings:legacy()};
+ const matches=openings.filter(o=>o.id===id);
+ const old=matches.length===1?matches[0]:undefined;
+ if(!old||!activeHosts.has(old.hostWallId))return {openings,hold:'host'};
+ const next={...old,...patch};
+ if(geometryKeys.every(key=>Object.is(next[key],old[key])))return {openings:legacy()};
+ const findHost=(hostId:string)=>{
+  const matches=walls.filter(w=>w.id===hostId);
+  return matches.length===1&&matches[0].levelId===levelId?matches[0]:undefined;
+ };
+ const oldHost=findHost(old.hostWallId),host=findHost(next.hostWallId);
+ if(!oldHost||!host||oldHost.locked||host.locked||old.locked)return {openings,hold:'host'};
+ // Same numerical epsilon as 2D opening geometry, not a 1 or 10mm
+ // acceptance allowance. The authored source is never clamped.
+ const metreEpsilon=1e-7;
+ const dimensionsValid=(o:Opening)=>[o.offset,o.width,o.height,o.sillHeight].every(Number.isFinite)&&o.width>metreEpsilon&&o.height>metreEpsilon;
+ const score=(o:Opening,w:Wall)=>{
+  const length=Math.hypot(w.end.x-w.start.x,w.end.y-w.start.y);
+  const a=o.offset-o.width/2,b=o.offset+o.width/2,low=o.sillHeight,high=low+o.height;
+  if(!dimensionsValid(o)||![length,w.height,a,b,high].every(Number.isFinite)||length<=metreEpsilon||w.height<=metreEpsilon)return null;
+  const bounds=[Math.max(0,-a),Math.max(0,b-length),Math.max(0,-low),Math.max(0,high-w.height)];
+  const overlaps:Array<[number,number]>=[];
+  for(const other of openings){
+   if(other===old||other.hostWallId!==w.id){overlaps.push([0,0]);continue;}
+   if(!dimensionsValid(other))return null;
+   const c=other.offset-other.width/2,d=other.offset+other.width/2,top=other.sillHeight+other.height;
+   if(![c,d,top].every(Number.isFinite))return null;
+   const x=Math.min(b,d)-Math.max(a,c),y=Math.min(high,top)-Math.max(low,other.sillHeight);
+   if(![x,y].every(Number.isFinite))return null;
+   overlaps.push(x>metreEpsilon&&y>metreEpsilon?[x,y]:[0,0]);
+  }
+  return {bounds,overlaps};
+ };
+ const proposed=score(next,host);
+ if(!proposed)return {openings,hold:'dimensions'};
+ const valid=proposed.bounds.every(v=>v<=metreEpsilon)&&proposed.overlaps.every(([x,y])=>x===0&&y===0);
+ if(!valid){
+  const previous=oldHost===host?score(old,oldHost):null;
+  const nonworse=previous&&proposed.bounds.every((v,i)=>v<=previous.bounds[i]+metreEpsilon)
+   &&proposed.overlaps.every(([x,y],i)=>x<=previous.overlaps[i][0]+metreEpsilon&&y<=previous.overlaps[i][1]+metreEpsilon);
+  const improved=previous&&(proposed.bounds.some((v,i)=>v+metreEpsilon<previous.bounds[i])
+   ||proposed.overlaps.some(([x,y],i)=>x+metreEpsilon<previous.overlaps[i][0]||y+metreEpsilon<previous.overlaps[i][1]));
+  if(!nonworse||!improved)return {openings,hold:'geometry'};
+ }
+ return {openings:openings.map(o=>o===old?next:o)};
+}
+
 /** Keeps WebGL alive only for a visible 3D workspace or an in-flight export. */
 export function deriveThreePreviewMountPolicy(viewMode: ViewMode, pendingExports: number): ThreePreviewMountPolicy {
   const visible = viewMode !== 'plan';
@@ -1098,13 +1152,28 @@ export default function App() {
   const updateOpeningCommit = useCallback(
     (id: string, patch: Partial<Opening>) => {
       if (activeLevelIsLocked()) return;
-      const activeHosts = new Set(presentRef.current.walls.filter((wall) => wall.levelId === resolvedActiveLevelId).map((wall) => wall.id));
+      const current=presentRef.current;
+      const planned=planOpeningPropertyEdit(current.walls,current.openings,id,patch,resolvedActiveLevelId);
+      if(planned.hold){
+        void showAlert({
+          title: '開口の変更を保留しました',
+          message: planned.hold==='host'
+            ? 'ホスト壁・開口の参照先またはロック状態を確認してください。'
+            : planned.hold==='dimensions'
+              ? '壁・開口の寸法を確認してください。'
+              : '開口が壁の範囲を越えるか、同一壁の別の開口と重なる状態を新たに生じる、または悪化させるため、変更を適用しませんでした。',
+          impact: '変更前の開口の位置・寸法を保持しています。',
+          recovery: 'ホスト壁の範囲内で、既存開口と重ならない位置・寸法に調整してください。',
+          tone: 'warning',
+        });
+        return;
+      }
       commit(
-        { openings: presentRef.current.openings.map((opening) => (opening.id === id && activeHosts.has(opening.hostWallId) ? { ...opening, ...patch } : opening)) },
+        { openings: planned.openings },
         `opening:${id}:${Object.keys(patch).join(',')}`,
       );
     },
-    [activeLevelIsLocked, commit, resolvedActiveLevelId],
+    [activeLevelIsLocked, commit, resolvedActiveLevelId, showAlert],
   );
 
   const updateCeilingCommit = useCallback(

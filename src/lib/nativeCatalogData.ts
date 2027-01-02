@@ -11969,6 +11969,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "280×454×763、空閉OFF、受皿FL51/開口202、透明ガード・押え代理。卓上のみ床置/自動支持不可、刃/氷/ホースなし。開閉・安全・電気・排水・衛生・価格未確認。"
-  }
+  },
+{
+  "id": "native-253-ub-280-224-0",
+  "revision": "1",
+  "manufacturer": "テラモト",
+  "model": "UB-280-224-0",
+  "label": "24本用傘立て",
+  "physicalMode": "floor",
+  "admission": "reference-only",
+  "modeledMinMm": [
+    -261.5,
+    0,
+    -183
+  ],
+  "modeledMaxMm": [
+    261.5,
+    500,
+    183
+  ],
+  "frontAxis": "unknown",
+  "lods": {
+    "near": {
+      "sha256": "e2d605692c761acd7a96b38b96684caf92b5b438e794ce9a21891811a9d9e695",
+      "bytes": 111352,
+      "pack": {
+        "sha256": "bb0c913e2c0c9e7746a828d5bb0f2d5813e7b47fb2277226cb7a930b08e0ce55",
+        "bytes": 110500
+      }
+    },
+    "mid": {
+      "sha256": "9165d4b96339e49dba364d8fd3c2d776bf209d5d71d99f730e586c64093b4b25",
+      "bytes": 80048,
+      "pack": {
+        "sha256": "bb0c913e2c0c9e7746a828d5bb0f2d5813e7b47fb2277226cb7a930b08e0ce55",
+        "bytes": 110500
+      }
+    },
+    "far": {
+      "sha256": "54b1bcceb5bbf73d23eb9093fd5f01ba8101ad1a0eab2366451cdfc3760eb719",
+      "bytes": 68864,
+      "pack": {
+        "sha256": "bb0c913e2c0c9e7746a828d5bb0f2d5813e7b47fb2277226cb7a930b08e0ce55",
+        "bytes": 110500
+      }
+    }
+  },
+  "warning": "約523×366×500、6×4格子・受皿2の展開静止参考。折畳・排水・耐荷重・転倒防止・価格未確認。"
+},
+{
+  "id": "native-254-j-100",
+  "revision": "1",
+  "manufacturer": "FMI ロボクープ",
+  "model": "J-100",
+  "label": "業務用ジューサー（2024年型）",
+  "physicalMode": "surface",
+  "admission": "reference-only",
+  "modeledMinMm": [
+    -131,
+    0,
+    -283
+  ],
+  "modeledMaxMm": [
+    131,
+    628,
+    283
+  ],
+  "frontAxis": "unknown",
+  "lods": {
+    "near": {
+      "sha256": "7234765a65b57b185ecf7a869de172e508821a0afc06f2c34328cae8df734d06",
+      "bytes": 182396,
+      "pack": {
+        "sha256": "bb0c913e2c0c9e7746a828d5bb0f2d5813e7b47fb2277226cb7a930b08e0ce55",
+        "bytes": 110500
+      }
+    },
+    "mid": {
+      "sha256": "a6e9d475f1ac59fff6382fadb318d7525f1028faae1659a8f010143a1b1611ba",
+      "bytes": 122896,
+      "pack": {
+        "sha256": "bb0c913e2c0c9e7746a828d5bb0f2d5813e7b47fb2277226cb7a930b08e0ce55",
+        "bytes": 110500
+      }
+    },
+    "far": {
+      "sha256": "e0ee6e5b4877ee79272409cc12cac4e59c48d65858ebd6bf6de5aaec1518a025",
+      "bytes": 88896,
+      "pack": {
+        "sha256": "bb0c913e2c0c9e7746a828d5bb0f2d5813e7b47fb2277226cb7a930b08e0ce55",
+        "bytes": 110500
+      }
+    }
+  },
+  "warning": "262×566×628、投入φ79、短い注出口FL270、空OFF。卓上のみ床置/自動支持不可。別注出口・刃・果実・配線なし。支持・清掃・安全・排液・価格未確認。"
+}
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
