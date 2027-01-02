@@ -10747,6 +10747,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "空の2段4クリップ固定参考形状、接合境界補正済。袋保持・スライド・取付・耐荷重・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-227-megm-5ftb",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MEGM-5FTB",
+    "label": "MEGM専用架台",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -270,
+      0,
+      -287.5
+    ],
+    "modeledMaxMm": [
+      270,
+      515,
+      287.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "4cf98365b6c8acc975ca37946c4a200da2cccf8f6a6d7ea7a1aa0ee99421e217",
+        "bytes": 93712,
+        "pack": {
+          "sha256": "bdfbe7c40af398587852791f2b0b51cc8a411e4f7ea315fb5f86ca94e6cdb830",
+          "bytes": 43858
+        }
+      },
+      "mid": {
+        "sha256": "14ecddbab5a06d3854627335096ae3d0b8445768bb85be18b9f6a7eaa550a257",
+        "bytes": 66836,
+        "pack": {
+          "sha256": "bdfbe7c40af398587852791f2b0b51cc8a411e4f7ea315fb5f86ca94e6cdb830",
+          "bytes": 43858
+        }
+      },
+      "far": {
+        "sha256": "ea9a45e7b8b29454256178ba5b8d7ffd918533c5e1092e6a4cb979bfeb576b2e",
+        "bytes": 47576,
+        "pack": {
+          "sha256": "bdfbe7c40af398587852791f2b0b51cc8a411e4f7ea315fb5f86ca94e6cdb830",
+          "bytes": 43858
+        }
+      }
+    },
+    "warning": "公称540×575×500、ストッパー込みH515、空の固定脚架台参考。指定機器の脚寸法対応のみ、接合/耐震/自動支持/荷重/価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-228-34000000010",
+    "revision": "1",
+    "manufacturer": "KANTEC",
+    "model": "34000000010",
+    "label": "スタビハーフ 立位補助",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -230,
+      0,
+      -200
+    ],
+    "modeledMaxMm": [
+      230,
+      470,
+      200
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "34d48f23b8bc51a9bbaf91eeb543d38b6aaa01a74377ca45e82270da224d6f76",
+        "bytes": 26572,
+        "pack": {
+          "sha256": "bdfbe7c40af398587852791f2b0b51cc8a411e4f7ea315fb5f86ca94e6cdb830",
+          "bytes": 43858
+        }
+      },
+      "mid": {
+        "sha256": "e3a40819dee39e4e7ea019f3be04f294ad97ee74ade68e7875ee4fb0d5474a82",
+        "bytes": 18324,
+        "pack": {
+          "sha256": "bdfbe7c40af398587852791f2b0b51cc8a411e4f7ea315fb5f86ca94e6cdb830",
+          "bytes": 43858
+        }
+      },
+      "far": {
+        "sha256": "981de6bfd4d90c908f65b1dd0f75e8bc4e452c9c6a90e1a159b1b7ae340c8404",
+        "bytes": 16500,
+        "pack": {
+          "sha256": "bdfbe7c40af398587852791f2b0b51cc8a411e4f7ea315fb5f86ca94e6cdb830",
+          "bytes": 43858
+        }
+      }
+    },
+    "warning": "最長設定の空外形参考。レバー視覚位置一部推定、調整/人体適合・耐荷重・転倒・価格未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
