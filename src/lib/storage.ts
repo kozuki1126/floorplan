@@ -161,6 +161,22 @@ export function nativeStorageConflictHold(){
  const held=(key:string)=>{const o=rawObservations.get(key);return !!o?.conflict&&o.storage===localStorage;};
  return {autosave:held(AUTOSAVE_KEY),snapshots:held(SNAPSHOT_KEY)};
 }
+/** LocalStorage notifications are a conservative early warning, not cross-tab locking.
+ * A queued change can be superseded; it still invalidates the loaded editing lease.
+ * No raw values are copied, parsed, or written by this event handler. */
+export function observeExternalStorageChange(event:Pick<StorageEvent,'storageArea'|'key'|'oldValue'|'newValue'>):boolean{
+ if(typeof localStorage==='undefined'||event.storageArea!==localStorage)return false;
+ let changed=false;
+ for(const key of [AUTOSAVE_KEY,SNAPSHOT_KEY]){
+  if(event.key!==null&&event.key!==key)continue;
+  const observation=rawObservations.get(key);
+  if(!observation||observation.storage!==localStorage||observation.conflict)continue;
+  if(event.key===null||event.oldValue!==observation.raw||event.newValue!==observation.raw){
+   observation.conflict=true;changed=true;
+  }
+ }
+ return changed;
+}
 function hasNativeStorageToken(raw:string):boolean{
  if(containsNativeFloorStorageToken(raw))return true;
  // Canonicalize valid JSON escapes before token inspection.

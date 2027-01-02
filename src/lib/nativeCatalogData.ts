@@ -2670,7 +2670,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "マルゼン",
     "model": "BDS-126G",
     "label": "マルゼン BDS-126G 食器戸棚",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -600.0,
@@ -4973,7 +4973,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "テラモト",
     "model": "DS-189-700-7",
     "label": "テラモト DS-189-700-7 飲み残し回収FT",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -160.0,
@@ -9525,6 +9525,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "空・静止外形参考。着座・荷重・転倒・防炎・布色・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-201-rfps-8011nb",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFPS-8011NB",
+    "label": "プラン木製3段ローシェルフ",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -400,
+      0,
+      -195
+    ],
+    "modeledMaxMm": [
+      400,
+      1141,
+      195
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "364b03df0237f0b063fe6557fd5bb8642763cbe97f41d8e6f42217e980af6bdb",
+        "bytes": 184036,
+        "pack": {
+          "sha256": "34775bec527315973db762613fd8c1f92e0af4c631b9274182a02b438498692e",
+          "bytes": 84362
+        }
+      },
+      "mid": {
+        "sha256": "b49ac524a0015ec64b939f243874733c6a96a57672a8a40e515262b519e08513",
+        "bytes": 122884,
+        "pack": {
+          "sha256": "34775bec527315973db762613fd8c1f92e0af4c631b9274182a02b438498692e",
+          "bytes": 84362
+        }
+      },
+      "far": {
+        "sha256": "36ecb48405557f2c5c2bb68764da8ab29b7215d32f2f99da8f287ebf5e442eea",
+        "bytes": 16652,
+        "pack": {
+          "sha256": "34775bec527315973db762613fd8c1f92e0af4c631b9274182a02b438498692e",
+          "bytes": 84362
+        }
+      }
+    },
+    "warning": "空・静止外形参考。棚支持穴は外観表現、実荷重・連結・固定・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-202-msw-066x",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MSW-066X",
+    "label": "固定脚水切台 BG付き",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      300,
+      950,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "6d7beba059bf590b22e0e10674a9e0a73efb0cee51374957d46d614aff4be8c6",
+        "bytes": 163032,
+        "pack": {
+          "sha256": "34775bec527315973db762613fd8c1f92e0af4c631b9274182a02b438498692e",
+          "bytes": 84362
+        }
+      },
+      "mid": {
+        "sha256": "cec9fc007622dab698afad4079557de5cef1f47f0dd822e4a38669d2f5c24d0a",
+        "bytes": 119608,
+        "pack": {
+          "sha256": "34775bec527315973db762613fd8c1f92e0af4c631b9274182a02b438498692e",
+          "bytes": 84362
+        }
+      },
+      "far": {
+        "sha256": "1e108504695206baf759c01b92c5cff135f48f7f2557e071b95e2764fffc0c8b",
+        "bytes": 97876,
+        "pack": {
+          "sha256": "34775bec527315973db762613fd8c1f92e0af4c631b9274182a02b438498692e",
+          "bytes": 84362
+        }
+      }
+    },
+    "warning": "天板FL800・BG含H950の静止参考。排水勾配・穴径一部推定。ホース・配管施工・衛生・荷重・価格は未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);

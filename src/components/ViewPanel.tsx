@@ -40,6 +40,7 @@ interface ViewPanelProps {
   assetUsage: Record<string, ModelAssetUsage>;
   onAssignModelAsset: (assetId: string) => void | Promise<void>;
   onDeleteModelAsset: (assetId: string) => Promise<boolean>;
+  modelDeletionHold?: string;
   onUpdateUnderlay: (id: string, patch: Partial<Underlay>) => void;
   onDeleteUnderlay: (id: string) => void;
   onAddLevel: () => void;
@@ -112,6 +113,7 @@ export function ViewPanel({
   assetUsage,
   onAssignModelAsset,
   onDeleteModelAsset,
+  modelDeletionHold,
   onUpdateUnderlay,
   onDeleteUnderlay,
   onAddLevel,
@@ -552,6 +554,7 @@ export function ViewPanel({
             <span className="unit">{selectedFixtureName ? `割当先: ${selectedFixtureName}` : '什器を選択して再利用'}</span>
           </div>
           {modelAssets.length === 0 && <p className="empty">GLBを読み込むと、ここから別の什器にも再利用できます。</p>}
+          {modelDeletionHold && modelAssets.length>0 && <p className="hint" id="model-deletion-hold">{modelDeletionHold}</p>}
           <ul className="model-asset-list">
             {modelAssets.map((asset) => {
               const usage = assetUsage[asset.id] ?? { currentReferences: 0, recoveryReferences: 0 };
@@ -566,7 +569,7 @@ export function ViewPanel({
                   : assigned ? '選択中の什器へ割り当て済みです' : '選択中の什器へ割り当て';
               const deleteTitle = referenced
                 ? '現在の配置、Undo/Redo履歴、またはスナップショットで参照中です'
-                : '未使用のGLBを完全に削除';
+                : modelDeletionHold || '未使用のGLBを完全に削除';
               return (
                 <li className={assigned ? 'model-asset-card assigned' : 'model-asset-card'} key={asset.id}>
                   <div className="model-asset-summary">
@@ -590,9 +593,9 @@ export function ViewPanel({
                     <button
                       type="button"
                       className="text-danger"
-                      disabled={readOnly || busy || referenced}
+                      disabled={readOnly || busy || referenced || !!modelDeletionHold}
                       title={deleteTitle}
-                      aria-describedby={metadataId}
+                      aria-describedby={metadataId+(modelDeletionHold?' model-deletion-hold':'')}
                       onClick={() => void runAssetDeletion(asset)}
                     >
                       <Trash2 size={13} aria-hidden="true" />削除

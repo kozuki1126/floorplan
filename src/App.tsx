@@ -14,6 +14,7 @@ import { ValidationPanel } from './components/ValidationPanel';
 import { ExportPanel } from './components/ExportPanel';
 import { MetricsPanel } from './components/MetricsPanel';
 import { ViewPanel } from './components/ViewPanel';
+import { StorageRecoveryNotice } from './components/StorageRecoveryNotice';
 import { SceneErrorBoundary } from './components/SceneErrorBoundary';
 import { useAppDialog, type AppDialogCopy } from './components/AppDialog';
 import { generateZonesWithDiagnostics, ZONE_KINDS } from './data/templates';
@@ -26,7 +27,7 @@ import { autoGenerateFixtures, createFixture } from './data/fixtures';
 import { createFixtureFromPreset, findAssetPreset } from './data/fixtureAssets';
 import { createObstacle } from './data/obstacles';
 import { applyViewTemplate, createCeiling, createOpening, createWall, fixtureTypeFromFixture } from './data/architecture';
-import { loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots, createInitialDocument, createInitialDocumentRepairProposal, nativeFloorStorageRecoveryHold, nativeStorageConflictHold } from './lib/storage';
+import { loadSnapshots, makeDocument, parseDocument, saveAutosave, saveSnapshots, createInitialDocument, createInitialDocumentRepairProposal, nativeFloorStorageRecoveryHold, nativeStorageConflictHold, observeExternalStorageChange } from './lib/storage';
 import { inspectInitialLayoutRepairEligibility } from './lib/initialLayout';
 import { useValidation } from './lib/useValidation';
 import { analyzeDesign, scopeAnalysisInput } from './lib/analysis';
@@ -774,6 +775,13 @@ export default function App() {
     if (selection && !activeSelectionKeys.has(`${selection.type}:${selection.id}`)) setSelection(null);
   }, [activeLevelId, activeSelectionKeys, selection]);
 
+  // Another tab's storage notification invalidates the session write lease immediately.
+  const [,refreshStorageHold]=useReducer((n:number)=>n+1,0);
+  useEffect(()=>{
+    const onStorage=(event:StorageEvent)=>{if(observeExternalStorageChange(event))refreshStorageHold();};
+    window.addEventListener('storage',onStorage);
+    return ()=>window.removeEventListener('storage',onStorage);
+  },[]);
   // 自動保存（デバウンス）
   useEffect(() => {
     setAutosaveStatus('pending');
@@ -2752,6 +2760,7 @@ export default function App() {
                 assetUsage={assetUsage}
                 onAssignModelAsset={handleAssignModelAsset}
                 onDeleteModelAsset={handleDeleteModelAsset}
+                modelDeletionHold={"復元履歴を保全するため、GLB本体の削除は一時停止中。読み込み・割当は利用できます。"}
                 onUpdateUnderlay={updateUnderlay}
                 onDeleteUnderlay={removeUnderlay}
                 onAddLevel={addLevel}
@@ -2784,6 +2793,7 @@ export default function App() {
           </div>
         </aside>}
       </main>
+      <StorageRecoveryNotice recovery={nativeFloorStorageRecoveryHold()} conflict={nativeStorageConflictHold()} document={documentValue} inert={activeDrawer!==null}/>
       <footer className="status-bar" aria-live="polite" inert={activeDrawer !== null}>
         <span className="status-area">
           <span className="status-wide">{activeLevel?.name ?? '階'} · 区画 {totalArea.toFixed(1)}㎡ ／ ゾーン計 {zonedArea.toFixed(1)}㎡（{Math.round(zonedRatio * 100)}%）</span>
@@ -2793,9 +2803,7 @@ export default function App() {
         <span className={validationPending ? 'score fair' : validation.score >= 80 ? 'score good' : validation.score >= 55 ? 'score fair' : 'score poor'}>
           {validationPending ? '検証更新中…' : `検証スコア ${validation.score}`} · {scopedAnalysisInput.scope.kind === 'active-level' ? (activeLevel?.name ?? '現在階') : '全館'}
         </span>
-        {(nativeFloorStorageRecoveryHold().autosave||nativeFloorStorageRecoveryHold().snapshots)&&<span role="alert" className="autosave-status error">床置参考データの復元保留。元データを保全し、該当保存・モデル削除を停止中。{nativeFloorStorageRecoveryHold().autosave?'表示中の初期図面は復元結果ではありません。':''}</span>}
-        {(nativeStorageConflictHold().autosave||nativeStorageConflictHold().snapshots)&&<span role="alert" className="autosave-status error">別の画面で保存内容が変わりました。上書きを停止中です。現在の図面をJSONとして保存し、再読み込みしてください。</span>}
-        <span className={`autosave-status${autosaveStatus === 'quota' || autosaveStatus === 'unavailable' ? ' error' : ' dim'}`}>{autosaveStatus === 'pending' ? '自動保存: 保存中…' : autosaveStatus === 'saved' ? '自動保存: 保存済み' : autosaveStatus === 'quota' ? '自動保存失敗: 容量不足' : autosaveStatus === 'unavailable' ? '自動保存失敗: ストレージ利用不可' : '自動保存: 待機中'}</span>
+        <span className={`autosave-status${autosaveStatus === 'quota' || autosaveStatus === 'unavailable' ? ' error' : ' dim'}`}>{nativeStorageConflictHold().autosave||nativeFloorStorageRecoveryHold().autosave ? '自動保存: 保留' : autosaveStatus === 'pending' ? '自動保存: 保存中…' : autosaveStatus === 'saved' ? '自動保存: 保存済み' : autosaveStatus === 'quota' ? '自動保存失敗: 容量不足' : autosaveStatus === 'unavailable' ? '自動保存失敗: ストレージ利用不可' : '自動保存: 待機中'}</span>
         {focusMode && <span className="workspace-state">集中表示</span>}
         {topologyPending && <span className="workspace-state"><span className="status-wide">壁・開口を再構築中…</span><span className="status-compact">再構築中…</span></span>}
         {interactionMode === 'viewing' && <span className="workspace-state viewing"><span className="status-wide">閲覧モード · 高品質描画 · 編集保護</span><span className="status-compact">閲覧 · 保護</span></span>}
