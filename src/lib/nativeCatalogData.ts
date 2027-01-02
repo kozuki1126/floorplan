@@ -13003,6 +13003,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称380×470×420、突起含D495、32kg、空・OFF。卓上のみ自動支持/床配置不可。内部機構/放熱/支持/清掃/電気/価格未確認。"
+  },
+  {
+    "id": "native-275-aichi-bak-b90",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "BAK-B90",
+    "label": "バックカウンター",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450,
+      0,
+      -225
+    ],
+    "modeledMaxMm": [
+      450,
+      1000,
+      225
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "865443b1b14edef460eca0533ad18b883fd34e07fd08f43ac918602235d40870",
+        "bytes": 44772,
+        "pack": {
+          "sha256": "e2dd4b480ace28c4263939d5037a3e3df2c289aff484af9e06c4c6243ed268ff",
+          "bytes": 92314
+        }
+      },
+      "mid": {
+        "sha256": "13f182a3e05ea138684e2cb64fe09906e5647de5b8cde26d304d4bc85566e3f0",
+        "bytes": 42364,
+        "pack": {
+          "sha256": "e2dd4b480ace28c4263939d5037a3e3df2c289aff484af9e06c4c6243ed268ff",
+          "bytes": 92314
+        }
+      },
+      "far": {
+        "sha256": "e1bfb37e7021b718bed0b5b496720f9bf454e70f2e6457614185eaf6f496c57d",
+        "bytes": 29900,
+        "pack": {
+          "sha256": "e2dd4b480ace28c4263939d5037a3e3df2c289aff484af9e06c4c6243ed268ff",
+          "bytes": 92314
+        }
+      }
+    },
+    "warning": "900×450×1000、作業天板FL700、上天板D250、空閉。アジャスター/耐荷重/引戸/施工/価格未確認、自動床配置不可。"
+  },
+  {
+    "id": "native-276-fmi-htp-6nt",
+    "revision": "1",
+    "manufacturer": "FMI",
+    "model": "HTP-6NT",
+    "label": "卓上パステライザー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -252,
+      -67,
+      -359
+    ],
+    "modeledMaxMm": [
+      252,
+      430,
+      359
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "625681e464d5d0dbf517f3f56db5ef89ffb024e27f0034a7993c533db1ef7359",
+        "bytes": 175156,
+        "pack": {
+          "sha256": "e2dd4b480ace28c4263939d5037a3e3df2c289aff484af9e06c4c6243ed268ff",
+          "bytes": 92314
+        }
+      },
+      "mid": {
+        "sha256": "f9b6c162731ddfaa79bb50bf9f5573449656a65a9500cafa22d55ccd6c0cb23e",
+        "bytes": 111812,
+        "pack": {
+          "sha256": "e2dd4b480ace28c4263939d5037a3e3df2c289aff484af9e06c4c6243ed268ff",
+          "bytes": 92314
+        }
+      },
+      "far": {
+        "sha256": "74e710ffc8c1f8fb6713db17e4b014af2035df0907cdf5829bf508a4b4749e5f",
+        "bytes": 74736,
+        "pack": {
+          "sha256": "e2dd4b480ace28c4263939d5037a3e3df2c289aff484af9e06c4c6243ed268ff",
+          "bytes": 92314
+        }
+      }
+    },
+    "warning": "公称504×409×430、固定閉姿勢504×718×497、支持面下67突出。床/通常卓上自動配置不可。加熱/冷却/配管/電気/支持/清掃/価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
