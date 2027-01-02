@@ -13379,6 +13379,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "固定参考250×267×124、取付ピッチ120–220、図示200、供給中心壁datum。壁付専用、床置/自動壁穴不可。接続/止水/衛生/施工/価格未確認。"
+  },
+  {
+    "id": "native-283-teramoto-ce4913400",
+    "revision": "1",
+    "manufacturer": "テラモト",
+    "model": "CE-491-340-0",
+    "label": "モップハンガー6本掛",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -268,
+      0,
+      -252.5
+    ],
+    "modeledMaxMm": [
+      268,
+      1375,
+      252.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d6e03e0675f87e4afa002275e2fdc20fc40a2d4caea673378d272d59fd7a05f3",
+        "bytes": 112320,
+        "pack": {
+          "sha256": "b5d0b8afe06ba828122d05e9c4016e38763632ca574afa5b6a9ca178f389d21d",
+          "bytes": 128103
+        }
+      },
+      "mid": {
+        "sha256": "f5b5af1d7ea259db2ef68ab6a72bc16fa2098e6bae2b0180a7754041e114de30",
+        "bytes": 92332,
+        "pack": {
+          "sha256": "b5d0b8afe06ba828122d05e9c4016e38763632ca574afa5b6a9ca178f389d21d",
+          "bytes": 128103
+        }
+      },
+      "far": {
+        "sha256": "d6a3de7eb00fea6c496cabfa67f7852d28f95727205f66b0c0222759f3847928",
+        "bytes": 89348,
+        "pack": {
+          "sha256": "b5d0b8afe06ba828122d05e9c4016e38763632ca574afa5b6a9ca178f389d21d",
+          "bytes": 128103
+        }
+      }
+    },
+    "warning": "536×505×1375、φ50キャスター、6本掛、空/モップ別売。把持/荷重/移動/衛生/価格未確認。通常床自動配置不可。"
+  },
+  {
+    "id": "native-284-saraya-21505",
+    "revision": "1",
+    "manufacturer": "SARAYA",
+    "model": "21505",
+    "label": "壁付つめブラシホルダー",
+    "physicalMode": "wall",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -182.5,
+      0,
+      0
+    ],
+    "modeledMaxMm": [
+      182.5,
+      245,
+      36
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "8515d371360be83f7d30ec488701c2c4821854a82fce36a5f15932fd2202854f",
+        "bytes": 615108,
+        "pack": {
+          "sha256": "b5d0b8afe06ba828122d05e9c4016e38763632ca574afa5b6a9ca178f389d21d",
+          "bytes": 128103
+        }
+      },
+      "mid": {
+        "sha256": "9340879f086835f4fcc6e60e7d14a345ca0eed9619b10c16b54d4674e22003bb",
+        "bytes": 342724,
+        "pack": {
+          "sha256": "b5d0b8afe06ba828122d05e9c4016e38763632ca574afa5b6a9ca178f389d21d",
+          "bytes": 128103
+        }
+      },
+      "far": {
+        "sha256": "fd37ef0c1a5d86fda53438af64fa1f18a5cf418672aaa350b2b25b6c35a6cbea",
+        "bytes": 204244,
+        "pack": {
+          "sha256": "b5d0b8afe06ba828122d05e9c4016e38763632ca574afa5b6a9ca178f389d21d",
+          "bytes": 128103
+        }
+      }
+    },
+    "warning": "10ブラシ装着365×36×245、壁面datum、取付pitch325参考。壁付専用、自動壁穴/床置不可。清掃/衛生/保持/取付/価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
