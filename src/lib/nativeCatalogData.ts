@@ -8867,6 +8867,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "閉フード、停止時外形参考。分割動作・内部機構・荷重・保守・電源・衛生・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-187-rftc-5073na",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFTC-5073NA",
+    "label": "コンパクト電話機台",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -250,
+      0,
+      -175
+    ],
+    "modeledMaxMm": [
+      250,
+      730,
+      175
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "022e5350c858df981e4a03a9f341bdbd6e3ac45d5d1e817a7f83ee8d0c152bf0",
+        "bytes": 32764,
+        "pack": {
+          "sha256": "c119d6ba9c8c200a20283dbecfd89b538ba121f57813925757968d652c218eaf",
+          "bytes": 96890
+        }
+      },
+      "mid": {
+        "sha256": "d5b50e189a91b2d1804d9e3a44387624ce295c5ed495c101b164279f8dff4125",
+        "bytes": 30360,
+        "pack": {
+          "sha256": "c119d6ba9c8c200a20283dbecfd89b538ba121f57813925757968d652c218eaf",
+          "bytes": 96890
+        }
+      },
+      "far": {
+        "sha256": "a6d9eee0560b4e63e0321c0f7fc50080eb3e0fc37b5fc93f95d9501dd7d32ea0",
+        "bytes": 29156,
+        "pack": {
+          "sha256": "c119d6ba9c8c200a20283dbecfd89b538ba121f57813925757968d652c218eaf",
+          "bytes": 96890
+        }
+      }
+    },
+    "warning": "固定脚の空・静止参考。上置き機器の支持・耐荷重・接合・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-188-stealth885",
+    "revision": "1",
+    "manufacturer": "FMI / Blendtec",
+    "model": "STEALTH885",
+    "label": "防音フード付きブレンダー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -110,
+      0,
+      -117.5
+    ],
+    "modeledMaxMm": [
+      110,
+      440,
+      117.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "24963cb0e973db797bf4aab39fbadb36b1fda51e3c4d8453b7f1a3b5cfd6a088",
+        "bytes": 153124,
+        "pack": {
+          "sha256": "c119d6ba9c8c200a20283dbecfd89b538ba121f57813925757968d652c218eaf",
+          "bytes": 96890
+        }
+      },
+      "mid": {
+        "sha256": "6ca3571d81b16c2c8e7218b02283ade064da4df65c88a0be363d793e5a6960a0",
+        "bytes": 102440,
+        "pack": {
+          "sha256": "c119d6ba9c8c200a20283dbecfd89b538ba121f57813925757968d652c218eaf",
+          "bytes": 96890
+        }
+      },
+      "far": {
+        "sha256": "158db9a21a26106449c32ba9fcdddbcbda471d55fd76cdde9a4035d1b4491b49",
+        "bytes": 58808,
+        "pack": {
+          "sha256": "c119d6ba9c8c200a20283dbecfd89b538ba121f57813925757968d652c218eaf",
+          "bytes": 96890
+        }
+      }
+    },
+    "warning": "閉フード空ジャー・停止時の外形参考。床置/自動支持不可。開閉・電源・支持・衛生・透過材・価格は未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);

@@ -1,3 +1,4 @@
+import {isNativeFloorReferenceId,validatePersistedNativeFloorRows,containsNativeFloorStorageToken} from './nativeFloorQualification';
 import { createDefaultProject, ZONE_KINDS } from '../data/templates';
 import { FIXTURE_KINDS } from '../data/fixtures';
 import { OBSTACLE_KINDS } from '../data/obstacles';
@@ -126,8 +127,33 @@ export function makeDocument(
   };
 }
 
+// Session-local write hold. Do not migrate, replace, or compact an unreadable reserved native document.
+let heldNativeAutosaveKey:string|null=null;
+let heldNativeSnapshotKey:string|null=null;
+export function nativeFloorStorageRecoveryHold(){return {autosave:heldNativeAutosaveKey!==null,snapshots:heldNativeSnapshotKey!==null};}
+function invalidNativeDocument(raw:string):boolean{
+ if(!containsNativeFloorStorageToken(raw))return false;
+ // Ordinary valid documents may mention a model ID in notes; only invalid parse triggers hold.
+ try{return parseDocument(raw)===null;}catch{return true;}
+}
+function invalidNativeSnapshots(raw:string):boolean{
+ if(!containsNativeFloorStorageToken(raw))return false;
+ try{const list=JSON.parse(raw);if(!Array.isArray(list))return true;
+  return list.some(x=>x&&typeof x==='object'&&invalidNativeDocument(JSON.stringify(x.document??x.data??x)));
+ }catch{return true;}
+}
+function guardExistingNativeRaw(currentKey:string,heldKey:string|null,invalid:(raw:string)=>boolean):string|null{
+ // Legacy key is checked again only if it was held; ordinary legacy fallback remains unchanged.
+ for(const key of new Set([currentKey,...(heldKey?[heldKey]:[])])){
+  const raw=typeof localStorage.getItem==='function'?localStorage.getItem(key):null;
+  if(raw&&invalid(raw))return key;
+ }
+ return null;
+}
 export function saveAutosave(document: FloorplanDocument): PersistenceResult {
   try {
+    heldNativeAutosaveKey=guardExistingNativeRaw(AUTOSAVE_KEY,heldNativeAutosaveKey,invalidNativeDocument);
+    if(heldNativeAutosaveKey)return {ok:false,reason:'unavailable'};
     localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(document));
     return { ok: true };
   } catch (error) {
@@ -136,10 +162,12 @@ export function saveAutosave(document: FloorplanDocument): PersistenceResult {
 }
 
 export function loadAutosave(): FloorplanDocument | null {
+  heldNativeAutosaveKey=null;
   for (const key of [AUTOSAVE_KEY, ...LEGACY_KEYS]) {
     try {
       const raw = localStorage.getItem(key);
       if (!raw) continue;
+      if(invalidNativeDocument(raw)){heldNativeAutosaveKey=key;return null;}
       const document = parseDocument(raw);
       if (document) {
         if (key !== AUTOSAVE_KEY) {
@@ -156,10 +184,12 @@ export function loadAutosave(): FloorplanDocument | null {
 }
 
 export function loadSnapshots(): Snapshot[] {
+  heldNativeSnapshotKey=null;
   for (const key of [SNAPSHOT_KEY, ...LEGACY_SNAPSHOT_KEYS]) {
     try {
       const raw = localStorage.getItem(key);
       if (!raw) continue;
+      if(invalidNativeSnapshots(raw)){heldNativeSnapshotKey=key;return [];}
       const snapshots = parseSnapshotCollection(raw);
       if (snapshots === null) continue;
       // A valid explicit empty list at a newer key is authoritative over every older fallback key.
@@ -196,6 +226,7 @@ function parseSnapshotCollection(raw: string): Snapshot[] | null {
 
 export function saveSnapshots(snapshots: Snapshot[]): SnapshotPersistenceResult {
   const primary = snapshots.slice(0, 20);
+  try{heldNativeSnapshotKey=guardExistingNativeRaw(SNAPSHOT_KEY,heldNativeSnapshotKey,invalidNativeSnapshots);if(heldNativeSnapshotKey)return {ok:false,reason:'unavailable'};}catch(error){return {ok:false,reason:persistenceFailureReason(error)};}
   try {
     localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(primary));
     return { ok: true, snapshots: primary, truncated: primary.length !== snapshots.length };
@@ -230,6 +261,7 @@ export function parseDocument(raw: string): FloorplanDocument | null {
   if (marker.app !== undefined && marker.app !== 'floorplan') return null;
   if (marker.version !== undefined && ![1, 2, 3, 4].includes(marker.version as number)) return null;
   if (marker.version === 4 && hasInvalidNativeV4Shape(marker)) return null;
+  if(!validatePersistedNativeFloorRows(marker.fixtures,marker.fixtureTypes,marker.assets,marker.levels))return null;
   const isStrictDocument = marker.version === 3 || marker.version === 4;
   if (hasInvalidExplicitLevelIds(marker, isStrictDocument)) return null;
   if (marker.version === 4) {
@@ -552,7 +584,7 @@ function sanitizeFixture(value: unknown, levelIds: Set<string>, fallbackLevelId:
     width: num(v.width, meta.width, 0.001, 60),
     depth: num(v.depth, meta.depth, 0.001, 60),
     height: num(v.height, meta.height, 0.001, 20),
-    rotation: Math.round(rotation / 30) * 30 % 360,
+    rotation: isNativeFloorReferenceId(v.assetPresetId) ? rotation : Math.round(rotation / 30) * 30 % 360,
     color: str(v.color, meta.color),
     fixtureTypeId: typeof v.fixtureTypeId === 'string' ? v.fixtureTypeId : undefined,
     phase: v.phase === 'existing' || v.phase === 'demolish' ? v.phase : 'new',
