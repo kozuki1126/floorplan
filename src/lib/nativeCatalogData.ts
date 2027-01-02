@@ -9055,6 +9055,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "空槽・閉蓋・停止時外形参考（コード根元を含む）。床置・自動支持不可。運転・電源・支持・衛生・安全機構・価格は未確認。"
+  },
+  {
+    "id": "native-191-rftlc-8059wh-mh",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFTLC-8059WH-MH",
+    "label": "TEMPO 幕板ハーフ低カウンター",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -400,
+      0,
+      -298
+    ],
+    "modeledMaxMm": [
+      400,
+      720,
+      298
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "522e7627b13976548334e039b2e767d064a5964f9d9a808e6a22d2f89168c3f1",
+        "bytes": 22100,
+        "pack": {
+          "sha256": "221eae2339b3084d081be9a00b2d1d734151e1785025292ae0de47f0a7a112cc",
+          "bytes": 66229
+        }
+      },
+      "mid": {
+        "sha256": "e0ddd1b1bdb2d0624be2da3e4389f6b5bbe140ed6d205315971c03139b7cba5d",
+        "bytes": 16900,
+        "pack": {
+          "sha256": "221eae2339b3084d081be9a00b2d1d734151e1785025292ae0de47f0a7a112cc",
+          "bytes": 66229
+        }
+      },
+      "far": {
+        "sha256": "5c1401f9d1ffdda54a4868ab07b30c65d7987e3170df7b126a8bf37c60e44c56",
+        "bytes": 14348,
+        "pack": {
+          "sha256": "221eae2339b3084d081be9a00b2d1d734151e1785025292ae0de47f0a7a112cc",
+          "bytes": 66229
+        }
+      }
+    },
+    "warning": "静止・独立固定脚の外形参考。配線・連結・荷重・車椅子適合・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-192-ms25ha",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション",
+    "model": "MS25HA",
+    "label": "卓上ハムスライサー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -200,
+      0,
+      -239.5
+    ],
+    "modeledMaxMm": [
+      200,
+      358,
+      239.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "9a839b8e19cea056c9e78cc892b3d9a7e87403dea103983e21add6bb91412b10",
+        "bytes": 108256,
+        "pack": {
+          "sha256": "221eae2339b3084d081be9a00b2d1d734151e1785025292ae0de47f0a7a112cc",
+          "bytes": 66229
+        }
+      },
+      "mid": {
+        "sha256": "13b921ca380ba43f786c3c491ca0c703734221c91e7a45c94d14817d488f5aef",
+        "bytes": 72044,
+        "pack": {
+          "sha256": "221eae2339b3084d081be9a00b2d1d734151e1785025292ae0de47f0a7a112cc",
+          "bytes": 66229
+        }
+      },
+      "far": {
+        "sha256": "b52cf1bc09e88715fbfb581d0e7ede48ede1ba1977dabddfa3ede7123593cb70",
+        "bytes": 53864,
+        "pack": {
+          "sha256": "221eae2339b3084d081be9a00b2d1d734151e1785025292ae0de47f0a7a112cc",
+          "bytes": 66229
+        }
+      }
+    },
+    "warning": "停止時外装・空台・ガードの形状参考。刃物・切断機構は未実装。床置・自動支持不可。支持・電源・衛生・安全機構・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
