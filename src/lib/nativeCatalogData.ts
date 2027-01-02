@@ -14131,6 +14131,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "450×450×800、天板40、下棚FL200、空、支持/載荷/清掃衛生/施工/価格未確認、床自動配置・自動支持不可。"
+  },
+  {
+    "id": "native-299-sanko-550810",
+    "revision": "1",
+    "manufacturer": "三甲",
+    "model": "550810",
+    "label": "オリコン50B 透明ブルー",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -265,
+      0,
+      -183
+    ],
+    "modeledMaxMm": [
+      265,
+      321,
+      183
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "2e2c265f22b923f34021edbe573a10867df923649f7459c3240e62d936e42520",
+        "bytes": 113084,
+        "pack": {
+          "sha256": "fabc993167b64d10fcdf2c73de3744489f0ab3a8f943002146f8356b63c65e9c",
+          "bytes": 32204
+        }
+      },
+      "mid": {
+        "sha256": "369d66c2ebab64b4d722e05edf3c3bc900100895eb5b068befeef7a40632c8dc",
+        "bytes": 65384,
+        "pack": {
+          "sha256": "fabc993167b64d10fcdf2c73de3744489f0ab3a8f943002146f8356b63c65e9c",
+          "bytes": 32204
+        }
+      },
+      "far": {
+        "sha256": "753e126e1458da4fb72635a28ae6d6edae3707f1815da5e3b3f2ff0566c108d9",
+        "bytes": 42800,
+        "pack": {
+          "sha256": "fabc993167b64d10fcdf2c73de3744489f0ab3a8f943002146f8356b63c65e9c",
+          "bytes": 32204
+        }
+      }
+    },
+    "warning": "530×366×321、空・展開静止、内寸491×333×311、折畳/積層/嵌合/光学/荷重/食品適合/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-300-sugico-sh1804",
+    "revision": "1",
+    "manufacturer": "スギコ",
+    "model": "SH-1804",
+    "label": "業務用ホテルパン2/3 H100",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -176,
+      0,
+      -162.5
+    ],
+    "modeledMaxMm": [
+      176,
+      100,
+      162.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b80680882321b96c17bdc58c43e08a5267f4d139aaa415dc4334255d62c4de89",
+        "bytes": 12644,
+        "pack": {
+          "sha256": "fabc993167b64d10fcdf2c73de3744489f0ab3a8f943002146f8356b63c65e9c",
+          "bytes": 32204
+        }
+      },
+      "mid": {
+        "sha256": "0388eb39d0461c4e167e59838ce6f6afc948ea61927640939c71435b338e0ada",
+        "bytes": 8040,
+        "pack": {
+          "sha256": "fabc993167b64d10fcdf2c73de3744489f0ab3a8f943002146f8356b63c65e9c",
+          "bytes": 32204
+        }
+      },
+      "far": {
+        "sha256": "87e2e775412e7ccb427365c92017ce83609c80d53f92c631b476d521f4567413",
+        "bytes": 8040,
+        "pack": {
+          "sha256": "fabc993167b64d10fcdf2c73de3744489f0ab3a8f943002146f8356b63c65e9c",
+          "bytes": 32204
+        }
+      }
+    },
+    "warning": "352×325×100、公称8.4L、SUS304 t0.8、空開・蓋なし、機器適合/支持/温度/衛生/載荷/価格未確認、床自動配置・自動支持不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
