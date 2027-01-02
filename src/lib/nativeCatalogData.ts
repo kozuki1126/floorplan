@@ -14225,6 +14225,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "352×325×100、公称8.4L、SUS304 t0.8、空開・蓋なし、機器適合/支持/温度/衛生/載荷/価格未確認、床自動配置・自動支持不可。"
+  },
+  {
+    "id": "native-301-sanko-80242001",
+    "revision": "1",
+    "manufacturer": "三甲",
+    "model": "802420-01",
+    "label": "サンキャリー5337",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -299,
+      0,
+      -216.5
+    ],
+    "modeledMaxMm": [
+      299,
+      271,
+      216.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "6d826e9a482e74b79db141219b0d1184c3c566aaca50c87c4db2768f5382ea9e",
+        "bytes": 122620,
+        "pack": {
+          "sha256": "9a1e8ec5b6f23e54938f874f8774209c937baf0e11a3fc02be6b046a3467b131",
+          "bytes": 48684
+        }
+      },
+      "mid": {
+        "sha256": "4b00e60539fcd1826a739878a4c155539ccbd76be5918b426283eb1d96e8baa0",
+        "bytes": 89876,
+        "pack": {
+          "sha256": "9a1e8ec5b6f23e54938f874f8774209c937baf0e11a3fc02be6b046a3467b131",
+          "bytes": 48684
+        }
+      },
+      "far": {
+        "sha256": "17811d1459e6896173a557e398c66514ce87370387c79a548977136849606453",
+        "bytes": 70976,
+        "pack": {
+          "sha256": "9a1e8ec5b6f23e54938f874f8774209c937baf0e11a3fc02be6b046a3467b131",
+          "bytes": 48684
+        }
+      }
+    },
+    "warning": "598×433×271、空静止、積載面536×371 FL151、φ100 4輪参考、実嵌合/連結/載荷/ブレーキ/走行/価格未確認、床自動配置・自動支持不可。"
+  },
+  {
+    "id": "native-302-maruzen-msdl4045",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MSD-L4045",
+    "label": "トレー供給機 オープンリフト",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -230,
+      0,
+      -310
+    ],
+    "modeledMaxMm": [
+      230,
+      900,
+      310
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "47280dc8b91ea2ba74187638fdb989549be24c58d761a58a349e234dd4289d7a",
+        "bytes": 75204,
+        "pack": {
+          "sha256": "9a1e8ec5b6f23e54938f874f8774209c937baf0e11a3fc02be6b046a3467b131",
+          "bytes": 48684
+        }
+      },
+      "mid": {
+        "sha256": "934dba32bac5ec9a52145ea0a7a9b4a646f5c0042741f8b1b9b843bcc8b04795",
+        "bytes": 68704,
+        "pack": {
+          "sha256": "9a1e8ec5b6f23e54938f874f8774209c937baf0e11a3fc02be6b046a3467b131",
+          "bytes": 48684
+        }
+      },
+      "far": {
+        "sha256": "5101d797d46ceb32824d3d0842081dfcedd373d122399f42772e4f7839fa67f3",
+        "bytes": 65440,
+        "pack": {
+          "sha256": "9a1e8ec5b6f23e54938f874f8774209c937baf0e11a3fc02be6b046a3467b131",
+          "bytes": 48684
+        }
+      }
+    },
+    "warning": "公称420×580×900、バンパー込460×620、受台400×450（HTML差）、空・静止参考、昇降/載荷/車輪/トレー適合/衛生/価格未確認、床自動配置不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
