@@ -65,6 +65,7 @@ const pins:readonly QualifiedPin[]=Object.freeze([
  {id:"native-220-rf21508e-l8258", revision:"1", manufacturer:"RFヤマカワ", model:"RF21508E-L8258", label:"Dハイチェア ベージュ銀脚", min:[-210,0,-215], max:[210,830,215], sha:"c735ed38a69807d1d605f9f8213b0186542934ba1af967fe847b2fc1a4f1b730", bytes:89348, warning:"空の固定脚単体のみ、座高730mm・前/後足掛け275/240mm参考。着席/引き出し余裕・高卓組合せ・荷重・転倒・実据付は未認証。"},
  {id:"native-222-rftrc-11wh", revision:"1", manufacturer:"RFヤマカワ", model:"RFTRC-11WH", label:"テンポ W1100 レジカウンター", min:[-550,0,-309], max:[550,1000,309], sha:"659d28be20768a820805ba93d38c2811b59ac81edb96bf0056d619b93a0a064e", bytes:47684, warning:"空・閉引出・内向き小天板の単体のみ。客側+Z/スタッフ側−Z、本体D500/荷物台込D618。脚調整幅・連結/開引出・機器支持・配線・操作余裕・荷重/据付未認証。"},
  {id:"native-223-rftrc-60oa", revision:"1", manufacturer:"RFヤマカワ", model:"RFTRC-60OA", label:"テンポ W600 レジカウンター", min:[-300,0,-309], max:[300,1000,309], sha:"354f47b622b93adeab4bf987ddc3c3d8a9d52eea0a40c16e2c36fa8898772e27", bytes:39280, warning:"空・閉引出・内向き小天板のW600単体のみ。客側+Z/スタッフ側−Z、本体D500/荷物台込D618。脚調整幅・連結/開引出・機器支持・配線・操作余裕・荷重/据付未認証。"},
+ {id:"native-226-00000018270", revision:"1", manufacturer:"KANTEC", model:"00000018270", label:"袋スタンド H1100", min:[-217,0,-150], max:[217,1100,150], sha:"7ae78a18405219da8b6ca61054010a1125ed64c8310300a5db6b92b682312f5a", bytes:35064, warning:"H1100・空の2段4クリップ静止単体のみ。客側+Z、固定平板ベース参考。袋/POP/トレー別、クリップ移動・保持・取り出し余裕・転倒/固定・荷重未認証。"},
 ]);
 const same=(a:AxisTuple,b:AxisTuple)=>a.every((v,i)=>v===b[i]);
 export const NATIVE_FLOOR_REFERENCE_WARNING='寸法計画用の静止床置参考。実据付・固定・耐荷重・転倒・作業・価格は未認証。';
