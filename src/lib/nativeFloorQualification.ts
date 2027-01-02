@@ -73,6 +73,7 @@ const pins:readonly QualifiedPin[]=Object.freeze([
  {id:"native-249-rfsgd-1275", revision:"1", manufacturer:"アール・エフ・ヤマカワ", model:"RFSGD-1275", label:"乾式作業台 W1200", min:[-600,0,-375], max:[600,740,375], sha:"866a6bd829a4a01635cd6f2e3424ee06b55ebab2b539a6925d3ad74a84959b91", bytes:44056, warning:"空・乾式作業台単体、固定4調整脚の公称姿勢FL740。長辺対称の説明前方+Z、別売下棚なし。調整幅・機器支持/載荷・熱/湿潤作業・作業余裕・組立/据付未認証。"},
  {id:"native-251-rfgst-1212nabk", revision:"1", manufacturer:"アール・エフ・ヤマカワ", model:"RFGST-1212NABK", label:"収納付テーブル ナチュラル×ブラック", min:[-600,0,-600], max:[600,720,600], sha:"e0b90731d12281c3d866d4bd1efe593ee5a324ee30813c79804f9d0fd64e5b33", bytes:53624, warning:"空・収納付き基本単体の閉扉静止姿勢。公称FL720、前後扉の+Zは説明方向。配線蓋・中央収納参考、コンセントなし。扉開閉/収納・増連・機器支持/載荷・脚調整幅・配線・据付未認証。"},
  {id:"native-259-rsh-180nl", revision:"1", manufacturer:"三洋スーパースタンド", model:"RSH-180NL", label:"H型対面サッカー台", min:[-900,0,-300], max:[900,700,300], sha:"b56a58a27fb8af64df4ac8ac6ecefd177b6ef3cbae4c9c359d2b008e450d4d1f", bytes:39948, warning:"空・H型対面台単体の静止参考、基部1760×410mm、+Zは対称長辺の説明方向。別売ゴミ箱/椅子なし、板厚/脚形状推定。対面利用・人体/通路・機器支持/荷重・脚調整・据付未認証。"},
+ {id:"native-261-rsh-150nl", revision:"1", manufacturer:"三洋スーパースタンド", model:"RSH-150NL", label:"H型対面サッカー台 W1500", min:[-750,0,-300], max:[750,700,300], sha:"87d7b3459d6a3f74914fdff8b796831a94cd47c545e5108bbd9cb26d1ffbcf91", bytes:39508, warning:"空・H型対面台単体の静止参考、W1500基部1460×410mm、+Zは対称長辺の説明方向。別売ゴミ箱/椅子なし、板厚/脚形状推定。対面利用・人体/通路・機器支持/荷重・脚調整・据付未認証。"},
 ]);
 const same=(a:AxisTuple,b:AxisTuple)=>a.every((v,i)=>v===b[i]);
 export const NATIVE_FLOOR_REFERENCE_WARNING='寸法計画用の静止床置参考。実据付・固定・耐荷重・転倒・作業・価格は未認証。';

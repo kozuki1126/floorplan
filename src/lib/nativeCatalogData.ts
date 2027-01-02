@@ -12439,6 +12439,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "530×640×1360、受台510×510、4空箱・4輪静止。リフト停止FL850代理、実荷重/昇降/走行/衛生・共用計上/価格未確認。"
+  },
+  {
+    "id": "native-263-fjr-150k",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "FJR-150K",
+    "label": "青果片面平台",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -750,
+      0,
+      -450
+    ],
+    "modeledMaxMm": [
+      750,
+      1000,
+      450
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "035accf1d590d4187f628976c6a6252a4f1756ec9e06750cd90bf94d4e175b01",
+        "bytes": 125680,
+        "pack": {
+          "sha256": "b8b034ddd166bd246a974ff2a508a4ca1daea668769341b99e44f801087728c4",
+          "bytes": 109190
+        }
+      },
+      "mid": {
+        "sha256": "299a963b61eaaf18fe7d395f62bcab022f6aee5446794aee2dc2483e736dc3eb",
+        "bytes": 103132,
+        "pack": {
+          "sha256": "b8b034ddd166bd246a974ff2a508a4ca1daea668769341b99e44f801087728c4",
+          "bytes": 109190
+        }
+      },
+      "far": {
+        "sha256": "ac9dc779e3bf75a4425ed1244055392b82912cef8b0a4f7b8e38d44fc06fe5a7",
+        "bytes": 88044,
+        "pack": {
+          "sha256": "b8b034ddd166bd246a974ff2a508a4ca1daea668769341b99e44f801087728c4",
+          "bytes": 109190
+        }
+      }
+    },
+    "warning": "1500×900、前H700/後H1000、大小ストッカー・4仕切及び穴、空格納静止。木目等代理。引出/キャスター/荷重/穴・施工・価格未確認。"
+  },
+  {
+    "id": "native-264-gcklpa",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション",
+    "model": "GCKLPA",
+    "label": "かまど型羽釜炊飯機 LPG型",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -306.5
+    ],
+    "modeledMaxMm": [
+      300,
+      440,
+      306.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "27e48a77d4c488ccf35617f803bd28b407d1b33e67104d2aedacc98ce56dc750",
+        "bytes": 233108,
+        "pack": {
+          "sha256": "b8b034ddd166bd246a974ff2a508a4ca1daea668769341b99e44f801087728c4",
+          "bytes": 109190
+        }
+      },
+      "mid": {
+        "sha256": "b769a85dd941518369f08400c3cbf2e8d04a4361c53ea5ef70e0c1b03bbd6eb3",
+        "bytes": 183564,
+        "pack": {
+          "sha256": "b8b034ddd166bd246a974ff2a508a4ca1daea668769341b99e44f801087728c4",
+          "bytes": 109190
+        }
+      },
+      "far": {
+        "sha256": "7a80e3178fe4d2c5af9a30e9262b93ba90287ae86da416e1990f73290f52bb2a",
+        "bytes": 158068,
+        "pack": {
+          "sha256": "b8b034ddd166bd246a974ff2a508a4ca1daea668769341b99e44f801087728c4",
+          "bytes": 109190
+        }
+      }
+    },
+    "warning": "公称600×600×440、突起込参考D613、空OFF、羽釜/木蓋別売なし。卓上のみ床置/自動支持不可。燃焼機構なし、配管・ガス接続・台支持/施工・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
