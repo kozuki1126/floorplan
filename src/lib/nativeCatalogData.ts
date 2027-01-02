@@ -2952,7 +2952,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "ホシザキ",
     "model": "RFT-120MNCJ",
     "label": "ホシザキ RFT-120MNCJ 台下冷凍冷蔵庫",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -600.0,
@@ -6618,7 +6618,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "マルゼン",
     "model": "MRW-D7",
     "label": "マルゼン MRW-D7 ドラフト式水圧洗米機",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -200.0,
@@ -9995,6 +9995,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "卓上型・閉扉停止時。床置き・自動支持禁止。脚最大高/開閉・給排水・電源・支持荷重・衛生・価格未確認。"
+  },
+  {
+    "id": "native-211-ds-194-445-0",
+    "revision": "1",
+    "manufacturer": "テラモト",
+    "model": "DS-194-445-0",
+    "label": "エコ分別カラーペールW45本体",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -144,
+      0,
+      -212.5
+    ],
+    "modeledMaxMm": [
+      144,
+      520,
+      212.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e0664f927b454d6dbbd1491b7cf52bef3a23accc7334be390729665309ac5de0",
+        "bytes": 26424,
+        "pack": {
+          "sha256": "7c3ea384843159eeb570eaa2fb4546d91949b139e3d91248b6a1583148162fcf",
+          "bytes": 68333
+        }
+      },
+      "mid": {
+        "sha256": "51eb4809094ea59292dcf12657680edff75360f9c89afe664c81d272b0a21d3b",
+        "bytes": 14464,
+        "pack": {
+          "sha256": "7c3ea384843159eeb570eaa2fb4546d91949b139e3d91248b6a1583148162fcf",
+          "bytes": 68333
+        }
+      },
+      "far": {
+        "sha256": "b0e8e383319bbdb7e27d4680ec0769b80ab263a05826eb2725f8a907d4215b2c",
+        "bytes": 9992,
+        "pack": {
+          "sha256": "7c3ea384843159eeb570eaa2fb4546d91949b139e3d91248b6a1583148162fcf",
+          "bytes": 68333
+        }
+      }
+    },
+    "warning": "蓋なし中空・袋留め一部代理。ゴミ箱収容は外寸算術候補のみ、実適合/回収・袋保持・衛生・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-212-tr-58m",
+    "revision": "1",
+    "manufacturer": "テクノリサーチ",
+    "model": "TR-58M",
+    "label": "卓上カップトップシーラー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -145,
+      0,
+      -180
+    ],
+    "modeledMaxMm": [
+      145,
+      570,
+      180
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "17147fc4a43928c3cfa08a88338b66f676ba2507d58f6f35593339da2b4e164a",
+        "bytes": 123860,
+        "pack": {
+          "sha256": "7c3ea384843159eeb570eaa2fb4546d91949b139e3d91248b6a1583148162fcf",
+          "bytes": 68333
+        }
+      },
+      "mid": {
+        "sha256": "9a7041b61c4751a2986de53240cbdcdc8925758361aa1a3a75574ddb5dc51503",
+        "bytes": 87108,
+        "pack": {
+          "sha256": "7c3ea384843159eeb570eaa2fb4546d91949b139e3d91248b6a1583148162fcf",
+          "bytes": 68333
+        }
+      },
+      "far": {
+        "sha256": "76b74e16f51c2ac704aad2ebaad8868da6ac743b7ef465e8d82eef8871af5753",
+        "bytes": 72160,
+        "pack": {
+          "sha256": "7c3ea384843159eeb570eaa2fb4546d91949b139e3d91248b6a1583148162fcf",
+          "bytes": 68333
+        }
+      }
+    },
+    "warning": "卓上型・停止時の公称外形参考、キャリア/巻径等写真推定。床置/自動支持禁止。実型適合・ストローク・熱・安全・電源・衛生・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
