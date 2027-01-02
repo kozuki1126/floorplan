@@ -12909,6 +12909,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "JAN4903266691196、φ180×H280（内高275）、空、4Lはメーカー公称、SE21等自動支持/床置不可。容量/水密/荷重/花台適合・価格未確認。"
+  },
+  {
+    "id": "native-273-aichi-bk93w",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "BK-93W",
+    "label": "トレイラック900",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -470,
+      0,
+      -225
+    ],
+    "modeledMaxMm": [
+      470,
+      1500,
+      225
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c9947406b56b02a90d2928d76af03610ed0ada88f1249e3826658253f964b7f3",
+        "bytes": 61388,
+        "pack": {
+          "sha256": "59d59691186a3e3dc17199474bc3459e6bd6ebe924f12725c1d6af473485d6d0",
+          "bytes": 145319
+        }
+      },
+      "mid": {
+        "sha256": "5ca11b01beffaa0e1c9111de0d41efce77c5a5d265127e11116549fff31708e6",
+        "bytes": 52536,
+        "pack": {
+          "sha256": "59d59691186a3e3dc17199474bc3459e6bd6ebe924f12725c1d6af473485d6d0",
+          "bytes": 145319
+        }
+      },
+      "far": {
+        "sha256": "5be915f141763cbe9b9fb0919ee4887381d7770e3c48d3cb330abfe368c46d55",
+        "bytes": 39724,
+        "pack": {
+          "sha256": "59d59691186a3e3dc17199474bc3459e6bd6ebe924f12725c1d6af473485d6d0",
+          "bytes": 145319
+        }
+      }
+    },
+    "warning": "940×450×1500、3段トレイ860×400、空。キャスター/高さ調整/載荷/転倒/価格未確認、自動床配置不可。"
+  },
+  {
+    "id": "native-274-fmi-htf-3",
+    "revision": "1",
+    "manufacturer": "FMI",
+    "model": "HTF-3",
+    "label": "卓上ジェラートマシン",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -190,
+      0,
+      -247.5
+    ],
+    "modeledMaxMm": [
+      190,
+      420,
+      247.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "65aebaaf3f177edec396ba8a91a800f5a265353b8e61678b39e31fc1bee8b5d4",
+        "bytes": 339248,
+        "pack": {
+          "sha256": "59d59691186a3e3dc17199474bc3459e6bd6ebe924f12725c1d6af473485d6d0",
+          "bytes": 145319
+        }
+      },
+      "mid": {
+        "sha256": "68293fcada4be1d1c9f3abdf8f513449f59cd08b1774b211d9032756bfb46bfb",
+        "bytes": 303564,
+        "pack": {
+          "sha256": "59d59691186a3e3dc17199474bc3459e6bd6ebe924f12725c1d6af473485d6d0",
+          "bytes": 145319
+        }
+      },
+      "far": {
+        "sha256": "e212d4a2f5c6aee595d5ef08bd737ec110f603c46af3bed27becd1a7783007df",
+        "bytes": 280288,
+        "pack": {
+          "sha256": "59d59691186a3e3dc17199474bc3459e6bd6ebe924f12725c1d6af473485d6d0",
+          "bytes": 145319
+        }
+      }
+    },
+    "warning": "公称380×470×420、突起含D495、32kg、空・OFF。卓上のみ自動支持/床配置不可。内部機構/放熱/支持/清掃/電気/価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
