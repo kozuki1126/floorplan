@@ -14507,6 +14507,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "342×485×288、約14L、空静止、持手折畳参考、実作動/展開外形/荷重/衛生/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-307-alpha-neo3w",
+    "revision": "1",
+    "manufacturer": "アルファロッカー",
+    "model": "neo-3W",
+    "label": "6口一時荷物預かりロッカー",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -420,
+      0,
+      -227.5
+    ],
+    "modeledMaxMm": [
+      420,
+      1790,
+      227.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "4421ebd8938b7c26d05478929a35808d0637866d385890be6c0ba52245706318",
+        "bytes": 41880,
+        "pack": {
+          "sha256": "53e2b45db6b743881dfc844720cd7d45e5882a5c6eb05eaaf5e1a1dfe57822ad",
+          "bytes": 97508
+        }
+      },
+      "mid": {
+        "sha256": "0ccc7d8b115c0b7b972056fe8281ee33e60f0f6a0af8f0af01e73c51508b600a",
+        "bytes": 28512,
+        "pack": {
+          "sha256": "53e2b45db6b743881dfc844720cd7d45e5882a5c6eb05eaaf5e1a1dfe57822ad",
+          "bytes": 97508
+        }
+      },
+      "far": {
+        "sha256": "5b55172c30f8007cc3feeafb61e0ee4cc78d1bab1d735e217396a89763240a24",
+        "bytes": 24748,
+        "pack": {
+          "sha256": "53e2b45db6b743881dfc844720cd7d45e5882a5c6eb05eaaf5e1a1dfe57822ad",
+          "bytes": 97508
+        }
+      }
+    },
+    "warning": "840×455×1790、6閉扉、空外装・内部/鍵/料金機構なし、実防犯/容量/固定/載荷/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-308-benkei-g2595",
+    "revision": "1",
+    "manufacturer": "弁慶 本間製作所",
+    "model": "G-25-95",
+    "label": "業務用グラス洗浄ラック25仕切",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -250,
+      0,
+      -250
+    ],
+    "modeledMaxMm": [
+      250,
+      130,
+      250
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "3afefa34795042d7c02c982ace3af05a53767802159a1daef95c7c20b89454f9",
+        "bytes": 226632,
+        "pack": {
+          "sha256": "53e2b45db6b743881dfc844720cd7d45e5882a5c6eb05eaaf5e1a1dfe57822ad",
+          "bytes": 97508
+        }
+      },
+      "mid": {
+        "sha256": "57df7e1079ca8bde0fccc88a4a65f3f29be82ec4621d1d3cd1c89c367092abfb",
+        "bytes": 169060,
+        "pack": {
+          "sha256": "53e2b45db6b743881dfc844720cd7d45e5882a5c6eb05eaaf5e1a1dfe57822ad",
+          "bytes": 97508
+        }
+      },
+      "far": {
+        "sha256": "44a835c6c01a798a0be8eb7ef417d3249e9fe95723325eec9f67249a1cc0cb05",
+        "bytes": 156096,
+        "pack": {
+          "sha256": "53e2b45db6b743881dfc844720cd7d45e5882a5c6eb05eaaf5e1a1dfe57822ad",
+          "bytes": 97508
+        }
+      }
+    },
+    "warning": "500×500×130、25仕切/排水、空、実グラス・洗浄機適合/積層/支持/耐熱/衛生/価格未確認、床自動配置・自動支持不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
