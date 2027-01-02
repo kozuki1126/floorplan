@@ -6759,7 +6759,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "ストア・エキスプレス",
     "model": "61-813-48-1",
     "label": "ストア・エキスプレス 61-813-48-1 カート収納庫D1200",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -360.0,
@@ -10277,6 +10277,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称1200×600×810、前取手込み参考D626.5。B専用開口、空閉停止時。脚位置/開口区切り一部推定、蓋/パン・温度・荷重・接続・衛生・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-217-rfrct-h7560wh",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFRCT-H7560WH",
+    "label": "リスタ カフェハイテーブル",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -375,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      375,
+      1000,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "bfc2d63e53f774e66e43ce5cc15d6b4e9a81c77daea7086558df60a72d500f61",
+        "bytes": 17156,
+        "pack": {
+          "sha256": "60b17eb6c444adce6ffa862f2ff29acfb716c7f54fe39e5e04a6d62d7ffa0650",
+          "bytes": 106687
+        }
+      },
+      "mid": {
+        "sha256": "3dc240b34038fabfaa4f8ca7e6a7fce651893b8d8ca1e0240e3e2807ffac1c78",
+        "bytes": 11084,
+        "pack": {
+          "sha256": "60b17eb6c444adce6ffa862f2ff29acfb716c7f54fe39e5e04a6d62d7ffa0650",
+          "bytes": 106687
+        }
+      },
+      "far": {
+        "sha256": "ca82368acc3c75efc50b2a4e2d987f65f39c4ed278d50a8599fb56fa2f195815",
+        "bytes": 8008,
+        "pack": {
+          "sha256": "60b17eb6c444adce6ffa862f2ff29acfb716c7f54fe39e5e04a6d62d7ffa0650",
+          "bytes": 106687
+        }
+      }
+    },
+    "warning": "固定1本脚・角ベース・空の静止外形参考。ハイチェア適合、荷重・安定・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-218-pds-1",
+    "revision": "1",
+    "manufacturer": "エイシン電機",
+    "model": "PDS-1",
+    "label": "ポテトダンプステーション",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -252.5,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      252.5,
+      1440,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "07c31a7765399eadb4bfc2fefe6926adc5bc4cd4a886964382f9da210d78edf7",
+        "bytes": 375428,
+        "pack": {
+          "sha256": "60b17eb6c444adce6ffa862f2ff29acfb716c7f54fe39e5e04a6d62d7ffa0650",
+          "bytes": 106687
+        }
+      },
+      "mid": {
+        "sha256": "4dcbcb1cd985ba97caa45ba9e460c409a51527bc450553aa28b30f82e476c659",
+        "bytes": 334628,
+        "pack": {
+          "sha256": "60b17eb6c444adce6ffa862f2ff29acfb716c7f54fe39e5e04a6d62d7ffa0650",
+          "bytes": 106687
+        }
+      },
+      "far": {
+        "sha256": "3e904636540e36cf244740e5fab1d64332d5cbdc1002a61a6f902267f6dbf149",
+        "bytes": 313800,
+        "pack": {
+          "sha256": "60b17eb6c444adce6ffa862f2ff29acfb716c7f54fe39e5e04a6d62d7ffa0650",
+          "bytes": 106687
+        }
+      }
+    },
+    "warning": "空・停止時の公称外形参考。実スリット/140穴、部位寸法/脚/引出一部推定。実加熱・引出操作/支持荷重・衛生・電源・価格未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
