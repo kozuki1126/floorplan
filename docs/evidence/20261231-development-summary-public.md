@@ -187,3 +187,10 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - 43 fixed-size static floor reference types now support numeric position and rotation editing without implying physical installation approval. New source-backed asset releases continue.
 - Controlled store-layout and presentation reviews identified remaining clearance, material, visual and operational limitations. An isolated cooperative save-lock investigation reproduced concurrent-write loss and verified exclusion between cooperating workers, while older noncooperating clients remain a limitation. No adoption or real-browser certification is claimed for that investigation.
 - Detailed source records, native modeling originals, verification and audit programs, private proposals and images remain private. This checkpoint changes only this aggregate on the work branch; main and hosting are unchanged by this work-branch commit.
+
+## 2027-01-02 16:15 JST aggregate checkpoint
+
+- Main now contains 224 product-equivalent model references and three component references (227 total), 679 LOD roles, 668 distinct GLB payloads and 35 content-addressed packs. The latest integration passed 261 local regression checks, TypeScript and a production build; five changed runtime files were independently retrieved and matched exactly.
+- 60 fixed-size static floor reference types support numeric position and rotation, with model-specific conservative planning height checks retained and tabletop placement restrictions preserved.
+- Controlled local seating, checkout and material/noise comparisons continue. A crop-only paired 16/64-sample presentation test reduced flat-area spatial residual while preserving edge contrast; whole-store render quality and physical operational certification remain outstanding.
+- Detailed source records, native modeling originals, audit programs, private proposals and images remain private. This checkpoint updates only the public aggregate on the work branch; it does not initiate any additional hosting deployment.
