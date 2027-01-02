@@ -14742,6 +14742,617 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称1200×650×1905、取手込参考D685、冷蔵専用846L、閉姿勢・背面詳細代理、開扉・冷却・電源・荷重・施工/衛生/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-315-maruzen-rgr1265d",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "RGR-1265D",
+    "label": "5口オーブン付ガスレンジ",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      600,
+      1000,
+      380
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "69925e1456065fb2d045945bf4769079a3f75e2153b4962c64a7187450ff4513",
+        "bytes": 187884,
+        "pack": {
+          "sha256": "23d37dc6ad897520268eaea242c0151bab7cf5d67ced97170d60441a105e786b",
+          "bytes": 223330
+        }
+      },
+      "mid": {
+        "sha256": "9ce60d9b2c1aff7e7dbf5c8e19446688cbdeea33b9ec1a55d1712ccef8eeb6d6",
+        "bytes": 134880,
+        "pack": {
+          "sha256": "23d37dc6ad897520268eaea242c0151bab7cf5d67ced97170d60441a105e786b",
+          "bytes": 223330
+        }
+      },
+      "far": {
+        "sha256": "ea5bc6536cd77a28987eebc0c11921c5a485ce896ee2a4a5d2e3ed679938a1dc",
+        "bytes": 106620,
+        "pack": {
+          "sha256": "23d37dc6ad897520268eaea242c0151bab7cf5d67ced97170d60441a105e786b",
+          "bytes": 223330
+        }
+      }
+    },
+    "warning": "公称1200×600×800、BG込みH1000・取手込閉D680、閉OFF参考。加熱/ガス/排気/火気/開扉/荷重/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-316-daiwa-4461cdsf",
+    "revision": "1",
+    "manufacturer": "大和冷機",
+    "model": "4461CDSF",
+    "label": "舟形シンク付冷蔵台",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      600,
+      850,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a8af725d617d44628f2048fb2206ee405af5616427713f53fe2a047b8067815d",
+        "bytes": 205572,
+        "pack": {
+          "sha256": "23d37dc6ad897520268eaea242c0151bab7cf5d67ced97170d60441a105e786b",
+          "bytes": 223330
+        }
+      },
+      "mid": {
+        "sha256": "e0cc0b6f243ea66d1f514ac0497c67ed83ff1daaf31ce73026f2cc8ea75fe308",
+        "bytes": 142464,
+        "pack": {
+          "sha256": "23d37dc6ad897520268eaea242c0151bab7cf5d67ced97170d60441a105e786b",
+          "bytes": 223330
+        }
+      },
+      "far": {
+        "sha256": "abbf9932240d7de15f7804c9768681abca60797c90803ece129cb8f25122bb7b",
+        "bytes": 106208,
+        "pack": {
+          "sha256": "23d37dc6ad897520268eaea242c0151bab7cf5d67ced97170d60441a105e786b",
+          "bytes": 223330
+        }
+      }
+    },
+    "warning": "1200×600×850、槽1120×490×180、空閉参考、排水・冷却・支持・衛生・据付/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-317-daiwa-ddwyue41150",
+    "revision": "1",
+    "manufacturer": "大和冷機",
+    "model": "DDW-YUE4(11-50)",
+    "label": "小型アンダーカウンター食洗機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -225
+    ],
+    "modeledMaxMm": [
+      300,
+      800,
+      225
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f387284dea0bac239e834299504167511b0e9b76708740405419a2b6b9ad4a40",
+        "bytes": 89308,
+        "pack": {
+          "sha256": "23d37dc6ad897520268eaea242c0151bab7cf5d67ced97170d60441a105e786b",
+          "bytes": 223330
+        }
+      },
+      "mid": {
+        "sha256": "467ddb830daa0199b49dd0f9830f1d4a34e247f500f6eb988923b33043eef4e1",
+        "bytes": 70072,
+        "pack": {
+          "sha256": "23d37dc6ad897520268eaea242c0151bab7cf5d67ced97170d60441a105e786b",
+          "bytes": 223330
+        }
+      },
+      "far": {
+        "sha256": "7fe5e490f2c2e8143d038777c816b65d8787c7ab6ed0f0fe52e946400eac3785",
+        "bytes": 63336,
+        "pack": {
+          "sha256": "23d37dc6ad897520268eaea242c0151bab7cf5d67ced97170d60441a105e786b",
+          "bytes": 223330
+        }
+      }
+    },
+    "warning": "600×450×800、350角ラック専用、開扉参考D731、閉OFF、給排水/電源/ラック/衛生/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-318-daiwa-knxa1261cd",
+    "revision": "1",
+    "manufacturer": "大和冷機",
+    "model": "KNXA-1261CD",
+    "label": "標準2扉コールドテーブル",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      600,
+      800,
+      320
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "78b00556e60d4ae727e6df056d97e46eb373ed3813c72f5dc339333eacd78338",
+        "bytes": 217760,
+        "pack": {
+          "sha256": "23d37dc6ad897520268eaea242c0151bab7cf5d67ced97170d60441a105e786b",
+          "bytes": 223330
+        }
+      },
+      "mid": {
+        "sha256": "f3f91988152e964fe95e19074da26281ff488b1924fcc539db7b95a73da8877e",
+        "bytes": 126852,
+        "pack": {
+          "sha256": "23d37dc6ad897520268eaea242c0151bab7cf5d67ced97170d60441a105e786b",
+          "bytes": 223330
+        }
+      },
+      "far": {
+        "sha256": "9ead9b339066a8c3125ec3a9162744f48335601996935732c4bfdcd76fb21c6d",
+        "bytes": 73416,
+        "pack": {
+          "sha256": "23d37dc6ad897520268eaea242c0151bab7cf5d67ced97170d60441a105e786b",
+          "bytes": 223330
+        }
+      }
+    },
+    "warning": "公称1200×600×800／取手20mm代理閉D620、冷蔵246L、閉外装、温度/開扉/排熱/支持/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-legacy-hoshizaki-jwe-400tuc",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "JWE-400TUC",
+    "label": "小型アンダーカウンター食器洗浄機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      300,
+      800,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "6f879338d6cb64a7c34ed696c1abe8caa5260fe32d5df75576f8f49738c78214",
+        "bytes": 105980,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "mid": {
+        "sha256": "6e3a71c07d221efd73793162e7b8a3a0aaf3bf8abf80bd121c0ba7108197a1a0",
+        "bytes": 64644,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "far": {
+        "sha256": "040ed5f018786ac97ac99b9eb8a8f0bc003a4a41a391fcf65776254c9562f15e",
+        "bytes": 27708,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      }
+    },
+    "warning": "600×600×800、旧制作原本復旧、閉OFF、給排水・電源・開扉・ラック実適合・衛生/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-legacy-hoshizaki-hrf-120bt3",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "HRF-120BT3",
+    "label": "縦型冷凍冷蔵庫",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -341.5
+    ],
+    "modeledMaxMm": [
+      600,
+      1910,
+      341.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d6d4a2f7aa03ecebcd803a5c62c6bbbefcc00125157b859c8caa8298a6af5d39",
+        "bytes": 119316,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "mid": {
+        "sha256": "499bed501f893fb37903e05db596440149121a3e142018b594238c49a873acc4",
+        "bytes": 46592,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "far": {
+        "sha256": "ac98c3052168a126537da4c6a1d549f6b4e1338af3f8a1d573aaa5c7c43d7c8f",
+        "bytes": 26472,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      }
+    },
+    "warning": "公称1200×650×1910／取手込閉D683、右上冷凍・閉外装参考、冷却/扉/排熱/支持/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-legacy-hoshizaki-rt-150mncj",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "RT-150MNCJ",
+    "label": "標準2扉コールドテーブル",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -750,
+      0,
+      -313
+    ],
+    "modeledMaxMm": [
+      750,
+      800,
+      313
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d568976ead7b023bb5e8a9492f7c7db3039c14c3faf134036f4214b871f2fe7e",
+        "bytes": 87260,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "mid": {
+        "sha256": "3b903f73ef7741335f0ac5d3b2f2468969a5c4cf67bc0f478c738dd4862bdde9",
+        "bytes": 51948,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "far": {
+        "sha256": "a5884ca676777e628c9ea6aabf73da1239bc582bfc2ab0d36e4639f7348a3809",
+        "bytes": 30916,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      }
+    },
+    "warning": "公称1500×600×800／取手込閉D626、閉外装、冷却/扉/排熱/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-legacy-hoshizaki-rts-90std",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "RTS-90STD",
+    "label": "薄型冷蔵ショーケース",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450,
+      0,
+      -229.5
+    ],
+    "modeledMaxMm": [
+      450,
+      800,
+      229.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "8c5f4dd32f58b058de577cdc67d4f9dd841d3fc483593cccc7d05a2ba34584a4",
+        "bytes": 107936,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "mid": {
+        "sha256": "f514dc0edc6e56593fedb7952a15700016119a966efe11bf453ffd2ebb75a667",
+        "bytes": 68796,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "far": {
+        "sha256": "3af4196f52458589583c223dae06ec120b9bbea617bf6f55384f2c09c4ea2a46",
+        "bytes": 34708,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      }
+    },
+    "warning": "公称900×450×800／閉D459、空閉、ガラス光学/冷却/表示/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-legacy-hoshizaki-hr-120bt",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "HR-120BT",
+    "label": "縦型4ドア冷蔵庫",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -341.5
+    ],
+    "modeledMaxMm": [
+      600,
+      1910,
+      341.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "ff687f3757eb6a50a82b84b0b8bcbebaa7b9670baf52ba43d5c2d1ed0396f265",
+        "bytes": 118100,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "mid": {
+        "sha256": "931635215c68e996f7aa5d2c062aa677569b75d2be58b74dab325b0fce2f64ba",
+        "bytes": 44772,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "far": {
+        "sha256": "7a006cd94e823fe3d4a19350b816b98e4f238400cd26274ca5d2fb720c3adfa0",
+        "bytes": 25300,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      }
+    },
+    "warning": "公称1200×650×1910／取手込閉D683、閉外装、冷却/扉/排熱/転倒/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-legacy-hoshizaki-hr-120b3",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "HR-120B3",
+    "label": "縦型4ドア冷蔵庫 三相",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -400
+    ],
+    "modeledMaxMm": [
+      600,
+      1910,
+      433
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "0b168011d00799116a0b83eedddae55fe671c446848314956f8dcc8a8e651b5d",
+        "bytes": 120116,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "mid": {
+        "sha256": "63ee8820d0dee259711419e77c51faa00442fa1118dabae1c033dadd4c4e686a",
+        "bytes": 71920,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "far": {
+        "sha256": "16f4919ff29a113139b11e44166176ebdb9eb013fcb79a083ec7760301f08a5d",
+        "bytes": 26400,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      }
+    },
+    "warning": "公称1200×800×1910／取手込閉D833、閉外装・視覚再検証保留、電源/冷却/扉/排熱/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-legacy-hoshizaki-usf-120at3",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "USF-120AT3",
+    "label": "縦型冷凍ショーケース",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -350
+    ],
+    "modeledMaxMm": [
+      600,
+      1945,
+      385
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "16248439c5385062896e59849a0d26425fa5405d64cbb468b5df23f816411c2a",
+        "bytes": 278824,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "mid": {
+        "sha256": "ae6b149d36e1d20b1405fdb9952805cb8464def5c5aec0e07817974316f772c6",
+        "bytes": 129924,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "far": {
+        "sha256": "5a54258706799c459b04513a5deb9177c218ad45c3fbe85fd826c9911ff86f18",
+        "bytes": 31104,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      }
+    },
+    "warning": "公称1200×700×1945／取手込閉D735、原本静的有効・扉/ガラス光学/視覚/冷却/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-legacy-hoshizaki-fs-63bt3",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "FS-63BT3",
+    "label": "縦型冷凍ショーケース",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -312.5,
+      0,
+      -342.5
+    ],
+    "modeledMaxMm": [
+      312.5,
+      1910,
+      342.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c31897a333517ede08eb108da9497be74c0b9732e251ee4270097294314dd2c9",
+        "bytes": 122220,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "mid": {
+        "sha256": "35b6d864d95a0d3357233ff2d2cb4479f4fbbaeabf91cf427c08de0b83c6a021",
+        "bytes": 39164,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      },
+      "far": {
+        "sha256": "59be3939617598398a2de75e64be58ba0f1b66c369a8c2ca556533ff0f3d7a66",
+        "bytes": 27924,
+        "pack": {
+          "sha256": "d287c24fcbe04dcb73fa0f4f197e287d1dd6381a1969b71471c59e03ba8c563f",
+          "bytes": 316136
+        }
+      }
+    },
+    "warning": "公称625×650×1910／取手込閉D685、旧OFFパネル・静的外装参考、全体視覚保留、冷却/ガラス/扉/施工/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-legacy-hoshizaki-im-25m-2",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "IM-25M-2",
+    "label": "小型キューブアイス製氷機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -197.5,
+      0,
+      -225
+    ],
+    "modeledMaxMm": [
+      197.5,
+      770,
+      225
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "f21bd56f5ec351798eafbba884266a21ada81b7665b391496ad4649403cede87",
+        "bytes": 166152,
+        "pack": {
+          "sha256": "c03df0509fddae3573e52447037116d7cf6aed25b715a4fab4084ab2b6545ac1",
+          "bytes": 47340
+        }
+      },
+      "mid": {
+        "sha256": "c30a89b68ed016557e147a263a9971dc9dbc3b811d4edb40c0cc523e468fc9e4",
+        "bytes": 98760,
+        "pack": {
+          "sha256": "c03df0509fddae3573e52447037116d7cf6aed25b715a4fab4084ab2b6545ac1",
+          "bytes": 47340
+        }
+      },
+      "far": {
+        "sha256": "a90ab02d7304cf2956405330a019a45b6b2b9f0b6316e37da5a52ed5dfb6617d",
+        "bytes": 32652,
+        "pack": {
+          "sha256": "c03df0509fddae3573e52447037116d7cf6aed25b715a4fab4084ab2b6545ac1",
+          "bytes": 47340
+        }
+      }
+    },
+    "warning": "395×450×770、旧制作原本復旧、閉OFF、実製氷/貯氷/給排水・排熱・電源/衛生/施工/価格未確認、床自動配置不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
