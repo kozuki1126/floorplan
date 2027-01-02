@@ -16199,6 +16199,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称350×525×695、卓上datum・閉乾燥OFF。給排水/電源/製氷・注水/排熱/衛生/荷重/支持/施工/価格未確認。通常床置き・自動支持不可。"
+  },
+  {
+    "id": "native-340-hoshizaki-kd90d1",
+    "revision": "1",
+    "manufacturer": "ホシザキ",
+    "model": "KD-90D1",
+    "label": "卓上冷蔵ディスプレイケース",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -466,
+      0,
+      -205
+    ],
+    "modeledMaxMm": [
+      466,
+      770,
+      195
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e5a06f4d93b936bc80a38280983fd391a9bebe932c61ce99f23e3650063dffb5",
+        "bytes": 164248,
+        "pack": {
+          "sha256": "34aae230c40555efa372b9065c44a912fbb6cba1818933c4cd883c6575650321",
+          "bytes": 134145
+        }
+      },
+      "mid": {
+        "sha256": "4d2e4d76f5908f8eb74e5b2c936aadb7b403f84c80c28cfdb96067599e92e919",
+        "bytes": 113988,
+        "pack": {
+          "sha256": "34aae230c40555efa372b9065c44a912fbb6cba1818933c4cd883c6575650321",
+          "bytes": 134145
+        }
+      },
+      "far": {
+        "sha256": "e5d2034e125352be285b624c5cae1a0e0d35af3d740a8667329a651a764f3813",
+        "bytes": 90704,
+        "pack": {
+          "sha256": "34aae230c40555efa372b9065c44a912fbb6cba1818933c4cd883c6575650321",
+          "bytes": 134145
+        }
+      }
+    },
+    "warning": "公称932×390×770、背面取手含む参考D400。ガラス2棚、食品の一時展示用。光学品質/冷却/電源/支持/衛生/施工/価格未確認。通常床置き・自動支持不可。"
+  },
+  {
+    "id": "native-341-maruzen-bsf1156n",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BSF1-156N",
+    "label": "独立舟形シンク バックガードなし",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -750,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      750,
+      800,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "36f4a3128012f7836f299392a8c39bc3fd5e5960e26b3996a45e9b648b68f2e3",
+        "bytes": 228684,
+        "pack": {
+          "sha256": "34aae230c40555efa372b9065c44a912fbb6cba1818933c4cd883c6575650321",
+          "bytes": 134145
+        }
+      },
+      "mid": {
+        "sha256": "a459633ffcda5e3915a5ff647e68683fec9d6bedbb82769d1eebad0347838ae5",
+        "bytes": 153180,
+        "pack": {
+          "sha256": "34aae230c40555efa372b9065c44a912fbb6cba1818933c4cd883c6575650321",
+          "bytes": 134145
+        }
+      },
+      "far": {
+        "sha256": "3a4fffa1782d737cff173b91dd711512620ddda7ace6458322fd91699d8aced2",
+        "bytes": 118556,
+        "pack": {
+          "sha256": "34aae230c40555efa372b9065c44a912fbb6cba1818933c4cd883c6575650321",
+          "bytes": 134145
+        }
+      }
+    },
+    "warning": "1500×600×800、槽1420×460×200、バックガードなし。排水/衛生/支持/耐荷重/取付/食洗ラインとの接続/価格未確認、床自動配置不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
