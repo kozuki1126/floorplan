@@ -496,7 +496,23 @@ export function Inspector({
         </fieldset>
       )}
 
-      {fixture&&isNativeFloorFixture(fixture)&&<section className="panel-block selected-properties"><h2>床置参考（寸法固定）</h2><strong>{fixture.manufacturer} {fixture.model}</strong><p>{mm(fixture.width)}×{mm(fixture.depth)}×{mm(fixture.height)}mm</p><small className="hint">実据付・固定・耐荷重・転倒・作業・価格未認証。見積集計外（無料ではない）。位置は数値確認操作で変更できます。寸法・割当変更や複製、ドラッグは未対応。軽量3Dは外形代理表示、詳細3Dは保管モデル照合が必要。JSONのみの移行ではモデル本体を含みません。</small>{nativeFloorExtraWarning(fixture.assetPresetId)&&<small className="hint">{nativeFloorExtraWarning(fixture.assetPresetId)}</small>}<NativeFloorMovePanel key={fixture.id+':'+fixture.x+':'+fixture.y+':'+fixture.rotation} fixture={fixture} readOnly={readOnly} onMove={onNativeFloorMove}/><button type="button" className="secondary" style={{minHeight:44}} disabled={readOnly} onClick={onDelete}>参考什器を削除</button></section>}
+      {fixture && isNativeFloorFixture(fixture) && (
+        <fieldset ref={selectedPanelRef} data-role="native-floor-selected-properties" className="panel-block selected-properties" disabled={readOnly} aria-labelledby="native-floor-selected-heading" aria-describedby={fixture.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
+          <h2 id="native-floor-selected-heading">床置参考（寸法固定）</h2>
+          <strong style={{ overflowWrap: 'anywhere' }}>{fixture.manufacturer} {fixture.model}</strong>
+          <div style={{ display: 'grid', gap: 2, minWidth: 0 }}>
+            <small className="hint">原寸外形 W×D×H（mm）</small>
+            <strong style={{ fontVariantNumeric: 'tabular-nums', overflowWrap: 'anywhere' }}>{fixture.height !== undefined && [fixture.width, fixture.depth, fixture.height].every(Number.isFinite) ? [fixture.width, fixture.depth, fixture.height].map(value => Math.round(value * 10000) / 10).join('×') : '寸法未確認'}</strong>
+          </div>
+          {fixture.locked && <p id="selected-element-lock-hint" className="hint element-lock-hint" role="status">この参考什器はロック中です。数値変更・削除はできません。</p>}
+          <small className="hint">実据付・固定・耐荷重・転倒・作業・価格未認証。見積集計外（無料ではない）。</small>
+          {nativeFloorExtraWarning(fixture.assetPresetId) && <small className="hint">{nativeFloorExtraWarning(fixture.assetPresetId)}</small>}
+          <NativeFloorMovePanel key={fixture.id+':'+fixture.x+':'+fixture.y+':'+fixture.rotation} fixture={fixture} readOnly={readOnly} onMove={onNativeFloorMove}/>
+          <small className="hint">{readOnly || fixture.locked ? '位置の数値変更は現在利用できません。' : '位置は数値確認操作で変更できます。'}寸法・割当変更や複製、ドラッグは未対応。</small>
+          <small className="hint">軽量3Dは外形代理表示、詳細3Dは保管モデル照合が必要。JSONのみの移行ではモデル本体を含みません。</small>
+          <button type="button" className="secondary" style={{minHeight:44}} disabled={readOnly || fixture.locked} aria-describedby={fixture.locked ? 'selected-element-lock-hint' : undefined} onClick={onDelete}>参考什器を削除</button>
+        </fieldset>
+      )}
       {fixture && !isNativeFloorFixture(fixture) && (
         <fieldset ref={selectedPanelRef} className="panel-block selected-properties" disabled={readOnly} aria-describedby={fixture.locked ? 'selected-element-lock-hint' : undefined} style={{ margin: 0, minWidth: 0 }}>
           <div className="block-header">
