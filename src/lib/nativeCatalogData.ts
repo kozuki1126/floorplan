@@ -12721,6 +12721,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称745(+135)×800×895、固定参考原図鎖879×801×896。120kg閉空OFF。卓上のみ床置/自動支持不可、めん棒/生地/回転機構なし。荷重/熱/配線/施工・価格未確認。"
+  },
+  {
+    "id": "native-269-fisher-3043",
+    "revision": "1",
+    "manufacturer": "Fisher",
+    "model": "3043",
+    "label": "埋込ディッパーウェル",
+    "physicalMode": "embedded",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -87.5,
+      -165.1,
+      -87.5
+    ],
+    "modeledMaxMm": [
+      87.5,
+      12.7,
+      87.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "cac5096d6724963c49b1c6da015f282e0fcb6ffd5b3bc93579607a92058ceff1",
+        "bytes": 424068,
+        "pack": {
+          "sha256": "9c448667254dab0e03bb83ff335f68a9d6968a234f7a872358abafb049929d8d",
+          "bytes": 212507
+        }
+      },
+      "mid": {
+        "sha256": "ec3dded916b4178c6eba1d7d023231102bd6efd4770163584db2533cf94f3776",
+        "bytes": 203964,
+        "pack": {
+          "sha256": "9c448667254dab0e03bb83ff335f68a9d6968a234f7a872358abafb049929d8d",
+          "bytes": 212507
+        }
+      },
+      "far": {
+        "sha256": "fd67d80f15e23820a870aef41496fc66abfa3674e567d4c7639fb0d5cbc1d307",
+        "bytes": 104476,
+        "pack": {
+          "sha256": "9c448667254dab0e03bb83ff335f68a9d6968a234f7a872358abafb049929d8d",
+          "bytes": 212507
+        }
+      }
+    },
+    "warning": "本体/取付穴φ139.7、フランジ175別、天板0基準上12.7/下165.1。別売水栓・配管なし、埋込専用床置/自動支持/切開不可。設置/給排水/衛生・価格未確認。"
+  },
+  {
+    "id": "native-270-scr-svz67ms",
+    "revision": "1",
+    "manufacturer": "パナソニック",
+    "model": "SCR-SVZ67MS",
+    "label": "スライド扉式フリーザー",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -388,
+      0,
+      -236.5
+    ],
+    "modeledMaxMm": [
+      388,
+      790,
+      236.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "3e76efafeb532d0ad5bea1eb7196de97b3c50f9e6718346ec844300a6130c3ab",
+        "bytes": 261356,
+        "pack": {
+          "sha256": "9c448667254dab0e03bb83ff335f68a9d6968a234f7a872358abafb049929d8d",
+          "bytes": 212507
+        }
+      },
+      "mid": {
+        "sha256": "04bab0c34d0e2bbfffbc4453d07b26fa6a826c97217730aceb5b7e99fedfa165",
+        "bytes": 177648,
+        "pack": {
+          "sha256": "9c448667254dab0e03bb83ff335f68a9d6968a234f7a872358abafb049929d8d",
+          "bytes": 212507
+        }
+      },
+      "far": {
+        "sha256": "2373b9d6d4f3b32a8eaf43b33c7fb46a8572afec018586f5397e5d2d2f02a2fd",
+        "bytes": 136996,
+        "pack": {
+          "sha256": "9c448667254dab0e03bb83ff335f68a9d6968a234f7a872358abafb049929d8d",
+          "bytes": 212507
+        }
+      }
+    },
+    "warning": "776×473×790、後設置20別、閉二枚スライド、5L収納枠代理、97L/-20℃は資料条件。実バット/商品なし、冷却/通風/動作/電気/据付・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
