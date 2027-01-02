@@ -10841,6 +10841,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "最長設定の空外形参考。レバー視覚位置一部推定、調整/人体適合・耐荷重・転倒・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-229-rfpca-na",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFPCA-NA",
+    "label": "プラン インサイドワゴン",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -200,
+      0,
+      -237.5
+    ],
+    "modeledMaxMm": [
+      200,
+      590,
+      237.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "a229a64e5767c616a7c75a2e8c8be7cd341b5bb483715d8cf02fa125a19b95d4",
+        "bytes": 36844,
+        "pack": {
+          "sha256": "ea5114854cc931a94813f9deba152667fc7fea76b6b21420be1f48b0899f8b3f",
+          "bytes": 95855
+        }
+      },
+      "mid": {
+        "sha256": "bce0256602ac92ba91a4dd94f9fa04849d48de73524c9c8ca1a89701dbfb3fe1",
+        "bytes": 32472,
+        "pack": {
+          "sha256": "ea5114854cc931a94813f9deba152667fc7fea76b6b21420be1f48b0899f8b3f",
+          "bytes": 95855
+        }
+      },
+      "far": {
+        "sha256": "ae918e00308bc59da8039b40df0584e0292eb65e8bd81d34b6d258103ddcb94f",
+        "bytes": 30308,
+        "pack": {
+          "sha256": "ea5114854cc931a94813f9deba152667fc7fea76b6b21420be1f48b0899f8b3f",
+          "bytes": 95855
+        }
+      }
+    },
+    "warning": "閉引出・キャスター付の空静止外形参考。車輪・ロック・引出可動・荷重・木目・価格未確認。固定床自動配置不可。"
+  },
+  {
+    "id": "native-230-meio-l044",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "MEIO-L044",
+    "label": "卓上芋焼器 LED付き",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -215,
+      0,
+      -215
+    ],
+    "modeledMaxMm": [
+      215,
+      665,
+      285
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "09fbe519ce74da0f7fe5638cf1339c62f4f5fb50a126a4795f1548bd94e3324c",
+        "bytes": 357804,
+        "pack": {
+          "sha256": "ea5114854cc931a94813f9deba152667fc7fea76b6b21420be1f48b0899f8b3f",
+          "bytes": 95855
+        }
+      },
+      "mid": {
+        "sha256": "33fb53bfa0c4c748583b1da2a049d29ff0a0d3c785037d47dd1c30f7ef9f0331",
+        "bytes": 274124,
+        "pack": {
+          "sha256": "ea5114854cc931a94813f9deba152667fc7fea76b6b21420be1f48b0899f8b3f",
+          "bytes": 95855
+        }
+      },
+      "far": {
+        "sha256": "18b4ebe56b80b4a8524ae46bef31d8f0b999607dc16b5ef6184dabb0ef2dca27",
+        "bytes": 237480,
+        "pack": {
+          "sha256": "ea5114854cc931a94813f9deba152667fc7fea76b6b21420be1f48b0899f8b3f",
+          "bytes": 95855
+        }
+      }
+    },
+    "warning": "公称430×430×665、前取手70mm含むD500。閉停止時、石と曲面一部代理。卓上型・床置/自動支持禁止。開閉包絡・熱・電源・支持・衛生・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
