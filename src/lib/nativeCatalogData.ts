@@ -9243,6 +9243,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "停止時外装・空台・固定ガードの外形参考。部品形状は一部写真推定。切断機構なし、床置・自動支持不可。支持・電源・衛生・安全・価格未確認。"
+  },
+  {
+    "id": "native-195-61-801-79-2",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-801-79-2",
+    "label": "背付き1人用ロビーベンチ 黒",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -285
+    ],
+    "modeledMaxMm": [
+      300,
+      680,
+      285
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e2465ca392cbeb73d5f500bb5ba2fd06cec71f32e9242d83305968cec9ff0274",
+        "bytes": 39996,
+        "pack": {
+          "sha256": "3d3027f8e9f31c4380f7ed710e87124c8203121c5f1cebaee4cee6d5b30cb3b6",
+          "bytes": 63632
+        }
+      },
+      "mid": {
+        "sha256": "9d5a53ca1400c2a1ca605c327b4f93b0051d780182ff8b7efd4703f01eedf617",
+        "bytes": 25260,
+        "pack": {
+          "sha256": "3d3027f8e9f31c4380f7ed710e87124c8203121c5f1cebaee4cee6d5b30cb3b6",
+          "bytes": 63632
+        }
+      },
+      "far": {
+        "sha256": "35443bfe543060364a81b57fa876fb1f8027566d49903bfd777c37344d80be32",
+        "bytes": 17668,
+        "pack": {
+          "sha256": "3d3027f8e9f31c4380f7ed710e87124c8203121c5f1cebaee4cee6d5b30cb3b6",
+          "bytes": 63632
+        }
+      }
+    },
+    "warning": "空・静止外形参考。座り心地・荷重・着座・防炎・連結・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-196-bwd-096n",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BWD-096N",
+    "label": "引出し付き調理・盛付け台 BGなし",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      450,
+      800,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "dc6b5d5b01184d564ed36872f75f0c20f546b6891a28ea2947c45e338fc7bc79",
+        "bytes": 171596,
+        "pack": {
+          "sha256": "3d3027f8e9f31c4380f7ed710e87124c8203121c5f1cebaee4cee6d5b30cb3b6",
+          "bytes": 63632
+        }
+      },
+      "mid": {
+        "sha256": "2b6171902efea736714e1d025e144cc2291f13699dbd67c3ff9a5b11027ceae3",
+        "bytes": 141528,
+        "pack": {
+          "sha256": "3d3027f8e9f31c4380f7ed710e87124c8203121c5f1cebaee4cee6d5b30cb3b6",
+          "bytes": 63632
+        }
+      },
+      "far": {
+        "sha256": "94e5477ac733debe46ded41a06d50ba79aebe9a20d84b2dd8b731188fb4fa97f",
+        "bytes": 126528,
+        "pack": {
+          "sha256": "3d3027f8e9f31c4380f7ed710e87124c8203121c5f1cebaee4cee6d5b30cb3b6",
+          "bytes": 63632
+        }
+      }
+    },
+    "warning": "閉引出し・下棚外形参考。下棚開口配置は推定。引出し操作・脚調整・天板支持・荷重・衛生・価格は未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
