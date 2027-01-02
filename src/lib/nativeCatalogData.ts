@@ -10465,6 +10465,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "座高730mm、前/後足掛け275/240mm、静止空単体。曲面・脚径等一部推定。耐荷重・転倒・高卓適合・価格未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-221-hs-1",
+    "revision": "1",
+    "manufacturer": "タイジ",
+    "model": "HS-1",
+    "label": "卓上フーズウォーマー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -96.5,
+      0,
+      -172.3
+    ],
+    "modeledMaxMm": [
+      96.5,
+      283.5,
+      172.3
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "59e17d03f1f0cf966e12288f00f48fe797ea33f63c3fb0a69f14653b04fef1fe",
+        "bytes": 122908,
+        "pack": {
+          "sha256": "bd9f09a8d62c26aaf15b79110c3808c0884115b792598f3010c7eff1828d34c6",
+          "bytes": 62121
+        }
+      },
+      "mid": {
+        "sha256": "350b697eb8b468d342dbe84562492e21c3bba7a5e8a942b24f8e5b56b24ffca1",
+        "bytes": 94348,
+        "pack": {
+          "sha256": "bd9f09a8d62c26aaf15b79110c3808c0884115b792598f3010c7eff1828d34c6",
+          "bytes": 62121
+        }
+      },
+      "far": {
+        "sha256": "c100d96cf2deb4b907f75be6c8d87325d7f87bd36f29bde2ace4d130a65578c4",
+        "bytes": 76748,
+        "pack": {
+          "sha256": "bd9f09a8d62c26aaf15b79110c3808c0884115b792598f3010c7eff1828d34c6",
+          "bytes": 62121
+        }
+      }
+    },
+    "warning": "本体193×344.5×272.5、付属パン・閉蓋込みH283.5。卓上型・床置/自動支持禁止。保温・熱源離隔・支持・衛生・光学・価格未確認。"
+  },
+  {
+    "id": "native-222-rftrc-11wh",
+    "revision": "1",
+    "manufacturer": "RFヤマカワ",
+    "model": "RFTRC-11WH",
+    "label": "テンポ W1100 レジカウンター",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -550,
+      0,
+      -309
+    ],
+    "modeledMaxMm": [
+      550,
+      1000,
+      309
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "659d28be20768a820805ba93d38c2811b59ac81edb96bf0056d619b93a0a064e",
+        "bytes": 47684,
+        "pack": {
+          "sha256": "bd9f09a8d62c26aaf15b79110c3808c0884115b792598f3010c7eff1828d34c6",
+          "bytes": 62121
+        }
+      },
+      "mid": {
+        "sha256": "30fba294df46f05d3866c6614ae365510e0590ac54fdd1416448e7538767e2d7",
+        "bytes": 38408,
+        "pack": {
+          "sha256": "bd9f09a8d62c26aaf15b79110c3808c0884115b792598f3010c7eff1828d34c6",
+          "bytes": 62121
+        }
+      },
+      "far": {
+        "sha256": "2f5aa305d26ebad90d2c3e981de847418a3703fb61f5e5716acc0e2e948ca4b8",
+        "bytes": 30992,
+        "pack": {
+          "sha256": "bd9f09a8d62c26aaf15b79110c3808c0884115b792598f3010c7eff1828d34c6",
+          "bytes": 62121
+        }
+      }
+    },
+    "warning": "空・閉引出・固定外形参考、本体D500、客側+Z。貫通切欠の全配線経路・耐荷重・機器支持・操作・価格未確認。通常配置は別途検証後。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
