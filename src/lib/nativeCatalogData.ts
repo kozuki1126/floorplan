@@ -13097,6 +13097,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称504×409×430、固定閉姿勢504×718×497、支持面下67突出。床/通常卓上自動配置不可。加熱/冷却/配管/電気/支持/清掃/価格未確認。"
+  },
+  {
+    "id": "native-277-aichi-bak-t3",
+    "revision": "1",
+    "manufacturer": "愛知ディスプレイ",
+    "model": "BAK-T3",
+    "label": "トングスタンド",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -250,
+      0,
+      -225
+    ],
+    "modeledMaxMm": [
+      250,
+      1300,
+      225
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "4a02f1cb8c370664a474f1c98f8d0ae0aff85c923b56420991d548721fda7b78",
+        "bytes": 46716,
+        "pack": {
+          "sha256": "3f117f0d818cb3cf932d52c097a6b2f88099d85ab222acf57d9b1dc549129ba2",
+          "bytes": 40358
+        }
+      },
+      "mid": {
+        "sha256": "07f724031e7e4d8e31e97bb562d3de78beee0d40a173dbed9f1c00f401f5d807",
+        "bytes": 40740,
+        "pack": {
+          "sha256": "3f117f0d818cb3cf932d52c097a6b2f88099d85ab222acf57d9b1dc549129ba2",
+          "bytes": 40358
+        }
+      },
+      "far": {
+        "sha256": "743f580af2c64bc786909ceb1fc2cc7fc23b6bb277d250b70bb2782a953b7269",
+        "bytes": 32184,
+        "pack": {
+          "sha256": "3f117f0d818cb3cf932d52c097a6b2f88099d85ab222acf57d9b1dc549129ba2",
+          "bytes": 40358
+        }
+      }
+    },
+    "warning": "500×450×1300、カウンターFL650、金属レール2本、収納部閉、空。トング支持/荷重/衛生/移動/価格未確認、自動床配置不可。"
+  },
+  {
+    "id": "native-278-irinox-ef-nextr-xs",
+    "revision": "1",
+    "manufacturer": "FMI / IRINOX",
+    "model": "EF NEXTR XS",
+    "label": "急速冷却凍結機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -267.5,
+      0,
+      -327.5
+    ],
+    "modeledMaxMm": [
+      267.5,
+      740,
+      327.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "3a1680719ce90c4464d21156d33a9a4ee2173b36db226f4e8ca370d0b61a57f7",
+        "bytes": 62520,
+        "pack": {
+          "sha256": "3f117f0d818cb3cf932d52c097a6b2f88099d85ab222acf57d9b1dc549129ba2",
+          "bytes": 40358
+        }
+      },
+      "mid": {
+        "sha256": "8468934d8c980de86e8c1ee82bd7f43987cfe2e1351fbec6c6c1aa0f8633dec4",
+        "bytes": 48932,
+        "pack": {
+          "sha256": "3f117f0d818cb3cf932d52c097a6b2f88099d85ab222acf57d9b1dc549129ba2",
+          "bytes": 40358
+        }
+      },
+      "far": {
+        "sha256": "21f193b8bc5de3a014f14d5968a2762c0ab007a86c8a97cbc39f06efbe9d1ea2",
+        "bytes": 42096,
+        "pack": {
+          "sha256": "3f117f0d818cb3cf932d52c097a6b2f88099d85ab222acf57d9b1dc549129ba2",
+          "bytes": 40358
+        }
+      }
+    },
+    "warning": "閉535×655×740、空OFF、72kg、脚最低60。開扉包絡・放熱・支持/冷媒/電気/排水/衛生/価格未確認、自動床配置不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
