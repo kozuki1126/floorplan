@@ -14319,6 +14319,194 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称420×580×900、バンパー込460×620、受台400×450（HTML差）、空・静止参考、昇降/載荷/車輪/トレー適合/衛生/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-303-nikken-1592001",
+    "revision": "1",
+    "manufacturer": "NIKKEN",
+    "model": "1592001",
+    "label": "ロールポリスタンドⅡ",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -180,
+      0,
+      -165
+    ],
+    "modeledMaxMm": [
+      180,
+      750,
+      165
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "6cacefff913b6ae501e626e937a238bcdd7ec597783436fcf4d2e465ac14b84e",
+        "bytes": 64240,
+        "pack": {
+          "sha256": "1b42da95ca48c5f6a850624e3f91235c29e64dafcce2fe7f5580326ee24925e4",
+          "bytes": 41418
+        }
+      },
+      "mid": {
+        "sha256": "35accbacf34cd0f388aef01a468b29dd3b5d2cbcdc1e4106b3c58beb10e5dccb",
+        "bytes": 48304,
+        "pack": {
+          "sha256": "1b42da95ca48c5f6a850624e3f91235c29e64dafcce2fe7f5580326ee24925e4",
+          "bytes": 41418
+        }
+      },
+      "far": {
+        "sha256": "9b13b6a7c32b5638bcb06cc8f2d473f2fb6fa1751dd240ce414edc66aa6e7e42",
+        "bytes": 38088,
+        "pack": {
+          "sha256": "1b42da95ca48c5f6a850624e3f91235c29e64dafcce2fe7f5580326ee24925e4",
+          "bytes": 41418
+        }
+      }
+    },
+    "warning": "360×330×750 最大静止姿勢、調整H470–750参考、空ロール受け、実袋適合/高さ調整/支持/転倒/衛生/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-304-teramoto-ot5696807",
+    "revision": "1",
+    "manufacturer": "テラモト",
+    "model": "OT-569-680-7",
+    "label": "ミセルボックス500 片面投入口",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -250,
+      0,
+      -235
+    ],
+    "modeledMaxMm": [
+      250,
+      1800,
+      235
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "15fbaa47d71373e3099d1512be7ebfd36a39fe8127ead8cbda713f7633969264",
+        "bytes": 50340,
+        "pack": {
+          "sha256": "1b42da95ca48c5f6a850624e3f91235c29e64dafcce2fe7f5580326ee24925e4",
+          "bytes": 41418
+        }
+      },
+      "mid": {
+        "sha256": "d0f659dfd54acd53045e811c03d878f0a24fc5b700017d2c0df559e01247fb8f",
+        "bytes": 42308,
+        "pack": {
+          "sha256": "1b42da95ca48c5f6a850624e3f91235c29e64dafcce2fe7f5580326ee24925e4",
+          "bytes": 41418
+        }
+      },
+      "far": {
+        "sha256": "fc64164be8927c6732ad02113b3d5a5ba7766b820c44b7a7056025d57e5e7a61",
+        "bytes": 38272,
+        "pack": {
+          "sha256": "1b42da95ca48c5f6a850624e3f91235c29e64dafcce2fe7f5580326ee24925e4",
+          "bytes": 41418
+        }
+      }
+    },
+    "warning": "参考500×470×1800、47.5L、中容器代理、無地掲示/色参考、実取出し・昇降・転倒・衛生/施設許諾/価格未確認、床自動配置不可。"
+  },
+  {
+    "id": "native-305-nichiban-bs2200",
+    "revision": "1",
+    "manufacturer": "ニチバン",
+    "model": "BS-2200",
+    "label": "バッグシーラー 卓上参考",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -115,
+      0,
+      -35.5
+    ],
+    "modeledMaxMm": [
+      115,
+      150,
+      35.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "dc062382fb6aaa29a4a62f77eae3ffc71485a628bfbcdf0e4bb87b57c1f5dd89",
+        "bytes": 59740,
+        "pack": {
+          "sha256": "b9e1d54f6d0522c9323cf03c76178d5e015b8ec3cea58857448a3bf015847987",
+          "bytes": 68213
+        }
+      },
+      "mid": {
+        "sha256": "ae0fc7f538e2eda8c41c052dbd1116523a21ad5ec536cd97bddcfd3e44c056f5",
+        "bytes": 40900,
+        "pack": {
+          "sha256": "b9e1d54f6d0522c9323cf03c76178d5e015b8ec3cea58857448a3bf015847987",
+          "bytes": 68213
+        }
+      },
+      "far": {
+        "sha256": "2cc0f52dece0479e885ef8bd256d1979fc42042a1f6e4c057479d8f2812df834",
+        "bytes": 33152,
+        "pack": {
+          "sha256": "b9e1d54f6d0522c9323cf03c76178d5e015b8ec3cea58857448a3bf015847987",
+          "bytes": 68213
+        }
+      }
+    },
+    "warning": "230×71×150、空静止外装、リール参考、テープ/刃/作動機構なし、封緘機能/安全性/実支持/価格未確認、床自動配置・自動支持不可。"
+  },
+  {
+    "id": "native-306-teramoto-ce8920000",
+    "revision": "1",
+    "manufacturer": "テラモト",
+    "model": "CE-892-000-0",
+    "label": "MMモップ絞り器C型",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -171,
+      0,
+      -242.5
+    ],
+    "modeledMaxMm": [
+      171,
+      288,
+      242.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b24bd9ffb2f5fcd5152bd42ae2c5336ff6e21758b6d11ec18fb4687d3ef05005",
+        "bytes": 126924,
+        "pack": {
+          "sha256": "b9e1d54f6d0522c9323cf03c76178d5e015b8ec3cea58857448a3bf015847987",
+          "bytes": 68213
+        }
+      },
+      "mid": {
+        "sha256": "96e0677c05b37ecf225ceb992a7de605a7d5aad2ae0dfe79dc761defdd9a4e3e",
+        "bytes": 82492,
+        "pack": {
+          "sha256": "b9e1d54f6d0522c9323cf03c76178d5e015b8ec3cea58857448a3bf015847987",
+          "bytes": 68213
+        }
+      },
+      "far": {
+        "sha256": "6d3d21a4997949b224a9264dc7acbbee642c742f4a1ccf8316694cb524b968d7",
+        "bytes": 51036,
+        "pack": {
+          "sha256": "b9e1d54f6d0522c9323cf03c76178d5e015b8ec3cea58857448a3bf015847987",
+          "bytes": 68213
+        }
+      }
+    },
+    "warning": "342×485×288、約14L、空静止、持手折畳参考、実作動/展開外形/荷重/衛生/価格未確認、床自動配置不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
