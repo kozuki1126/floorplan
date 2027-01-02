@@ -296,7 +296,7 @@ export function Inspector({
               <label className="field" key={`${endKey}-${axis}`}>
                 <span>{label}</span>
                 <div className="field-input">
-                  <LengthInput value={wall[endKey][axis]} onCommit={(value) => onUpdateWall(wall.id, { [endKey]: { ...wall[endKey], [axis]: value } })} />
+                  <LengthInput key={JSON.stringify(['wall',wall.levelId,wall.id,endKey,axis])} value={wall[endKey][axis]} onCommit={(value) => onUpdateWall(wall.id, { [endKey]: { ...wall[endKey], [axis]: value } })} />
                   <span className="unit">m</span>
                 </div>
               </label>
@@ -307,7 +307,7 @@ export function Inspector({
               ['厚さ', 'thickness'], ['高さ', 'height'], ['下端', 'baseOffset'],
             ] as const).map(([label, key]) => (
               <label className="field" key={key}><span>{label}</span><div className="field-input">
-                <LengthInput value={wall[key]} min={key === 'baseOffset' ? undefined : 0.01} onCommit={(value) => onUpdateWall(wall.id, { [key]: value })} />
+                <LengthInput key={JSON.stringify(['wall',wall.levelId,wall.id,key])} value={wall[key]} min={key === 'baseOffset' ? undefined : 0.01} onCommit={(value) => onUpdateWall(wall.id, { [key]: value })} />
                 <span className="unit">m</span>
               </div></label>
             ))}
@@ -356,7 +356,7 @@ export function Inspector({
           <div className="field-grid">
             {([['壁始点から', 'offset'], ['幅', 'width'], ['高さ', 'height'], ['下端', 'sillHeight']] as const).map(([label, key]) => (
               <label className="field" key={key}><span>{label}</span><div className="field-input">
-                <LengthInput value={opening[key]} min={key === 'sillHeight' ? 0 : 0.01} onCommit={(value) => onUpdateOpening(opening.id, { [key]: value })} /><span className="unit">m</span>
+                <LengthInput key={JSON.stringify(['opening',openingHostWall?.levelId??'',opening.hostWallId,opening.id,key])} value={opening[key]} min={key === 'sillHeight' ? 0 : 0.01} onCommit={(value) => onUpdateOpening(opening.id, { [key]: value })} /><span className="unit">m</span>
               </div></label>
             ))}
           </div>
@@ -385,7 +385,7 @@ export function Inspector({
           <label className="field"><span>名称</span><input value={ceiling.name} onChange={(event) => onUpdateCeiling(ceiling.id, { name: event.target.value })} /></label>
           <div className="field-grid">
             {([['X', 'x'], ['Y', 'y'], ['幅', 'width'], ['奥行', 'depth'], ['高さ', 'elevation'], ['厚さ', 'thickness']] as const).map(([label, key]) => (
-              <label className="field" key={key}><span>{label}</span><div className="field-input"><LengthInput value={ceiling[key]} min={key === 'width' || key === 'depth' || key === 'thickness' ? 0.01 : undefined} onCommit={(value) => onUpdateCeiling(ceiling.id, { [key]: value })} /><span className="unit">m</span></div></label>
+              <label className="field" key={key}><span>{label}</span><div className="field-input"><LengthInput key={JSON.stringify(['ceiling',ceiling.levelId,ceiling.id,key])} value={ceiling[key]} min={key === 'width' || key === 'depth' || key === 'thickness' ? 0.01 : undefined} onCommit={(value) => onUpdateCeiling(ceiling.id, { [key]: value })} /><span className="unit">m</span></div></label>
             ))}
           </div>
           <label className="field"><span>仕上</span><select value={ceiling.materialId ?? ''} onChange={(event) => onUpdateCeiling(ceiling.id, { materialId: event.target.value || undefined })}>
@@ -453,7 +453,7 @@ export function Inspector({
               <label className="field" key={key}>
                 <span>{label}</span>
                 <div className="field-input">
-                  <LengthInput value={zone[key]} min={key === 'width' || key === 'depth' ? 0.1 : undefined} onCommit={(value) => updateZoneDimension(zone, key, value)} />
+                  <LengthInput key={JSON.stringify(['zone',zone.levelId,zone.id,key])} value={zone[key]} min={key === 'width' || key === 'depth' ? 0.1 : undefined} onCommit={(value) => updateZoneDimension(zone, key, value)} />
                   <span className="unit">m</span>
                 </div>
               </label>
@@ -574,7 +574,7 @@ export function Inspector({
               <label className="field" key={key}>
                 <span>{label}</span>
                 <div className="field-input">
-                  <LengthInput value={key === 'height' ? fixture.height ?? 0 : fixture[key]} min={key === 'width' || key === 'depth' || key === 'height' ? 0.001 : undefined} onCommit={(value) => onUpdateFixture(fixture.id, { [key]: value })} />
+                  <LengthInput key={JSON.stringify(['fixture',fixture.levelId,fixture.id,key])} value={key === 'height' ? fixture.height ?? 0 : fixture[key]} min={key === 'width' || key === 'depth' || key === 'height' ? 0.001 : undefined} onCommit={(value) => onUpdateFixture(fixture.id, { [key]: value })} />
                   <span className="unit">m</span>
                 </div>
               </label>
@@ -706,7 +706,7 @@ export function Inspector({
               <label className="field" key={key}>
                 <span>{label}</span>
                 <div className="field-input">
-                  <LengthInput value={obstacle[key]} min={key === 'width' || key === 'depth' ? 0.1 : undefined} onCommit={(value) => onUpdateObstacle(obstacle.id, { [key]: value })} />
+                  <LengthInput key={JSON.stringify(['obstacle',obstacle.levelId,obstacle.id,key])} value={obstacle[key]} min={key === 'width' || key === 'depth' ? 0.1 : undefined} onCommit={(value) => onUpdateObstacle(obstacle.id, { [key]: value })} />
                   <span className="unit">m</span>
                 </div>
               </label>

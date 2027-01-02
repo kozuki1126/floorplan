@@ -11217,6 +11217,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "本体図256.5×364.5×402・押棒装着D413.5、入口図/web寸法差あり。卓上停止参考、刃・電源コード未制作。床置・自動支持不可、加工・洗浄・支持・価格未確認。"
+  },
+  {
+    "id": "native-237-rfkd-9060whl",
+    "revision": "1",
+    "manufacturer": "アール・エフ・ヤマカワ",
+    "model": "RFKD-9060WHL",
+    "label": "記載台 ロー ホワイト",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -450,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      450,
+      1130,
+      300
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "9301cc9695066ed239b2edd40efd5173c1c5af7e3dcb356b510b424448f850be",
+        "bytes": 56892,
+        "pack": {
+          "sha256": "be62cc3af57b3918474b530f28f01afb07ffd271eec9854f2ab00f57a050de99",
+          "bytes": 87403
+        }
+      },
+      "mid": {
+        "sha256": "24cdb3edcaf10b973ed4e96c72c64a6ffb4afe645b13a09bbfec5c708974fc3d",
+        "bytes": 50720,
+        "pack": {
+          "sha256": "be62cc3af57b3918474b530f28f01afb07ffd271eec9854f2ab00f57a050de99",
+          "bytes": 87403
+        }
+      },
+      "far": {
+        "sha256": "67b823f67d8a3857f31fa1bcdd2cbdff68bb36b6f754b3e6505a53d818079ba2",
+        "bytes": 42508,
+        "pack": {
+          "sha256": "be62cc3af57b3918474b530f28f01afb07ffd271eec9854f2ab00f57a050de99",
+          "bytes": 87403
+        }
+      }
+    },
+    "warning": "空のロー記載台静止参考、天板FL750、下棚なし、開口864×732×450mm。車いす適合・利用余裕・荷重・転倒・固定・価格未確認。"
+  },
+  {
+    "id": "native-238-st-1",
+    "revision": "1",
+    "manufacturer": "サンテック",
+    "model": "ST-1",
+    "label": "ベルジャンワッフルベーカー 丸型",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -127.5,
+      0,
+      -222.5
+    ],
+    "modeledMaxMm": [
+      127.5,
+      165,
+      222.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "9e3152c31a65fb5a03c34a39309a5dabeccb514e89292919ad4df108389772ac",
+        "bytes": 220060,
+        "pack": {
+          "sha256": "be62cc3af57b3918474b530f28f01afb07ffd271eec9854f2ab00f57a050de99",
+          "bytes": 87403
+        }
+      },
+      "mid": {
+        "sha256": "c30bb0d6cece01e88fb7527892a614e98417af38a323b55208b8d54e825e71be",
+        "bytes": 181044,
+        "pack": {
+          "sha256": "be62cc3af57b3918474b530f28f01afb07ffd271eec9854f2ab00f57a050de99",
+          "bytes": 87403
+        }
+      },
+      "far": {
+        "sha256": "4d5e3403ce2d7c391b556963c1f93d2309377de68575fae6c2c917eb59e86bb2",
+        "bytes": 155636,
+        "pack": {
+          "sha256": "be62cc3af57b3918474b530f28f01afb07ffd271eec9854f2ab00f57a050de99",
+          "bytes": 87403
+        }
+      }
+    },
+    "warning": "閉OFF本体255×445×165mm、開蓋H440別参考。上下プレート焼成φ174×16、細部写真推定。卓上専用・床置/自動支持禁止。開閉軌跡・熱・電源・衛生・据付・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
