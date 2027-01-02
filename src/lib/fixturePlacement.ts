@@ -128,6 +128,8 @@ export function applyFixturePatch(fixtures: Fixture[], id: string, patch: Partia
   const matchesTarget = (fixture: Fixture) => fixture.id === id && (levelId === undefined || fixture.levelId === levelId);
   const previous = fixtures.find(matchesTarget);
   if (!previous) return fixtures;
+  const rigidTranslation = tryRigidFloorSupportTranslation(fixtures, previous, patch);
+  if (rigidTranslation !== undefined) return rigidTranslation;
   let updated: Fixture = { ...previous, ...patch };
   if (updated.supportFixtureId) {
     const support = fixtures.find((fixture) => fixture.id === updated.supportFixtureId);
@@ -165,6 +167,65 @@ export function createsSupportCycle(fixtures: Fixture[], fixtureId: string, supp
     currentId = byId.get(currentId)?.supportFixtureId;
   }
   return false;
+}
+
+/**
+ * A pure XY translation of an independent floor support is rigid: children
+ * must retain relative positions and attachment IDs, not be rounded or
+ * recentered. Undefined means the historical resize/rotation/placement path
+ * owns this operation. A returned original array is a fail-closed rejection.
+ */
+function tryRigidFloorSupportTranslation(fixtures: Fixture[], root: Fixture, patch: Partial<Fixture>): Fixture[] | undefined {
+  const keys = Object.keys(patch);
+  if (!keys.length || keys.some(key => key !== 'x' && key !== 'y')
+    || root.supportFixtureId || fixturePlacementMode(root) !== 'floor'
+    || !isSupportFixture(root) || !fixtures.some(child => child.supportFixtureId === root.id)) return undefined;
+
+  const proposedRoot = { ...root, ...patch };
+  const dx = proposedRoot.x - root.x, dy = proposedRoot.y - root.y;
+  const validFootprint = (fixture: Fixture) => [fixture.x, fixture.y, fixture.width, fixture.depth, fixture.rotation].every(Number.isFinite) && fixture.width > 0 && fixture.depth > 0;
+  if (!validFootprint(root) || !validFootprint(proposedRoot) || ![dx, dy].every(Number.isFinite)) return fixtures;
+  if (dx === 0 && dy === 0) return fixtures;
+  if (root.locked) return fixtures;
+  const updatedRoot = { ...root, x: dx === 0 ? root.x : proposedRoot.x, y: dy === 0 ? root.y : proposedRoot.y };
+
+  const counts = new Map<string, number>();
+  const childrenByParent = new Map<string, Fixture[]>();
+  for (const fixture of fixtures) {
+    counts.set(fixture.id, (counts.get(fixture.id) ?? 0) + 1);
+    if (fixture.supportFixtureId) {
+      const children = childrenByParent.get(fixture.supportFixtureId) ?? [];
+      children.push(fixture);
+      childrenByParent.set(fixture.supportFixtureId, children);
+    }
+  }
+  if (counts.get(root.id) !== 1) return fixtures;
+  const visited = new Set<string>([root.id]), queue: Fixture[] = [root];
+  const links: Array<{ child: Fixture; parent: Fixture }> = [];
+  for (let index = 0; index < queue.length; index++) {
+    const parent = queue[index];
+    for (const child of childrenByParent.get(parent.id) ?? []) {
+      // No ambiguous IDs, cyclic, locked or pre-invalid attachment may be
+      // silently converted into a centered/detached child.
+      if (visited.has(child.id) || counts.get(child.id) !== 1 || child.locked || !validFootprint(child)
+        || !isValidFixtureSupport(fixtures, child, parent)) return fixtures;
+      visited.add(child.id);
+      links.push({ child, parent });
+      queue.push(child);
+    }
+  }
+  const moved = new Map<Fixture, Fixture>([[root, updatedRoot]]);
+  for (const { child } of links) {
+    const x = dx === 0 ? child.x : child.x + dx;
+    const y = dy === 0 ? child.y : child.y + dy;
+    if (![x, y].every(Number.isFinite)) return fixtures;
+    moved.set(child, { ...child, x, y });
+  }
+  const next = fixtures.map(fixture => moved.get(fixture) ?? fixture);
+  for (const { child, parent } of links) {
+    if (!isValidFixtureSupport(next, moved.get(child)!, moved.get(parent)!)) return fixtures;
+  }
+  return next;
 }
 
 function reconcileSupportedDescendants(fixtures: Fixture[], previousSupport: Fixture, updatedSupport: Fixture): Fixture[] {
