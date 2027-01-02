@@ -11687,6 +11687,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "225×435×710、計量台FL110・出口FL230、空ホッパーOFF。卓上専用、床置/自動支持不可。計量・光学・刃/清掃・電源・支持・価格未確認。"
+  },
+  {
+    "id": "native-247-61-844-50-3",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-844-50-3",
+    "label": "白ネットラック5段",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -310,
+      0,
+      -200
+    ],
+    "modeledMaxMm": [
+      310,
+      1500,
+      200
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "46a6345a10c3127207a6e3d8aa56df3a7f7370e9335ccdf3ec2072aa6533778f",
+        "bytes": 619072,
+        "pack": {
+          "sha256": "ba60640b8ed9470ec9d0837dfb14d6c3f60c8f1284bd5ab5900a4d7e960d348f",
+          "bytes": 233476
+        }
+      },
+      "mid": {
+        "sha256": "ccc0ca0e04702baf4ac1eaca7171a36a9919d133f749617ff518cb022649ecb7",
+        "bytes": 237620,
+        "pack": {
+          "sha256": "ba60640b8ed9470ec9d0837dfb14d6c3f60c8f1284bd5ab5900a4d7e960d348f",
+          "bytes": 233476
+        }
+      },
+      "far": {
+        "sha256": "e738d603e004c0e658228b926b41a39e6f5e832165bc8902bd25c5727b6e8c30",
+        "bytes": 114048,
+        "pack": {
+          "sha256": "ba60640b8ed9470ec9d0837dfb14d6c3f60c8f1284bd5ab5900a4d7e960d348f",
+          "bytes": 233476
+        }
+      }
+    },
+    "warning": "空5段・白ネット、原寸620×400×1500、棚位置内部は写真推定。遠景網間引き、キャスター付き固定床自動配置不可、折畳/可動・荷重・価格未確認。"
+  },
+  {
+    "id": "native-248-vetrina-6",
+    "revision": "1",
+    "manufacturer": "FMI",
+    "model": "Vetrina 6",
+    "label": "ジェラート6バットショーケース",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -350,
+      0,
+      -425
+    ],
+    "modeledMaxMm": [
+      350,
+      1270,
+      425
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "17995401d80a81bcbcc911e6d8cc8a35fa778555dc564e0ce65048572921abfb",
+        "bytes": 322200,
+        "pack": {
+          "sha256": "ba60640b8ed9470ec9d0837dfb14d6c3f60c8f1284bd5ab5900a4d7e960d348f",
+          "bytes": 233476
+        }
+      },
+      "mid": {
+        "sha256": "3f6b5034aec6dd6bddfc6aacf16c883c8141294143de1abd2c1faa557c267d67",
+        "bytes": 278112,
+        "pack": {
+          "sha256": "ba60640b8ed9470ec9d0837dfb14d6c3f60c8f1284bd5ab5900a4d7e960d348f",
+          "bytes": 233476
+        }
+      },
+      "far": {
+        "sha256": "d5d1e2cd92dc7143bb6ac98e30a0e6a12615c5f1568ad8ec71af2d60f8f9664d",
+        "bytes": 256012,
+        "pack": {
+          "sha256": "ba60640b8ed9470ec9d0837dfb14d6c3f60c8f1284bd5ab5900a4d7e960d348f",
+          "bytes": 233476
+        }
+      }
+    },
+    "warning": "700×850×1270、空6バット（付属参考・別在庫なし）、停止閉、R500前二重ガラス参考。冷却・庫温・光学・排熱・電源・清掃・据付・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
