@@ -11405,6 +11405,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称505×730×1160、前後突起込D909・蓋頂H1210推定。停止閉・上棚FL482、キャスター付き参考。固定床自動配置不可、冷温・水電気・清掃・据付・価格未確認。"
+  },
+  {
+    "id": "native-241-fg-60kal",
+    "revision": "1",
+    "manufacturer": "A&D",
+    "model": "FG-60KAL",
+    "label": "台はかり 60kg",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -195,
+      0,
+      -387
+    ],
+    "modeledMaxMm": [
+      195,
+      781,
+      387
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "d81e9608e91e2cb6e662e28ecf53dfcdd02d043f447df38ffbdcf54f9c6ee934",
+        "bytes": 99632,
+        "pack": {
+          "sha256": "e065f9b4375b11e25adc664b8074056b2e06dee7cef09a5fd9d0bf8791bb8540",
+          "bytes": 92219
+        }
+      },
+      "mid": {
+        "sha256": "fb4070b00eb401d3d81e1e8dfd32d505b3785cc136d03ce3d969d4137aa4a23e",
+        "bytes": 58612,
+        "pack": {
+          "sha256": "e065f9b4375b11e25adc664b8074056b2e06dee7cef09a5fd9d0bf8791bb8540",
+          "bytes": 92219
+        }
+      },
+      "far": {
+        "sha256": "3b5c8bc7ac7ce49a3d76ec8cd1bbf05a384b011e0976782b4ae2478ae0d25fff",
+        "bytes": 42780,
+        "pack": {
+          "sha256": "e065f9b4375b11e25adc664b8074056b2e06dee7cef09a5fd9d0bf8791bb8540",
+          "bytes": 92219
+        }
+      }
+    },
+    "warning": "390×774×781mm・荷皿390×530 FL128、公式図実線静止角のOFF参考。荷重・校正・取引証明・電源・表示角可動・価格未確認。"
+  },
+  {
+    "id": "native-242-rw-s086",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "RW-S086",
+    "label": "焼き網専用ロストル洗浄機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -400,
+      0,
+      -300
+    ],
+    "modeledMaxMm": [
+      400,
+      1012,
+      345
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "b3f0ea18bd6668a3b04e41459c9337103f40f370d9cce5c30846190da2d64e17",
+        "bytes": 167948,
+        "pack": {
+          "sha256": "e065f9b4375b11e25adc664b8074056b2e06dee7cef09a5fd9d0bf8791bb8540",
+          "bytes": 92219
+        }
+      },
+      "mid": {
+        "sha256": "d5106c791f9059ffceca73f869e1f1424bef7feccbd9ea3095f66dc411d070f9",
+        "bytes": 114660,
+        "pack": {
+          "sha256": "e065f9b4375b11e25adc664b8074056b2e06dee7cef09a5fd9d0bf8791bb8540",
+          "bytes": 92219
+        }
+      },
+      "far": {
+        "sha256": "f7853861b35e6be57933da8984988aecb11efe8f4da6ca33844e910d3e8946ea",
+        "bytes": 87512,
+        "pack": {
+          "sha256": "e065f9b4375b11e25adc664b8074056b2e06dee7cef09a5fd9d0bf8791bb8540",
+          "bytes": 92219
+        }
+      }
+    },
+    "warning": "公称800×600×1000、取手D+45・蝶番H+12推定。停止閉・6固定穴、開扉H1625別包絡。ドラム未制作、アンカー・排水/電源・運転・保守・衛生・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
