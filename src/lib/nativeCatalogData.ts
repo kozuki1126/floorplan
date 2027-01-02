@@ -13473,6 +13473,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "10ブラシ装着365×36×245、壁面datum、取付pitch325参考。壁付専用、自動壁穴/床置不可。清掃/衛生/保持/取付/価格未確認。"
+  },
+  {
+    "id": "native-285-teramoto-cl3400000",
+    "revision": "1",
+    "manufacturer": "テラモト",
+    "model": "CL-340-000-0",
+    "label": "グリーンモップ糸付240",
+    "physicalMode": "unknown",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -120,
+      0,
+      -22.5
+    ],
+    "modeledMaxMm": [
+      120,
+      1400,
+      22.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "44c1060e5796a8702d36edca6dd069c93e48c3f8203b23d8891d5dd69e99f996",
+        "bytes": 99060,
+        "pack": {
+          "sha256": "ddc879197243d5c2fe4d5fb887fdb3142ebeb60a5b735792bbff92272fcdc373",
+          "bytes": 143316
+        }
+      },
+      "mid": {
+        "sha256": "7f9bf8a997bf7d400d305e7725f66ff36feff055c092a3bc2297baf03fac9965",
+        "bytes": 64612,
+        "pack": {
+          "sha256": "ddc879197243d5c2fe4d5fb887fdb3142ebeb60a5b735792bbff92272fcdc373",
+          "bytes": 143316
+        }
+      },
+      "far": {
+        "sha256": "6a79ccae1433f6491896a832317d118f23d89036ecf5e264450a7790177e576e",
+        "bytes": 32724,
+        "pack": {
+          "sha256": "ddc879197243d5c2fe4d5fb887fdb3142ebeb60a5b735792bbff92272fcdc373",
+          "bytes": 143316
+        }
+      }
+    },
+    "warning": "公称全長1400/幅240/糸175/柄φ22.2、奥行45は代理。吊り下げ参考、床自立/既存掛け自動装着不可。把持/衛生/価格未確認。"
+  },
+  {
+    "id": "native-286-maruzen-bshdx-044h",
+    "revision": "1",
+    "manufacturer": "マルゼン",
+    "model": "BSHDX-044H",
+    "label": "手指洗浄消毒器",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -225,
+      0,
+      -200
+    ],
+    "modeledMaxMm": [
+      225,
+      1250,
+      200
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "5ce99970077ac01274f0e25b513dec0ac303d194b5e3c857e107e9cc1df6b3cb",
+        "bytes": 167060,
+        "pack": {
+          "sha256": "ddc879197243d5c2fe4d5fb887fdb3142ebeb60a5b735792bbff92272fcdc373",
+          "bytes": 143316
+        }
+      },
+      "mid": {
+        "sha256": "de4814b636042afbefc40f7e95be2336bfdab6d1e958fd4117b5c9ca465fb1cb",
+        "bytes": 105332,
+        "pack": {
+          "sha256": "ddc879197243d5c2fe4d5fb887fdb3142ebeb60a5b735792bbff92272fcdc373",
+          "bytes": 143316
+        }
+      },
+      "far": {
+        "sha256": "1beeb6b751ec026f07a1e6a0d6bb538ab68497f174b27856bb9411eaec0ec7ad",
+        "bytes": 80060,
+        "pack": {
+          "sha256": "ddc879197243d5c2fe4d5fb887fdb3142ebeb60a5b735792bbff92272fcdc373",
+          "bytes": 143316
+        }
+      }
+    },
+    "warning": "450×400×FL850＋BG400、全H1250、16.2kg、空OFF。給水15A、排水25A/50A資料差保留。支持/給排水/衛生/運用/価格未確認、床自動配置不可。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
