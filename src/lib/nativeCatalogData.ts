@@ -367,7 +367,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "三洋スーパースタンド",
     "model": "RCD-D120NH",
     "label": "三洋 RCD-D120NH 袋詰台",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -600.0,
@@ -602,7 +602,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "三洋スーパースタンド",
     "model": "CVR-60",
     "label": "三洋 CVR-60 コンパクトレジ台",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -300.0,
@@ -4221,7 +4221,7 @@ const rows:readonly CatalogEntry[]=[
     "manufacturer": "愛知ディスプレイ",
     "model": "RCH-120",
     "label": "愛知ディスプレイ RCH-120 袋詰め作業台",
-    "physicalMode": "unknown",
+    "physicalMode": "floor",
     "admission": "reference-only",
     "modeledMinMm": [
       -600.0,
@@ -9149,6 +9149,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "停止時外装・空台・ガードの形状参考。刃物・切断機構は未実装。床置・自動支持不可。支持・電源・衛生・安全機構・価格未確認。"
+  },
+  {
+    "id": "native-193-tlk-s2-tw",
+    "revision": "1",
+    "manufacturer": "豊國工業",
+    "model": "TLK-S2-TW",
+    "label": "スタッフ2人用スリムロッカー",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -304,
+      0,
+      -257.5
+    ],
+    "modeledMaxMm": [
+      304,
+      1790,
+      257.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "4d387dffb696a407c8e82386025c888625ebf0232acee9feab4a0435cd0fb41f",
+        "bytes": 337144,
+        "pack": {
+          "sha256": "5e3bcd4db04b9b734d69d4a8fd793a363cd6ef3f7587e140fcd322eb8bf1d865",
+          "bytes": 112328
+        }
+      },
+      "mid": {
+        "sha256": "4480b74115f71a9820fea6838ecd8630af66bee4a0e57db8a813b5463260218b",
+        "bytes": 177548,
+        "pack": {
+          "sha256": "5e3bcd4db04b9b734d69d4a8fd793a363cd6ef3f7587e140fcd322eb8bf1d865",
+          "bytes": 112328
+        }
+      },
+      "far": {
+        "sha256": "c1cd870677e6a33658b0637354bfb717f535aa31dd04e9ad34d7a08559decb61",
+        "bytes": 95724,
+        "pack": {
+          "sha256": "5e3bcd4db04b9b734d69d4a8fd793a363cd6ef3f7587e140fcd322eb8bf1d865",
+          "bytes": 112328
+        }
+      }
+    },
+    "warning": "閉・空の外形参考。内部付属物・実換気穴・施錠・開閉・転倒防止・据付・価格は未確認。通常配置は別途検証後。"
+  },
+  {
+    "id": "native-194-at700z",
+    "revision": "1",
+    "manufacturer": "ハクラ精機",
+    "model": "AT700Z",
+    "label": "卓上パンスライサー",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -295,
+      0,
+      -282.5
+    ],
+    "modeledMaxMm": [
+      295,
+      320,
+      282.5
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e0f6cab80602a2c7e57d15907512ec8ac3d807131c49965d70f8114e201a595c",
+        "bytes": 96864,
+        "pack": {
+          "sha256": "5e3bcd4db04b9b734d69d4a8fd793a363cd6ef3f7587e140fcd322eb8bf1d865",
+          "bytes": 112328
+        }
+      },
+      "mid": {
+        "sha256": "07a201eb10394b66a2d2af8da381b760adab8afa93aecbcfa790894fbb433b22",
+        "bytes": 70008,
+        "pack": {
+          "sha256": "5e3bcd4db04b9b734d69d4a8fd793a363cd6ef3f7587e140fcd322eb8bf1d865",
+          "bytes": 112328
+        }
+      },
+      "far": {
+        "sha256": "dbba6b49b7f4ad4ee486ff2604c98549df5b4c945ad3ad6b0806b165a2c994e8",
+        "bytes": 57296,
+        "pack": {
+          "sha256": "5e3bcd4db04b9b734d69d4a8fd793a363cd6ef3f7587e140fcd322eb8bf1d865",
+          "bytes": 112328
+        }
+      }
+    },
+    "warning": "停止時外装・空台・固定ガードの外形参考。部品形状は一部写真推定。切断機構なし、床置・自動支持不可。支持・電源・衛生・安全・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
