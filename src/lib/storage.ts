@@ -131,13 +131,48 @@ export function makeDocument(
 let heldNativeAutosaveKey:string|null=null;
 let heldNativeSnapshotKey:string|null=null;
 export function nativeFloorStorageRecoveryHold(){return {autosave:heldNativeAutosaveKey!==null,snapshots:heldNativeSnapshotKey!==null};}
+// Same-tab session observation; a conflict never adopts the external raw silently.
+// Storage operations are synchronous, but compare + setItem is not a cross-tab CAS.
+type RawObservation={storage:Storage;raw:string|null|undefined;conflict:boolean};
+const rawObservations=new Map<string,RawObservation>();
+function observeRaw(key:string,raw:string|null|undefined){
+ rawObservations.set(key,{storage:localStorage,raw,conflict:false});
+}
+// React StrictMode may invoke initialization twice. Repeated reads must not
+// renew a stale write lease; a real page reload clears this module state.
+function observeStartupRaw(key:string,raw:string|null|undefined){
+ const old=rawObservations.get(key);
+ if(!old||old.storage!==localStorage){observeRaw(key,raw);return;}
+ if(old.raw!==raw)old.conflict=true;
+}
+function unchangedRaw(key:string):boolean{
+ const observation=rawObservations.get(key);
+ if(!observation||observation.storage!==localStorage)return true;
+ if(observation.conflict)return false;
+ const current=localStorage.getItem(key);
+ if(observation.raw===undefined||current!==observation.raw){observation.conflict=true;return false;}
+ return true;
+}
+function commitRaw(key:string,raw:string){
+ localStorage.setItem(key,raw);
+ if(typeof localStorage.getItem==='function')observeRaw(key,raw);
+}
+export function nativeStorageConflictHold(){
+ const held=(key:string)=>{const o=rawObservations.get(key);return !!o?.conflict&&o.storage===localStorage;};
+ return {autosave:held(AUTOSAVE_KEY),snapshots:held(SNAPSHOT_KEY)};
+}
+function hasNativeStorageToken(raw:string):boolean{
+ if(containsNativeFloorStorageToken(raw))return true;
+ // Canonicalize valid JSON escapes before token inspection.
+ try{return containsNativeFloorStorageToken(JSON.stringify(JSON.parse(raw)));}catch{return containsNativeFloorStorageToken(raw.replace(/\\u([0-9a-fA-F]{4})/g,(_m,hex)=>String.fromCharCode(parseInt(hex,16))));}
+}
 function invalidNativeDocument(raw:string):boolean{
- if(!containsNativeFloorStorageToken(raw))return false;
+ if(!hasNativeStorageToken(raw))return false;
  // Ordinary valid documents may mention a model ID in notes; only invalid parse triggers hold.
  try{return parseDocument(raw)===null;}catch{return true;}
 }
 function invalidNativeSnapshots(raw:string):boolean{
- if(!containsNativeFloorStorageToken(raw))return false;
+ if(!hasNativeStorageToken(raw))return false;
  try{const list=JSON.parse(raw);if(!Array.isArray(list))return true;
   return list.some(x=>x&&typeof x==='object'&&invalidNativeDocument(JSON.stringify(x.document??x.data??x)));
  }catch{return true;}
@@ -154,7 +189,8 @@ export function saveAutosave(document: FloorplanDocument): PersistenceResult {
   try {
     heldNativeAutosaveKey=guardExistingNativeRaw(AUTOSAVE_KEY,heldNativeAutosaveKey,invalidNativeDocument);
     if(heldNativeAutosaveKey)return {ok:false,reason:'unavailable'};
-    localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(document));
+    if(!unchangedRaw(AUTOSAVE_KEY))return {ok:false,reason:'unavailable'};
+    commitRaw(AUTOSAVE_KEY, JSON.stringify(document));
     return { ok: true };
   } catch (error) {
     return { ok: false, reason: persistenceFailureReason(error) };
@@ -163,6 +199,7 @@ export function saveAutosave(document: FloorplanDocument): PersistenceResult {
 
 export function loadAutosave(): FloorplanDocument | null {
   heldNativeAutosaveKey=null;
+  try{observeStartupRaw(AUTOSAVE_KEY,localStorage.getItem(AUTOSAVE_KEY));}catch{try{observeStartupRaw(AUTOSAVE_KEY,undefined);}catch{/* unavailable */}}
   for (const key of [AUTOSAVE_KEY, ...LEGACY_KEYS]) {
     try {
       const raw = localStorage.getItem(key);
@@ -172,7 +209,7 @@ export function loadAutosave(): FloorplanDocument | null {
       if (document) {
         if (key !== AUTOSAVE_KEY) {
           // Legacy data remains recoverable at its old key; v4 receives a best-effort migrated copy.
-          try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(document)); } catch { /* read-only/quota */ }
+          try { if(unchangedRaw(AUTOSAVE_KEY))commitRaw(AUTOSAVE_KEY, JSON.stringify(document)); } catch { /* read-only/quota */ }
         }
         return document;
       }
@@ -185,6 +222,7 @@ export function loadAutosave(): FloorplanDocument | null {
 
 export function loadSnapshots(): Snapshot[] {
   heldNativeSnapshotKey=null;
+  try{observeStartupRaw(SNAPSHOT_KEY,localStorage.getItem(SNAPSHOT_KEY));}catch{try{observeStartupRaw(SNAPSHOT_KEY,undefined);}catch{/* unavailable */}}
   for (const key of [SNAPSHOT_KEY, ...LEGACY_SNAPSHOT_KEYS]) {
     try {
       const raw = localStorage.getItem(key);
@@ -196,7 +234,7 @@ export function loadSnapshots(): Snapshot[] {
       if (snapshots.length === 0) return [];
       if (key !== SNAPSHOT_KEY) {
         // 旧キーは破壊せず、v3へコピーする。保存不可でも読み出した内容は利用できる。
-        try { localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(snapshots.slice(0, 20))); } catch { /* read-only storage */ }
+        try { if(unchangedRaw(SNAPSHOT_KEY))commitRaw(SNAPSHOT_KEY, JSON.stringify(snapshots.slice(0, 20))); } catch { /* read-only storage */ }
       }
       return snapshots.slice(0, 20);
     } catch {
@@ -224,17 +262,20 @@ function parseSnapshotCollection(raw: string): Snapshot[] | null {
   });
 }
 
-export function saveSnapshots(snapshots: Snapshot[]): SnapshotPersistenceResult {
+export function saveSnapshots(snapshots: Snapshot[],allowCompaction=true): SnapshotPersistenceResult {
   const primary = snapshots.slice(0, 20);
   try{heldNativeSnapshotKey=guardExistingNativeRaw(SNAPSHOT_KEY,heldNativeSnapshotKey,invalidNativeSnapshots);if(heldNativeSnapshotKey)return {ok:false,reason:'unavailable'};}catch(error){return {ok:false,reason:persistenceFailureReason(error)};}
   try {
-    localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(primary));
+    if(!unchangedRaw(SNAPSHOT_KEY))return {ok:false,reason:'unavailable'};
+    commitRaw(SNAPSHOT_KEY, JSON.stringify(primary));
     return { ok: true, snapshots: primary, truncated: primary.length !== snapshots.length };
   } catch (primaryError) {
+    if(!allowCompaction)return {ok:false,reason:persistenceFailureReason(primaryError)};
     // 容量超過時は古いものを削って再試行
     const compact = snapshots.slice(0, 5);
     try {
-      localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(compact));
+      if(!unchangedRaw(SNAPSHOT_KEY))return {ok:false,reason:'unavailable'};
+      commitRaw(SNAPSHOT_KEY, JSON.stringify(compact));
       return { ok: true, snapshots: compact, truncated: compact.length !== snapshots.length };
     } catch (compactError) {
       const reason = persistenceFailureReason(compactError) === 'quota' || persistenceFailureReason(primaryError) === 'quota' ? 'quota' : 'unavailable';
