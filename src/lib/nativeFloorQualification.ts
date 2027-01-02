@@ -68,6 +68,7 @@ const pins:readonly QualifiedPin[]=Object.freeze([
  {id:"native-226-00000018270", revision:"1", manufacturer:"KANTEC", model:"00000018270", label:"袋スタンド H1100", min:[-217,0,-150], max:[217,1100,150], sha:"7ae78a18405219da8b6ca61054010a1125ed64c8310300a5db6b92b682312f5a", bytes:35064, warning:"H1100・空の2段4クリップ静止単体のみ。客側+Z、固定平板ベース参考。袋/POP/トレー別、クリップ移動・保持・取り出し余裕・転倒/固定・荷重未認証。"},
  {id:"native-227-megm-5ftb", revision:"1", manufacturer:"マルゼン", model:"MEGM-5FTB", label:"MEGM専用架台", min:[-270,0,-287.5], max:[270,515,287.5], sha:"4cf98365b6c8acc975ca37946c4a200da2cccf8f6a6d7ea7a1aa0ee99421e217", bytes:93712, warning:"空の専用架台・標準固定4脚のみ。天板FL500/ストッパー込H515、ロング脚+50別。機器自動支持/積載・ストッパー内部/接合・耐震/固定・荷重・据付未認証。"},
  {id:"native-233-rfkd-9060whh", revision:"1", manufacturer:"アール・エフ・ヤマカワ", model:"RFKD-9060WHH", label:"記載台 ハイ ホワイト", min:[-450,0,-300], max:[450,1330,300], sha:"91b2d79723cc334694d0c59a8e5150942fc9b3233321b811e5a496e94fbf8a4f", bytes:56856, warning:"空・固定アジャスター脚のハイ記載台単体のみ、記載側+Z/背−Z、天板FL950・下棚FL750。脚調整幅・台上支持・記載/利用余裕・荷重・転倒/据付未認証。"},
+ {id:"native-237-rfkd-9060whl", revision:"1", manufacturer:"アール・エフ・ヤマカワ", model:"RFKD-9060WHL", label:"記載台 ロー ホワイト", min:[-450,0,-300], max:[450,1130,300], sha:"9301cc9695066ed239b2edd40efd5173c1c5af7e3dcb356b510b424448f850be", bytes:56892, warning:"空・固定調整脚のロー記載台単体のみ、記載側+Z/背−Z。天板FL750/下棚なし/下部開口幅864×高732×奥行450参考。車いす適合/記載余裕・支持/荷重・脚調整幅・転倒/据付未認証。"},
 ]);
 const same=(a:AxisTuple,b:AxisTuple)=>a.every((v,i)=>v===b[i]);
 export const NATIVE_FLOOR_REFERENCE_WARNING='寸法計画用の静止床置参考。実据付・固定・耐荷重・転倒・作業・価格は未認証。';

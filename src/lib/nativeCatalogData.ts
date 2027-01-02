@@ -11311,6 +11311,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "閉OFF本体255×445×165mm、開蓋H440別参考。上下プレート焼成φ174×16、細部写真推定。卓上専用・床置/自動支持禁止。開閉軌跡・熱・電源・衛生・据付・価格未確認。"
+  },
+  {
+    "id": "native-239-61-115-3-2",
+    "revision": "1",
+    "manufacturer": "ストア・エキスプレス",
+    "model": "61-115-3-2",
+    "label": "木製ボックススタンド4段",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -300,
+      0,
+      -200
+    ],
+    "modeledMaxMm": [
+      300,
+      1615,
+      200
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "08bb9de580f5a6e442fe4041f54381feb8ec5a6f13d11c2941a6b1c860ad6c62",
+        "bytes": 57812,
+        "pack": {
+          "sha256": "0a887cd699ab7e870b5e188c4d60c316a5c197ee24cf459ea5db5c526991e460",
+          "bytes": 162404
+        }
+      },
+      "mid": {
+        "sha256": "6abd4d52c6bedb08ebbada00d046ee3533d3101889cbcf0324571e02e93da465",
+        "bytes": 49572,
+        "pack": {
+          "sha256": "0a887cd699ab7e870b5e188c4d60c316a5c197ee24cf459ea5db5c526991e460",
+          "bytes": 162404
+        }
+      },
+      "far": {
+        "sha256": "ab476f01f94e1b47b2efa60509df225d8a8bfc7841be24153a00769db1b3464a",
+        "bytes": 37912,
+        "pack": {
+          "sha256": "0a887cd699ab7e870b5e188c4d60c316a5c197ee24cf459ea5db5c526991e460",
+          "bytes": 162404
+        }
+      }
+    },
+    "warning": "空4箱・閉非収納台座の静止参考、箱内570×370、前70/後153。棚高/継手推定、GLB単色。荷重・転倒・固定・価格未確認。"
+  },
+  {
+    "id": "native-240-mychef12",
+    "revision": "1",
+    "manufacturer": "FMI／Carpigiani",
+    "model": "MY CHEF 12",
+    "label": "製菓用マルチクッキング機",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -252.5,
+      0,
+      -391
+    ],
+    "modeledMaxMm": [
+      252.5,
+      1210,
+      518
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "c6c2149ff608569c331858bf29ba2fb2a8a55c7ea25273a2f8f7fdd9c3ff7250",
+        "bytes": 471388,
+        "pack": {
+          "sha256": "0a887cd699ab7e870b5e188c4d60c316a5c197ee24cf459ea5db5c526991e460",
+          "bytes": 162404
+        }
+      },
+      "mid": {
+        "sha256": "757df213ddf654bf2e9c965eccb8673516a0958dee63f8eaae78ab2ea69959e1",
+        "bytes": 413260,
+        "pack": {
+          "sha256": "0a887cd699ab7e870b5e188c4d60c316a5c197ee24cf459ea5db5c526991e460",
+          "bytes": 162404
+        }
+      },
+      "far": {
+        "sha256": "e6589eebdf3af8874ec26ae596a79f71a367f3d4d86a06484ee483a1185673ae",
+        "bytes": 384152,
+        "pack": {
+          "sha256": "0a887cd699ab7e870b5e188c4d60c316a5c197ee24cf459ea5db5c526991e460",
+          "bytes": 162404
+        }
+      }
+    },
+    "warning": "公称505×730×1160、前後突起込D909・蓋頂H1210推定。停止閉・上棚FL482、キャスター付き参考。固定床自動配置不可、冷温・水電気・清掃・据付・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);
