@@ -70,7 +70,7 @@ export function NativeReferenceCatalog({onFloorTrial}:{onFloorTrial?:(entry:Cata
  return <details className="catalog-disclosure" data-role="native-reference-catalog" onToggle={event=>{const next=event.currentTarget.open;setOpen(next);if(!next)close();}}>
   <summary style={control}><span>{onFloorTrial?'実モデル参照・床置参考':'実モデル参照（配置不可）'}</span><span className="catalog-count">{NATIVE_REFERENCE_CATALOG.length}</span></summary>
   {open&&<div className="catalog-content" style={{display:'grid',gap:8}}>
-   <small className="hint">{onFloorTrial?'原寸GLBの閲覧・個別取得。適合確認済みの3型式のみ図面へ床置参考追加を試せます。価格未確認。':'原寸GLBの閲覧・個別取得のみ。図面・数量・価格は変更しません。'}</small>
+   <small className="hint">{onFloorTrial?'原寸GLBの閲覧・個別取得。原寸確認済みの指定型式のみ図面へ床置参考追加を試せます。価格未確認。':'原寸GLBの閲覧・個別取得のみ。図面・数量・価格は変更しません。'}</small>
    <input type="search" aria-label="実モデル検索" value={query} style={control} placeholder="メーカー・型番・寸法" onChange={event=>{close();setQuery(event.target.value);setPage(0);}}/>
    <span role="status" aria-live="polite">{filtered.length}件</span>
    <div className="asset-preset-list" aria-label="参照モデル検索結果">{filtered.slice(page*12,page*12+12).map(e=><button key={e.id} type="button" className="asset-preset" style={control} aria-pressed={selected===e.id} onClick={()=>{close();setSelected(e.id);}}><span className="asset-preset-main"><span className="asset-preset-name">{e.model} {e.label}</span><small className="asset-preset-details">{formatDims(e)}・{modeLabels[e.physicalMode]}</small></span></button>)}</div>
@@ -78,7 +78,7 @@ export function NativeReferenceCatalog({onFloorTrial}:{onFloorTrial?:(entry:Cata
    {entry&&<section aria-label="選択中の参照モデル" style={{display:'grid',gap:6}}>
     <strong>{entry.manufacturer} {entry.model}</strong><small>{modeLabels[entry.physicalMode]}／Near実モデル外形 {formatDims(entry)}</small>
     {entry.nominalWDHMm&&<small>公称 {formatReferenceWdhMm(entry.nominalWDHMm)}（実外形と別）</small>}
-    <small className="hint">{entry.warning}</small>{entry.sourceUrl&&<a href={entry.sourceUrl} target="_blank" rel="noreferrer noopener">メーカー資料</a>}
+    <small className="hint">{resolveNativeFloorQualification(entry)?.warning??entry.warning}</small>{entry.sourceUrl&&<a href={entry.sourceUrl} target="_blank" rel="noreferrer noopener">メーカー資料</a>}
     <button type="button" style={control} className="secondary" disabled={busy||!!ready} onClick={()=>void load(entry)}>Near 3Dモデルを確認</button>
     <span role="status" aria-live="polite">{status}</span>
     {ready&&<><canvas ref={canvasRef} aria-label="原寸参照モデル3D（説明用照明）" width={320} height={200} style={{width:'100%',height:'auto',aspectRatio:'8 / 5',display:'block'}}/>
