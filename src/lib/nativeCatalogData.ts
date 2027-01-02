@@ -11875,6 +11875,100 @@ const rows:readonly CatalogEntry[]=[
       }
     },
     "warning": "公称330×550×315、カプラ含D595、20L、空OFF・ホース未接続。内部ろ過代理/カプラ形状推定。キャスター付固定床自動配置不可、熱/性能/支持/衛生/電源・価格未確認。"
+  },
+  {
+    "id": "native-251-rfgst-1212nabk",
+    "revision": "1",
+    "manufacturer": "アール・エフ・ヤマカワ",
+    "model": "RFGST-1212NABK",
+    "label": "収納付テーブル ナチュラル×ブラック",
+    "physicalMode": "floor",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -600,
+      0,
+      -600
+    ],
+    "modeledMaxMm": [
+      600,
+      720,
+      600
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "e0b90731d12281c3d866d4bd1efe593ee5a324ee30813c79804f9d0fd64e5b33",
+        "bytes": 53624,
+        "pack": {
+          "sha256": "9248948188a07e3b2ec80d112dbaedbf495b7d67e7c1c4ea6525a8d11c147124",
+          "bytes": 91968
+        }
+      },
+      "mid": {
+        "sha256": "576a4b23201d0d5fb0f711bcdb0c6a2026be3f01342bf92164d48c342aef5ade",
+        "bytes": 46956,
+        "pack": {
+          "sha256": "9248948188a07e3b2ec80d112dbaedbf495b7d67e7c1c4ea6525a8d11c147124",
+          "bytes": 91968
+        }
+      },
+      "far": {
+        "sha256": "930d0bc8f05d5847bce1b8716bc03acf863632147bf224788874f1b85ff3e607",
+        "bytes": 38816,
+        "pack": {
+          "sha256": "9248948188a07e3b2ec80d112dbaedbf495b7d67e7c1c4ea6525a8d11c147124",
+          "bytes": 91968
+        }
+      }
+    },
+    "warning": "1200×1200×720、T25、中央収納・閉扉・配線蓋/受け参考、電源タップなし。細部写真推定。荷重・配線・増連・扉操作・据付・価格未確認。"
+  },
+  {
+    "id": "native-252-hb750a",
+    "revision": "1",
+    "manufacturer": "中部コーポレーション",
+    "model": "HB750A",
+    "label": "ブロック氷削機 BASYS フィーノ",
+    "physicalMode": "surface",
+    "admission": "reference-only",
+    "modeledMinMm": [
+      -140,
+      0,
+      -227
+    ],
+    "modeledMaxMm": [
+      140,
+      763,
+      227
+    ],
+    "frontAxis": "unknown",
+    "lods": {
+      "near": {
+        "sha256": "11eab96e34744f945db4329528f44789b77a85a5a3a0132ec638ef3ccc75ead4",
+        "bytes": 269036,
+        "pack": {
+          "sha256": "9248948188a07e3b2ec80d112dbaedbf495b7d67e7c1c4ea6525a8d11c147124",
+          "bytes": 91968
+        }
+      },
+      "mid": {
+        "sha256": "9f37cb27625685115725b3f6262fb63f877695c9e29008f0ed426aabb9b371aa",
+        "bytes": 208932,
+        "pack": {
+          "sha256": "9248948188a07e3b2ec80d112dbaedbf495b7d67e7c1c4ea6525a8d11c147124",
+          "bytes": 91968
+        }
+      },
+      "far": {
+        "sha256": "b2cd4644b562da1afd35e0d455d59531669904b60e7522641d21483d63634326",
+        "bytes": 162832,
+        "pack": {
+          "sha256": "9248948188a07e3b2ec80d112dbaedbf495b7d67e7c1c4ea6525a8d11c147124",
+          "bytes": 91968
+        }
+      }
+    },
+    "warning": "280×454×763、空閉OFF、受皿FL51/開口202、透明ガード・押え代理。卓上のみ床置/自動支持不可、刃/氷/ホースなし。開閉・安全・電気・排水・衛生・価格未確認。"
   }
 ];
 export const NATIVE_REFERENCE_CATALOG=validateReleaseCatalog(rows);

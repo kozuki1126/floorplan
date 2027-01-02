@@ -70,6 +70,7 @@ const pins:readonly QualifiedPin[]=Object.freeze([
  {id:"native-233-rfkd-9060whh", revision:"1", manufacturer:"アール・エフ・ヤマカワ", model:"RFKD-9060WHH", label:"記載台 ハイ ホワイト", min:[-450,0,-300], max:[450,1330,300], sha:"91b2d79723cc334694d0c59a8e5150942fc9b3233321b811e5a496e94fbf8a4f", bytes:56856, warning:"空・固定アジャスター脚のハイ記載台単体のみ、記載側+Z/背−Z、天板FL950・下棚FL750。脚調整幅・台上支持・記載/利用余裕・荷重・転倒/据付未認証。"},
  {id:"native-237-rfkd-9060whl", revision:"1", manufacturer:"アール・エフ・ヤマカワ", model:"RFKD-9060WHL", label:"記載台 ロー ホワイト", min:[-450,0,-300], max:[450,1130,300], sha:"9301cc9695066ed239b2edd40efd5173c1c5af7e3dcb356b510b424448f850be", bytes:56892, warning:"空・固定調整脚のロー記載台単体のみ、記載側+Z/背−Z。天板FL750/下棚なし/下部開口幅864×高732×奥行450参考。車いす適合/記載余裕・支持/荷重・脚調整幅・転倒/据付未認証。"},
  {id:"native-239-61-115-3-2", revision:"1", manufacturer:"ストア・エキスプレス", model:"61-115-3-2", label:"木製ボックススタンド4段", min:[-300,0,-200], max:[300,1615,200], sha:"08bb9de580f5a6e442fe4041f54381feb8ec5a6f13d11c2941a6b1c860ad6c62", bytes:57812, warning:"空・静止木製4段単体のみ、低い前板+Z／高い後板−Z、下台座非収納。箱内570×370・前70/後153mm、棚高/結合は推定。載荷・支持・転倒/固定・施工未認証。"},
+ {id:"native-249-rfsgd-1275", revision:"1", manufacturer:"アール・エフ・ヤマカワ", model:"RFSGD-1275", label:"乾式作業台 W1200", min:[-600,0,-375], max:[600,740,375], sha:"866a6bd829a4a01635cd6f2e3424ee06b55ebab2b539a6925d3ad74a84959b91", bytes:44056, warning:"空・乾式作業台単体、固定4調整脚の公称姿勢FL740。長辺対称の説明前方+Z、別売下棚なし。調整幅・機器支持/載荷・熱/湿潤作業・作業余裕・組立/据付未認証。"},
 ]);
 const same=(a:AxisTuple,b:AxisTuple)=>a.every((v,i)=>v===b[i]);
 export const NATIVE_FLOOR_REFERENCE_WARNING='寸法計画用の静止床置参考。実据付・固定・耐荷重・転倒・作業・価格は未認証。';
