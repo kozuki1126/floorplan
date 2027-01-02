@@ -161,7 +161,15 @@ Non-sensitive aggregate checkpoint for the development branch. Implementation ca
 - Additional isolated implementation checks, application TypeScript validation and production build checks succeeded. Reference catalog candidates and explicit placement constraints are being tested separately from actual layout approval, real interactive behavior and release.
 - Detailed modeling files, references, design records, images, audit programs and implementation candidates remain privately retained. This is a non-sensitive progress checkpoint only; no main-branch change, formal catalog admission or production deployment is claimed.
 
+
+## Aggregate integration checkpoint (2027-01-02, 13:15 JST)
+
+- The authored reference model library has been integrated into `main` through PR #1: 178 products and three separately tracked components, 541 LOD references, 530 unique GLB files packaged in 12 content-addressed archives. The published application build and the GitHub main tree were verified against the release.
+- Existing catalog placement, price and design behavior are preserved. Models are available as searchable, measured reference geometry and individually downloadable GLBs. Installation and placement requirements remain distinct from reference admission.
+- Native geometry equality, archive and application regression checks, TypeScript and production build checks passed. Real browser/device and installation operation remain unverified.
+- Detailed design, model authorship/source records, audit methods, and private reference materials remain separately retained.
+
 ## Current limits
 
-- Native development execution is available again, but live browser interaction, native GPU/mobile verification, detailed whole-store visual acceptance, and production release remain outstanding.
-- Formal asset registration and the main branch remain unchanged. Detailed modeling files, audit methods, private reference materials and new implementation candidates are retained privately.
+- Live browser interaction, native GPU/mobile verification, detailed whole-store visual acceptance, and operational placement qualification remain outstanding.
+- The model reference library is integrated into main; formal placement admission is separate. No additional hosting deployment is claimed.
